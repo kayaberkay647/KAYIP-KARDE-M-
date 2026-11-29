@@ -1,0 +1,278 @@
+{
+ "model": "eleven_v4",
+ "sesler": {
+  "ELIF": {
+   "voice_id": "rtnDjO8siSxeTEeTVczO",
+   "ad": "Gözde",
+   "ayar": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+   }
+  },
+  "MURAT": {
+   "voice_id": "tILIOdKERNNbBHVEXk7I",
+   "ad": "Hasan Yasin - Warm, Natural, Confident",
+   "ayar": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "ZERRIN": {
+   "voice_id": "5RqXmIU9ikjifeWoXHMG",
+   "ad": "COC DERYA",
+   "ayar": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+   }
+  },
+  "SUKRAN": {
+   "voice_id": "gyxPK6bLXQAkBSCeAKvk",
+   "ad": "COC ZEHRA",
+   "ayar": {
+    "stability": 0.35,
+    "similarity_boost": 0.8,
+    "style": 0.45,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ "replikler": [
+  {
+   "id": "S01",
+   "kim": "SUKRAN",
+   "tur": "diyalog",
+   "metin": "[scared] [shouting] Zerrin! O aynayı gelinin odasına asma!"
+  },
+  {
+   "id": "Z01",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[calm] [sweetly] Asıyorum anne. Kırk yıldır bekliyor... Artık sıra onda.",
+   "parca": [
+    "Asıyorum anne.",
+    "Kırk yıldır bekliyor... Artık sıra onda."
+   ]
+  },
+  {
+   "id": "E01",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[happy] [excited] Ay ne güzel bir ayna bu! Çok teşekkür ederim abla.",
+   "parca": [
+    "Ay ne güzel bir ayna bu!",
+    "Çok teşekkür ederim abla."
+   ]
+  },
+  {
+   "id": "Z02",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[sad] [bitter] Benim çeyizimdendi. Ben evlenemedim... sen evlendin. Senin olsun.",
+   "parca": [
+    "Benim çeyizimdendi.",
+    "Ben evlenemedim... sen evlendin. Senin olsun."
+   ]
+  },
+  {
+   "id": "E09",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[emotional] [warm] Abla... sen de bir gün evleneceksin. Göreceksin.",
+   "parca": [
+    "Abla... sen de bir gün evleneceksin.",
+    "Göreceksin."
+   ]
+  },
+  {
+   "id": "Z07",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[cold] [sad] Ben artık kimseyi beklemiyorum Elif."
+  },
+  {
+   "id": "I01",
+   "kim": "ELIF",
+   "tur": "icses",
+   "metin": "[tense] Kaynanamın elleri titriyordu. Aynaya bir kez bile bakmadı.",
+   "parca": [
+    "Kaynanamın elleri titriyordu.",
+    "Aynaya bir kez bile bakmadı."
+   ]
+  },
+  {
+   "id": "S02",
+   "kim": "SUKRAN",
+   "tur": "diyalog",
+   "metin": "[nervous] [forced cheerful] Kızım... gece yatarken üstünü bir örtüyle kapat, olur mu? Eski eşya, toz tutar.",
+   "parca": [
+    "Kızım... gece yatarken üstünü bir örtüyle kapat, olur mu?",
+    "Eski eşya, toz tutar."
+   ]
+  },
+  {
+   "id": "M01",
+   "kim": "MURAT",
+   "tur": "diyalog",
+   "metin": "[amused] [warm] Annem her eski eşyadan korkar. Takma kafana."
+  },
+  {
+   "id": "E02",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[worried] Ama ablanın bakışı... Sanki benden bir şey bekliyor gibi.",
+   "parca": [
+    "Ama ablanın bakışı...",
+    "Sanki benden bir şey bekliyor gibi."
+   ]
+  },
+  {
+   "id": "M02",
+   "kim": "MURAT",
+   "tur": "diyalog",
+   "metin": "[warm] [gentle] Zerrin ablam biraz yalnız, o kadar. Sen ona iyi davran, o da sana açılır.",
+   "parca": [
+    "Zerrin ablam biraz yalnız, o kadar.",
+    "Sen ona iyi davran, o da sana açılır."
+   ]
+  },
+  {
+   "id": "Z03",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[sweetly] Aynaya baktın mı Elif?"
+  },
+  {
+   "id": "E03",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[shy] Baktım abla. Çok güzel."
+  },
+  {
+   "id": "Z04",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[calm] [eerie] Daha dikkatli bak. O ayna her şeyi... bir saniye geç gösterir.",
+   "parca": [
+    "Daha dikkatli bak.",
+    "O ayna her şeyi... bir saniye geç gösterir."
+   ]
+  },
+  {
+   "id": "S03",
+   "kim": "SUKRAN",
+   "tur": "diyalog",
+   "metin": "[scared] [angry] Zerrin, yeter!"
+  },
+  {
+   "id": "I02",
+   "kim": "ELIF",
+   "tur": "icses",
+   "metin": "[tense] O gece Murat uyuduktan sonra aynanın önüne geçtim. Örtüyü unutmuştum.",
+   "parca": [
+    "O gece Murat uyuduktan sonra aynanın önüne geçtim.",
+    "Örtüyü unutmuştum."
+   ]
+  },
+  {
+   "id": "E04",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[happy] [dreamy] Artık Murat'ın karısıyım... Elif Hanım."
+  },
+  {
+   "id": "I03",
+   "kim": "ELIF",
+   "tur": "icses",
+   "metin": "[scared] Gülümsedim. Ama aynadaki ben... bir saniye sonra gülümsedi.",
+   "parca": [
+    "Gülümsedim.",
+    "Ama aynadaki ben... bir saniye sonra gülümsedi."
+   ]
+  },
+  {
+   "id": "E05",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[scared] [trembling] Bu... bu da ne?"
+  },
+  {
+   "id": "E06",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[terrified] [screaming] Murat! Murat, uyan!"
+  },
+  {
+   "id": "M03",
+   "kim": "MURAT",
+   "tur": "diyalog",
+   "metin": "[startled] [worried] Ne oldu? Elif, ne oldu?"
+  },
+  {
+   "id": "E07",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[terrified] [sad] Aynadaki... aynadaki ben değildim!"
+  },
+  {
+   "id": "M04",
+   "kim": "MURAT",
+   "tur": "diyalog",
+   "metin": "[gentle] [calm] Bak, sensin işte. Yorgunsun canım, gel yat.",
+   "parca": [
+    "Bak, sensin işte.",
+    "Yorgunsun canım, gel yat."
+   ]
+  },
+  {
+   "id": "E08",
+   "kim": "ELIF",
+   "tur": "diyalog",
+   "metin": "[sad] [emotional] Yemin ederim Murat... bana bakıp güldü."
+  },
+  {
+   "id": "M05",
+   "kim": "MURAT",
+   "tur": "diyalog",
+   "metin": "[gentle] [loving] Ben buradayım. Sana hiçbir şey olmaz."
+  },
+  {
+   "id": "I04",
+   "kim": "ELIF",
+   "tur": "icses",
+   "metin": "[sad] Murat uyudu. Ben sabaha kadar o aynaya bakamadım.",
+   "parca": [
+    "Murat uyudu.",
+    "Ben sabaha kadar o aynaya bakamadım."
+   ]
+  },
+  {
+   "id": "Z05",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[pleased] [calm] Gördü... İlk geceden gördü."
+  },
+  {
+   "id": "Z06",
+   "kim": "ZERRIN",
+   "tur": "diyalog",
+   "metin": "[cold] [slowly] Hoş geldin gelin. Kırk gecemiz var.",
+   "parca": [
+    "Hoş geldin gelin.",
+    "Kırk gecemiz var."
+   ]
+  },
+  {
+   "id": "Y01",
+   "kim": "YANSIMA",
+   "tur": "diyalog",
+   "metin": "[slowly] [eerie] Bu evde... kimseye güvenme.",
+   "ses": "ELIF"
+  }
+ ]
+}

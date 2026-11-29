@@ -45,6 +45,13 @@ Yeni bölüm: önceki klasörü kopyala (`index.html`, `video_disa_aktar.js`, `e
 8. Kök dizine `Bolum-NN-Isim.md` senaryo + `bolumNN/README.md`. Commit + push.
 Mekânlar `animasyon/mekanlar.js` (mutfak, antre, yatak odası, banyo, Hatice'nin salonu, depo, büyü odası, mezarlık sokağı, ofis). Referans PNG'ler: `gorseller/referans/`. Soru/duyuru görselleri: `gorseller/gorseller.html`.
 
+## İkinci dizi: GÖRÜMCENİN AYNASI (`GORUMCENIN-AYNASI/`)
+Aynı motor ve aynı kurallar (vurucu ilk cümle, ~2:15, doğal duygulu konuşma, fısıltı yok, kaynana/görümce ters köşesi, sonda soru + "DEVAMI N. BÖLÜMDE…").
+- Kendi motor kopyası `GORUMCENIN-AYNASI/animasyon/` + `karakterler.js` (ELIF, MURAT, ZERRIN, SUKRAN, YANSIMA; `EL/MU/ZE/SU/YA`, `oymaliAyna`, `zerrinOdasi`).
+- 20 bölüm planı ve sesler: `GORUMCENIN-AYNASI/DIZI-PLANI.md`. 1. bölüm bitti (`bolum01/`). Sıradaki: 2. bölüm "Yansıma Konuşuyor".
+- Sesler: Elif=Gözde `rtnDjO8siSxeTEeTVczO`, Murat=Hasan Yasin `tILIOdKERNNbBHVEXk7I`, Zerrin=COC DERYA `5RqXmIU9ikjifeWoXHMG`, Şükran=COC ZEHRA `gyxPK6bLXQAkBSCeAKvk`; yansıma Elif'in sesi + `ISLEM` efekti.
+- Açıklama hashtag'leri: `#korkuhikayeleri #görümce #kaynanagelin #animasyon #keşfet`.
+
 ## Ortam
 - ElevenLabs anahtarı ortamda ağ sırrı olarak tanımlı (başlık `xi-api-key`, `api.elevenlabs.io`); kodda `ELEVENLABS_API_KEY` yoksa 'proxy-injected' kullanılır. Anahtarı asla dosyaya/sohbete yazma.
 - Playwright + Chromium ve ffmpeg gerekli. MP4 ve `karisim.wav` git'e girmez (.gitignore).
