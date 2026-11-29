@@ -1,0 +1,300 @@
+{
+ "L01": {
+  "rol": "ANNE",
+  "metin": "[exhausted, in pain, soft groan] Çok ağrım var... uyuyamıyorum.",
+  "secilen": "L01_0.mp3",
+  "sure": 3.13,
+  "enfazla": 4.2,
+  "denemeler": [
+   "L01_0.mp3"
+  ]
+ },
+ "L02": {
+  "rol": "ANNE",
+  "metin": "[tender, smiling through the pain, softly] Sen de mi uyuyamadın, bebeğim?",
+  "secilen": "L02_0.mp3",
+  "sure": 2.15,
+  "enfazla": 3.6,
+  "denemeler": [
+   "L02_0.mp3"
+  ]
+ },
+ "L03": {
+  "rol": "ANNE",
+  "metin": "[sharp gasp, urgent] Murat... Murat, uyan! Sanırım geliyor!",
+  "secilen": "L03_0.mp3",
+  "sure": 3.25,
+  "enfazla": 3.8,
+  "denemeler": [
+   "L03_0.mp3"
+  ]
+ },
+ "L04": {
+  "rol": "BABA",
+  "metin": "[startled awake, panicking] Ne? Geliyor mu?! Tamam, tamam... çantayı alıyorum!",
+  "secilen": "L04_0.mp3",
+  "sure": 3.56,
+  "enfazla": 3.8,
+  "denemeler": [
+   "L04_0.mp3"
+  ]
+ },
+ "L05": {
+  "rol": "HEMSIRE",
+  "metin": "[encouraging, calm but urgent] Nefes alın... nefes alın! Az kaldı, çok iyi gidiyorsunuz.",
+  "secilen": "L05_0.mp3",
+  "sure": 3.89,
+  "enfazla": 4.4,
+  "denemeler": [
+   "L05_0.mp3"
+  ]
+ },
+ "L06": {
+  "rol": "HEMSIRE",
+  "metin": "[joyful, warm] Bir kızınız oldu!",
+  "secilen": "L06_0.mp3",
+  "sure": 1.31,
+  "enfazla": 2.2,
+  "denemeler": [
+   "L06_0.mp3"
+  ]
+ },
+ "L07": {
+  "rol": "ANNE",
+  "metin": "[crying with joy, breathless] Hoş geldin bebeğim... Hoş geldin, Elif'im.",
+  "secilen": "L07_0.mp3",
+  "sure": 3.81,
+  "enfazla": 4.6,
+  "denemeler": [
+   "L07_0.mp3"
+  ]
+ },
+ "L08": {
+  "rol": "BABA",
+  "metin": "[sleepy, whispering] Zeynep... Bu saatte ne yapıyorsun?",
+  "secilen": "L08_0.mp3",
+  "sure": 2.47,
+  "enfazla": 3.0,
+  "denemeler": [
+   "L08_0.mp3"
+  ]
+ },
+ "L09": {
+  "rol": "ANNE",
+  "metin": "[whispering, tender] Nefes alıyor mu diye bakıyorum.",
+  "secilen": "L09_0.mp3",
+  "sure": 1.75,
+  "enfazla": 3.0,
+  "denemeler": [
+   "L09_0.mp3"
+  ]
+ },
+ "L10": {
+  "rol": "ANNE",
+  "metin": "[worried, anxious, to herself] Ya boğazına kaçarsa... Hiç yedirmesem mi?",
+  "secilen": "L10_0.mp3",
+  "sure": 3.14,
+  "enfazla": 4.0,
+  "denemeler": [
+   "L10_0.mp3"
+  ]
+ },
+ "L11": {
+  "rol": "ELIF_BEBEK",
+  "metin": "[giggles, babbling like a toddler] An-ne! Anne!",
+  "secilen": "L11_1.mp3",
+  "sure": 2.86,
+  "enfazla": 2.4,
+  "denemeler": [
+   "L11_0.mp3",
+   "L11_1.mp3",
+   "L11_2.mp3"
+  ]
+ },
+ "L12": {
+  "rol": "ANNE",
+  "metin": "[stunned, then tearful joy] Anne mi dedin sen? Bir daha söyle...",
+  "secilen": "L12_0.mp3",
+  "sure": 2.56,
+  "enfazla": 3.6,
+  "denemeler": [
+   "L12_0.mp3"
+  ]
+ },
+ "L13": {
+  "rol": "ELIF_COCUK",
+  "metin": "[cheerful, excited little girl] Hoşça kal anneciğim!",
+  "secilen": "L13_0.mp3",
+  "sure": 1.17,
+  "enfazla": 2.2,
+  "denemeler": [
+   "L13_0.mp3"
+  ]
+ },
+ "L14": {
+  "rol": "ANNE",
+  "metin": "[whispered prayer, emotional] Allah'ım... sen yavrumu koru.",
+  "secilen": "L14_0.mp3",
+  "sure": 2.44,
+  "enfazla": 3.8,
+  "denemeler": [
+   "L14_0.mp3"
+  ]
+ },
+ "L15": {
+  "rol": "ANNE",
+  "metin": "[worried but firm, calling after her] Gecikme! Telefonunun sesi açık olsun!",
+  "secilen": "L15_0.mp3",
+  "sure": 2.8,
+  "enfazla": 3.4,
+  "denemeler": [
+   "L15_0.mp3"
+  ]
+ },
+ "L16": {
+  "rol": "ELIF",
+  "metin": "[annoyed teenager, rolling eyes] Tamam anne ya!",
+  "secilen": "L16_0.mp3",
+  "sure": 1.47,
+  "enfazla": 1.8,
+  "denemeler": [
+   "L16_0.mp3"
+  ]
+ },
+ "L17": {
+  "rol": "ANNE",
+  "metin": "[softly, bittersweet, to herself] Bir gün sen de anlayacaksın, kızım.",
+  "secilen": "L17_0.mp3",
+  "sure": 2.12,
+  "enfazla": 3.4,
+  "denemeler": [
+   "L17_0.mp3"
+  ]
+ },
+ "L18": {
+  "rol": "BABA",
+  "metin": "[warm, holding back tears] Varınca ara bizi, tamam mı?",
+  "secilen": "L18_0.mp3",
+  "sure": 2.02,
+  "enfazla": 2.8,
+  "denemeler": [
+   "L18_0.mp3"
+  ]
+ },
+ "L19": {
+  "rol": "ELIF",
+  "metin": "[smiling, teary] Anne... ağlama ama.",
+  "secilen": "L19_0.mp3",
+  "sure": 2.85,
+  "enfazla": 2.6,
+  "denemeler": [
+   "L19_0.mp3",
+   "L19_1.mp3",
+   "L19_2.mp3"
+  ]
+ },
+ "L20": {
+  "rol": "ANNE",
+  "metin": "[crying and laughing at the same time] Ağlamıyorum... Gözüme bir şey kaçtı.",
+  "secilen": "L20_0.mp3",
+  "sure": 4.24,
+  "enfazla": 3.6,
+  "denemeler": [
+   "L20_0.mp3",
+   "L20_1.mp3",
+   "L20_2.mp3"
+  ]
+ },
+ "L21": {
+  "rol": "ANNE",
+  "metin": "[whispered prayer, tearful] Allah'ım... yavrum sana emanet.",
+  "secilen": "L21_0.mp3",
+  "sure": 2.69,
+  "enfazla": 3.8,
+  "denemeler": [
+   "L21_0.mp3"
+  ]
+ },
+ "L22": {
+  "rol": "ANNE",
+  "metin": "[warm, motherly, bustling] Doğum yaptın kızım... Aç kalma!",
+  "secilen": "L22_0.mp3",
+  "sure": 2.33,
+  "enfazla": 3.2,
+  "denemeler": [
+   "L22_0.mp3"
+  ]
+ },
+ "L23": {
+  "rol": "ELIF",
+  "metin": "[laughing, affectionate] Anne, ev değil lokanta olmuş!",
+  "secilen": "L23_1.mp3",
+  "sure": 3.79,
+  "enfazla": 2.6,
+  "denemeler": [
+   "L23_0.mp3",
+   "L23_1.mp3",
+   "L23_2.mp3"
+  ]
+ },
+ "L24": {
+  "rol": "ANNE",
+  "metin": "[sleepy, whispering] Bu saatte ne yapıyorsun?",
+  "secilen": "L24_0.mp3",
+  "sure": 1.54,
+  "enfazla": 2.4,
+  "denemeler": [
+   "L24_0.mp3"
+  ]
+ },
+ "L25": {
+  "rol": "ELIF",
+  "metin": "[whispering, tender] Nefes alıyor mu diye bakıyorum...",
+  "secilen": "L25_0.mp3",
+  "sure": 1.81,
+  "enfazla": 3.0,
+  "denemeler": [
+   "L25_0.mp3"
+  ]
+ },
+ "L26": {
+  "rol": "ELIF",
+  "metin": "[realizing, voice breaking, emotional] Şimdi anlıyorum anne.",
+  "secilen": "L26_0.mp3",
+  "sure": 2.39,
+  "enfazla": 3.0,
+  "denemeler": [
+   "L26_0.mp3"
+  ]
+ },
+ "L27": {
+  "rol": "ANNE",
+  "metin": "[tearful, tender whisper] Ben hâlâ senin nefesini dinliyorum, kızım.",
+  "secilen": "L27_0.mp3",
+  "sure": 2.76,
+  "enfazla": 4.0,
+  "denemeler": [
+   "L27_0.mp3"
+  ]
+ },
+ "L28": {
+  "rol": "ELIF",
+  "metin": "[soft, heartfelt narration] Bir insanın hayattaki ilk evi... annesinin kalbidir.",
+  "secilen": "L28_0.mp3",
+  "sure": 4.09,
+  "enfazla": 5.0,
+  "denemeler": [
+   "L28_0.mp3"
+  ]
+ },
+ "L29": {
+  "rol": "ELIF",
+  "metin": "[warm, loving, smiling] Anneler Günün kutlu olsun, anneciğim.",
+  "secilen": "L29_0.mp3",
+  "sure": 2.32,
+  "enfazla": 3.0,
+  "denemeler": [
+   "L29_0.mp3"
+  ]
+ }
+}
