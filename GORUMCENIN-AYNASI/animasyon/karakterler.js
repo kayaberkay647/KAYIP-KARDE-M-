@@ -152,8 +152,10 @@ const SUKRAN = {
   },
 };
 
-const EL = (g, T, o) => karakter(g, ELIF, Object.assign({ t: T, T }, o));
-const YA = (g, T, o) => karakter(g, YANSIMA, Object.assign({ t: T, T, ayna: true }, o));
+const ELIF_GECE = Object.assign({}, ELIF, { kolRenk: '#f1ebe3', manset: '#d8cfc4' });
+const YANSIMA_GECE = Object.assign({}, YANSIMA, { kolRenk: '#f1ebe3', manset: '#d8cfc4' });
+const EL = (g, T, o) => karakter(g, o && o.kiyafet === 'gecelik' ? ELIF_GECE : ELIF, Object.assign({ t: T, T }, o));
+const YA = (g, T, o) => karakter(g, o && o.kiyafet === 'gecelik' ? YANSIMA_GECE : YANSIMA, Object.assign({ t: T, T, ayna: true }, o));
 const MU = (g, T, o) => karakter(g, MURAT, Object.assign({ t: T, T }, o));
 const ZE = (g, T, o) => karakter(g, ZERRIN, Object.assign({ t: T, T }, o));
 const SU = (g, T, o) => karakter(g, SUKRAN, Object.assign({ t: T, T }, o));

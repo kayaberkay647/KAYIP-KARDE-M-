@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Görümcenin Aynası — Profil Resimleri</title>
+<style>
+  @font-face { font-family: 'Lora'; src: url('../animasyon/fontlar/Lora-Bold.ttf'); font-weight: 700; }
+  body { margin: 0; background: #111; display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; }
+  canvas { width: 360px; height: 360px; border-radius: 50%; }
+</style>
+</head>
+<body>
+<canvas id="p1" width="1080" height="1080"></canvas>
+<canvas id="p2" width="1080" height="1080"></canvas>
+<canvas id="p3" width="1080" height="1080"></canvas>
+<script>const ZAMAN = { fps: 30, replikler: [] };</script>
+<script src="../animasyon/motor.js"></script>
+<script src="../animasyon/mekanlar.js"></script>
+<script src="../animasyon/karakterler.js"></script>
+<script>
+'use strict';
+const S = 1080;
+function zemin(g, r1, r2) { g.fillStyle = rg(g, S / 2, S * .42, 40, S * .78, [[0, r1], [1, r2]]); g.fillRect(0, 0, S, S); }
+function vinyet(g, a = .7) { g.fillStyle = rg(g, S / 2, S / 2, S * .3, S * .72, [[0, 'rgba(0,0,0,0)'], [1, `rgba(6,2,6,${a})`]]); g.fillRect(0, 0, S, S); }
+function catlak(g, cx, cy, uz, tohum, renk = 'rgba(235,240,245,.85)') {
+  g.save(); g.lineCap = 'round';
+  for (let i = 0; i < 11; i++) {
+    let x = cx, y = cy, a = (i / 11) * TAU + hash(i + tohum) * .4; const L = uz * (.55 + hash(i + tohum + 3) * .6);
+    g.beginPath(); g.moveTo(x, y);
+    for (let k = 0, ad = L / 6; k < 6; k++) { a += (hash(i * 7 + k + tohum) - .5) * .7; x += Math.cos(a) * ad; y += Math.sin(a) * ad; g.lineTo(x, y);
+      if (k === 2 || k === 4) { const b = a + (hash(k + i + tohum) > .5 ? .8 : -.8); g.moveTo(x, y); g.lineTo(x + Math.cos(b) * ad * 1.2, y + Math.sin(b) * ad * 1.2); g.moveTo(x, y); } }
+    g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.5)'; g.stroke(); g.lineWidth = 2.2; g.strokeStyle = renk; g.stroke();
+  }
+  g.restore();
+}
+function cerceve(g, r = 512) { // dairesel oymalı ahşap çerçeve
+  g.save(); g.translate(S / 2, S / 2);
+  g.beginPath(); g.arc(0, 0, r + 60, 0, TAU); g.arc(0, 0, r, 0, TAU, true);
+  g.fillStyle = rg(g, 0, 0, r - 10, r + 60, [[0, '#3a200e'], [.5, '#8a5a30'], [1, '#2a160a']]); g.fill('evenodd');
+  g.beginPath(); g.arc(0, 0, r, 0, TAU); cizgi(g, 6, '#1e1008');
+  for (let i = 0; i < 28; i++) { const a = i / 28 * TAU; el(g, Math.cos(a) * (r + 24), Math.sin(a) * (r + 24), 9, 9); dol(g, '#2a160a'); el(g, Math.cos(a) * (r + 24), Math.sin(a) * (r + 24), 4, 4); dol(g, '#b0804a'); }
+  g.restore();
+}
+const T = 1.6;
+
+// ── 1: Elif dehşet içinde, arkasındaki çatlak aynada yansıması gülümsüyor ──
+(function () {
+  const g = document.getElementById('p1').getContext('2d');
+  zemin(g, '#3a1a34', '#0a0408');
+  oymaliAyna(g, 760, 470, 1.25, { parilti: .35, ic: g => { g.fillStyle = '#1a1620'; g.fillRect(-300, -400, 600, 800);
+    YA(g, T, { x: 0, y: -60, s: .85, kiyafet: 'gecelik', kas: 'mutlu', gulum: .9, gozAcik: .8, kirpma: false, bebek: .45, donuk: true, konus: 0 });
+    catlak(g, 40, -80, 300, 7); } });
+  isikHalesi(g, 380, 520, 480, '255,200,160', .3);
+  EL(g, T, { x: 360, y: 560, s: 1.9, kiyafet: 'gecelik', kas: 'saskin', gozAcik: 1.1, kirpma: false, bebek: .5, gulum: -.35, bak: [.6, 0], don: .2, konus: .35, yas: .6, ter: .5 });
+  vinyet(g, .7); cerceve(g);
+})();
+
+// ── 2: Aynanın içinden bakan, gözleri donuk gülümseyen yansıma ──
+(function () {
+  const g = document.getElementById('p2').getContext('2d');
+  zemin(g, '#2a1426', '#06030a');
+  g.save(); g.beginPath(); g.arc(S / 2, S / 2, 512, 0, TAU); g.clip();
+  g.fillStyle = dg(g, 0, 0, 0, S, [[0, '#8f9fac'], [1, '#4a5660']]); g.fillRect(0, 0, S, S);
+  g.save(); g.translate(S / 2, S / 2); g.scale(-1.2, 1.2); g.translate(-540, -800); yatakOdasi(g, true); g.restore();
+  g.fillStyle = 'rgba(20,30,50,.45)'; g.fillRect(0, 0, S, S);
+  YA(g, T, { x: 540, y: 470, s: 2.1, kiyafet: 'gecelik', kas: 'mutlu', gulum: .85, gozAcik: .82, kirpma: false, bebek: .42, donuk: true, konus: 0 });
+  g.globalAlpha = .18; g.fillStyle = '#fff'; poly(g, [[160, 0], [330, 0], [120, S], [-50, S]]); g.fill(); g.globalAlpha = 1;
+  catlak(g, 640, 380, 520, 21); g.restore();
+  vinyet(g, .55); cerceve(g);
+})();
+
+// ── 3: Elif ve omzunun üstünden bakan görümce Zerrin; altta dizinin adı ──
+(function () {
+  const g = document.getElementById('p3').getContext('2d');
+  zemin(g, '#4a1a2c', '#0a0306');
+  oymaliAyna(g, 540, 330, .9, { parilti: .3, ic: g => { g.fillStyle = '#16121a'; g.fillRect(-300, -400, 600, 800); catlak(g, 20, -40, 260, 3); } });
+  g.save(); g.globalAlpha = .9; ZE(g, T, { x: 720, y: 420, s: 1.5, kas: 'normal', gulum: .3, gozAcik: .8, kirpma: false, bebek: .55, bak: [-.6, .1], don: -.3, konus: 0, isik: altIsik('255,120,120', .25) }); g.restore();
+  g.fillStyle = 'rgba(10,3,8,.25)'; g.fillRect(560, 0, 520, S);
+  EL(g, T, { x: 400, y: 520, s: 1.75, kas: 'endise', gozAcik: .95, kirpma: false, bebek: .65, gulum: -.15, bak: [.3, 0], don: .15, konus: 0 });
+  vinyet(g, .6);
+  g.fillStyle = dg(g, 0, 760, 0, 1000, [[0, 'rgba(8,2,6,0)'], [1, 'rgba(8,2,6,.92)']]); g.fillRect(0, 760, S, 320);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  g.font = '700 64px "Lora"'; g.letterSpacing = '6px'; g.lineWidth = 9; g.strokeStyle = '#140510'; g.strokeText('GÖRÜMCENİN', S / 2, 830); g.fillStyle = '#e8e2ea'; g.fillText('GÖRÜMCENİN', S / 2, 830);
+  g.font = '700 118px "Lora"'; g.letterSpacing = '4px'; g.lineWidth = 12; g.strokeText('AYNASI', S / 2, 925); g.fillStyle = '#c0283c'; g.fillText('AYNASI', S / 2, 925);
+  g.letterSpacing = '0px'; cerceve(g);
+})();
+window.HAZIR = true;
+</script>
+</body>
+</html>
