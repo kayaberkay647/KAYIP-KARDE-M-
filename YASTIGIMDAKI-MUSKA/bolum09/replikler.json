@@ -1,0 +1,285 @@
+{
+ "model": "eleven_v4",
+ "sesler": {
+  "HATICE": {
+   "voice_id": "xyqF3vGMQlPk3e7yA4DI",
+   "ad": "AYY NECLA",
+   "ayar": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "NAZLI": {
+   "voice_id": "ZaoBgxgzPhoCm533Pb7B",
+   "ad": "Zeynep Signature Voice Warm",
+   "ayar": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "EMRE": {
+   "voice_id": "Q5n6GDIjpN0pLOlycRFT",
+   "ad": "AYY MERT",
+   "ayar": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true
+   }
+  },
+  "GULIZAR": {
+   "voice_id": "phb4aIRkTrhyNsg49N27",
+   "ad": "MUSKA - Gulizar Ana",
+   "ayar": {
+    "stability": 0.35,
+    "similarity_boost": 0.85,
+    "style": 0.45,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ "replikler": [
+  {
+   "id": "H01",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [firm] Kaçmayı denersen gelin... ilk ölen Emre olur.",
+   "parca": [
+    "Kaçmayı denersen gelin...",
+    "ilk ölen Emre olur."
+   ]
+  },
+  {
+   "id": "N01",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[angry] [firm] Emre'yi de alıp gideceğim. Bu evde bir gece daha kalmam!",
+   "parca": [
+    "Emre'yi de alıp gideceğim.",
+    "Bu evde bir gece daha kalmam!"
+   ]
+  },
+  {
+   "id": "H02",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] [cold] Emre'nin yastığı bu evde. Kapıdan bir adım atarsan... nefesi kesilir.",
+   "parca": [
+    "Emre'nin yastığı bu evde.",
+    "Kapıdan bir adım atarsan... nefesi kesilir."
+   ]
+  },
+  {
+   "id": "I01",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] İçeriden Emre'nin öksürüğünü duydum. Çantamı yere bıraktım.",
+   "parca": [
+    "İçeriden Emre'nin öksürüğünü duydum.",
+    "Çantamı yere bıraktım."
+   ]
+  },
+  {
+   "id": "H03",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] Aferin kızım. Bu evden kimse gitmiyor."
+  },
+  {
+   "id": "I02",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[calmly] [tense] Hatice'ye karşı tek bir silahım vardı. Gülizar'ı yenen yol.",
+   "parca": [
+    "Hatice'ye karşı tek bir silahım vardı.",
+    "Gülizar'ı yenen yol."
+   ]
+  },
+  {
+   "id": "I03",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[calmly] [tense] Düğümü atanın saçı sendeyse, düğüm senindir. Hatice'nin saçını bulmalıydım.",
+   "parca": [
+    "Düğümü atanın saçı sendeyse, düğüm senindir.",
+    "Hatice'nin saçını bulmalıydım."
+   ]
+  },
+  {
+   "id": "I04",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Ertesi sabah banyoda onun tahta tarağını buldum. Gri saçlarla doluydu.",
+   "parca": [
+    "Ertesi sabah banyoda onun tahta tarağını buldum.",
+    "Gri saçlarla doluydu."
+   ]
+  },
+  {
+   "id": "I08",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[calmly] [determined] Saçları bir mendile sardım. Bu sefer oyunu ben kuracaktım.",
+   "parca": [
+    "Saçları bir mendile sardım.",
+    "Bu sefer oyunu ben kuracaktım."
+   ]
+  },
+  {
+   "id": "E02",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[flat] [monotone] Anne, çayım soğudu."
+  },
+  {
+   "id": "H13",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[warm] Hemen tazelerim oğlum."
+  },
+  {
+   "id": "H04",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[warm] Bugün çok sessizsin kızım. Bir şey mi oldu?"
+  },
+  {
+   "id": "N02",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[calm] Başım ağrıyor anne. Erken yatacağım."
+  },
+  {
+   "id": "H05",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[warm] Yat tabii. Bu gece iyi uyursun."
+  },
+  {
+   "id": "I05",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Gece yarısı muskayı çekmeceden aldım. Gri saçı ilk düğüme sardım.",
+   "parca": [
+    "Gece yarısı muskayı çekmeceden aldım.",
+    "Gri saçı ilk düğüme sardım."
+   ]
+  },
+  {
+   "id": "I06",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] [hopeful] Bir düğüm... iki düğüm... Kırmızı ışık sönüyordu. Kazanıyordum.",
+   "parca": [
+    "Bir düğüm... iki düğüm...",
+    "Kırmızı ışık sönüyordu. Kazanıyordum."
+   ]
+  },
+  {
+   "id": "H06",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] [cold] O saçlar benim değil kızım."
+  },
+  {
+   "id": "N03",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[shocked] Ne?"
+  },
+  {
+   "id": "H07",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] O tarak kaynanamındı. O saçlar da... kırk yıllık bir ölünün.",
+   "parca": [
+    "O tarak kaynanamındı.",
+    "O saçlar da... kırk yıllık bir ölünün."
+   ]
+  },
+  {
+   "id": "H08",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [firm] Ölünün saçıyla düğüm çözen, o düğümü kendi bileğine bağlar.",
+   "parca": [
+    "Ölünün saçıyla düğüm çözen,",
+    "o düğümü kendi bileğine bağlar."
+   ]
+  },
+  {
+   "id": "I07",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] [shaky] Bileğime baktım. Kırmızı bir düğüm... derime gömülmüştü.",
+   "parca": [
+    "Bileğime baktım.",
+    "Kırmızı bir düğüm... derime gömülmüştü."
+   ]
+  },
+  {
+   "id": "N04",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[desperate] [angry] Tarağı oraya sen koydun!"
+  },
+  {
+   "id": "H09",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] Bu sabah. Sen uyanmadan."
+  },
+  {
+   "id": "N05",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[hurt] [crying out] Neden? Neden ben?"
+  },
+  {
+   "id": "H10",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [slowly] Çünkü kırk yıl önce... o tarağı ben de bulmuştum.",
+   "parca": [
+    "Çünkü kırk yıl önce...",
+    "o tarağı ben de bulmuştum."
+   ]
+  },
+  {
+   "id": "I09",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[shaky] [sad] Kırk yıl önce Hatice de benim yerimdeydi. Ve o da... kaybetmişti.",
+   "parca": [
+    "Kırk yıl önce Hatice de benim yerimdeydi.",
+    "Ve o da... kaybetmişti."
+   ]
+  },
+  {
+   "id": "E01",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[flat] [monotone] Anne... Nazlı neden yerde oturuyor?"
+  },
+  {
+   "id": "H11",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] Yorgun oğlum. Sen git yat."
+  },
+  {
+   "id": "H12",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [slowly] İkinci gece bitti kızım. Otuz sekiz kaldı.",
+   "parca": [
+    "İkinci gece bitti kızım.",
+    "Otuz sekiz kaldı."
+   ]
+  }
+ ]
+}
