@@ -32,12 +32,12 @@
    }
   },
   "SUKRAN": {
-   "voice_id": "gyxPK6bLXQAkBSCeAKvk",
-   "ad": "COC ZEHRA",
+   "voice_id": "vY6fe5kipKLtjEPPibkt",
+   "ad": "AYNA - Sukran Kaynana (Voice Design)",
    "ayar": {
-    "stability": 0.35,
-    "similarity_boost": 0.8,
-    "style": 0.45,
+    "stability": 0.4,
+    "similarity_boost": 0.85,
+    "style": 0.4,
     "use_speaker_boost": true
    }
   }
@@ -47,7 +47,11 @@
    "id": "S01",
    "kim": "SUKRAN",
    "tur": "diyalog",
-   "metin": "[scared] [shouting] Zerrin! O aynayı gelinin odasına asma!"
+   "metin": "[terrified] [shouting] Zerrin! O ayna bir kızımı aldı... gelinimi de mi alsın?!",
+   "parca": [
+    "Zerrin! O ayna bir kızımı aldı…",
+    "gelinimi de mi alsın?!"
+   ]
   },
   {
    "id": "Z01",

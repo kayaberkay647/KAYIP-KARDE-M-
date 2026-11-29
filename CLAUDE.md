@@ -49,7 +49,8 @@ Mekânlar `animasyon/mekanlar.js` (mutfak, antre, yatak odası, banyo, Hatice'ni
 Aynı motor ve aynı kurallar (vurucu ilk cümle, ~2:15, doğal duygulu konuşma, fısıltı yok, kaynana/görümce ters köşesi, sonda soru + "DEVAMI N. BÖLÜMDE…").
 - Kendi motor kopyası `GORUMCENIN-AYNASI/animasyon/` + `karakterler.js` (ELIF, MURAT, ZERRIN, SUKRAN, YANSIMA; `EL/MU/ZE/SU/YA`, `oymaliAyna`, `zerrinOdasi`).
 - 20 bölüm planı ve sesler: `GORUMCENIN-AYNASI/DIZI-PLANI.md`. 1. bölüm bitti (`bolum01/`). Sıradaki: 2. bölüm "Yansıma Konuşuyor".
-- Sesler: Elif=Gözde `rtnDjO8siSxeTEeTVczO`, Murat=Hasan Yasin `tILIOdKERNNbBHVEXk7I`, Zerrin=COC DERYA `5RqXmIU9ikjifeWoXHMG`, Şükran=COC ZEHRA `gyxPK6bLXQAkBSCeAKvk`; yansıma Elif'in sesi + `ISLEM` efekti.
+- Sesler: Elif=Gözde `rtnDjO8siSxeTEeTVczO`, Murat=Hasan Yasin `tILIOdKERNNbBHVEXk7I`, Zerrin=COC DERYA `5RqXmIU9ikjifeWoXHMG`, Şükran=AYNA - Sukran Kaynana (Voice Design, yaşlı) `vY6fe5kipKLtjEPPibkt`; yansıma Elif'in sesi + `ISLEM` efekti.
+- Açılış: çatlayan ayna başlık kartı + `acilis_ayna` sesi; kapanış: kırmızı çatlayan ekran + `kapanis` sesi (bolum01/sahneler.js `baslikKarti`, `catlak`, E1).
 - Açıklama hashtag'leri: `#korkuhikayeleri #görümce #kaynanagelin #animasyon #keşfet`.
 
 ## Ortam

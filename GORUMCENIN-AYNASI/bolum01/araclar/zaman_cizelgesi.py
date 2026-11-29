@@ -19,7 +19,7 @@ SR, FPS = 48000, 30
 C = lambda id, **k: dict(id=id, **k)
 CEKIMLER = [
     # SAHNE 1 · ÇEYİZDEN AYNA
-    C('A1', min=3.4, bas=0.7, rep=[('S01', 0)], kuyruk=0.4, efekt=[('cekic_civi', 0.0, .7)]),
+    C('A1', min=3.4, bas=0.05, rep=[('S01', 0)], kuyruk=0.4),
     C('A2', bas=0.3, rep=[('Z01', 0)], kuyruk=0.5),
     C('A3', bas=0.3, rep=[('E01', 0)], kuyruk=0.4),
     C('A4', bas=0.3, rep=[('Z02', 0)], kuyruk=0.5),
@@ -27,7 +27,7 @@ CEKIMLER = [
     C('A4C', bas=0.3, rep=[('Z07', 0)], kuyruk=0.7),
     C('A5', min=4.2, bas=0.4, rep=[('I01', 0)], kuyruk=0.4),
     C('A6', bas=0.3, rep=[('S02', 0)], kuyruk=0.8),
-    C('T1', min=3.4, efekt=[('baslik_hit', 0.15, .9)]),
+    C('T1', min=3.6, efekt=[('acilis_ayna', 0.05, .95)]),
     # SAHNE 2 · AKŞAM
     C('B1', min=3.6, bas=0.6, rep=[('M01', 0)], kuyruk=0.4),
     C('B2', bas=0.3, rep=[('E02', 0)], kuyruk=0.4),
@@ -53,13 +53,13 @@ CEKIMLER = [
     C('D1', min=3.6, bas=1.0, rep=[('Z05', 0)], kuyruk=0.6),
     C('D2', min=5.0, bas=1.4, rep=[('Z06', 0)], kuyruk=0.6, efekt=[('ortu_kayma', 0.2, .8)]),
     C('D3', min=4.0, bas=1.0, rep=[('Y01', 0)], kuyruk=1.0, efekt=[('ayna_ugultu', 0.4, .7)]),
-    C('E1', min=1.4, efekt=[('final_hit', 0.0, 1.0)]),
+    C('E1', min=1.8, efekt=[('kapanis', 0.0, 1.0)]),
     C('E2', min=5.6),
 ]
 
 # Fon sesleri: ad, başlangıç çekimi, bitiş çekimi, düzey, giriş, çıkış (saniye), [ofset]
 FONLAR = [
-    ('gerilim', 'A1', 'A6', .22, 0.6, 0.4),
+    ('gerilim', 'A1', 'A6', .26, 0.1, 0.4),
     ('piyano', 'B1', 'B3', .22, 1.0, 0.8),
     ('mutfak', 'B4', 'B7', .14, 0.4, 0.4),
     ('gerilim', 'B6', 'B7', .26, 0.6, 0.3),

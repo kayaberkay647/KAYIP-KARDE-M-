@@ -1,11 +1,11 @@
 # GÖRÜMCENİN AYNASI · 1. Bölüm: Çeyizden Ayna
-**Süre:** 2:15 · **Format:** 9:16 dikey · **Anlatıcı:** Elif'in iç sesi (italik)
+**Süre:** 2:17 · **Format:** 9:16 dikey · **Anlatıcı:** Elif'in iç sesi (italik)
 
 ## Senaryo
 
 ### SAHNE 1 · Çeyizden ayna (0:00–0:37)
-*Düğün ertesi sabahı, gelin odası. Duvara çivi çakılıyor; kapıdan Şükran dalar.*
-- **ŞÜKRAN:** *(korkmuş, bağırarak)* Zerrin! O aynayı gelinin odasına asma!
+*Video doğrudan Şükran'ın dehşet dolu yakın planıyla açılır; eli göğsünde.*
+- **ŞÜKRAN:** *(dehşetle, bağırarak)* Zerrin! O ayna bir kızımı aldı… gelinimi de mi alsın?!
 - *Zerrin oymalı aynayı duvara asar.* **ZERRİN:** *(sakin, tatlı)* Asıyorum anne. Kırk yıldır bekliyor… Artık sıra onda.
 - **ELİF:** *(sevinçle)* Ay ne güzel bir ayna bu! Çok teşekkür ederim abla.
 - **ZERRİN:** *(buruk)* Benim çeyizimdendi. Ben evlenemedim… sen evlendin. Senin olsun.
@@ -14,7 +14,7 @@
 - *Şükran'ın elleri titriyor.* *İÇ SES:* Kaynanamın elleri titriyordu. Aynaya bir kez bile bakmadı.
 - **ŞÜKRAN:** *(zoraki gülümseyerek)* Kızım… gece yatarken üstünü bir örtüyle kapat, olur mu? Eski eşya, toz tutar.
 
-**BAŞLIK KARTI:** GÖRÜMCENİN AYNASI · 1. Bölüm · Çeyizden Ayna
+**BAŞLIK KARTI:** Ayna çatlar, içinde Zerrin'in yüzü belirir → GÖRÜMCENİN AYNASI · 1. Bölüm · Çeyizden Ayna (yeni açılış sesi)
 
 ### SAHNE 2 · Akşam (0:40–1:09)
 - **MURAT:** *(gülerek)* Annem her eski eşyadan korkar. Takma kafana.
@@ -43,6 +43,6 @@
 - *Zerrin'in karanlık odası; siyah örtüyle kapalı ikinci bir ayna.* **ZERRİN:** *(memnun)* Gördü… İlk geceden gördü.
 - *Zerrin örtüyü çeker: kendi aynasında Elif'in yatak odası, uyuyan Elif.* **ZERRİN:** Hoş geldin gelin. Kırk gecemiz var.
 - *Elif'in odasındaki aynada, yatağın önünde kimse yokken yansıma ayakta duruyor ve konuşuyor.* **YANSIMA:** Bu evde… kimseye güvenme.
-- *Siyah ekran, korku vuruşu.*
+- *Ekran kırmızı çatlaklarla kırılır (yeni kapanış sesi).*
 
 **SORU KARTI:** Sizce aynadaki kim? · *Devamı 2. bölümde…*

@@ -35,23 +35,41 @@ function sacSirti(g, x, y, s) { // ön planda Elif'in saçlı ensesi (omuz üst�
   g.beginPath(); g.ellipse(0, 330, 330, 160, 0, 0, TAU); dol(g, '#e9e2d8');
   g.filter = 'none'; g.restore();
 }
+function catlak(g, cx, cy, p, tohum, uz = 520, renk = 'rgba(235,240,245,.9)') { // merkezden yayılan cam çatlağı
+  if (p <= 0) return;
+  g.save(); g.lineCap = 'round';
+  for (let i = 0; i < 11; i++) {
+    const a0 = (i / 11) * TAU + hash(i + tohum) * .4; let x = cx, y = cy, a = a0; const L = uz * (.55 + hash(i + tohum + 3) * .6) * p;
+    g.beginPath(); g.moveTo(x, y);
+    for (let k = 0, adim = L / 6; k < 6; k++) { a += (hash(i * 7 + k + tohum) - .5) * .7; x += Math.cos(a) * adim; y += Math.sin(a) * adim; g.lineTo(x, y);
+      if (k === 2 || k === 4) { const ba = a + (hash(k + i + tohum) > .5 ? .8 : -.8); g.moveTo(x, y); g.lineTo(x + Math.cos(ba) * adim * 1.2, y + Math.sin(ba) * adim * 1.2); g.moveTo(x, y); } }
+    g.lineWidth = 4; g.strokeStyle = 'rgba(0,0,0,.55)'; g.stroke(); g.lineWidth = 2.2; g.strokeStyle = renk; g.stroke();
+  }
+  for (let r = 1; r <= 2; r++) { g.beginPath(); for (let i = 0; i <= 12; i++) { const a = i / 12 * TAU, rr_ = (40 + r * 55) * p * (.8 + hash(i + r) * .4); i ? g.lineTo(cx + Math.cos(a) * rr_, cy + Math.sin(a) * rr_) : g.moveTo(cx + Math.cos(a) * rr_, cy + Math.sin(a) * rr_); } g.lineWidth = 1.8; g.strokeStyle = renk; g.stroke(); }
+  g.restore();
+}
 function baslikKarti(g, lt, d, T) {
-  g.fillStyle = rg(g, W / 2, H * .45, 50, 1200, [[0, '#2a1426'], [1, '#07040a']]); g.fillRect(0, 0, W, H);
-  const gir = easeOut(aralik(lt, 0, .8)), cik = aralik(lt, d - .4, d);
-  g.save(); g.globalAlpha = gir; oymaliAyna(g, 540, 470, .62, { parilti: .6 + .4 * Math.sin(lt * 3), ic: g => { g.globalAlpha = .55; YA(g, T, { x: 0, y: -40, s: .55, konus: 0, gulum: .4, kirpma: false, gozAcik: .8, donuk: true }); } }); g.restore();
-  g.save(); g.globalAlpha = gir * (1 - cik) * (.92 + .08 * Math.sin(lt * 37) * (lt < 1 ? 1 : 0));
-  g.textAlign = 'center'; g.textBaseline = 'middle';
-  g.font = '700 86px "Lora"'; g.fillStyle = '#e8e2ea'; g.letterSpacing = '6px'; g.fillText('GÖRÜMCENİN', W / 2, 860);
-  g.font = '700 190px "Lora"'; g.lineWidth = 10; g.strokeStyle = '#140510'; g.strokeText('AYNASI', W / 2, 1010); g.fillStyle = '#b8263a'; g.fillText('AYNASI', W / 2, 1010);
-  g.letterSpacing = '10px'; g.font = '700 40px "Lora"'; g.fillStyle = '#c9a9b8'; g.fillText('1. BÖLÜM', W / 2, 1180);
-  g.letterSpacing = '0px'; g.font = 'italic 600 62px "Lora"'; g.fillStyle = '#efe2ea'; g.fillText('Çeyizden Ayna', W / 2, 1265);
+  g.fillStyle = rg(g, W / 2, 760, 40, 1300, [[0, '#2a1626'], [1, '#040205']]); g.fillRect(0, 0, W, H);
+  const cat = easeOut(aralik(lt, .05, .45)), yaz = easeOut(aralik(lt, .35, 1.1)), cik = aralik(lt, d - .4, d);
+  const sars = lt < .45 ? gurultu(lt * 60, 1) * 10 * (1 - lt / .45) : 0;
+  g.save(); g.translate(sars, 0); g.globalAlpha = 1 - cik;
+  oymaliAyna(g, 540, 700, 1.05, { parilti: .2 + .5 * cat, ic: g => { g.fillStyle = '#0c0a10'; g.fillRect(-300, -400, 600, 800);
+    g.globalAlpha = .5 * yaz; ZE(g, T, { x: 0, y: -10, s: .7, konus: 0, gulum: .3, gozAcik: .8, kirpma: false, bebek: .55, donuk: true }); g.globalAlpha = 1;
+    catlak(g, 30, -40, cat, 7, 330); } });
+  if (lt < .2) { g.fillStyle = `rgba(255,255,255,${.5 * (1 - lt / .2)})`; g.fillRect(0, 0, W, H); }
+  g.globalAlpha = yaz * (1 - cik); g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '700 84px "Lora"'; g.fillStyle = '#d9d4dc'; g.letterSpacing = '8px'; g.fillText('GÖRÜMCENİN', W / 2, 1250);
+  g.font = '700 188px "Lora"'; g.lineWidth = 10; g.strokeStyle = '#140510'; g.strokeText('AYNASI', W / 2, 1400); g.fillStyle = '#c0283c'; g.fillText('AYNASI', W / 2, 1400);
+  g.save(); g.translate(0, 2 * 1400 + 120); g.scale(1, -1); g.globalAlpha *= .16; g.fillStyle = '#c0283c'; g.fillText('AYNASI', W / 2, 1400); g.restore();
+  g.letterSpacing = '10px'; g.font = '700 38px "Lora"'; g.fillStyle = '#b9a2ae'; g.fillText('1. BÖLÜM', W / 2, 1640);
+  g.letterSpacing = '0px'; g.font = 'italic 600 60px "Lora"'; g.fillStyle = '#efe2ea'; g.fillText('Çeyizden Ayna', W / 2, 1720);
   g.restore();
 }
 function soruKarti(g, lt, d, T) {
   g.fillStyle = rg(g, W / 2, H * .45, 50, 1200, [[0, '#2a1426'], [1, '#07040a']]); g.fillRect(0, 0, W, H);
   const gir = easeOut(aralik(lt, 0, .6));
   g.save(); g.globalAlpha = gir;
-  oymaliAyna(g, W / 2, 560, .95, { parilti: .3, ic: (g, w, h) => { aynaOdasi(g); YA(g, T, { x: 0, y: -40, s: .8, kiyafet: 'gecelik', konus: 0, gulum: .45, kirpma: false, gozAcik: .85, bebek: .5, donuk: true }); } });
+  oymaliAyna(g, W / 2, 560, .95, { parilti: .3, ic: (g, w, h) => { aynaOdasi(g); YA(g, T, { x: 0, y: -40, s: .8, kiyafet: 'gecelik', konus: 0, gulum: .45, kirpma: false, gozAcik: .85, bebek: .5, donuk: true }); catlak(g, 20, -30, 1, 21, 330); } });
   g.restore();
   g.fillStyle = dg(g, 0, 900, 0, 1120, [[0, 'rgba(7,4,10,0)'], [1, 'rgba(7,4,10,.96)']]); g.fillRect(0, 900, W, 1020);
   g.save(); g.globalAlpha = gir; g.textAlign = 'center'; g.textBaseline = 'middle';
@@ -66,10 +84,10 @@ function soruKarti(g, lt, d, T) {
 // ───────────── ÇEKİMLER ─────────────
 const CEKIM = {
   // ═════ SAHNE 1 · ÇEYİZDEN AYNA ═════
-  A1: { renk: 'normal', vinyet: .45, kam: (lt, d) => ({ x: 540 + (lt > .6 && lt < 1.2 ? gurultu(lt * 40, 2) * 7 : 0), y: 800, z: lerp(1.0, 1.12, ease(lt / d)) }),
+  A1: { renk: 'normal', vinyet: .45, kam: (lt, d) => ({ x: 540 + (lt < .7 ? gurultu(lt * 40, 2) * 8 * (1 - lt / .7) : 0), y: 800, z: lerp(1.18, 1.06, easeOut(aralik(lt, 0, .5))) }),
     ciz(g, lt, d, T) {
       yakin(g, 'odaGunAyna', odaGunAyna, 800);
-      SU(g, T, { x: 540, y: 800, s: 2.1, kas: 'saskin', gozAcik: 1.1, bebek: .55, kirpma: false, gulum: -.35, bak: [-.4, 0], ter: .5, kollar: { sag: { el: [160, 200], on: true } } });
+      SU(g, T, { x: 540, y: 800, s: 2.1, kas: 'saskin', gozAcik: 1.1, bebek: .55, kirpma: false, gulum: -.35, bak: [-.4, 0], ter: .5, yas: .4, kollar: { sag: { el: [22, 205], on: true } }, enUst: g => elMitt(g, 18, 205, 1.05, .3, SUKRAN.ten) });
     } },
   A2: { renk: 'normal', vinyet: .45, kam: KAM(560, 820, 1.0, 1.08),
     ciz(g, lt, d, T) {
@@ -202,6 +220,12 @@ const CEKIM = {
       oymaliAyna(g, 560, 820, 1.7, { parilti: .4, ic: g => { aynaOdasi(g); YA(g, T, { x: 0, y: -40, s: .62, kiyafet: 'gecelik', kas: 'normal', gulum: .15, gozAcik: .85, kirpma: false, bebek: .45, donuk: true, bak: [0, 0] }); } });
     } },
   E1: { renk: 'normal', vinyet: 0, ekran: true,
-    ciz(g, lt, d, T) { g.fillStyle = '#000'; g.fillRect(0, 0, W, H); if (lt > .03 && lt < .16) { g.fillStyle = 'rgba(150,10,30,.45)'; g.fillRect(0, 0, W, H); } } },
+    ciz(g, lt, d, T) {
+      g.fillStyle = '#000'; g.fillRect(0, 0, W, H);
+      const k = easeOut(aralik(lt, .05, .35)), son = aralik(lt, .9, d);
+      if (lt < .12) { g.fillStyle = `rgba(255,255,255,${.85 * (1 - lt / .12)})`; g.fillRect(0, 0, W, H); }
+      g.save(); g.globalAlpha = 1 - son; catlak(g, 540, 820, k, 21, 1300, 'rgba(220,60,80,.95)'); g.restore();
+      if (lt > .1 && lt < .5) { g.fillStyle = `rgba(150,10,30,${.35 * (1 - (lt - .1) / .4)})`; g.fillRect(0, 0, W, H); }
+    } },
   E2: { renk: 'normal', vinyet: 0, ekran: true, ciz: soruKarti },
 };

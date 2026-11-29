@@ -1,6 +1,6 @@
 # GÖRÜMCENİN AYNASI — 1. Bölüm: "Çeyizden Ayna"
 
-Yastığımdaki Muska ile aynı çizim motoru ve tarz. Süre 2:15, 1080×1920, 30 fps.
+Yastığımdaki Muska ile aynı çizim motoru ve tarz. Süre 2:17, 1080×1920, 30 fps.
 Senaryo: `../Bolum-01-Ceyizden-Ayna.md` · Dizi planı: `../DIZI-PLANI.md`
 
 ## İzlemek / video almak
