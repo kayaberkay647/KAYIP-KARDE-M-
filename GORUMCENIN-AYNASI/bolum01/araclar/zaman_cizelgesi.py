@@ -27,7 +27,7 @@ CEKIMLER = [
     C('A4C', bas=0.3, rep=[('Z07', 0)], kuyruk=0.7),
     C('A5', min=4.2, bas=0.4, rep=[('I01', 0)], kuyruk=0.4),
     C('A6', bas=0.3, rep=[('S02', 0)], kuyruk=0.8),
-    C('T1', min=3.6, bas=1.0, rep=[('T01', 0)], kuyruk=0.5, efekt=[('intro_muzik', 0.0, .5), ('acilis_ayna', 0.05, .7)]),
+    C('T1', min=3.6, bas=1.0, rep=[('T01', 0)], kuyruk=0.5, efekt=[('intro_muzik', 0.0, .3), ('acilis_ayna', 0.05, .6)]),
     # SAHNE 2 · AKŞAM
     C('B1', min=3.6, bas=0.6, rep=[('M01', 0)], kuyruk=0.4),
     C('B2', bas=0.3, rep=[('E02', 0)], kuyruk=0.4),
@@ -133,7 +133,7 @@ ISLEM = {  # replik türüne/kimliğine göre ffmpeg filtresi ve hedef seviye
     'icses':   ('highpass=f=80,atempo=1.03,aecho=0.85:0.5:35:0.12', -20),
     'sarki':   ('highpass=f=80,aecho=0.8:0.6:60:0.2', -21),
     'telefon': ('highpass=f=300,lowpass=f=3400', -20),
-    'baslik':  ('highpass=f=80,aecho=0.8:0.7:90|180:0.35|0.2', -16),
+    'baslik':  ('highpass=f=90,equalizer=f=3000:t=q:w=1.2:g=3,aecho=0.8:0.4:50:0.15', -14),
     'S01':     ('highpass=f=90,equalizer=f=3200:t=q:w=1.2:g=3,atempo=1.05', -18),
     'S02':     ('highpass=f=90,equalizer=f=3200:t=q:w=1.2:g=3,atempo=1.05', -18),
     'S03':     ('highpass=f=90,equalizer=f=3200:t=q:w=1.2:g=3,atempo=1.05', -18),
