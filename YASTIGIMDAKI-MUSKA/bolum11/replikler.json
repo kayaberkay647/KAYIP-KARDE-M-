@@ -1,0 +1,274 @@
+{
+ "model": "eleven_v4",
+ "sesler": {
+  "HATICE": {
+   "voice_id": "xyqF3vGMQlPk3e7yA4DI",
+   "ad": "AYY NECLA",
+   "ayar": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "NAZLI": {
+   "voice_id": "ZaoBgxgzPhoCm533Pb7B",
+   "ad": "Zeynep Signature Voice Warm",
+   "ayar": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "EMRE": {
+   "voice_id": "Q5n6GDIjpN0pLOlycRFT",
+   "ad": "AYY MERT",
+   "ayar": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true
+   }
+  },
+  "GULIZAR": {
+   "voice_id": "phb4aIRkTrhyNsg49N27",
+   "ad": "MUSKA - Gulizar Ana",
+   "ayar": {
+    "stability": 0.35,
+    "similarity_boost": 0.85,
+    "style": 0.45,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ "replikler": [
+  {
+   "id": "N01",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[tense] [determined] Bu yastığı yakarsam ya uyanacaksın Emre... ya hiç uyanmayacaksın.",
+   "parca": [
+    "Bu yastığı yakarsam ya uyanacaksın Emre...",
+    "ya hiç uyanmayacaksın."
+   ]
+  },
+  {
+   "id": "I01",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Mezarlıktan Hatice'den önce dönmüştüm. Tek bir şansım vardı.",
+   "parca": [
+    "Mezarlıktan Hatice'den önce dönmüştüm.",
+    "Tek bir şansım vardı."
+   ]
+  },
+  {
+   "id": "I02",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Yastığı sobaya attım. Kırmızı dikişler... tek tek alev aldı.",
+   "parca": [
+    "Yastığı sobaya attım.",
+    "Kırmızı dikişler... tek tek alev aldı."
+   ]
+  },
+  {
+   "id": "E01",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[shouting] [desperate] Nazlı!"
+  },
+  {
+   "id": "E02",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[weak] [confused] Nazlı... Neredeyim ben? Bana ne oldu?",
+   "parca": [
+    "Nazlı... Neredeyim ben?",
+    "Bana ne oldu?"
+   ]
+  },
+  {
+   "id": "N02",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[emotional] [sad] Emre... Beni görüyor musun? Gerçekten görüyor musun?",
+   "parca": [
+    "Emre... Beni görüyor musun?",
+    "Gerçekten görüyor musun?"
+   ]
+  },
+  {
+   "id": "E03",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[emotional] Görüyorum... Ağlama. Ne olur ağlama."
+  },
+  {
+   "id": "I03",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[emotional] Kırk gündür ilk kez... kocam bana sarılıyordu."
+  },
+  {
+   "id": "E10",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[emotional] [shaky] Seni tanımadığım her gün için... affet beni Nazlı.",
+   "parca": [
+    "Seni tanımadığım her gün için...",
+    "affet beni Nazlı."
+   ]
+  },
+  {
+   "id": "N04",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[emotional] Sen beni hiç unutmadın Emre. Sadece... seni benden aldılar.",
+   "parca": [
+    "Sen beni hiç unutmadın Emre.",
+    "Sadece... seni benden aldılar."
+   ]
+  },
+  {
+   "id": "E04",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[shaky] Hep aynı rüyayı gördüm. Annem başımda oturuyordu... ve saçımı tarıyordu.",
+   "parca": [
+    "Hep aynı rüyayı gördüm.",
+    "Annem başımda oturuyordu... ve saçımı tarıyordu."
+   ]
+  },
+  {
+   "id": "N03",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[sad] [angry] Ne yaptığını biliyor musun? Bana... sana..."
+  },
+  {
+   "id": "E05",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[emotional] [shaky] Biliyorum. Her şeyi duyuyordum ama... bağıramıyordum.",
+   "parca": [
+    "Biliyorum.",
+    "Her şeyi duyuyordum ama... bağıramıyordum."
+   ]
+  },
+  {
+   "id": "E06",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[firm] [angry] Onunla konuşacağım."
+  },
+  {
+   "id": "E07",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[hurt] [angry] Anne... Neden?"
+  },
+  {
+   "id": "H01",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[emotional] [sad] Oğlum... Gözlerin. Gözlerin geri gelmiş."
+  },
+  {
+   "id": "E08",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[angry] [shouting] Cevap ver anne! Neden karıma bunu yaptın?",
+   "parca": [
+    "Cevap ver anne!",
+    "Neden karıma bunu yaptın?"
+   ]
+  },
+  {
+   "id": "H02",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[sad] [emotional] Baban bir sabah bana 'Kimsin?' dedi Emre. Ben o gün öldüm. Seni de kaybetmekten korktum.",
+   "parca": [
+    "Baban bir sabah bana 'Kimsin?' dedi Emre.",
+    "Ben o gün öldüm.",
+    "Seni de kaybetmekten korktum."
+   ]
+  },
+  {
+   "id": "E11",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[shaky] [hurt] Babam... Babam bu yüzden mi hep uzaktı?"
+  },
+  {
+   "id": "H07",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[sad] [emotional] Beni tanımayan bir adamla... kırk yıl aynı evde yaşadım oğlum.",
+   "parca": [
+    "Beni tanımayan bir adamla...",
+    "kırk yıl aynı evde yaşadım oğlum."
+   ]
+  },
+  {
+   "id": "I04",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[calmly] [sad] Hatice ağlıyordu. İlk kez... gerçekten ağladığına inandım.",
+   "parca": [
+    "Hatice ağlıyordu.",
+    "İlk kez... gerçekten ağladığına inandım."
+   ]
+  },
+  {
+   "id": "H03",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[sad] [emotional] Affet beni oğlum. Gelinim... sen de affet."
+  },
+  {
+   "id": "E09",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[emotional] Tamam anne... Bitti artık."
+  },
+  {
+   "id": "I05",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[shaky] Ama ben gördüm. Sarılırken... Emre'nin ensesinden bir tel saç kopardı.",
+   "parca": [
+    "Ama ben gördüm.",
+    "Sarılırken... Emre'nin ensesinden bir tel saç kopardı."
+   ]
+  },
+  {
+   "id": "H04",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [calm] Gelinimin saçı yetmedi anne. Bu sefer... oğlumunkini de aldım.",
+   "parca": [
+    "Gelinimin saçı yetmedi anne.",
+    "Bu sefer... oğlumunkini de aldım."
+   ]
+  },
+  {
+   "id": "H05",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] Oğlum uyandı. Ama kalbi... yine bende."
+  },
+  {
+   "id": "H06",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [slowly] Otuz altı gece kaldı kızım. Bu sefer... ikiniz için.",
+   "parca": [
+    "Otuz altı gece kaldı kızım.",
+    "Bu sefer... ikiniz için."
+   ]
+  }
+ ]
+}
