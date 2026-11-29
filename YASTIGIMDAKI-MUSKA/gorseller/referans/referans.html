@@ -1,0 +1,74 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Referans Görseller</title>
+<style>@font-face{font-family:"Lora";src:url(../../animasyon/fontlar/Lora-Bold.ttf);font-weight:700}
+@font-face{font-family:"Lora";src:url(../../animasyon/fontlar/Lora-SemiBoldItalic.ttf);font-style:italic;font-weight:600}
+body{margin:0;background:#222}canvas{width:180px;height:320px;margin:4px;background:repeating-conic-gradient(#ccc 0 25%,#fff 0 50%) 0 0/20px 20px}</style></head><body>
+<script>const ZAMAN = { fps: 30, replikler: [] };</script>
+<script src="../../animasyon/motor.js"></script>
+<script src="../../animasyon/mekanlar.js"></script>
+<script>
+'use strict';
+const LISTE = [];
+function tuval(ad, fn) { const c = document.createElement('canvas'); c.width = W; c.height = H; c.dataset.ad = ad; document.body.appendChild(c); LISTE.push([c, fn]); }
+const T = 2, gece = a => g => { g.fillStyle = `rgba(10,12,30,${a})`; g.fillRect(-PAY, -PAY, W + PAY * 2, H + PAY * 2); };
+const mekan = (ad, ...fns) => tuval('mekanlar/' + ad, g => fns.forEach(f => f(g)));
+// ── MEKÂNLAR (1080×1920) ──
+mekan('01_mutfak', mutfakArka, g => mutfakOn(g));
+mekan('02_mutfak_kahvalti_masasi', mutfakArka, g => yemekMasasi(g, 1240));
+mekan('03_mutfak_gece', mutfakArka, g => mutfakOn(g), gece(.65));
+mekan('04_antre', antreDuvar, g => antreKapi(g, 0));
+mekan('05_antre_kapi_acik', antreDuvar, g => antreKapi(g, 1), g => antreKapiKanat(g, 1));
+mekan('06_antre_gece', antreDuvar, g => antreKapi(g, 0), gece(.6));
+mekan('07_yatak_odasi', g => yatakOdasi(g, false), g => yatakOn(g, false));
+mekan('08_yatak_odasi_gece', g => yatakOdasi(g, true), g => yatakOn(g, true));
+mekan('09_banyo_ayna', aynaIci, g => aynaCerceve(g, 190, 260, 700, 1100));
+mekan('10_banyo_duvar', banyoArka);
+mekan('11_hatice_salonu', g => haticeSalon(g));
+mekan('12_hatice_salonu_gece', g => haticeSalon(g), gece(.6));
+mekan('13_depo', depoArka);
+mekan('14_depo_kapisi_acik', g => depoKapi(g, 1, 0));
+mekan('15_buyu_odasi', buyuDuvar, g => masa(g));
+mekan('16_mezarlik_sokagi', mezarlikSokagi);
+mekan('17_ofis', ofisArka, g => ofisMasa(g));
+mekan('18_ruya', ruyaArka);
+// ── KARAKTERLER (şeffaf) ──
+const kar = (ad, fn) => tuval('karakterler/' + ad, fn);
+const ortak = { x: 540, y: 600, s: 1.6, t: T, T, konus: 0, gozAcik: .85 };
+kar('01_nazli', g => karakter(g, NAZLI, Object.assign({}, ortak, { gulum: .3, kas: 'normal' })));
+kar('02_nazli_pijama', g => karakter(g, NAZLI, Object.assign({}, ortak, { gulum: 0, kas: 'endise', kiyafet: 'pijama' })));
+kar('03_nazli_buyulu_solgun', g => karakter(g, NAZLI, Object.assign({}, ortak, { gulum: -.2, kas: 'uzgun', solgun: true, morluk: .6 })));
+kar('04_hatice', g => karakter(g, HATICE, Object.assign({}, ortak, { gulum: .25, kas: 'normal', gozAcik: .75, bilezikSay: 3 })));
+kar('05_hatice_seyrek_sac', g => karakter(g, HATICE, Object.assign({}, ortak, { gulum: 0, kas: 'normal', gozAcik: .75, bilezikSay: 3, solgun: true, enUst: seyrekSac })));
+kar('06_emre', g => karakter(g, EMRE, Object.assign({}, ortak, { gulum: .3, kas: 'normal' })));
+kar('07_emre_bos_bakisli', g => karakter(g, EMRE, Object.assign({}, ortak, { gulum: 0, kas: 'normal', donuk: true, bebek: .3, kirpma: false })));
+kar('08_genc_hatice_1984', g => karakter(g, GENC_HATICE, Object.assign({}, ortak, { gulum: .25, kas: 'normal' })));
+kar('09_gulizar_ana', g => gulizar(g, { x: 540, y: 700, s: 1.6, t: T, T }));
+// ── İFADE KARTLARI ──
+const ifadeler = [['normal', 0], ['mutlu', .5], ['uzgun', -.3], ['kizgin', -.2], ['saskin', -.3], ['endise', -.2]];
+const adTr = { normal: 'Normal', mutlu: 'Mutlu', uzgun: 'Üzgün', kizgin: 'Kızgın', saskin: 'Şaşkın', endise: 'Endişeli' };
+for (const [K, ad, ek] of [[NAZLI, 'nazli', {}], [HATICE, 'hatice', { bilezikSay: 3 }], [EMRE, 'emre', {}]]) {
+  tuval('ifadeler/' + ad + '_ifadeler', g => {
+    g.fillStyle = '#f3e6d0'; g.fillRect(0, 0, W, H);
+    ifadeler.forEach(([kas, gul], i) => {
+      const x = 270 + (i % 2) * 540, y = 330 + Math.floor(i / 2) * 600;
+      karakter(g, K, Object.assign({ x, y, s: 1.25, t: T, T, govdeYok: true, kollar: { sol: { gizli: true }, sag: { gizli: true } }, konus: kas === 'saskin' ? .5 : 0, kas, gulum: gul, gozAcik: kas === 'saskin' ? 1.15 : .85, yas: kas === 'uzgun' ? .8 : 0 }, ek));
+      g.font = '700 46px "Lora"'; g.textAlign = 'center'; g.fillStyle = '#5a1d22'; rr(g, x - 130, y + 262, 260, 64, 32); g.fillStyle = '#5a1d22'; g.fill(); g.fillStyle = '#f5ead8'; g.fillText(adTr[kas], x, y + 308);
+    });
+  });
+}
+// ── EŞYALAR ──
+tuval('esyalar/esyalar', g => {
+  g.fillStyle = '#f3e6d0'; g.fillRect(0, 0, W, H);
+  const et = (s, x, y) => { g.font = '700 40px "Lora"'; g.textAlign = 'center'; g.fillStyle = '#5a1d22'; g.fillText(s, x, y); };
+  yastik(g, 300, 300, 420, 260, { t: T, gulX: 120, gulY: 60, dikis: { x: -60, y0: -80, y1: 80 } }); et('Güllü yastık', 300, 490);
+  muskaCiz(g, 800, 280, 1.2, 0, { ipUzun: 100 }); et('Muska', 800, 490);
+  dugumluIp(g, 80, 1000, 650, 14, { t: T }); et('Kırk düğümlü kırmızı ip', 540, 740);
+  g.save(); g.translate(300, 900); g.scale(2, 2); tahtaTarak(g); g.restore(); et('Tahta tarak', 300, 1060);
+  tekBilezik(g, 800, 920, 2.2, 0); et('Altın bilezik', 800, 1060);
+  mum(g, 200, 1380, 1.4, T); et('Mum', 200, 1500);
+  canta(g, 540, 1340, 1.0); et('Çanta', 540, 1500);
+  telefon(g, 860, 1320, 1.6, 0); et('Telefon', 860, 1500);
+  muskaKagit(g, 300, 1730, .3, 1, T); et('Muska kâğıdı', 300, 1890);
+  eskiFoto(g, 780, 1720, .45, { cokEski: true }); et('Eski fotoğraf', 780, 1890);
+});
+document.fonts.load('700 40px "Lora"').then(() => { for (const [c, fn] of LISTE) { const g = c.getContext('2d'); g.lineJoin = 'round'; g.lineCap = 'round'; fn(g); } window.HAZIR = true; });
+</script></body></html>

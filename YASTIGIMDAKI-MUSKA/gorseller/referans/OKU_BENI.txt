@@ -1,0 +1,27 @@
+YASTIĞIMDAKİ MUSKA – REFERANS GÖRSELLER
+Hepsi animasyonun kendi kodundan (animasyon/motor.js, animasyon/mekanlar.js) çıkarıldı.
+Videodaki ev ve karakterlerle birebir aynıdır.
+
+mekanlar/    1080x1920 dikey boş arka planlar (karaktersiz)
+  01 mutfak · 02 kahvaltı masası · 03 mutfak gece
+  04 antre · 05 antre kapı açık · 06 antre gece
+  07 yatak odası · 08 yatak odası gece
+  09 banyo ayna · 10 banyo duvar
+  11 Hatice'nin salonu · 12 salon gece
+  13 depo · 14 depo kapısı açık (Gülizar'ın girdiği kapı)
+  15 büyü odası (Gülizar Ana) · 16 mezarlık sokağı · 17 ofis (Emre) · 18 rüya
+
+karakterler/ şeffaf arka planlı PNG (boy)
+  Nazlı (elbise / pijama / büyülü-solgun), Hatice (normal / seyrek saçlı),
+  Emre (normal / boş bakışlı), Genç Hatice (1984), Gülizar Ana
+
+ifadeler/    Nazlı, Hatice, Emre: normal, mutlu, üzgün, kızgın, şaşkın, endişeli
+esyalar/     güllü yastık, muska, kırk düğümlü ip, tahta tarak, bilezik, mum, çanta, telefon, muska kâğıdı, eski fotoğraf
+
+Sesler (ElevenLabs, eleven_v4):
+  Nazlı  → Zeynep Signature Voice Warm (ZaoBgxgzPhoCm533Pb7B)
+  Hatice → AYY NECLA (xyqF3vGMQlPk3e7yA4DI)
+  Emre   → AYY MERT (Q5n6GDIjpN0pLOlycRFT)
+  Gülizar→ MUSKA - Gulizar Ana (phb4aIRkTrhyNsg49N27)
+
+Yeniden üretmek için: referans.html dosyasını Chrome'da aç.
