@@ -1,0 +1,274 @@
+{
+ "model": "eleven_v4",
+ "sesler": {
+  "HATICE": {
+   "voice_id": "xyqF3vGMQlPk3e7yA4DI",
+   "ad": "AYY NECLA",
+   "ayar": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "NAZLI": {
+   "voice_id": "ZaoBgxgzPhoCm533Pb7B",
+   "ad": "Zeynep Signature Voice Warm",
+   "ayar": {
+    "stability": 0.4,
+    "similarity_boost": 0.8,
+    "style": 0.35,
+    "use_speaker_boost": true
+   }
+  },
+  "EMRE": {
+   "voice_id": "Q5n6GDIjpN0pLOlycRFT",
+   "ad": "AYY MERT",
+   "ayar": {
+    "stability": 0.45,
+    "similarity_boost": 0.8,
+    "style": 0.25,
+    "use_speaker_boost": true
+   }
+  },
+  "GULIZAR": {
+   "voice_id": "phb4aIRkTrhyNsg49N27",
+   "ad": "MUSKA - Gulizar Ana",
+   "ayar": {
+    "stability": 0.35,
+    "similarity_boost": 0.85,
+    "style": 0.45,
+    "use_speaker_boost": true
+   }
+  }
+ },
+ "replikler": [
+  {
+   "id": "N01",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[emotional] [determined] Bu gece bir ölünün mezarına gideceğim Emre... seni geri almak için.",
+   "parca": [
+    "Bu gece bir ölünün mezarına gideceğim Emre...",
+    "seni geri almak için."
+   ]
+  },
+  {
+   "id": "I01",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Bileğimdeki düğüm her gece biraz daha sıkıyordu. Parmaklarım morarmaya başlamıştı.",
+   "parca": [
+    "Bileğimdeki düğüm her gece biraz daha sıkıyordu.",
+    "Parmaklarım morarmaya başlamıştı."
+   ]
+  },
+  {
+   "id": "I02",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Hatice'nin defterinde bir not bulmuştum. Annemin mezarı... Üçüncü sıra, on üçüncü taş.",
+   "parca": [
+    "Hatice'nin defterinde bir not bulmuştum.",
+    "\"Annemin mezarı… Üçüncü sıra, on üçüncü taş.\""
+   ]
+  },
+  {
+   "id": "E01",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[weak] [confused] Nazlı...? Sen misin? Sesin çok uzaktan geliyor.",
+   "parca": [
+    "Nazlı...? Sen misin?",
+    "Sesin çok uzaktan geliyor."
+   ]
+  },
+  {
+   "id": "N02",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[sad] [emotional] Benim Emre... benim. Dayan biraz, ne olur dayan.",
+   "parca": [
+    "Benim Emre... benim.",
+    "Dayan biraz, ne olur dayan."
+   ]
+  },
+  {
+   "id": "E02",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[weak] [scared] Annem... annem bana bir şey yapıyor, değil mi?"
+  },
+  {
+   "id": "N03",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[emotional] [firm] Seni kurtaracağım. Söz veriyorum sana."
+  },
+  {
+   "id": "E03",
+   "kim": "EMRE",
+   "tur": "diyalog",
+   "metin": "[flat] [monotone] Annemi üzme Nazlı."
+  },
+  {
+   "id": "I03",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[sad] Ve gözleri yine... bomboş oldu."
+  },
+  {
+   "id": "N10",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[sad] [emotional] Seni seviyorum Emre. Sabah olmadan döneceğim.",
+   "parca": [
+    "Seni seviyorum Emre.",
+    "Sabah olmadan döneceğim."
+   ]
+  },
+  {
+   "id": "I04",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Gece yarısı mezarlığa vardım. Elimde bir mum, cebimde o tarağın saçları.",
+   "parca": [
+    "Gece yarısı mezarlığa vardım.",
+    "Elimde bir mum, cebimde o tarağın saçları."
+   ]
+  },
+  {
+   "id": "I05",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[tense] Ölünün saçını mezarına geri gömersem... düğüm çözülecekti."
+  },
+  {
+   "id": "N04",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[emotional] [sad] Sabiha Hanım... sizi hiç tanımadım. Ama sizin de bir gelininiz vardı. Ne olur... bırakın beni.",
+   "parca": [
+    "Sabiha Hanım... sizi hiç tanımadım.",
+    "Ama sizin de bir gelininiz vardı.",
+    "Ne olur... bırakın beni."
+   ]
+  },
+  {
+   "id": "I06",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[relieved] Bileğimdeki düğüm gevşedi. Bir an... nefes alabildim.",
+   "parca": [
+    "Bileğimdeki düğüm gevşedi.",
+    "Bir an... nefes alabildim."
+   ]
+  },
+  {
+   "id": "N05",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[relieved] [emotional] Oldu... oldu galiba. Emre, geliyorum."
+  },
+  {
+   "id": "H01",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] [cold] Yanlış mezara ağlıyorsun kızım."
+  },
+  {
+   "id": "N06",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[shocked] Sen... Sen burada ne arıyorsun?"
+  },
+  {
+   "id": "H02",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] Kaynanamın mezarı en arka sırada. Bu taş... yeni.",
+   "parca": [
+    "Kaynanamın mezarı en arka sırada.",
+    "Bu taş... yeni."
+   ]
+  },
+  {
+   "id": "I07",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[shaky] Mumu taşa yaklaştırdım. Toprağın altında... benim adım yazıyordu.",
+   "parca": [
+    "Mumu taşa yaklaştırdım.",
+    "Toprağın altında... benim adım yazıyordu."
+   ]
+  },
+  {
+   "id": "N07",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[shocked] [trembling] Bu benim adım... Bu benim mezarım!"
+  },
+  {
+   "id": "H03",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [firm] Saçını kendi mezarına gömdün kızım. Toprak artık seni tanıyor.",
+   "parca": [
+    "Saçını kendi mezarına gömdün kızım.",
+    "Toprak artık seni tanıyor."
+   ]
+  },
+  {
+   "id": "N08",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[angry] [emotional] O notu da sen bıraktın! Hep sen!"
+  },
+  {
+   "id": "H04",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[calm] Sen her bıraktığımı buluyorsun kızım. Tıpkı kırk yıl önceki ben gibi.",
+   "parca": [
+    "Sen her bıraktığımı buluyorsun kızım.",
+    "Tıpkı kırk yıl önceki ben gibi."
+   ]
+  },
+  {
+   "id": "N09",
+   "kim": "NAZLI",
+   "tur": "diyalog",
+   "metin": "[desperate] [angry] Beni bu toprağa gömeceksen... önce oğlunu bana geri ver!",
+   "parca": [
+    "Beni bu toprağa gömeceksen...",
+    "önce oğlunu bana geri ver!"
+   ]
+  },
+  {
+   "id": "H05",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] Oğlum hiç senin olmadı ki."
+  },
+  {
+   "id": "I08",
+   "kim": "NAZLI",
+   "tur": "icses",
+   "metin": "[sad] [shaky] Elindeki mum titredi. Ama yüzünde... tek bir pişmanlık yoktu.",
+   "parca": [
+    "Elindeki mum titredi.",
+    "Ama yüzünde... tek bir pişmanlık yoktu."
+   ]
+  },
+  {
+   "id": "H06",
+   "kim": "HATICE",
+   "tur": "diyalog",
+   "metin": "[cold] [slowly] Otuz yedi gece kaldı kızım. Toprak sabırlıdır.",
+   "parca": [
+    "Otuz yedi gece kaldı kızım.",
+    "Toprak sabırlıdır."
+   ]
+  }
+ ]
+}
