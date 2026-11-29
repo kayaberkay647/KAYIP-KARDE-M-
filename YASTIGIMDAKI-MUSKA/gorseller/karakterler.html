@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Karakterler</title>
+<style>@font-face{font-family:"Lora";src:url(../animasyon/fontlar/Lora-Bold.ttf);font-weight:700}
+@font-face{font-family:"Lora";src:url(../animasyon/fontlar/Lora-SemiBoldItalic.ttf);font-style:italic;font-weight:600}
+body{margin:0;background:#111}</style></head><body>
+<canvas id="kart" width="1080" height="1920"></canvas>
+<script>const ZAMAN = { fps: 30, replikler: [] };</script>
+<script src="../animasyon/motor.js"></script>
+<script src="../animasyon/mekanlar.js"></script>
+<script>
+'use strict';
+document.fonts.load('700 40px "Lora"').then(() => document.fonts.load('italic 600 40px "Lora"')).then(() => {
+  const g = document.getElementById('kart').getContext('2d');
+  g.fillStyle = rg(g, W / 2, H * .4, 60, 1400, [[0, '#3a1418'], [1, '#0b0405']]); g.fillRect(0, 0, W, H);
+  const yaz = (s, x, y, f, r) => { g.font = f; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 8; g.lineJoin = 'round'; g.strokeStyle = '#1a0507'; g.strokeText(s, x, y); g.fillStyle = r; g.fillText(s, x, y); };
+  yaz('YASTIĞIMDAKİ MUSKA', W / 2, 80, '700 62px "Lora"', '#c0262f');
+  yaz('Karakterler & Sesler', W / 2, 150, 'italic 600 44px "Lora"', '#efe2cc');
+  const kart = (cx, cy, ciz, ad, rol, ses) => {
+    rr(g, cx - 250, cy - 300, 500, 540, 30); g.fillStyle = 'rgba(245,232,214,.08)'; g.fill(); g.lineWidth = 4; g.strokeStyle = 'rgba(192,38,47,.7)'; g.stroke();
+    g.save(); g.beginPath(); g.roundRect(cx - 250, cy - 300, 500, 400, 30); g.clip(); ciz(); g.restore();
+    yaz(ad, cx, cy + 135, '700 52px "Lora"', '#f5ead8');
+    yaz(rol, cx, cy + 180, 'italic 600 30px "Lora"', '#d9b9a0');
+    yaz('Ses: ' + ses, cx, cy + 218, '700 26px "Lora"', '#e0313b');
+  };
+  const T = 2, gizli = { sol: { gizli: true }, sag: { gizli: true } };
+  kart(290, 520, () => karakter(g, NAZLI, { x: 290, y: 420, s: 1.05, t: T, T, konus: 0, gulum: .3, kas: 'normal', gozAcik: .85 }), 'NAZLI', 'Gelin (baş karakter)', 'Zeynep Signature Voice Warm');
+  kart(790, 520, () => karakter(g, HATICE, { x: 790, y: 445, s: 1.05, t: T, T, konus: 0, gulum: .25, kas: 'normal', gozAcik: .75, bilezikSay: 3 }), 'HATİCE', 'Kayınvalide', 'AYY NECLA');
+  kart(290, 1110, () => karakter(g, EMRE, { x: 290, y: 1010, s: 1.0, t: T, T, konus: 0, gulum: .3, kas: 'normal', gozAcik: .85 }), 'EMRE', 'Koca (Hatice\'nin oğlu)', 'AYY MERT');
+  kart(790, 1110, () => { g.fillStyle = '#140a0a'; g.fillRect(540, 800, 500, 420); gulizar(g, { x: 790, y: 1010, s: 1.0, t: T, T }); isikHalesi(g, 790, 1200, 300, '255,150,60', .3); }, 'GÜLİZAR ANA', 'Büyücü / 1924\'ün gelini', 'MUSKA - Gulizar Ana');
+  kart(540, 1640, () => karakter(g, GENC_HATICE, { x: 540, y: 1565, s: 1.0, t: T, T, konus: 0, gulum: .25, kas: 'normal', gozAcik: .85 }), 'GENÇ HATİCE', '1984 geçmiş sahneleri', 'AYY NECLA (aynı ses)');
+  window.HAZIR = true;
+});
+</script></body></html>
