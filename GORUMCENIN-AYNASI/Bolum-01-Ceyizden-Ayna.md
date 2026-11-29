@@ -14,7 +14,7 @@
 - *Şükran'ın elleri titriyor.* *İÇ SES:* Kaynanamın elleri titriyordu. Aynaya bir kez bile bakmadı.
 - **ŞÜKRAN:** *(zoraki gülümseyerek)* Kızım… gece yatarken üstünü bir örtüyle kapat, olur mu? Eski eşya, toz tutar.
 
-**BAŞLIK KARTI:** Ayna çatlar, içinde Zerrin'in yüzü belirir → GÖRÜMCENİN AYNASI · 1. Bölüm · Çeyizden Ayna (yeni açılış sesi)
+**BAŞLIK KARTI:** Ayna çatlar, içinde Zerrin'in yüzü belirir → GÖRÜMCENİN AYNASI · 1. Bölüm · Çeyizden Ayna + açılış müziği, çatlama sesi ve Zerrin'in sesinden yankılı "Görümcenin Aynası…"
 
 ### SAHNE 2 · Akşam (0:40–1:09)
 - **MURAT:** *(gülerek)* Annem her eski eşyadan korkar. Takma kafana.

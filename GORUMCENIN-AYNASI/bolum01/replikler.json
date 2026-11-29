@@ -32,12 +32,12 @@
    }
   },
   "SUKRAN": {
-   "voice_id": "vY6fe5kipKLtjEPPibkt",
-   "ad": "AYNA - Sukran Kaynana (Voice Design)",
+   "voice_id": "huZq8Wmu9af93us3i6NU",
+   "ad": "AYNA - Sukran Kaynana (Net) — Voice Design",
    "ayar": {
-    "stability": 0.4,
+    "stability": 0.5,
     "similarity_boost": 0.85,
-    "style": 0.4,
+    "style": 0.35,
     "use_speaker_boost": true
    }
   }
@@ -118,6 +118,13 @@
     "Kızım... gece yatarken üstünü bir örtüyle kapat, olur mu?",
     "Eski eşya, toz tutar."
    ]
+  },
+  {
+   "id": "T01",
+   "kim": "ANLATICI",
+   "tur": "baslik",
+   "metin": "[slowly] [eerie] Görümcenin Aynası...",
+   "ses": "ZERRIN"
   },
   {
    "id": "M01",

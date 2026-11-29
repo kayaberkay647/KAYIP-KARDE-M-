@@ -8,7 +8,7 @@
 | Elif | Gözde | `rtnDjO8siSxeTEeTVczO` | .35/.80/.45 |
 | Murat | Hasan Yasin | `tILIOdKERNNbBHVEXk7I` | .40/.80/.35 |
 | Zerrin | COC DERYA | `5RqXmIU9ikjifeWoXHMG` | .40/.80/.45 |
-| Şükran | AYNA - Sukran Kaynana (Voice Design, ~70 yaş) | `vY6fe5kipKLtjEPPibkt` | .40/.85/.40 |
+| Şükran | AYNA - Sukran Kaynana (Net) (Voice Design, yaşlı, net diksiyon) | `huZq8Wmu9af93us3i6NU` | .50/.85/.35 |
 | Yansıma / Nermin | Elif'in sesi + efekt (`ISLEM`) | | |
 
 ## Bölümler

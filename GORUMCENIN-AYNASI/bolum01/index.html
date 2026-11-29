@@ -64,6 +64,7 @@ function satirlar(g, metin, max) {
 }
 function altyazi(g, t) {
   for (const r of ZAMAN.replikler) for (let j = 0; j < r.parcalar.length; j++) {
+    if (r.tur === 'baslik') continue;
     const p = r.parcalar[j], son = j === r.parcalar.length - 1 ? p.bit + .25 : p.bit - .02;
     if (t < p.bas - .02 || t > son) continue;
     const a = clamp(Math.min((t - p.bas + .02) / .1, (son - t) / .1));
