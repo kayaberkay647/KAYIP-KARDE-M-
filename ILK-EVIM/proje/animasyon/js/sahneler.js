@@ -12,7 +12,7 @@ function agizDurum(kim, t) {
 }
 const _kirp = {};
 function kirpma(ad, t) {
-  if (!_kirp[ad]) { const r = rng(ad.length * 131 + ad.charCodeAt(0) * 17), out = []; let x = 0.5 + r() * 1.5; while (x < SURE + 5) { out.push(x); if (r() < 0.15) out.push(x + 0.3); x += 2.3 + r() * 3.2; } _kirp[ad] = out; }
+  if (!_kirp[ad]) { const r = rng(ad.length * 131 + ad.charCodeAt(0) * 17), out = []; let x = 0.5 + r() * 1.5; while (x < ESKI_SURE + 5) { out.push(x); if (r() < 0.15) out.push(x + 0.3); x += 2.3 + r() * 3.2; } _kirp[ad] = out; }
   let v = 0;
   for (const b of _kirp[ad]) { const d = t - b; if (d < -0.01 || d > 0.22) continue; v = Math.max(v, d < 0.06 ? d / 0.06 : d < 0.1 ? 1 : 1 - (d - 0.1) / 0.12); }
   return clamp(v);
@@ -148,7 +148,7 @@ function sahne3(ctx, t) {
   const mIf = ifadeZaman(t, [[0, 'uykulu'], [43.6, 'sefkat'], [47.3, 'gulumse']]);
   const tasiyor = t < 46.95;
   const JM = ciz(ctx, KADRO.M_GENC, 'MURAT', { x: mx, y: lerp(1580, 1550, yur), s: lerp(6.6, 6.2, yur), diz: cok, yuru: yur > 0 && yur < 1 ? 1 : 0, adim: (t - 45.6) * 7.5, yaw: -0.35, ifade: mIf, bakX: -0.6, bakY: 0.35 + cok * 0.3,
-    eller: t < 45.6 ? { sol: { x: 6, y: 34 }, sag: { x: -2, y: -4, tip: 'acik' } } : tasiyor ? { sol: { x: 12, y: 22, tip: 'tut', onde: 1 }, sag: { x: -12, y: 22, tip: 'tut', onde: 1 } } : { sol: { x: lerp(12, 3, cok / 0.6), y: lerp(22, 27, cok / 0.6), tip: 'acik', onde: 1, dis: -1 }, sag: { x: -4, y: 36 } },
+    eller: t < 45.6 ? { sol: { x: 3, y: 41 }, sag: t < 39.9 ? { x: -9, y: -11 + Math.sin(t * 9) * 0.8, tip: 'yumruk', onde: 1 } : { x: lerp(-9, -3, ss(seg(t, 39.9, 40.4))), y: lerp(-11, 41, ss(seg(t, 39.9, 40.4))), tip: 'acik' } } : tasiyor ? { sol: { x: 12, y: 22, tip: 'tut', onde: 1 }, sag: { x: -12, y: 22, tip: 'tut', onde: 1 } } : { sol: { x: lerp(12, 3, cok / 0.6), y: lerp(22, 27, cok / 0.6), tip: 'acik', onde: 1, dis: -1 }, sag: { x: -4, y: 36 } },
     onCiz: tasiyor && t > 45.2 ? (c, J) => { const p = new Path2D(); p.roundRect(-14, J.oY + 16, 28, 14, 4); boya(c, p, '#a9c4e6', { r: '#86a3c8', dx: 1.5, dy: 0 }, KONTUR, J.L); } : null, ondeAtla: 1 }, t);
   // Zeynep beşiğin arkasında diz çökmüş
   besikCiz(ctx, 380, 1400, 1.0, false);

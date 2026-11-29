@@ -1,7 +1,8 @@
 /* İLK EVİM — çekirdek yardımcılar
    Sahne (stage) koordinatı: 1080x1920. Karakterler "cm" biriminde çizilir, s ile ölçeklenir. */
 'use strict';
-const W = 1080, H = 1920, FPS = 30, SURE = 146, TAU = Math.PI * 2;
+// SURE: kurgulanmış videonun süresi (veri/harita.js); ESKI_SURE: sahnelerin tanımlı olduğu ham zaman çizelgesi
+const W = 1080, H = 1920, FPS = 30, ESKI_SURE = 146, SURE = window.HARITA_SURE || ESKI_SURE, TAU = Math.PI * 2;
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, k) => a + (b - a) * k;
 const seg = (t, a, b) => clamp((t - a) / (b - a));

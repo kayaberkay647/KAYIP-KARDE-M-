@@ -26,31 +26,11 @@ Biçim: `**Lxx — ROL** · sahne · en fazla N sn`, altında üretilecek metin.
 [exhausted, in pain, soft groan] Çok ağrım var... uyuyamıyorum.
 ```
 
-**L02 — ANNE** · sahne 1 · en fazla 3.6 sn
-```
-[tender, smiling through the pain, softly] Sen de mi uyuyamadın, bebeğim?
-```
-
-**L03 — ANNE** · sahne 1 · en fazla 3.8 sn
-```
-[sharp gasp, urgent] Murat... Murat, uyan! Sanırım geliyor!
-```
-
-**L04 — BABA** · sahne 1 · en fazla 3.8 sn
-```
-[startled awake, panicking] Ne? Geliyor mu?! Tamam, tamam... çantayı alıyorum!
-```
-
 ### Sahne 2 · Doğum
 
 **L05 — HEMSIRE** · sahne 2 · en fazla 4.4 sn
 ```
 [encouraging, calm but urgent] Nefes alın... nefes alın! Az kaldı, çok iyi gidiyorsunuz.
-```
-
-**L06 — HEMSIRE** · sahne 2 · en fazla 2.2 sn
-```
-[joyful, warm] Bir kızınız oldu!
 ```
 
 **L07 — ANNE** · sahne 2 · en fazla 4.6 sn
@@ -111,26 +91,11 @@ Biçim: `**Lxx — ROL** · sahne · en fazla N sn`, altında üretilecek metin.
 [annoyed teenager, rolling eyes] Tamam anne ya!
 ```
 
-**L17 — ANNE** · sahne 6 · en fazla 3.4 sn
-```
-[softly, bittersweet, to herself] Bir gün sen de anlayacaksın, kızım.
-```
-
 ### Sahne 7 · Otogar
 
 **L18 — BABA** · sahne 7 · en fazla 2.8 sn
 ```
 [warm, holding back tears] Varınca ara bizi, tamam mı?
-```
-
-**L19 — ELIF** · sahne 7 · en fazla 2.6 sn
-```
-[smiling, teary] Anne... ağlama ama.
-```
-
-**L20 — ANNE** · sahne 7 · en fazla 3.6 sn
-```
-[crying and laughing at the same time] Ağlamıyorum... Gözüme bir şey kaçtı.
 ```
 
 **L21 — ANNE** · sahne 7 · en fazla 3.8 sn · iç ses
@@ -172,14 +137,10 @@ Biçim: `**Lxx — ROL** · sahne · en fazla N sn`, altında üretilecek metin.
 [tearful, tender whisper] Ben hâlâ senin nefesini dinliyorum, kızım.
 ```
 
-### Sahne 10 · Kapanış
+### Kapanış
 
 **L28 — ELIF** · sahne 10 · en fazla 5.0 sn · dış ses
 ```
 [soft, heartfelt narration] Bir insanın hayattaki ilk evi... annesinin kalbidir.
 ```
 
-**L29 — ELIF** · sahne 10 · en fazla 3.0 sn
-```
-[warm, loving, smiling] Anneler Günün kutlu olsun, anneciğim.
-```

@@ -9,36 +9,6 @@
    "L01_0.mp3"
   ]
  },
- "L02": {
-  "rol": "ANNE",
-  "metin": "[tender, smiling through the pain, softly] Sen de mi uyuyamadın, bebeğim?",
-  "secilen": "L02_0.mp3",
-  "sure": 2.15,
-  "enfazla": 3.6,
-  "denemeler": [
-   "L02_0.mp3"
-  ]
- },
- "L03": {
-  "rol": "ANNE",
-  "metin": "[sharp gasp, urgent] Murat... Murat, uyan! Sanırım geliyor!",
-  "secilen": "L03_0.mp3",
-  "sure": 3.25,
-  "enfazla": 3.8,
-  "denemeler": [
-   "L03_0.mp3"
-  ]
- },
- "L04": {
-  "rol": "BABA",
-  "metin": "[startled awake, panicking] Ne? Geliyor mu?! Tamam, tamam... çantayı alıyorum!",
-  "secilen": "L04_0.mp3",
-  "sure": 3.56,
-  "enfazla": 3.8,
-  "denemeler": [
-   "L04_0.mp3"
-  ]
- },
  "L05": {
   "rol": "HEMSIRE",
   "metin": "[encouraging, calm but urgent] Nefes alın... nefes alın! Az kaldı, çok iyi gidiyorsunuz.",
@@ -47,16 +17,6 @@
   "enfazla": 4.4,
   "denemeler": [
    "L05_0.mp3"
-  ]
- },
- "L06": {
-  "rol": "HEMSIRE",
-  "metin": "[joyful, warm] Bir kızınız oldu!",
-  "secilen": "L06_0.mp3",
-  "sure": 1.31,
-  "enfazla": 2.2,
-  "denemeler": [
-   "L06_0.mp3"
   ]
  },
  "L07": {
@@ -161,16 +121,6 @@
    "L16_0.mp3"
   ]
  },
- "L17": {
-  "rol": "ANNE",
-  "metin": "[softly, bittersweet, to herself] Bir gün sen de anlayacaksın, kızım.",
-  "secilen": "L17_0.mp3",
-  "sure": 2.12,
-  "enfazla": 3.4,
-  "denemeler": [
-   "L17_0.mp3"
-  ]
- },
  "L18": {
   "rol": "BABA",
   "metin": "[warm, holding back tears] Varınca ara bizi, tamam mı?",
@@ -179,30 +129,6 @@
   "enfazla": 2.8,
   "denemeler": [
    "L18_0.mp3"
-  ]
- },
- "L19": {
-  "rol": "ELIF",
-  "metin": "[smiling, teary] Anne... ağlama ama.",
-  "secilen": "L19_0.mp3",
-  "sure": 2.85,
-  "enfazla": 2.6,
-  "denemeler": [
-   "L19_0.mp3",
-   "L19_1.mp3",
-   "L19_2.mp3"
-  ]
- },
- "L20": {
-  "rol": "ANNE",
-  "metin": "[crying and laughing at the same time] Ağlamıyorum... Gözüme bir şey kaçtı.",
-  "secilen": "L20_0.mp3",
-  "sure": 4.24,
-  "enfazla": 3.6,
-  "denemeler": [
-   "L20_0.mp3",
-   "L20_1.mp3",
-   "L20_2.mp3"
   ]
  },
  "L21": {
@@ -285,16 +211,6 @@
   "enfazla": 5.0,
   "denemeler": [
    "L28_0.mp3"
-  ]
- },
- "L29": {
-  "rol": "ELIF",
-  "metin": "[warm, loving, smiling] Anneler Günün kutlu olsun, anneciğim.",
-  "secilen": "L29_0.mp3",
-  "sure": 2.32,
-  "enfazla": 3.0,
-  "denemeler": [
-   "L29_0.mp3"
   ]
  }
 }

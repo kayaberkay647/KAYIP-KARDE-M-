@@ -4,17 +4,20 @@
 
 Ana tema: Re majör bir ninni. Saat 02:00 sahnesinde dönencenin müzik kutusundan duyulur, finalde aynı
 ninni yaylılarla büyüyerek geri döner. Çalgılar: piyano, müzik kutusu, yaylılar, çello, pizzicato, kalp atışı.
+Notalar ham zaman çizelgesinde yazılır, harita.py ile kurgulanmış videonun zamanına taşınır.
 Çıktı: ses/muzik/muzik.wav (48 kHz stereo)
 Kullanım: python3 2_muzik.py
 """
-import os
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import harita
 import numpy as np
 import soundfile as sf
 from scipy import signal
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SR = 48000
-SURE = 146.0
+SURE = harita.SURE
 BPM = 72.0
 VURUS = 60.0 / BPM          # 0.833 sn
 OLCU = 4 * VURUS            # 3.333 sn
@@ -140,10 +143,10 @@ for i in range(int((28.3 - 22.8) / 0.62)): ekle(22.8 + i * 0.62, "kalp", 0, 0.4,
 pad(22.6, ["Bm", "G", "D/F#", "A"], olcu=1.45, hiz=0.25, atak=0.9, parlak=0.55)
 ekle(24.5, "yayli", 81, 3.8, 0.25, 0.3, atak=3.0, parlak=0.7); ekle(26.0, "yayli", 85, 2.4, 0.3, 0.3, atak=2.0, parlak=0.75)
 # kavuşma (28.6–38): büyük re majör + tema
-pad(28.6, ["D"], olcu=3.4, hiz=0.55, atak=0.5, parlak=0.65, ust=True)
-ekle(28.6, "piyano", 50, 3, 0.6, -0.3); ekle(28.6, "piyano", 62, 3, 0.5); ekle(28.6, "piyano", 66, 3, 0.45); ekle(28.6, "piyano", 74, 3, 0.45, 0.3)
-tema(31.0, "piyano", 0, 12, hiz=0.42)
-pad(31.0, ["D", "Bm", "G"], hiz=0.2, atak=1.6, ust=True)
+pad(31.2, ["D"], olcu=3.0, hiz=0.5, atak=0.35, parlak=0.65, ust=True)
+ekle(31.2, "piyano", 50, 3, 0.55, -0.3); ekle(31.2, "piyano", 62, 3, 0.45); ekle(31.2, "piyano", 66, 3, 0.42); ekle(31.2, "piyano", 74, 3, 0.42, 0.3)
+tema(32.4, "piyano", 0, 7, hiz=0.4)
+pad(34.2, ["Bm", "G"], olcu=2.6, hiz=0.2, atak=1.4, ust=True)
 # 3 · saat 02:00 (38–49): müzik kutusu ninnisi
 tema(38.6, "kutu", 0, 12, hiz=0.5, tempo=1.0)
 pad(38.0, ["Dmaj7", "Bm7", "Gmaj7"], olcu=3.67, hiz=0.13, atak=2.2)
@@ -168,31 +171,43 @@ arpej(73.5, ["D", "A/C#", "Bm", "G"], olcu=1.65, hiz=0.27, bolum=8, desen=(0, 2,
 arpej(80.6, ["Bm", "G", "Em7", "F#sus"], olcu=1.35, hiz=0.22, bolum=4, desen=(0, 1, 2, 1))
 ekle(81.8, "piyano", 78, 1.6, 0.3, 0.2); ekle(83.4, "piyano", 76, 1.4, 0.27, 0.2); ekle(84.8, "piyano", 74, 1.5, 0.25, 0.2)
 # 7 · otogar (86–104): buruk yaylılar + tema
-pad(86.0, ["Bm", "G", "D", "A"], olcu=3.4, hiz=0.24, atak=1.4, parlak=0.4)
-tema(86.6, "piyano", 0, 12, hiz=0.33, tempo=0.95)
-ekle(99.4, "yayli", 74, 4.5, 0.32, 0.2, atak=1.8, parlak=0.6); ekle(100.4, "yayli", 78, 3.6, 0.3, 0.3, atak=1.6, parlak=0.65)
-pad(99.6, ["G", "A"], olcu=2.2, hiz=0.3, atak=1.2, parlak=0.55, ust=True)
+pad(86.4, ["Bm", "G"], olcu=1.9, hiz=0.24, atak=1.0, parlak=0.4)
+tema(86.9, "piyano", 0, 4, hiz=0.33, tempo=1.25); ekle(89.4, "piyano", 81, 1.2, 0.3, 0.2)
+pad(99.5, ["G", "A", "D"], olcu=1.25, hiz=0.3, atak=0.8, parlak=0.55, ust=True)
+tema(99.9, "piyano", 19, 24, hiz=0.33, tempo=1.25)
 # 8 · lohusa evi (104–113.5): sıcak, oyuncu
 arpej(104.0, ["D", "G", "A", "D"], olcu=2.35, hiz=0.25, bolum=6, desen=(0, 2, 3, 2, 1, 2), oktav=1)
 for i in range(6): ekle(108.6 + i * 0.4, "pizz", [74, 78, 81, 78, 83, 86][i], 0.3, 0.3, 0.3)
 # 9 · çember (113.5–133): ninni geri döner → yaylılarla büyür
-tema(114.0, "kutu", 0, 12, hiz=0.48, tempo=1.0)
+tema(115.2, "kutu", 0, 12, hiz=0.48, tempo=1.0)
 pad(113.5, ["Dmaj7", "Bm7"], olcu=4.2, hiz=0.12, atak=2.5)
 pad(122.0, ["G", "A", "Bm", "G"], olcu=1.9, hiz=0.3, atak=1.5, parlak=0.45)
 tema(122.3, "piyano", 12, 24, hiz=0.36, tempo=0.95)
 pad(129.5, ["D"], olcu=3.6, hiz=0.48, atak=1.2, parlak=0.6, ust=True)
 ekle(129.5, "piyano", 50, 3.4, 0.5, -0.3); ekle(129.5, "piyano", 69, 3.4, 0.4); ekle(129.5, "piyano", 78, 3.4, 0.4, 0.2); ekle(129.5, "piyano", 86, 3.4, 0.35, 0.3)
 # 10 · kapanış (133–146)
-tema(133.4, "piyano", 0, 12, hiz=0.32)
-pad(133.0, ["D", "Bm", "G"], hiz=0.18, atak=2.0, ust=True)
-pad(143.0, ["D"], olcu=3.0, hiz=0.16, atak=1.0)
-ekle(143.0, "piyano", 50, 3, 0.35, -0.3); ekle(143.0, "piyano", 62, 3, 0.3); ekle(143.0, "piyano", 66, 3, 0.28); ekle(143.0, "piyano", 74, 3, 0.3, 0.3)
+tema(133.7, "piyano", 0, 7, hiz=0.32, tempo=1.1)
+pad(133.4, ["D", "G"], olcu=2.4, hiz=0.17, atak=1.6, ust=True)
+pad(138.3, ["D"], olcu=2.6, hiz=0.16, atak=0.8)
+ekle(138.3, "piyano", 50, 2.6, 0.32, -0.3); ekle(138.3, "piyano", 62, 2.6, 0.28); ekle(138.3, "piyano", 66, 2.6, 0.26); ekle(138.3, "piyano", 74, 2.6, 0.28, 0.3)
 
 # ---------------- render ----------------
 L = np.zeros(N); R = np.zeros(N)
+def esle(t, tol):
+    for p in harita.parcalar():
+        if p["eb"] - tol <= t < p["es"]:
+            te = max(t, p["eb"]); return p["yb"] + te - p["eb"], te, p["es"]
+    return None
+kullanilan = 0
 for (t, c, m, sure, hiz, pan, ek) in olaylar:
+    r = esle(t, 2.0 if c == "yayli" else 0.0)
+    if not r: continue
+    yt, te, es = r
+    sure = min(sure - (te - t), es - te + 0.25)
+    if sure <= 0.05: continue
+    kullanilan += 1
     y = kalp(sure, hiz) if c == "kalp" else CALGI[c](m, sure, hiz, **ek)
-    i = int(t * SR); j = min(N, i + len(y)); y = y[: j - i]
+    i = int(yt * SR); j = min(N, i + len(y)); y = y[: j - i]
     p = (pan + 1) * np.pi / 4
     L[i:j] += y * np.cos(p); R[i:j] += y * np.sin(p)
 
@@ -210,4 +225,4 @@ y = np.stack([outL, outR], 1)[: int(SURE * SR)]
 y /= max(1e-9, np.max(np.abs(y))) / 0.8
 os.makedirs(os.path.join(KOK, "ses", "muzik"), exist_ok=True)
 sf.write(os.path.join(KOK, "ses", "muzik", "muzik.wav"), y.astype(np.float32), SR, subtype="PCM_24")
-print(f"{len(olaylar)} nota · muzik.wav yazıldı ({SURE} sn)")
+print(f"{kullanilan}/{len(olaylar)} nota kullanıldı · muzik.wav yazıldı ({SURE} sn)")

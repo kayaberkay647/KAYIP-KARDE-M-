@@ -43,5 +43,5 @@ const CEKIMLER = [
   { t0: 125.2, t1: 129.5, ciz: (c, t) => sahne9(c, t, 'd'), kam: kamA([125.2, K(400, 930, 1.85)], [129.5, K(405, 930, 1.98)]) },
   { t0: 129.5, t1: 133.0, ciz: (c, t) => sahne9(c, t, 'e'), kam: kamA([129.5, K(445, 980, 1.6)], [133.0, K(480, 1040, 1.25)]) },
   // 10 · kapanış
-  { t0: 133.0, t1: SURE, ciz: sahne10, ekran: sahne10Yazi, giris: { tip: 'erit', sure: 1.3 }, el: 0.2, kam: kamA([133, K(540, 960, 1.0)], [146, K(540, 960, 1.04)]) },
+  { t0: 133.0, t1: ESKI_SURE, ciz: sahne10, ekran: sahne10Yazi, giris: { tip: 'erit', sure: 1.3 }, el: 0.2, kam: kamA([133, K(540, 960, 1.0)], [146, K(540, 960, 1.04)]) },
 ];

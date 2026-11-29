@@ -4,31 +4,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L01.wav",
-  "t": 6.4,
-  "ortam": "oda"
- },
- {
-  "id": "L02",
-  "rol": "ANNE",
-  "kim": "ZEYNEP",
-  "dosya": "L02.wav",
-  "t": 11.2,
-  "ortam": "oda"
- },
- {
-  "id": "L03",
-  "rol": "ANNE",
-  "kim": "ZEYNEP",
-  "dosya": "L03.wav",
-  "t": 14.6,
-  "ortam": "oda"
- },
- {
-  "id": "L04",
-  "rol": "BABA",
-  "kim": "MURAT",
-  "dosya": "L04.wav",
-  "t": 18.3,
+  "t": 5.4,
   "ortam": "oda"
  },
  {
@@ -36,15 +12,7 @@
   "rol": "HEMSIRE",
   "kim": "HEMSIRE",
   "dosya": "L05.wav",
-  "t": 23.6,
-  "ortam": "hastane"
- },
- {
-  "id": "L06",
-  "rol": "HEMSIRE",
-  "kim": "HEMSIRE",
-  "dosya": "L06.wav",
-  "t": 30.4,
+  "t": 9.3,
   "ortam": "hastane"
  },
  {
@@ -52,7 +20,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L07.wav",
-  "t": 32.9,
+  "t": 16.0,
   "ortam": "hastane"
  },
  {
@@ -60,7 +28,7 @@
   "rol": "BABA",
   "kim": "MURAT",
   "dosya": "L08.wav",
-  "t": 40.0,
+  "t": 21.5,
   "ortam": "oda"
  },
  {
@@ -68,7 +36,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L09.wav",
-  "t": 43.5,
+  "t": 25.0,
   "ortam": "oda"
  },
  {
@@ -76,7 +44,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L10.wav",
-  "t": 50.6,
+  "t": 27.6,
   "ortam": "oda"
  },
  {
@@ -84,7 +52,7 @@
   "rol": "ELIF_BEBEK",
   "kim": "ELIF",
   "dosya": "L11.wav",
-  "t": 54.6,
+  "t": 31.6,
   "ortam": "oda"
  },
  {
@@ -92,7 +60,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L12.wav",
-  "t": 58.4,
+  "t": 35.4,
   "ortam": "oda"
  },
  {
@@ -100,7 +68,7 @@
   "rol": "ELIF_COCUK",
   "kim": "ELIF",
   "dosya": "L13.wav",
-  "t": 65.4,
+  "t": 39.8,
   "ortam": "dis"
  },
  {
@@ -108,7 +76,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L14.wav",
-  "t": 68.6,
+  "t": 43.0,
   "ortam": "ic"
  },
  {
@@ -116,7 +84,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L15.wav",
-  "t": 74.4,
+  "t": 46.6,
   "ortam": "koridor"
  },
  {
@@ -124,15 +92,7 @@
   "rol": "ELIF",
   "kim": "ELIF",
   "dosya": "L16.wav",
-  "t": 77.7,
-  "ortam": "koridor"
- },
- {
-  "id": "L17",
-  "rol": "ANNE",
-  "kim": "ZEYNEP",
-  "dosya": "L17.wav",
-  "t": 81.8,
+  "t": 49.9,
   "ortam": "koridor"
  },
  {
@@ -140,23 +100,7 @@
   "rol": "BABA",
   "kim": "MURAT",
   "dosya": "L18.wav",
-  "t": 87.6,
-  "ortam": "otogar"
- },
- {
-  "id": "L19",
-  "rol": "ELIF",
-  "kim": "ELIF",
-  "dosya": "L19.wav",
-  "t": 90.8,
-  "ortam": "otogar"
- },
- {
-  "id": "L20",
-  "rol": "ANNE",
-  "kim": "ZEYNEP",
-  "dosya": "L20.wav",
-  "t": 94.2,
+  "t": 54.2,
   "ortam": "otogar"
  },
  {
@@ -164,7 +108,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L21.wav",
-  "t": 100.0,
+  "t": 57.3,
   "ortam": "ic"
  },
  {
@@ -172,7 +116,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L22.wav",
-  "t": 105.4,
+  "t": 61.3,
   "ortam": "oda"
  },
  {
@@ -180,7 +124,7 @@
   "rol": "ELIF",
   "kim": "ELIF",
   "dosya": "L23.wav",
-  "t": 108.4,
+  "t": 64.3,
   "ortam": "oda"
  },
  {
@@ -188,7 +132,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L24.wav",
-  "t": 115.6,
+  "t": 69.1,
   "ortam": "oda"
  },
  {
@@ -196,7 +140,7 @@
   "rol": "ELIF",
   "kim": "ELIF",
   "dosya": "L25.wav",
-  "t": 118.2,
+  "t": 71.7,
   "ortam": "oda"
  },
  {
@@ -204,7 +148,7 @@
   "rol": "ELIF",
   "kim": "ELIF",
   "dosya": "L26.wav",
-  "t": 122.0,
+  "t": 75.5,
   "ortam": "oda"
  },
  {
@@ -212,7 +156,7 @@
   "rol": "ANNE",
   "kim": "ZEYNEP",
   "dosya": "L27.wav",
-  "t": 126.0,
+  "t": 79.5,
   "ortam": "oda"
  },
  {
@@ -220,15 +164,7 @@
   "rol": "ELIF",
   "kim": "ELIF",
   "dosya": "L28.wav",
-  "t": 134.6,
-  "ortam": "anlatici"
- },
- {
-  "id": "L29",
-  "rol": "ELIF",
-  "kim": "ELIF",
-  "dosya": "L29.wav",
-  "t": 140.6,
+  "t": 85.7,
   "ortam": "anlatici"
  }
 ]

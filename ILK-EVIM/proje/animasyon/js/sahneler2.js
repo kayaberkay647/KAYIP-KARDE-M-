@@ -87,7 +87,7 @@ function sahne7a(ctx, t) {
   const Mo = { x: 330, y: 1690, s: 6.6, ifade: ifadeZaman(t, [[0, 'sefkat'], [87.4, 'notr'], [89.9, 'sefkat']]), egim: 0.1 + sal, yaw: 0.15, bakY: 0.5, gozyasi: 0.35,
     eller: { sol: { x: 17, y: 39, tip: 'acik', onde: 1 }, sag: { x: -7, y: 36, tip: 'acik', onde: 1 } }, ondeAtla: 1 };
   const JM = ciz(ctx, M, 'MURAT', Mo, t);
-  ciz(ctx, E, 'ELIF', { x: 372, y: 1712, s: 6.3, arka: 1, egim: -0.2 + sal, eller: { sol: { x: -9, y: 14, arka: 1 }, sag: { x: 9, y: 14, arka: 1 } }, sirtCanta: sirtCantasi('#6b5a7a') }, t);
+  ciz(ctx, E, 'ELIF', { x: 372, y: 1712, s: 6.3, arka: 1, egim: -0.2 + sal, eller: { sol: { x: -3, y: 22, arka: 1 }, sag: { x: 3, y: 22, arka: 1 } }, sirtCanta: sirtCantasi('#6b5a7a') }, t);
   JM.ondeCiz();
   const Z = KADRO.Z_OTOGAR;
   ciz(ctx, Z, 'ZEYNEP', { x: 820, y: 1720, s: 6.6, ifade: IFADE.aglamakli, gozyasi: 0.9, yaw: -0.3, bakX: -0.6, kafaY: Math.sin(t * 9) * 0.25,
@@ -122,7 +122,7 @@ function sahne7d(ctx, t) {
   const JM = ciz(ctx, M, 'MURAT', { x: 190, y: 1770, s: 6.8, ifade: IFADE.sefkat, gozyasi: 0.3, yaw: 0.4, bakX: 0.8, egim: sar * 0.06,
     eller: { sag: sar > 0.02 ? { x: lerp(-2, 14, sar), y: lerp(40, 30, sar), tip: 'acik', onde: 1, dis: -1 } : { x: 6 + salla(t, 6, 3) * sallaM, y: lerp(40, -24, sallaM), tip: 'salla' }, sol: { x: 2, y: 40 } }, ondeAtla: 1 }, t);
   ciz(ctx, Z, 'ZEYNEP', { x: 410, y: 1770, s: 6.8, ifade: ifadeZaman(t, [[0, 'aglamakli'], [100.0, 'dua', 0.6], [102.6, 'aglamakli', 0.5]]), gozyasi: 1, yaw: 0.45, bakX: 0.8, egim: -sar * 0.05,
-    eller: { sol: { x: 11, y: -2, tip: 'yumruk', onde: 1 }, sag: { x: 6 + salla(t, 6, 2) * (1 - seg(t, 101, 102)), y: lerp(-22, 34, ss(seg(t, 100.6, 101.6))), tip: 'salla' } } }, t);
+    eller: { sol: { x: 11, y: -2, tip: 'yumruk', onde: 1 }, sag: { x: 6 + salla(t, 6, 2) * (1 - seg(t, 101, 102)), y: lerp(-20, 38, ss(seg(t, 100.5, 101.1))), tip: 'salla' } } }, t);
   JM.ondeCiz();
   geceIsigi(ctx, '#e08a68', 0.16 * seg(t, 99, 104), [[250, 260, 300, '#ffd28a', 0.32], [830, 260, 300, '#ffd28a', 0.32]]);
 }
@@ -159,7 +159,7 @@ function sahne9(ctx, t, cekim) {
   const zYakin = t >= 125.2;
   // Zeynep: kapıda (önce) → Elif'in yanında diz çökmüş (sonra)
   let JZ = null;
-  if (!zYakin) ciz(ctx, Z, 'ZEYNEP', { x: 160, y: 1580, s: 6.6, ifade: ifadeZaman(t, [[0, 'uykulu'], [117.6, 'sefkat']]), yaw: 0.4, bakX: 0.7, bakY: 0.3, eller: { sol: { x: 2, y: 37 }, sag: { x: -4, y: -2, tip: 'acik' } } }, t);
+  if (!zYakin) ciz(ctx, Z, 'ZEYNEP', { x: 160, y: 1580, s: 6.6, ifade: ifadeZaman(t, [[0, 'uykulu'], [117.6, 'sefkat']]), yaw: 0.4, bakX: 0.7, bakY: 0.3, eller: { sol: { x: 3, y: 41 }, sag: { x: -9, y: 21, tip: 'acik', onde: 1 } } }, t);
   const eIf = ifadeZaman(t, [[0, 'sefkat'], [120.6, 'notr'], [121.2, 'hayran', 0.5], [121.9, 'aglamakli'], [124.8, 'aglamakli'], [129.6, 'mutluAgla', 0.8]]);
   const eO = { x: 545, y: 1585, s: 6.6, diz: 1, egil: 0.4, ifade: eIf, gozyasi: ss(seg(t, 121.3, 122.6)) * 0.95, yaw: lerp(0.15, -0.45, don) + sar * 0.3, bakX: lerp(0.3, -0.8, don) * (1 - sar), bakY: lerp(0.9, 0.1, don) * (1 - sar) + sar * 0.8,
     nod: lerp(0.25, 0, don) * (1 - sar) + sar * 0.2, egim: lerp(0.06, -0.06, don) - sar * 0.16,
@@ -206,11 +206,9 @@ function mekanKapanisOn(ctx, t) { // ev (karakterlerin önünde)
 }
 function sahne10Yazi(ctx, t) {
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  const a1 = ss(seg(t, 134.6, 135.6)), a2 = ss(seg(t, 136.8, 137.8)), a3 = ss(seg(t, 139.3, 140.3));
+  const a1 = ss(seg(t, 134.6, 135.6)), a2 = ss(seg(t, 136.8, 137.8));
   ctx.globalAlpha = a1; ctx.fillStyle = '#5b3a33'; ctx.font = '600 60px "Lora", serif'; ctx.fillText('Bir insanın hayattaki', W / 2, 250 - (1 - a1) * 16); ctx.fillText('ilk evi...', W / 2, 330 - (1 - a1) * 16);
   ctx.globalAlpha = a2; ctx.fillStyle = '#c4566a'; ctx.font = 'italic 600 78px "Lora", serif'; ctx.fillText('annesinin kalbidir.', W / 2, 430 - (1 - a2) * 16);
   ctx.globalAlpha = a2; ctx.fillStyle = '#e88fa4'; ctx.fill(kalpYolu(W / 2, 510, 14));
-  ctx.globalAlpha = a3; ctx.fillStyle = '#5b3a33'; ctx.font = '600 58px "Lora", serif'; ctx.fillText('Anneler Gününüz kutlu olsun.', W / 2, 1645 - (1 - a3) * 14);
-  ctx.globalAlpha = a3 * 0.85; ctx.strokeStyle = '#c99a8a'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(W / 2 - 220, 1702); ctx.lineTo(W / 2 - 30, 1702); ctx.moveTo(W / 2 + 30, 1702); ctx.lineTo(W / 2 + 220, 1702); ctx.stroke(); ctx.fillStyle = '#e88fa4'; ctx.fill(kalpYolu(W / 2, 1704, 10));
   ctx.restore();
 }

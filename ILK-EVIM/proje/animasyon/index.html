@@ -30,11 +30,12 @@
 <div id="sahne"><canvas id="c" width="1080" height="1920"></canvas></div>
 <div id="kontrol">
   <button id="oynat">▶ Oynat</button>
-  <input id="ilerleme" type="range" min="0" max="146" step="0.01" value="0">
-  <span id="zaman">0:00 / 2:26</span>
+  <input id="ilerleme" type="range" min="0" max="92" step="0.01" value="0">
+  <span id="zaman">0:00</span>
   <label><input id="alt" type="checkbox" checked> Altyazı</label>
 </div>
 <audio id="ses" preload="auto"><source src="../ses/ilk_evim_ses.flac" type="audio/flac"><source src="../ses/ilk_evim_ses.wav" type="audio/wav"></audio>
+<script src="veri/harita.js"></script>
 <script src="veri/diyalog.js"></script>
 <script src="js/cekirdek.js"></script>
 <script src="js/karakter.js"></script>
@@ -58,6 +59,7 @@
   bar.oninput = () => { ses.currentTime = +bar.value; if (!oynuyor) goster(+bar.value); };
   document.getElementById('alt').onchange = e => { ALTYAZI_ACIK = e.target.checked; if (!oynuyor) goster(+bar.value); };
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); btn.click(); } });
+  bar.max = SURE;
   hazirla().then(() => { goster(+(q.get('t') || 0)); window.HAZIR_SAYFA = true; });
 </script>
 </body>

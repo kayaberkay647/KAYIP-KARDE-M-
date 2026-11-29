@@ -6,14 +6,16 @@ Müzik konuşma sırasında kısılır (sidechain). Son miks -14 LUFS, tepe -1 d
 Çıktı: ses/ilk_evim_ses.wav (+ .flac)
 Kullanım: python3 3_ses_mix.py
 """
-import json, os, subprocess
+import json, os, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import harita
 import numpy as np
 import soundfile as sf
 import pyloudnorm as pyln
 from scipy import signal
 
 KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SR = 48000; SURE = 146.0; N = int(SURE * SR)
+SR = 48000; SURE = harita.SURE; N = int(SURE * SR)
 rng = np.random.default_rng(7)
 L = np.zeros(N); R = np.zeros(N)            # efekt + ortam
 DL = np.zeros(N); DR = np.zeros(N)          # diyalog
@@ -93,44 +95,56 @@ def ruzgar(sure, kaz=0.03): return filtre(gurultu(sure, "kahve"), "low", 500) * 
 EF = os.path.join(KOK, "ses", "efekt")
 def efekt(ad): return oku(os.path.join(EF, ad + ".mp3"))
 
-# ---------------- ortamlar ----------------
-koy(ruzgar(5.6) + ciceker(5.6), 0.0, 0, 0, gir=1.0, cik=1.0)                           # 0 · dış cephe
-koy(oda_tonu(17.8) + ciceker(17.8) * 0.35, 5.0, 0, 0, gir=0.8, cik=0.8)                # 1 · yatak odası
-koy(dongu(efekt("horlama"), 12.6), 5.3, -6, 0.35, gir=1.2, cik=0.4)                     # horlama (uyanana kadar)
-koy(hisirti(0.9, 0.18), 18.1, 0, 0.3); koy(hisirti(0.7, 0.12), 21.0, 0, 0.5)            # Murat doğrulur, kalkar
-for i in range(4): koy(adim(0.16), 21.25 + i * 0.28, 0, 0.6 + i * 0.1)
-koy(oda_tonu(15.6, (90, 1400)) * 1.2, 22.6, 0, 0, gir=0.8, cik=1.0)                     # 2 · hastane
-t = 22.9
-while t < 28.3: koy(bip(1000), t, 0, 0.4); t += 1 / 2.4                                  # hızlı nabız
-t = 29.4
-while t < 38.0: koy(bip(1000, kaz=0.06), t, 0, 0.4); t += 1 / 1.3                        # sakin nabız
-koy(efekt("bebek_ilk_aglama"), 28.9, -2, 0.0, cik=1.2)                                   # ilk ağlama
-koy(oda_tonu(11.2) + ciceker(11.2) * 0.25, 38.0, 0, 0, gir=1.0, cik=0.8)                 # 3 · bebek odası
-for i in range(4): koy(adim(0.12, 700), 45.65 + i * 0.27, 0, 0.6 - i * 0.12)
-koy(hisirti(1.0, 0.16), 46.9, 0, 0.1)
-koy(oda_tonu(14.2, (70, 900)) * 1.1, 49.0, 0, 0, gir=0.8, cik=0.8)                       # 4 · mutfak
-koy(tink(2900, 0.5, 0.12), 50.15, 0, -0.1)
-koy(tink(2500, 0.8, 0.32), 57.45, 0, -0.2); koy(tink(3300, 0.5, 0.15), 57.62, 0, -0.2)  # kaşık düşer
-koy(efekt("bebek_kikirdama"), 61.2, -4, -0.3, cik=0.6)
-okul = efekt("okul_bahcesi")                                                             # 5 · okul
-koy(okul[: int(5.6 * SR)], 63.0, -3, 0, gir=0.8, cik=0.5)
-koy(okul[int(4.0 * SR):int(9.0 * SR)], 68.1, -13, 0, gir=0.5, cik=1.5)
-koy(zil(1.7), 67.35, -2, -0.2)
-for i in range(6): koy(adim(0.08, 1200), 63.1 + i * 0.32, 0, 0.1)
-koy(oda_tonu(6.8, (80, 1200)) + ruzgar(6.8, 0.012), 73.5, 0, 0.3, gir=0.8)               # 6 · koridor (kapı açık)
-koy(okul[int(1.0 * SR):int(7.0 * SR)] * 0.15, 73.6, 0, 0.6, cik=0.6)                      # dışarıdan kuş/çocuk sesi
-for i in range(9): koy(adim(0.14, 1000), 73.7 + i * 0.36, 0, 0.1 + i * 0.05)
-for i in range(3): koy(adim(0.11, 1000), 79.0 + i * 0.3, 0, 0.6)
-koy(kapi_kapan(), 80.1, -1, 0.55)
-koy(oda_tonu(5.9) * 0.8, 80.3, 0, 0, gir=0.3, cik=0.8)
-og = efekt("otogar_ortam")                                                               # 7 · otogar
-koy(dongu(og, 18.2), 86.0, -5, 0, gir=1.0, cik=1.2)
-koy(efekt("otobus_kalkis"), 99.3, -3, 0.45, cik=1.5)
-koy(oda_tonu(9.6, (80, 1100)), 104.0, 0, 0, gir=0.8, cik=0.8)                            # 8 · lohusa evi
-koy(kap_sesi(), 104.6, -2, -0.2)
-koy(oda_tonu(19.6) + ciceker(19.6) * 0.25, 113.5, 0, 0, gir=1.0, cik=2.0)                # 9 · final
-koy(hisirti(0.8, 0.1), 125.0, 0, -0.2)
-koy(efekt("bebek_agu")[: int(2.5 * SR)], 131.0, -20, 0.2, gir=0.4, cik=1.0)
+# ---------------- yerleşim (harita.py: ham zaman → kurgulanmış zaman) ----------------
+PR = {p["ad"]: p for p in harita.parcalar()}
+def bas(ad): return PR[ad]["yb"]
+def son(ad): return PR[ad]["yb"] + PR[ad]["es"] - PR[ad]["eb"]
+def yeni(t): return harita.yeni(t)
+def yatak(ad, uret, kaz=0.0, pan=0.0, b=None, e=None):  # bölüm boyunca ortam sesi (geçişlerde örtüşür)
+    b = max(0.0, (bas(ad) if b is None else b) - 0.5); e = min(SURE, (son(ad) if e is None else e) + 0.6)
+    koy(uret(e - b), b, kaz, pan, gir=0.6, cik=0.7)
+def koyH(x, t_ham, kaz=0.0, pan=0.0, **k):  # ham zamanlı efekt: kesilen aralıktaysa atlanır, bölüm bitince söner
+    p = harita.parca(t_ham)
+    if not p: return
+    n = int((p["es"] - t_ham + 0.5) * SR)
+    if len(x) > n: x = x[:n].copy(); f = min(len(x), int(0.5 * SR)); x[-f:] *= np.linspace(1, 0, f)
+    koy(x, p["yb"] + t_ham - p["eb"], kaz, pan, **k)
+
+yatak("acilis", lambda d: ruzgar(d) + ciceker(d))
+yatak("gebelik", lambda d: oda_tonu(d) + ciceker(d) * 0.35)
+yatak("gebelik", lambda d: dongu(efekt("horlama"), d), -6, 0.35, b=bas("gebelik") + 0.3)
+yatak("dogum1", lambda d: oda_tonu(d, (90, 1400)) * 1.2); yatak("dogum2", lambda d: oda_tonu(d, (90, 1400)) * 1.2)
+t = 23.4
+while t < 28.5: koyH(bip(1000), t, 0, 0.4); t += 1 / 2.4                                  # hızlı nabız
+t = 31.6
+while t < 37.0: koyH(bip(1000, kaz=0.06), t, 0, 0.4); t += 1 / 1.3                        # sakin nabız
+koy(efekt("bebek_ilk_aglama"), bas("dogum2") - 0.15, -2, 0.0, cik=1.6)                   # beyaz ışıktan çıkarken ilk ağlama
+yatak("gece", lambda d: oda_tonu(d) + ciceker(d) * 0.25)
+for i in range(4): koyH(hisirti(0.25, 0.05), 38.8 + i * 0.3, 0, 0.6)                    # Murat gözünü ovuşturur
+yatak("mama", lambda d: oda_tonu(d, (70, 900)) * 1.1)
+koyH(tink(2900, 0.5, 0.12), 50.4, 0, -0.1)
+koyH(tink(2500, 0.8, 0.32), 57.45, 0, -0.2); koyH(tink(3300, 0.5, 0.15), 57.62, 0, -0.2)  # kaşık düşer
+koy(efekt("bebek_kikirdama"), son("mama") - 0.9, -6, -0.3, cik=0.8)
+okul = efekt("okul_bahcesi")
+y68 = yeni(68.3)
+koy(okul[: int((y68 - bas("okul") + 0.8) * SR)], bas("okul") - 0.4, -3, 0, gir=0.6, cik=0.8)
+koy(okul[int(4.0 * SR):int((4.0 + son("okul") - y68 + 0.8) * SR)], y68, -13, 0, gir=0.5, cik=1.0)
+koyH(zil(1.7), 67.35, -2, -0.2)
+for i in range(4): koyH(adim(0.08, 1200), 64.1 + i * 0.32, 0, 0.1)
+y801 = yeni(80.1)
+yatak("kapi", lambda d: oda_tonu(d, (80, 1200)) + ruzgar(d, 0.012), 0, 0.3)
+koy(okul[int(1.0 * SR):int((1.0 + y801 - bas("kapi") + 0.4) * SR)] * 0.15, bas("kapi") - 0.3, 0, 0.6, cik=0.3)
+for i in range(8): koyH(adim(0.14, 1000), 74.0 + i * 0.36, 0, 0.1 + i * 0.05)
+for i in range(3): koyH(adim(0.11, 1000), 79.0 + i * 0.3, 0, 0.6)
+koyH(kapi_kapan(), 80.1, -1, 0.55)
+og = efekt("otogar_ortam")
+yatak("otogar1", lambda d: dongu(og, d), -5); yatak("otogar2", lambda d: dongu(og, d), -5)
+koy(efekt("otobus_kalkis"), bas("otogar2"), -3, 0.45, cik=1.2)
+yatak("lohusa", lambda d: oda_tonu(d, (80, 1100)))
+koy(kap_sesi(), bas("lohusa") + 0.1, -2, -0.2)
+yatak("final", lambda d: oda_tonu(d) + ciceker(d) * 0.25)
+koyH(hisirti(0.8, 0.1), 125.4, 0, -0.2)
+koyH(efekt("bebek_agu")[: int(1.6 * SR)], 129.6, -21, 0.2, gir=0.4, cik=0.8)
 
 # ---------------- diyalog ----------------
 PAN = {"ZEYNEP": -0.08, "MURAT": 0.12, "HEMSIRE": -0.15, "ELIF": 0.08}
@@ -154,7 +168,7 @@ MUZ = db(-4.0)
 outL = DL * db(1.5) + L + mz[:, 0] * kisma * MUZ
 outR = DR * db(1.5) + R + mz[:, 1] * kisma * MUZ
 # genel bitiş kararması (görüntüyle birlikte)
-son = int(144.3 * SR); outL[son:] *= np.linspace(1, 0, N - son) ** 1.5; outR[son:] *= np.linspace(1, 0, N - son) ** 1.5
+son_i = int((SURE - 1.4) * SR); outL[son_i:] *= np.linspace(1, 0, N - son_i) ** 1.5; outR[son_i:] *= np.linspace(1, 0, N - son_i) ** 1.5
 y = np.stack([outL, outR], 1)
 # ses yüksekliği: -14 LUFS, tepe -1 dBFS
 olc = pyln.Meter(SR); lu0 = olc.integrated_loudness(y)

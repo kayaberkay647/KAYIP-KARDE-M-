@@ -3,7 +3,7 @@
 // Gerekenler: Node.js, Playwright (Chromium), ffmpeg
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { spawn, execFileSync } = require('child_process');
 const KOK = path.join(__dirname, '..');
-const FPS = 30, SURE = 146;
+const FPS = 30, SURE = +fs.readFileSync(path.join(KOK, 'animasyon', 'veri', 'harita.js'), 'utf8').match(/HARITA_SURE = ([\d.]+)/)[1];
 const BAS = +(process.env.BAS || 0), SON = +(process.env.SON || SURE);
 const ILK = Math.round(BAS * FPS), TOPLAM = Math.round(SON * FPS) - ILK;
 const ISCI = +(process.argv[2] || 4);

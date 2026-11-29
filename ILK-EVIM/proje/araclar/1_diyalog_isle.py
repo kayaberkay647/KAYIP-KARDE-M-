@@ -9,7 +9,9 @@ Girdi:  ses/diyalog/eleven/Lxx.mp3 + Lxx.json (harf zamanları, 0_sesleri_uret.p
         altyazi/ilk_evim.srt
 Kullanım: python3 1_diyalog_isle.py
 """
-import json, math, os, re, subprocess
+import json, math, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import harita
 import numpy as np
 import soundfile as sf
 from scipy import signal
@@ -20,18 +22,18 @@ ISL = os.path.join(KOK, "ses", "diyalog", "islenmis")
 METIN = os.path.join(os.path.dirname(KOK), "senaryo", "ElevenLabs-Seslendirme-Metni.md")
 SR, FPS = 48000, 30
 
-# id: (başlangıç sn, ortam, iç ses/dış ses mi)
+# id: (ham zaman çizelgesinde başlangıç sn, ortam, iç ses/dış ses mi) — yeni zamana harita.py ile çevrilir
 ZAMAN = {
- "L01": (6.40, "oda", 0),  "L02": (11.20, "oda", 0), "L03": (14.60, "oda", 0), "L04": (18.30, "oda", 0),
- "L05": (23.60, "hastane", 0), "L06": (30.40, "hastane", 0), "L07": (32.90, "hastane", 0),
+ "L01": (6.40, "oda", 0), 
+ "L05": (23.60, "hastane", 0), "L07": (32.90, "hastane", 0),
  "L08": (40.00, "oda", 0), "L09": (43.50, "oda", 0),
  "L10": (50.60, "oda", 0), "L11": (54.60, "oda", 0), "L12": (58.40, "oda", 0),
  "L13": (65.40, "dis", 0), "L14": (68.60, "ic", 1),
- "L15": (74.40, "koridor", 0), "L16": (77.70, "koridor", 0), "L17": (81.80, "koridor", 0),
- "L18": (87.60, "otogar", 0), "L19": (90.80, "otogar", 0), "L20": (94.20, "otogar", 0), "L21": (100.00, "ic", 1),
+ "L15": (74.40, "koridor", 0), "L16": (77.70, "koridor", 0),
+ "L18": (87.60, "otogar", 0), "L21": (100.00, "ic", 1),
  "L22": (105.40, "oda", 0), "L23": (108.40, "oda", 0),
  "L24": (115.60, "oda", 0), "L25": (118.20, "oda", 0), "L26": (122.00, "oda", 0), "L27": (126.00, "oda", 0),
- "L28": (134.60, "anlatici", 1), "L29": (140.60, "anlatici", 0),
+ "L28": (134.60, "anlatici", 1),
 }
 KIM = {"ANNE": "ZEYNEP", "BABA": "MURAT", "HEMSIRE": "HEMSIRE", "ELIF": "ELIF", "ELIF_COCUK": "ELIF", "ELIF_BEBEK": "ELIF"}
 PERDE = {"ELIF_COCUK": 1.17, "ELIF_BEBEK": 1.30}   # çocuk/bebek Elif: aynı ses, inceltilmiş
@@ -138,14 +140,18 @@ def main():
         if tepe > 0.97: y *= 0.97 / tepe
         dosya = f"{rid}.wav"
         sf.write(os.path.join(ISL, dosya), y.astype(np.float32), SR, subtype="PCM_24")
-        yerlesim.append(dict(id=rid, rol=rol, kim=KIM[rol], dosya=dosya, t=t0, ortam=ortam))
-        js.append(dict(id=rid, kim=KIM[rol], rol=rol, t=round(t0, 3), bas=round(t0 + konusma_bas, 3), son=round(t0 + bitis, 3),
+        yt = harita.yeni(t0)
+        yerlesim.append(dict(id=rid, rol=rol, kim=KIM[rol], dosya=dosya, t=round(yt, 3), ortam=ortam))
+        js.append(dict(id=rid, kim=KIM[rol], rol=rol, t=round(t0, 3), ybas=round(yt + konusma_bas, 3), yson=round(yt + bitis, 3),
                        metin=metin, ic=bool(ic), agiz="".join(sekil), acik=[int(round(v * 99)) for v in acik]))
-        if rid != "L28": srt.append((t0 + konusma_bas - 0.05, t0 + bitis + 0.35, metin))
-        print(f"{rid} {rol:10s} {t0:7.2f} → {t0 + bitis:7.2f}  ({bitis:4.2f} sn, konuşma +{konusma_bas:4.2f})  {metin}")
+        if rid != "L28": srt.append((yt + konusma_bas - 0.05, yt + bitis + 0.35, metin))
+        print(f"{rid} {rol:10s} ham {t0:7.2f} · yeni {yt:6.2f} → {yt + bitis:6.2f}  ({bitis:4.2f} sn, konuşma +{konusma_bas:4.2f})  {metin}")
     # çakışma kontrolü
     for a, b in zip(js, js[1:]):
-        if a["son"] > b["t"] - 0.05: print(f"  UYARI: {a['id']} ({a['son']:.2f}) {b['id']} ({b['t']:.2f}) ile çakışıyor")
+        if a["yson"] > b["ybas"] - 0.05: print(f"  UYARI: {a['id']} ({a['yson']:.2f}) {b['id']} ({b['ybas']:.2f}) ile çakışıyor")
+    with open(os.path.join(KOK, "animasyon", "veri", "harita.js"), "w", encoding="utf-8") as f:
+        f.write("// 1_diyalog_isle.py tarafından harita.py'den üretildi — kurgu: ham zaman çizelgesinden seçilen bölümler.\n")
+        f.write("window.HARITA = " + json.dumps(harita.parcalar(), ensure_ascii=False) + ";\nwindow.HARITA_SURE = " + str(harita.SURE) + ";\n")
     json.dump(yerlesim, open(os.path.join(KOK, "ses", "diyalog_yerlesim.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     with open(os.path.join(KOK, "animasyon", "veri", "diyalog.js"), "w", encoding="utf-8") as f:
         f.write("// 1_diyalog_isle.py tarafından üretildi — elle düzenleme.\n// acik: kare başına ağız açıklığı (0-99, 30 fps); agiz: kare başına ağız şekli.\n")

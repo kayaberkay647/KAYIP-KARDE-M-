@@ -3,36 +3,38 @@
 const ZEYNEP_TEN = { ten: '#f3cdb3', tenG: '#dba68c', yanak: '#ee8c88', iris: '#5d3b28', kas: '#4a2e22', kirpik: 1, dudak: '#d77b7c', kasK: 0.7, agizW: 0.3 };
 const MURAT_TEN = { ten: '#e7b894', tenG: '#c58f6e', yanak: '#e28b77', yanakA: 0.12, iris: '#4a2e1c', kas: '#2b1d17', kasK: 1.05, agizW: 0.32 };
 const ELIF_TEN = { ten: '#f7d6c2', tenG: '#e3ae95', yanak: '#f08f8f', yanakA: 0.28, iris: '#5f3b26', kas: '#4e3122', kirpik: 1, dudak: '#e08385', kasK: 0.62, agizW: 0.28 };
-const SAC_ELIF = { renk: '#5a3a29', renkG: '#3f271b', parlak: '#8a5f45' };
+const SAC_ELIF = { renk: '#6a4630', renkG: '#4a2e1f', parlak: '#9a6d50' };
+const SAC_Z = { renk: '#352019', renkG: '#1f120d', parlak: '#6b4a3b' };
+const SAC_Z_KIR = { renk: '#8d827c', renkG: '#625853', parlak: '#cdc5bf' };
 
 const KADRO = {
   // ---------------- ZEYNEP ----------------
   Z_GEBE: tasarim('kadin', { ...ZEYNEP_TEN, karin: 1,
-    basortu: { renk: '#d8b49a', renkG: '#b8927a', bone: '#f2e3d3' },
+    sac: { stil: 'uzun', ...SAC_Z },
     kiyafet: { ust: '#e7a1a1', ustG: '#c98083', alt: '#e39b9c', altG: '#c47c80', ayakkabi: '#f5bcc2', ayakkabiG: '#dc98a1', tavsan: 1, kapusonlu: 0, yaka: 'yuvarlak', ipler: 1 } }),
   Z_HASTANE: tasarim('kadin', { ...ZEYNEP_TEN, karin: 0.9,
-    basortu: { renk: '#d8b49a', renkG: '#b8927a', bone: '#f2e3d3' },
+    sac: { stil: 'orgu', ...SAC_Z, toka: '#9cc9b8' },
     kiyafet: { ust: '#acd6c3', ustG: '#86b6a2', ustDesen: 'cicek', ustDesenRenk: '#ffffff', alt: '#acd6c3', altG: '#86b6a2', yaka: 'yuvarlak', dugme: '#ffffff' } }),
   Z_GECE: tasarim('kadin', { ...ZEYNEP_TEN,
-    basortu: { renk: '#cf9f6c', renkG: '#a97b4d', bone: '#efdcc4' },
+    sac: { stil: 'uzun', ...SAC_Z },
     kiyafet: { ust: '#c6935f', ustG: '#a37344', etek: '#bf8b57', etekG: '#9c6c3f', ayakkabi: '#5b3a2a', yaka: 'yuvarlak', manset: '#d7aa78' } }),
   Z_MUTFAK: tasarim('kadin', { ...ZEYNEP_TEN,
-    basortu: { renk: '#f0b0bb', renkG: '#d48996', bone: '#fbe6ea', desen: 'nokta', desenRenk: '#ffffff' },
+    sac: { stil: 'orgu', ...SAC_Z, toka: '#e88a9a' },
     kiyafet: { ust: '#d98a93', ustG: '#b96a75', alt: '#c9737e', altG: '#a85a66', ayakkabi: '#e8a7b0', yaka: 'yuvarlak', ipler: 1 } }),
   Z_OKUL: tasarim('kadin', { ...ZEYNEP_TEN,
-    basortu: { renk: '#efe1c6', renkG: '#d3c09e', bone: '#faf3e6', desen: 'cicek', desenRenk: '#c9a77a' },
+    sac: { stil: 'uzun', ...SAC_Z },
     kiyafet: { ust: '#f1e7d4', ustG: '#d8c9ad', hirka: '#e6d3b4', hirkaG: '#c9b28d', kol: '#e6d3b4', kolG: '#c9b28d', etek: '#ece0c8', etekG: '#d0bf9f', ayakkabi: '#e9d7bf', ayakkabiG: '#cdb796', uzunUst: 6 } }),
   Z_KAPI: tasarim('kadin', { ...ZEYNEP_TEN, yas: 0.15,
-    basortu: { renk: '#e7cbb2', renkG: '#c9a88b', bone: '#f6eadd', desen: 'cicek', desenRenk: '#b98d6a' },
+    sac: { stil: 'kisa', ...SAC_Z },
     kiyafet: { ust: '#e9d4c2', ustG: '#cdb39d', alt: '#dcc7b4', altG: '#bfa892', altDesen: 'nokta', altDesenRenk: '#b99c84', ayakkabi: '#e2a98f', ayakkabiG: '#c48a70', yaka: 'yuvarlak' } }),
   Z_OTOGAR: tasarim('kadin', { ...ZEYNEP_TEN, yas: 0.35,
-    basortu: { renk: '#dcbc98', renkG: '#bd9a74', bone: '#f3e6d6', desen: 'cicek', desenRenk: '#a77f5a' },
+    sac: { stil: 'kisa', renk: '#4a3832', renkG: '#2e211c', parlak: '#8a7066' },
     kiyafet: { ust: '#e4cba7', ustG: '#c5a983', etek: '#d9bd94', etekG: '#ba9d73', ayakkabi: '#7a5a46', yaka: 'yuvarlak', uzunUst: 10 } }),
   Z_NINE: tasarim('kadin', { ...ZEYNEP_TEN, yas: 0.75, gozluk: 1, tenG: '#d79f86',
-    basortu: { renk: '#eaa0b1', renkG: '#c97b8e', bone: '#f8e1e7' },
+    sac: { stil: 'alcakTopuz', ...SAC_Z_KIR },
     kiyafet: { ust: '#9a79ae', ustG: '#7c5c91', etek: '#8e6da3', etekG: '#715288', ayakkabi: '#e6cdb9', yaka: 'yuvarlak', uzunUst: 8 } }),
   Z_NINE_GECE: tasarim('kadin', { ...ZEYNEP_TEN, yas: 0.75, gozluk: 1, tenG: '#d79f86',
-    basortu: { renk: '#d6c1e0', renkG: '#b49dc2', bone: '#f2eaf6' },
+    sac: { stil: 'alcakTopuz', ...SAC_Z_KIR },
     kiyafet: { ust: '#efe5f0', ustG: '#d2c3d6', etek: '#e9dfeb', etekG: '#cbbccf', ayakkabi: '#cdb9d6', yaka: 'yuvarlak', manset: '#e0d3e6' } }),
   // ---------------- MURAT ----------------
   M_GENC: tasarim('erkek', { ...MURAT_TEN, sac: { stil: 'erkek', renk: '#2c1e18', renkG: '#1a110d', parlak: '#4d3a30' }, sakal: '#2c1e18',
