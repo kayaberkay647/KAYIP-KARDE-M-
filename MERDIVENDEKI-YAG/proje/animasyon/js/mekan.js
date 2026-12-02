@@ -171,8 +171,8 @@ function aplik(ctx, K, lw, x, y, z, gunduz) {
 }
 function aplikIsik(ctx, K, x, y, z, a) {
   const m = K.yerles(x, y + 0.12, z); if (m.d < 0.2) return;
-  isikTopu(ctx, m.x, m.y, m.s * 1.9, '#ffbf6a', 0.26 * a);
-  isikTopu(ctx, m.x, m.y, m.s * 0.42, '#fff0c8', 0.35 * a);
+  isikTopu(ctx, m.x, m.y, Math.min(m.s * 1.3, 320), '#ffbf6a', 0.16 * a);
+  isikTopu(ctx, m.x, m.y, Math.min(m.s * 0.3, 70), '#fff0c8', 0.3 * a);
 }
 
 function portreDuvar(ctx, K, lw, x, y, w, h) {

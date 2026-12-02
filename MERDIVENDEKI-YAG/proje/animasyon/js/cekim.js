@@ -171,7 +171,7 @@ function holCek(ctx, K, t, o) {
     arka.forEach((a, i) => ogeler[i + 1].d = a.d); on.forEach((a, i) => ogeler[arka.length + 2 + i].d = a.d);
   }
   katmanli(ctx, o, g => holKabuk(g, K, t, lw, o), ogeler, g => { if (o.ekCiz) o.ekCiz(g, lw); });
-  isikKatmani(ctx, { gece: !o.gunduz, sabah: o.gunduz, geceRenk: o.geceRenk, k2, isiklar: g => { avizeIsik(g, K, o.avize ?? 1); aplikIsik(g, K, HOL.x1 - 0.18, 4.15, 4.75, 0.7); aplikIsik(g, K, HOL.x0 + 0.18, 1.9, 2.75, 0.8); if ((o.ustKapiAci || 0) > 0.01) { const m = K.yerles(2.08, 4.0, 5.3); isikTopu(g, m.x, m.y, m.s * 1.6, '#ffc880', 0.35 * Math.min(1, o.ustKapiAci * 4)); } } });
+  isikKatmani(ctx, { gece: !o.gunduz, sabah: o.gunduz, geceRenk: o.geceRenk, k2, isiklar: g => { avizeIsik(g, K, o.avize ?? 1); aplikIsik(g, K, HOL.x1 - 0.18, 4.15, 4.75, 0.45); aplikIsik(g, K, HOL.x0 + 0.18, 1.9, 2.75, 0.8); if ((o.ustKapiAci || 0) > 0.01) { const m = K.yerles(2.08, 4.0, 5.3); isikTopu(g, m.x, m.y, m.s * 1.6, '#ffc880', 0.35 * Math.min(1, o.ustKapiAci * 4)); } } });
 }
 function yatakCek(ctx, K, t, o) {
   const k2 = o.k2 || { x: W / 2, y: H / 2, z: 1 };

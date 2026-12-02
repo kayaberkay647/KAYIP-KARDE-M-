@@ -312,38 +312,41 @@ cek(zb('L36', -0.05), (ctx, t, lt, sure) => {
 /* ============================ SAHNE 4: HOL, GÜNDÜZ ============================ */
 // Kaynana 2. basamakta diz çökmüş siler; kalkar, Zeynep'in arkasında durup kulağına fısıldar, sağ kapıdan çıkar.
 // Zeynep'in yüzü için kamera merdiven tarafından içeri (ön duvara) bakar.
-const SNG = { x: -1.62, z: 4.5 }, ZG = { x: -0.35, z: 3.15, yon: -0.755 }, FIS = { x: -1.08, z: 2.88 };
+const SNG = { x: -1.55, z: 3.95 }, ZG = { x: -0.35, z: 3.15, yon: -0.755 }, FIS = { x: -1.08, z: 2.88 }, KOVA = [-2.1, 3.7];
 function zeyGunduz(t) {
   const y = yuru(t, zs('B09') - 0.2, zb('L37', 1.6), [[2.6, 1.85], [1.4, 2.45], [ZG.x, ZG.z]], 0.5);
   const aksa = y.yuru * Math.max(0, Math.sin(y.faz)) * 2.5;
   return { ad: 'ZEYNEP', mekan: 'hol', ...y, yon: y.yuru > 0.05 ? y.yon : ZG.yon, kafaY: aksa, ifade: 'supheli' };
 }
+// Kaynana merdivenin dibinde yerde diz çökmüş, ilk basamağı siler; konuşurken kalkıp Zeynep'e döner,
+// sonra arkasına geçip kulağına fısıldar ve sağ kapıdan çıkar.
 function saniyeGunduz(t) {
-  const ta = zb('L39', 0.35), tb = zb('L40', -0.3), tc = zb('L40', 0.35), td = zb('L41', 2.8);
-  if (t < ta) { // siliyor
-    const sil = Math.sin(t * 5.5);
-    return { ad: 'SANIYE', mekan: 'hol', x: SNG.x, z: SNG.z, y: merdivenY(SNG.x), yon: Math.PI - 0.75, otur: 1, oturY: 18, oneEgil: 6, ifade: t > zb('L39', -0.2) ? 'sert' : 'ciddi', bakY: t > zb('L38', 0.5) ? 0.2 : 0.7,
-      bas: t > zb('L38', 0.6) ? 0.35 : 0, eller: { sol: { x: -16, y: 40, on: true }, sag: { x: 8 + 9 * sil * (t < zb('L38', 0.6) ? 1 : 0), y: 50, on: true, tut: 'bez' } } };
+  const ta = zb('L39', 0.15), tw = zs('L39', -0.15), tb = zb('L40', -0.25), tc = zb('L40', 0.35), td = zb('L41', 2.8);
+  const zeyYon = Math.atan2(ZG.x - SNG.x, ZG.z - SNG.z);
+  if (t < ta) { // siliyor (sırtı kameraya, yüzü basamağa)
+    const sil = Math.sin(t * 5.5), bakar = t > zb('L38', 0.4);
+    return { ad: 'SANIYE', mekan: 'hol', x: SNG.x, z: SNG.z, y: 0, yon: bakar ? lerp(0.25, zeyYon, sio(clamp((t - zb('L38', 0.4)) / 0.5))) : 0.25, otur: 1, oturY: 18, oneEgil: 6, ifade: bakar ? 'sert' : 'ciddi', bakY: bakar ? 0.1 : 0.7,
+      eller: { sol: { x: -16, y: 40, on: true }, sag: { x: 8 + 9 * sil * (bakar ? 0 : 1), y: 50, on: true, tut: 'bez' } } };
   }
   const kalk = sio(clamp((t - ta) / 0.6));
   let p, bas = 0;
   if (t < tc) {
-    const y = yuru(t, ta + 0.35, tb, [[SNG.x, SNG.z], [-2.1, 3.85], [FIS.x, FIS.z]], 0.5);
-    p = { ...y, y: y.x > -1.95 && y.z > 4.1 ? merdivenY(y.x) : 0 };
-    if (t < ta + 0.35) p.y = merdivenY(SNG.x);
-    if (t > tb) { p.yon = 1.45; bas = -0.6 * sio(clamp((t - tb) / 0.3)); }
+    const y = yuru(t, tw, tb, [[SNG.x, SNG.z], [FIS.x, FIS.z]], 0.5);
+    p = { ...y, y: 0 };
+    if (t < tw) p.yon = zeyYon;
+    if (t > tb) { p.yon = 1.25; bas = -0.3 * sio(clamp((t - tb) / 0.3)); }
   } else {
     const y = yuru(t, tc, td, [[FIS.x, FIS.z], [0.6, 2.35], [2.65, 1.85]], 0.5);
     p = { ...y, y: 0 };
   }
-  return { ad: 'SANIYE', mekan: 'hol', ...p, yon: p.yuru > 0.05 ? p.yon : (p.yon ?? 1.45), bas, otur: 1 - kalk, oturY: 18, oneEgil: 6 * (1 - kalk), ifade: 'sert', bakX: 0,
+  return { ad: 'SANIYE', mekan: 'hol', ...p, yon: p.yuru > 0.05 ? p.yon : (p.yon ?? 1.25), bas, otur: 1 - kalk, oturY: 18, oneEgil: 6 * (1 - kalk), ifade: 'sert', bakX: 0,
     eller: { sol: { x: -18, y: 58 }, sag: { x: 16, y: 56, tut: 'bez' } }, alfa: 1 - clamp((t - td + 0.25) / 0.3) };
 }
 const tersHol = (x, y, z, hx, hy, hz, f = 1500) => kam(x, y, z, hx, hy, hz, f);
 // S43 — geniş: kaynana merdiveni siliyor, Zeynep içeri girer (L37)
 cek(zs('B09') - 0.3, (ctx, t, lt, sure) => {
   const K = kam(0.4, 1.6, -2.0, -0.5, 1.3, 4.0, 1400);
-  holCek(ctx, K, t, { gunduz: true, parlak: true, sagKapiAci: 1.2, kova: [-1.35, 4.75], k2: { x: W / 2, y: H * 0.5, z: lerp(1.0, 1.06, lt / sure) }, karakterler: [saniyeGunduz(t), zeyGunduz(t)] });
+  holCek(ctx, K, t, { gunduz: true, parlak: true, sagKapiAci: 1.2, kova: KOVA, k2: { x: W / 2, y: H * 0.5, z: lerp(1.0, 1.06, lt / sure) }, karakterler: [saniyeGunduz(t), zeyGunduz(t)] });
 }, { giris: { tip: 'siyah', sure: 0.6 } });
 // S44 — Zeynep yakın, kuşkulu (L38) — merdiven tarafından
 cek(zb('L38', -0.2), (ctx, t, lt, sure) => {
@@ -352,8 +355,8 @@ cek(zb('L38', -0.2), (ctx, t, lt, sure) => {
 });
 // S45 — kaynana kalkar, ters ters bakar (L39)
 cek(zb('L39', -0.25), (ctx, t, lt, sure) => {
-  const K = kam(-0.6, 1.25, 2.7, -1.5, 1.15, 4.5, 1450);
-  holCek(ctx, K, t, { gunduz: true, parlak: true, kova: [-1.35, 4.75], k2: { x: W / 2, y: H * 0.5, z: lerp(1.04, 1.0, lt / sure) }, karakterler: [saniyeGunduz(t)] });
+  const K = kam(-1.12, 1.38, 2.42, -1.5, 1.32, 3.95, 1450);
+  holCek(ctx, K, t, { gunduz: true, parlak: true, kova: KOVA, k2: { x: W / 2, y: H * 0.5, z: lerp(1.04, 1.0, lt / sure) }, karakterler: [saniyeGunduz(t)] });
 });
 // S46 — kaynana Zeynep'in arkasında durur, kulağına fısıldar (B10 + L40)
 cek(zs('B10') - 0.95, (ctx, t, lt, sure) => {

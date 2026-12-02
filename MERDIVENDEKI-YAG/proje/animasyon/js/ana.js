@@ -37,7 +37,7 @@ function kare(t) {
     const k = (c.t1 - t) / c.cikis.sure;
     if (k < 1) { ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.fillStyle = c.cikis.tip === 'beyaz' ? `rgba(255,255,255,${0.85 * (1 - ss(clamp(k)))})` : `rgba(0,0,0,${1 - ss(clamp(k))})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
   }
-  if (!c.kart) { vinyet(ctx, 0.3, '#06040a', W, H, 0.48); gren(ctx, t, 0.05); }
+  if (!c.kart) vinyet(ctx, 0.3, '#06040a', W, H, 0.48);
   if (ALTYAZI_ACIK && !c.kart) altyazi(ctx, t);
 }
 

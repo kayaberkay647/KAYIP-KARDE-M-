@@ -104,7 +104,7 @@ def main():
     mix = pyln.normalize.loudness(mix, lufs, -15.0)
     # basit tepe sınırlayıcı (yumuşak)
     from scipy.ndimage import minimum_filter1d
-    tepe = db(-1.6); gerek = np.minimum(1.0, tepe / np.maximum(np.abs(mix).max(axis=1), 1e-9))
+    tepe = db(-2.2); gerek = np.minimum(1.0, tepe / np.maximum(np.abs(mix).max(axis=1), 1e-9))
     g = minimum_filter1d(gerek, int(0.006 * SR))
     b2, a2 = signal.butter(1, 30 / (SR / 2)); g = np.minimum(signal.filtfilt(b2, a2, g), 1.0)
     mix *= g[:, None]
