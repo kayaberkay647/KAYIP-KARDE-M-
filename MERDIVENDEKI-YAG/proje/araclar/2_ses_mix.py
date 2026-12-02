@@ -103,12 +103,16 @@ def main():
     olc = pyln.Meter(SR); lufs = olc.integrated_loudness(mix)
     mix = pyln.normalize.loudness(mix, lufs, -15.0)
     # basit tepe sınırlayıcı (yumuşak)
+    # gerçek tepe sınırlayıcı: 4x aşırı örneklenmiş tepelere göre kazanç (AAC kodlamasında taşma olmasın)
     from scipy.ndimage import minimum_filter1d
-    tepe = db(-2.2); gerek = np.minimum(1.0, tepe / np.maximum(np.abs(mix).max(axis=1), 1e-9))
-    g = minimum_filter1d(gerek, int(0.006 * SR))
-    b2, a2 = signal.butter(1, 30 / (SR / 2)); g = np.minimum(signal.filtfilt(b2, a2, g), 1.0)
-    mix *= g[:, None]
-    mix = np.clip(mix, -tepe, tepe)
+    tepe = db(-3.0)
+    for _ in range(2):
+        up = signal.resample_poly(mix, 4, 1, axis=0)
+        tp = np.abs(up).max(axis=1)[: len(mix) * 4].reshape(-1, 4).max(axis=1)
+        gerek = np.minimum(1.0, tepe / np.maximum(tp, 1e-9))
+        g = minimum_filter1d(gerek, int(0.008 * SR))
+        b2, a2 = signal.butter(1, 25 / (SR / 2)); g = np.minimum(signal.filtfilt(b2, a2, g), gerek * 1.02)
+        mix *= np.minimum(g, 1.0)[:, None]
     out = os.path.join(KOK, "ses", "bolum_01_ses.wav")
     sf.write(out, mix.astype(np.float32), SR, subtype="PCM_24")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", out, "-c:a", "flac", "-compression_level", "8", out.replace(".wav", ".flac")], check=True)
