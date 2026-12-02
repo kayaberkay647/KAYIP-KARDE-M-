@@ -157,7 +157,7 @@ function kafaCiz(ctx, T, d, L) {
   else sacCiz(ctx, T, d, L);
   if (d.duvak > 0) {
     duvakCiz(ctx, T, d, L);
-    ctx.save(); ctx.beginPath(); ctx.rect(-3 * R, 0.55 * R, 6 * R, 6 * R); ctx.clip(); sacCiz(ctx, T, d, L); ctx.restore();
+    for (let i = 0; i < 5; i++) { ctx.save(); ctx.globalAlpha = 0.34; ctx.beginPath(); ctx.rect(-3 * R, (0.42 + i * 0.13) * R, 6 * R, 6 * R); ctx.clip(); sacCiz(ctx, T, d, L); ctx.restore(); }
   }
 }
 
@@ -739,7 +739,9 @@ function karakterCiz(ctx, T, d) {
     const bw = T.R * T.boyunK;
     const p = new Path2D(), ust = hy + T.R * 0.6;
     p.moveTo(hx - bw, ust); p.lineTo(kx - bw * 1.05, omuzY + 1); p.lineTo(kx + bw * 1.05, omuzY + 1); p.lineTo(hx + bw, ust); p.closePath();
-    boya(ctx, p, T.ten, { r: T.tenG, dx: g.dx * 1.6, dy: 0 }, KONTUR, L);
+    boya(ctx, p, T.ten, { r: T.tenG, dx: g.dx * 1.6, dy: 0 }, null, 0);
+    ctx.strokeStyle = KONTUR; ctx.lineWidth = L; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(hx - bw, ust); ctx.lineTo(kx - bw * 1.05, omuzY + 1); ctx.moveTo(hx + bw, ust); ctx.lineTo(kx + bw * 1.05, omuzY + 1); ctx.stroke();
     ctx.save(); ctx.clip(p); ctx.fillStyle = T.tenG;
     ctx.beginPath(); ctx.ellipse(hx, hy + T.R * 1.02, T.R * 0.66, T.R * 0.36, 0, 0, TAU); ctx.fill(); ctx.restore();
   };

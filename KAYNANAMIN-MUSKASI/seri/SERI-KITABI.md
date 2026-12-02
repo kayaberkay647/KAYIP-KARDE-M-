@@ -1,6 +1,6 @@
 # KAYNANAMIN MUSKASI — Seri Kitabı
 
-30 bölümlük dikey (9:16) 2D korku dizisi. Her bölüm 2,5–3,5 dakika, Türkçe seslendirme, ekranda altyazı.
+30 bölümlük dikey (9:16) 2D korku dizisi. Her bölüm ~2,5 dakika, Türkçe seslendirme, ekranda altyazı.
 Bu dosya 30 bölüm boyunca **değişmeyecek** kuralları tutar: karakterlerin görünüşü ve sesi, mekânlar, görsel dil, hikâye sırları.
 
 ---
@@ -12,7 +12,9 @@ Bu dosya 30 bölüm boyunca **değişmeyecek** kuralları tutar: karakterlerin g
 | Görüntü | 1080×1920, 30 fps, düz 2D çizim; eklemli kollar, kalın koyu kontur, yumuşak gölge, köşelerde karartma (vinyet) |
 | Kurgu | Ortalama 2,5–4 sn'lik çekimler. Uzun replikler çekim içinde açı değiştirerek kesilir |
 | Açılış | **Soğuk açılış**: jenerik yok. İlk kare doğrudan bir yakın plan + iç ses (ör. "Sabah mı olmuş?") |
-| Anlatım | Ana karakterin iç sesi (ağız kıpırdamaz) + karakterlerin konuşması (dudak senkronlu) |
+| Anlatım | Duyulan her replik ekranda konuşan karakterin ağzından çıkar (dudak senkronu + konuşurken baş hareketi). İç ses yalnızca yüz görünmüyorken (ara çekim, karartma, eskiz) kullanılır. İstisna: kapı arkası, karanlık siluet |
+| Kamera | Repliklere bağlı anahtar kareler: konuşana döner, yürüyeni takip eder, duygusal anda yaklaşır, korku vurgusunda sarsılır |
+| Süre | Hedef ~2,5 dk (Shorts/Reels 3 dk sınırının altında) |
 | Altyazı | Merriweather Kalın İtalik, beyaz, yumuşak koyu gölge; ekranın %69 yüksekliğinde, kısa parçalar hâlinde |
 | Bitiş | Krem kâğıt üstünde **karakalem eskiz**, kalem sesiyle çizilir (bölümün kilit nesnesi). Altyazı yok |
 | Ses | İç ses ve diyalog öne; ortam sesi (kuş, kalabalık, gece, saat) konuşmada kısılır; korku vurguları (stinger) yalnız dönüm anlarında |

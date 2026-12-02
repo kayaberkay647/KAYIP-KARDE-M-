@@ -2,7 +2,7 @@
 
 30 bölümlük dikey 2D korku dizisi. Gelin Zeynep, kaynanası Nermin ve muskalar.
 
-- **1. Bölüm:** "Kına Gecesi Saçımı Kim Kesti?" — 1080×1920, 30 fps, Türkçe seslendirme + altyazı
+- **1. Bölüm:** "Kına Gecesi Saçımı Kim Kesti?" — 2:29, 1080×1920, 30 fps, Türkçe seslendirme (dudak senkronlu) + altyazı
 - **Çıktı:** `cikti/kaynanamin_muskasi_bolum_01.mp4` (depoya eklenmez; aşağıdaki komutlarla yeniden üretilir)
 - **Seri kuralları ve 30 bölüm akışı:** [`seri/SERI-KITABI.md`](seri/SERI-KITABI.md)
 - **1. bölüm çekim senaryosu (zaman kodlu):** [`bolum-01/SENARYO-VE-CEKIM-LISTESI.md`](bolum-01/SENARYO-VE-CEKIM-LISTESI.md)

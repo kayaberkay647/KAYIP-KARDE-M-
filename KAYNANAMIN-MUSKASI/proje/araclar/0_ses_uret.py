@@ -36,7 +36,7 @@ def api(yol, govde):
 def uret(r, seri, ham):
     s = seri["sesler"][r["kim"]]
     govde = {"text": r["metin"], "model_id": seri["model"], "language_code": seri["dil"],
-             "voice_settings": {"stability": s["stability"], "similarity_boost": s["similarity_boost"]}}
+             "voice_settings": {"stability": s["stability"], "similarity_boost": s["similarity_boost"], **({"speed": r["hiz"]} if r.get("hiz") else {})}}
     d = api(f"/v1/text-to-speech/{s['ses_id']}/with-timestamps?output_format=mp3_44100_192", govde)
     open(os.path.join(ham, r["id"] + ".mp3"), "wb").write(base64.b64decode(d["audio_base64"]))
     json.dump(d["alignment"], open(os.path.join(ham, r["id"] + ".json"), "w"), ensure_ascii=False)
@@ -151,23 +151,30 @@ def isle(r, ham, isl):
     sf.write(os.path.join(isl, r["id"] + ".wav"), y.astype(np.float32), SR, subtype="PCM_24")
     sure = len(x) / SR
     harfler = temiz_harfler(al, kirp)
-    # dudak senkronu (yalnız konuşma; iç seste ağız kapalı)
+    # dudak senkronu: harf zamanlarından görsel ses (visem) + ses yüksekliği, atak/bırakma yumuşatmalı.
+    VH = {"A": 1.0, "E": 0.74, "I": 0.52, "O": 0.86, "U": 0.6, "C": 0.42, "S": 0.3, "F": 0.2, "M": 0.0, "X": 0.0}
     n = int(np.ceil(sure * FPS)) + 1
-    acik, agiz = [], []
-    e = np.sqrt(np.convolve(x ** 2, np.ones(int(0.03 * SR)) / int(0.03 * SR), "same"))
-    p95 = np.percentile(e[e > 1e-4], 95) if np.any(e > 1e-4) else 1
+    w = int(0.025 * SR)
+    e = np.sqrt(np.convolve(x ** 2, np.ones(w) / w, "same"))
+    p90 = np.percentile(e[e > 1e-4], 90) if np.any(e > 1e-4) else 1
+    hedef, agiz = [], []
     for i in range(n):
-        t = i / FPS
-        if r["ic"]:
-            acik.append(0); agiz.append("X"); continue
+        t = i / FPS + 0.03          # ağız sesten bir tık önce şekil alır (doğal görünür)
         j = int(t * SR)
-        v = e[min(j, len(e) - 1)] / p95 if j < len(e) else 0
-        h = next((hh for hh in harfler if hh[1] <= t < hh[2] + 0.02), None)
+        env = min(1.0, e[min(j, len(e) - 1)] / p90) if j < len(e) else 0.0
+        h = next((hh for hh in harfler if hh[1] <= t < hh[2]), None)
         sek = viseme(h[0]) if h else "X"
-        if sek == "X": v *= 0.4
-        if sek == "M": v *= 0.15
-        acik.append(int(round(min(1, max(0, (v - 0.08) * 1.25)) * 99)))
+        if sek == "X" and env > 0.25: sek = "C"      # nefes/gülme gibi etiketli seslerde ağız aralık
+        hedef.append(VH[sek] * (0.35 + 0.65 * env) if env > 0.05 else 0.0)
         agiz.append(sek)
+    acik, cur = [], 0.0
+    for v, sek in zip(hedef, agiz):
+        k = 0.8 if v > cur else (0.85 if sek == "M" else 0.5)
+        cur += (v - cur) * k
+        acik.append(cur)
+    if r["ic"]:
+        acik, agiz = [0.0] * n, ["X"] * n
+    acik = [int(round(min(1.0, a) * 92)) for a in acik]
     return {"kim": r["kim"], "ic": r["ic"], "sure": round(sure, 3), "acik": acik, "agiz": "".join(agiz), "parca": parcala(harfler)}
 
 
