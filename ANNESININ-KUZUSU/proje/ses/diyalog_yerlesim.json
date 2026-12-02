@@ -1,0 +1,178 @@
+[
+ {
+  "id": "K01",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K01.wav",
+  "t": 1.2,
+  "ortam": "oda"
+ },
+ {
+  "id": "K02",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K02.wav",
+  "t": 3.8,
+  "ortam": "oda"
+ },
+ {
+  "id": "K03",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K03.wav",
+  "t": 6.5,
+  "ortam": "mirilti"
+ },
+ {
+  "id": "K04",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K04.wav",
+  "t": 12.4,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K05",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K05.wav",
+  "t": 13.6,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K06",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K06.wav",
+  "t": 16.3,
+  "ortam": "mirilti"
+ },
+ {
+  "id": "K07",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K07.wav",
+  "t": 19.9,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K08",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K08.wav",
+  "t": 24.0,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K09",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K09.wav",
+  "t": 27.6,
+  "ortam": "oda"
+ },
+ {
+  "id": "K10",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K10.wav",
+  "t": 29.4,
+  "ortam": "mirilti"
+ },
+ {
+  "id": "K11",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K11.wav",
+  "t": 33.2,
+  "ortam": "oda"
+ },
+ {
+  "id": "K12",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K12.wav",
+  "t": 35.0,
+  "ortam": "oda"
+ },
+ {
+  "id": "K13",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K13.wav",
+  "t": 38.5,
+  "ortam": "mirilti"
+ },
+ {
+  "id": "K14",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K14.wav",
+  "t": 42.4,
+  "ortam": "oda"
+ },
+ {
+  "id": "K15",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K15.wav",
+  "t": 49.4,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K16",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K16.wav",
+  "t": 51.2,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K17",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K17.wav",
+  "t": 53.4,
+  "ortam": "mutfak"
+ },
+ {
+  "id": "K18",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K18.wav",
+  "t": 58.6,
+  "ortam": "gece"
+ },
+ {
+  "id": "K19",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K19.wav",
+  "t": 60.1,
+  "ortam": "gece"
+ },
+ {
+  "id": "K20",
+  "rol": "KEREM",
+  "kim": "KEREM",
+  "dosya": "K20.wav",
+  "t": 63.6,
+  "ortam": "gece"
+ },
+ {
+  "id": "K21",
+  "rol": "ANNE",
+  "kim": "ANNE",
+  "dosya": "K21.wav",
+  "t": 64.9,
+  "ortam": "telefon"
+ },
+ {
+  "id": "K22",
+  "rol": "ASLI",
+  "kim": "ASLI",
+  "dosya": "K22.wav",
+  "t": 73.4,
+  "ortam": "anlatici"
+ }
+]

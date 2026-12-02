@@ -1,0 +1,224 @@
+{
+ "K01": {
+  "rol": "KEREM",
+  "metin": "[whiny, holding up a wrinkled shirt] Hanım, gömleğimi ütülemedin mi?",
+  "secilen": "K01_0.mp3",
+  "sure": 2.22,
+  "enfazla": 3.0,
+  "denemeler": [
+   "K01_0.mp3"
+  ]
+ },
+ "K02": {
+  "rol": "ASLI",
+  "metin": "[calm, sweet, unbothered] Hayır canım, vaktim olmadı.",
+  "secilen": "K02_0.mp3",
+  "sure": 2.05,
+  "enfazla": 2.6,
+  "denemeler": [
+   "K02_0.mp3"
+  ]
+ },
+ "K03": {
+  "rol": "KEREM",
+  "metin": "[sulky, muttering to himself] Anam ben söylemeden ütüler, asardı dolaba...",
+  "secilen": "K03_0.mp3",
+  "sure": 3.31,
+  "enfazla": 4.0,
+  "denemeler": [
+   "K03_0.mp3"
+  ]
+ },
+ "K04": {
+  "rol": "KEREM",
+  "metin": "[expectant] Çay yok mu?",
+  "secilen": "K04_0.mp3",
+  "sure": 0.8,
+  "enfazla": 1.6,
+  "denemeler": [
+   "K04_0.mp3"
+  ]
+ },
+ "K05": {
+  "rol": "ASLI",
+  "metin": "[cheerful] Daha demlemedim, istersen koy çayı.",
+  "secilen": "K05_0.mp3",
+  "sure": 2.32,
+  "enfazla": 2.8,
+  "denemeler": [
+   "K05_0.mp3"
+  ]
+ },
+ "K06": {
+  "rol": "KEREM",
+  "metin": "[grumbling to himself] Anam, ben kalkmadan çayı bile hazır ederdi...",
+  "secilen": "K06_1.mp3",
+  "sure": 2.81,
+  "enfazla": 3.8,
+  "denemeler": [
+   "K06_0.mp3",
+   "K06_1.mp3"
+  ]
+ },
+ "K07": {
+  "rol": "KEREM",
+  "metin": "[complaining] Kahvaltılık mı yiyeceğiz sadece? Bari bi menemen falan yapsaydın.",
+  "secilen": "K07_0.mp3",
+  "sure": 3.68,
+  "enfazla": 4.6,
+  "denemeler": [
+   "K07_0.mp3"
+  ]
+ },
+ "K08": {
+  "rol": "ASLI",
+  "metin": "[sweetly, unbothered] Bugün böyle canım.",
+  "secilen": "K08_0.mp3",
+  "sure": 1.24,
+  "enfazla": 2.0,
+  "denemeler": [
+   "K08_0.mp3"
+  ]
+ },
+ "K09": {
+  "rol": "ASLI",
+  "metin": "[gentle] Montunu assana hayatım.",
+  "secilen": "K09_0.mp3",
+  "sure": 1.46,
+  "enfazla": 2.2,
+  "denemeler": [
+   "K09_0.mp3"
+  ]
+ },
+ "K10": {
+  "rol": "KEREM",
+  "metin": "[exasperated mutter] Off... Montu da mı ben asacağım artık?",
+  "secilen": "K10_0.mp3",
+  "sure": 2.52,
+  "enfazla": 3.2,
+  "denemeler": [
+   "K10_0.mp3"
+  ]
+ },
+ "K11": {
+  "rol": "KEREM",
+  "metin": "[lazy, lounging] Bir su getirir misin?",
+  "secilen": "K11_0.mp3",
+  "sure": 1.46,
+  "enfazla": 1.8,
+  "denemeler": [
+   "K11_0.mp3"
+  ]
+ },
+ "K12": {
+  "rol": "ASLI",
+  "metin": "[busy, friendly] Camları siliyorum canım, işim var. Kendin alır mısın?",
+  "secilen": "K12_0.mp3",
+  "sure": 3.06,
+  "enfazla": 3.8,
+  "denemeler": [
+   "K12_0.mp3"
+  ]
+ },
+ "K13": {
+  "rol": "KEREM",
+  "metin": "[grumbling] Anneciğim olsa ikiletmezdi bile...",
+  "secilen": "K13_0.mp3",
+  "sure": 2.39,
+  "enfazla": 2.8,
+  "denemeler": [
+   "K13_0.mp3"
+  ]
+ },
+ "K14": {
+  "rol": "KEREM",
+  "metin": "[picky, disappointed] Yemeğe soğan koymuşsun. Annem benim soğan sevmediğimi bilir, bana ayrı yapardı...",
+  "secilen": "K14_0.mp3",
+  "sure": 4.87,
+  "enfazla": 5.6,
+  "denemeler": [
+   "K14_0.mp3"
+  ]
+ },
+ "K15": {
+  "rol": "KEREM",
+  "metin": "[casual] Bunu yarına yıkayıver.",
+  "secilen": "K15_0.mp3",
+  "sure": 1.43,
+  "enfazla": 2.0,
+  "denemeler": [
+   "K15_0.mp3"
+  ]
+ },
+ "K16": {
+  "rol": "ASLI",
+  "metin": "[cheerful] Makine boş, atıver içine.",
+  "secilen": "K16_0.mp3",
+  "sure": 1.82,
+  "enfazla": 2.2,
+  "denemeler": [
+   "K16_0.mp3"
+  ]
+ },
+ "K17": {
+  "rol": "KEREM",
+  "metin": "[helpless, confused] Ben mi? Ben anlamam ki makineden falan...",
+  "secilen": "K17_0.mp3",
+  "sure": 3.08,
+  "enfazla": 3.4,
+  "denemeler": [
+   "K17_0.mp3"
+  ]
+ },
+ "K18": {
+  "rol": "ASLI",
+  "metin": "[concerned, soft] Neyin var senin?",
+  "secilen": "K18_0.mp3",
+  "sure": 1.03,
+  "enfazla": 1.8,
+  "denemeler": [
+   "K18_0.mp3"
+  ]
+ },
+ "K19": {
+  "rol": "KEREM",
+  "metin": "[sad, pouting like a child] Annemi özledim ben ya...",
+  "secilen": "K19_0.mp3",
+  "sure": 1.75,
+  "enfazla": 2.6,
+  "denemeler": [
+   "K19_0.mp3"
+  ]
+ },
+ "K20": {
+  "rol": "KEREM",
+  "metin": "[overjoyed, answering the phone] Anneciğim!",
+  "secilen": "K20_1.mp3",
+  "sure": 1.1,
+  "enfazla": 1.4,
+  "denemeler": [
+   "K20_0.mp3",
+   "K20_1.mp3"
+  ]
+ },
+ "K21": {
+  "rol": "ANNE",
+  "metin": "[warm, doting, excited] Kuzum! Gömleklerini ütüledim, menemen de yaptım. Hadi gel!",
+  "secilen": "K21_0.mp3",
+  "sure": 4.6,
+  "enfazla": 4.4,
+  "denemeler": [
+   "K21_0.mp3"
+  ]
+ },
+ "K22": {
+  "rol": "ASLI",
+  "metin": "[amused, smiling narration] Bazı erkekler evlenir... ama annesinin kuzusu olmaktan hiç vazgeçmez.",
+  "secilen": "K22_0.mp3",
+  "sure": 5.38,
+  "enfazla": 5.4,
+  "denemeler": [
+   "K22_0.mp3"
+  ]
+ }
+}
