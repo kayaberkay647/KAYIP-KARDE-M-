@@ -504,7 +504,7 @@ function yuzCiz(ctx, T, d, L, kafa) {
       ctx.strokeStyle = rgba('#9fd0f5', 0.8); ctx.lineWidth = L * 1.5; ctx.lineCap = 'round';
       ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(x0 + (ex > 0 ? 0.04 : -0.04) * R, y0 + boyY * 0.5, x0 + (ex > 0 ? 0.02 : -0.02) * R, y0 + boyY); ctx.stroke();
       ctx.strokeStyle = rgba('#ffffff', 0.7); ctx.lineWidth = L * 0.5; ctx.stroke();
-      const dy = ((t * 0.6 + ex) % 1) * boyY;
+      const dy = (((t * 0.6 + ex / R) % 1) + 1) % 1 * boyY;
       ctx.fillStyle = rgba('#bfe2ff', 0.9); ctx.beginPath(); ctx.ellipse(x0 + 0.02 * R, y0 + dy, 0.045 * R, 0.065 * R, 0, 0, TAU); ctx.fill();
     }
   }
