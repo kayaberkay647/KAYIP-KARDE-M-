@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaynanamın Muskası</title>
+<style>
+  @font-face { font-family: "Merriweather"; font-style: italic; font-weight: 700; src: url("fontlar/merriweather-latin-ext-700-italic.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+  @font-face { font-family: "Merriweather"; font-style: italic; font-weight: 700; src: url("fontlar/merriweather-latin-700-italic.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+  :root { --bg: #0b0809; --text: #efe6e0; --soft: #9a8f8a; --accent: #c8142c; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font-family: system-ui, sans-serif; }
+  body.render { background: #000; }
+  #sahne { position: relative; height: min(88vh, calc(100vw * 16 / 9)); aspect-ratio: 9 / 16; margin: 1vh auto 0; background: #000; }
+  body.render #sahne { height: 1920px; margin: 0; }
+  canvas { width: 100%; height: 100%; display: block; }
+  #kontrol { display: flex; gap: 10px; align-items: center; justify-content: center; padding: 10px 16px; flex-wrap: wrap; }
+  #kontrol button { background: #241a1c; color: var(--text); border: 1px solid #3a2a2e; border-radius: 6px; padding: 7px 14px; cursor: pointer; font: inherit; }
+  #kontrol input[type=range] { width: min(60vw, 420px); accent-color: var(--accent); }
+  #zaman { font-variant-numeric: tabular-nums; color: var(--soft); min-width: 92px; }
+  body.render #kontrol { display: none; }
+</style>
+</head>
+<body>
+<div id="sahne"><canvas id="c" width="1080" height="1920"></canvas></div>
+<div id="kontrol">
+  <button id="oynat">▶ Oynat</button>
+  <input id="ilerleme" type="range" min="0" max="180" step="0.01" value="0">
+  <span id="zaman">0:00</span>
+  <label><input id="alt" type="checkbox" checked> Altyazı</label>
+</div>
+<audio id="ses" preload="auto"></audio>
+<script>
+  const Q = new URLSearchParams(location.search);
+  const BNO = String(Q.get('bolum') || 1).padStart(2, '0');
+  for (const s of [`veri/bolum_${BNO}_diyalog.js`, 'js/cekirdek.js', 'js/karakter.js', 'js/mekan.js', 'js/ekler.js', `js/bolum_${BNO}.js`, 'js/ana.js'])
+    document.write(`<script src="${s}"><\/script>`);
+</script>
+<script>
+  if (Q.has('render')) document.body.classList.add('render');
+  if (Q.get('altyazi') === '0') ALTYAZI_ACIK = false;
+  const ses = document.getElementById('ses'), btn = document.getElementById('oynat'), bar = document.getElementById('ilerleme'), zm = document.getElementById('zaman');
+  ses.src = `../ses/bolum_${BNO}_miks.wav`;
+  const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  let oynuyor = false;
+  function ciz(t) { kare(t); bar.value = t; zm.textContent = fmt(t) + ' / ' + fmt(SURE); }
+  function dongu() { if (!oynuyor) return; const t = ses.currentTime; if (t >= SURE) { oynuyor = false; btn.textContent = '▶ Oynat'; } ciz(Math.min(t, SURE - 0.001)); requestAnimationFrame(dongu); }
+  btn.onclick = () => { oynuyor = !oynuyor; btn.textContent = oynuyor ? '❚❚ Duraklat' : '▶ Oynat'; if (oynuyor) { ses.currentTime = +bar.value; ses.play().catch(() => { }); dongu(); } else ses.pause(); };
+  bar.oninput = () => { ses.currentTime = +bar.value; if (!oynuyor) ciz(+bar.value); };
+  document.getElementById('alt').onchange = e => { ALTYAZI_ACIK = e.target.checked; if (!oynuyor) ciz(+bar.value); };
+  document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); btn.click(); } });
+  hazirla().then(() => { bar.max = SURE; ciz(+(Q.get('t') || 0)); window.HAZIR_SAYFA = true; });
+</script>
+</body>
+</html>
