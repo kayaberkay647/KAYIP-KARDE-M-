@@ -1,0 +1,112 @@
+{
+ "positive_global_styles": [
+  "cinematic underscore for an animated Turkish family mystery drama",
+  "instrumental",
+  "emotional",
+  "subtle, leaves room for dialogue"
+ ],
+ "negative_global_styles": [
+  "vocals",
+  "singing",
+  "choir",
+  "edm",
+  "rock",
+  "drums"
+ ],
+ "sections": [
+  {
+   "section_name": "Dusus ve gerilim",
+   "positive_local_styles": [
+    "dark suspense",
+    "low sustained cello drone",
+    "sparse dissonant piano notes",
+    "subtle slow heartbeat pulse in the low end",
+    "slowly building tension",
+    "sudden dark orchestral swell at the very end"
+   ],
+   "negative_local_styles": [
+    "upbeat",
+    "drums"
+   ],
+   "duration_ms": 45370,
+   "lines": []
+  },
+  {
+   "section_name": "Yas",
+   "positive_local_styles": [
+    "sad solo piano",
+    "mourning",
+    "slow and sparse",
+    "soft reverb"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "tension"
+   ],
+   "duration_ms": 14113,
+   "lines": []
+  },
+  {
+   "section_name": "Yatak odasi",
+   "positive_local_styles": [
+    "intimate emotional piano with soft warm strings",
+    "heartbreaking and tender",
+    "quiet",
+    "in the last third it turns eerie and hushed with high trembling strings"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "loud"
+   ],
+   "duration_ms": 37379,
+   "lines": []
+  },
+  {
+   "section_name": "Kahvalti",
+   "positive_local_styles": [
+    "uneasy morning",
+    "light plucked strings and muted piano",
+    "awkward family tension",
+    "subtle and restrained",
+    "a sudden stop then a lonely sad piano line"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "happy"
+   ],
+   "duration_ms": 24300,
+   "lines": []
+  },
+  {
+   "section_name": "Gunduz gerilim",
+   "positive_local_styles": [
+    "suspenseful",
+    "slow ticking pizzicato ostinato",
+    "low strings crescendo",
+    "ominous",
+    "builds to a dark climax at the end"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "happy"
+   ],
+   "duration_ms": 21326,
+   "lines": []
+  },
+  {
+   "section_name": "Bitis",
+   "positive_local_styles": [
+    "gentle eerie music box lullaby",
+    "childlike",
+    "mysterious",
+    "fades out"
+   ],
+   "negative_local_styles": [
+    "drums",
+    "orchestra"
+   ],
+   "duration_ms": 10000,
+   "lines": []
+  }
+ ]
+}

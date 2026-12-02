@@ -1,0 +1,303 @@
+[
+ {
+  "id": "L01",
+  "kim": "ZEYNEP",
+  "dosya": "L01_ZEYNEP.wav",
+  "t": 1.4,
+  "ic": true
+ },
+ {
+  "id": "L02",
+  "kim": "ZEYNEP",
+  "dosya": "L02_ZEYNEP.wav",
+  "t": 4.338,
+  "ic": true
+ },
+ {
+  "id": "L03",
+  "kim": "NEHIR",
+  "dosya": "L03_NEHIR.wav",
+  "t": 6.046,
+  "ic": false
+ },
+ {
+  "id": "L04",
+  "kim": "ZEYNEP",
+  "dosya": "L04_ZEYNEP.wav",
+  "t": 8.66,
+  "ic": false
+ },
+ {
+  "id": "L05",
+  "kim": "SANIYE",
+  "dosya": "L05_SANIYE.wav",
+  "t": 11.459,
+  "ic": false
+ },
+ {
+  "id": "L06",
+  "kim": "ZEYNEP",
+  "dosya": "L06_ZEYNEP.wav",
+  "t": 15.146,
+  "ic": false
+ },
+ {
+  "id": "L07",
+  "kim": "SANIYE",
+  "dosya": "L07_SANIYE.wav",
+  "t": 17.835,
+  "ic": false
+ },
+ {
+  "id": "L08",
+  "kim": "SEVDA",
+  "dosya": "L08_SEVDA.wav",
+  "t": 21.943,
+  "ic": false
+ },
+ {
+  "id": "L09",
+  "kim": "ZEYNEP",
+  "dosya": "L09_ZEYNEP.wav",
+  "t": 27.389,
+  "ic": true
+ },
+ {
+  "id": "L10",
+  "kim": "EMRE",
+  "dosya": "L10_EMRE.wav",
+  "t": 31.532,
+  "ic": false
+ },
+ {
+  "id": "L11",
+  "kim": "SANIYE",
+  "dosya": "L11_SANIYE.wav",
+  "t": 33.343,
+  "ic": false
+ },
+ {
+  "id": "L12",
+  "kim": "ZEYNEP",
+  "dosya": "L12_ZEYNEP.wav",
+  "t": 36.812,
+  "ic": true
+ },
+ {
+  "id": "L13",
+  "kim": "ZEYNEP",
+  "dosya": "L13_ZEYNEP.wav",
+  "t": 39.74,
+  "ic": true
+ },
+ {
+  "id": "L14",
+  "kim": "ZEYNEP",
+  "dosya": "L14_ZEYNEP.wav",
+  "t": 42.024,
+  "ic": true
+ },
+ {
+  "id": "L15",
+  "kim": "ZEYNEP",
+  "dosya": "L15_ZEYNEP.wav",
+  "t": 45.57,
+  "ic": true
+ },
+ {
+  "id": "L16",
+  "kim": "ZEYNEP",
+  "dosya": "L16_ZEYNEP.wav",
+  "t": 48.038,
+  "ic": true
+ },
+ {
+  "id": "L17",
+  "kim": "ZEYNEP",
+  "dosya": "L17_ZEYNEP.wav",
+  "t": 53.675,
+  "ic": true
+ },
+ {
+  "id": "L18",
+  "kim": "ZEYNEP",
+  "dosya": "L18_ZEYNEP.wav",
+  "t": 55.97,
+  "ic": true
+ },
+ {
+  "id": "L19",
+  "kim": "ZEYNEP",
+  "dosya": "L19_ZEYNEP.wav",
+  "t": 59.783,
+  "ic": false
+ },
+ {
+  "id": "L20",
+  "kim": "EMRE",
+  "dosya": "L20_EMRE.wav",
+  "t": 64.263,
+  "ic": false
+ },
+ {
+  "id": "L21",
+  "kim": "ZEYNEP",
+  "dosya": "L21_ZEYNEP.wav",
+  "t": 68.846,
+  "ic": false
+ },
+ {
+  "id": "L22",
+  "kim": "EMRE",
+  "dosya": "L22_EMRE.wav",
+  "t": 71.207,
+  "ic": false
+ },
+ {
+  "id": "L23",
+  "kim": "ZEYNEP",
+  "dosya": "L23_ZEYNEP.wav",
+  "t": 77.295,
+  "ic": true
+ },
+ {
+  "id": "L24",
+  "kim": "NEHIR",
+  "dosya": "L24_NEHIR.wav",
+  "t": 79.847,
+  "ic": false
+ },
+ {
+  "id": "L25",
+  "kim": "NEHIR",
+  "dosya": "L25_NEHIR.wav",
+  "t": 82.261,
+  "ic": false
+ },
+ {
+  "id": "L26",
+  "kim": "ZEYNEP",
+  "dosya": "L26_ZEYNEP.wav",
+  "t": 84.348,
+  "ic": false
+ },
+ {
+  "id": "L27",
+  "kim": "NEHIR",
+  "dosya": "L27_NEHIR.wav",
+  "t": 86.001,
+  "ic": false
+ },
+ {
+  "id": "L28",
+  "kim": "ZEYNEP",
+  "dosya": "L28_ZEYNEP.wav",
+  "t": 89.481,
+  "ic": false
+ },
+ {
+  "id": "L29",
+  "kim": "NEHIR",
+  "dosya": "L29_NEHIR.wav",
+  "t": 91.665,
+  "ic": false
+ },
+ {
+  "id": "L30",
+  "kim": "ZEYNEP",
+  "dosya": "L30_ZEYNEP.wav",
+  "t": 97.262,
+  "ic": true
+ },
+ {
+  "id": "L31",
+  "kim": "SANIYE",
+  "dosya": "L31_SANIYE.wav",
+  "t": 100.91,
+  "ic": false
+ },
+ {
+  "id": "L32",
+  "kim": "ZEYNEP",
+  "dosya": "L32_ZEYNEP.wav",
+  "t": 103.545,
+  "ic": false
+ },
+ {
+  "id": "L33",
+  "kim": "SEVDA",
+  "dosya": "L33_SEVDA.wav",
+  "t": 106.076,
+  "ic": false
+ },
+ {
+  "id": "L34",
+  "kim": "NEHIR",
+  "dosya": "L34_NEHIR.wav",
+  "t": 109.746,
+  "ic": false
+ },
+ {
+  "id": "L35",
+  "kim": "SANIYE",
+  "dosya": "L35_SANIYE.wav",
+  "t": 112.042,
+  "ic": false
+ },
+ {
+  "id": "L36",
+  "kim": "ZEYNEP",
+  "dosya": "L36_ZEYNEP.wav",
+  "t": 117.588,
+  "ic": true
+ },
+ {
+  "id": "L37",
+  "kim": "ZEYNEP",
+  "dosya": "L37_ZEYNEP.wav",
+  "t": 122.362,
+  "ic": true
+ },
+ {
+  "id": "L38",
+  "kim": "ZEYNEP",
+  "dosya": "L38_ZEYNEP.wav",
+  "t": 125.364,
+  "ic": true
+ },
+ {
+  "id": "L39",
+  "kim": "SANIYE",
+  "dosya": "L39_SANIYE.wav",
+  "t": 127.222,
+  "ic": false
+ },
+ {
+  "id": "L40",
+  "kim": "SANIYE",
+  "dosya": "L40_SANIYE.wav",
+  "t": 131.421,
+  "ic": false
+ },
+ {
+  "id": "L41",
+  "kim": "ZEYNEP",
+  "dosya": "L41_ZEYNEP.wav",
+  "t": 134.312,
+  "ic": true
+ },
+ {
+  "id": "L42",
+  "kim": "ZEYNEP",
+  "dosya": "L42_ZEYNEP.wav",
+  "t": 138.26,
+  "ic": true
+ },
+ {
+  "id": "L43",
+  "kim": "ZEYNEP",
+  "dosya": "L43_ZEYNEP.wav",
+  "t": 141.357,
+  "ic": true
+ }
+]

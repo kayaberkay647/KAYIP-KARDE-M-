@@ -1,0 +1,1208 @@
+{
+ "L01": {
+  "kim": "ZEYNEP",
+  "metin": "Düştüğümde ilk duyduğum şey...",
+  "etiket": "[dazed, breathless inner voice, slow]",
+  "secilen": "L01_0.mp3",
+  "sure": 2.39,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L01_0.mp3",
+   "L01_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L01_0.mp3",
+    "okunan": "Düştüğümde ilk duyduğum şey...",
+    "benzerlik": 1.0,
+    "sure": 2.39,
+    "hiz": 10.0
+   },
+   {
+    "dosya": "L01_1.mp3",
+    "okunan": "Düştüğümde ilk duyduğum şey...",
+    "benzerlik": 1.0,
+    "sure": 2.42,
+    "hiz": 9.9
+   }
+  ]
+ },
+ "L02": {
+  "kim": "ZEYNEP",
+  "metin": "...bir kahkahaydı.",
+  "etiket": "[quiet, chilling, almost a whisper]",
+  "secilen": "L02_0.mp3",
+  "sure": 1.19,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L02_0.mp3",
+   "L02_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L02_0.mp3",
+    "okunan": "Bir kahkahaydı.",
+    "benzerlik": 1.0,
+    "sure": 1.19,
+    "hiz": 10.9
+   },
+   {
+    "dosya": "L02_1.mp3",
+    "okunan": "Bir kahkahaydı.",
+    "benzerlik": 1.0,
+    "sure": 1.66,
+    "hiz": 7.9
+   }
+  ]
+ },
+ "L03": {
+  "kim": "NEHIR",
+  "metin": "Anne! Anneciğim!",
+  "etiket": "[small childlike voice, crying, panicked]",
+  "secilen": "L03_0.mp3",
+  "sure": 2.53,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L03_0.mp3",
+   "L03_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L03_0.mp3",
+    "okunan": "Anne! Anneciğim!",
+    "benzerlik": 1.0,
+    "sure": 2.53,
+    "hiz": 5.1
+   },
+   {
+    "dosya": "L03_1.mp3",
+    "okunan": "Anne! Anneciğim!",
+    "benzerlik": 1.0,
+    "sure": 2.58,
+    "hiz": 5.0
+   }
+  ]
+ },
+ "L04": {
+  "kim": "ZEYNEP",
+  "metin": "İyiyim kuzum... iyiyim.",
+  "etiket": "[in pain, wincing, gently reassuring]",
+  "secilen": "L04_0.mp3",
+  "sure": 2.28,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L04_0.mp3",
+   "L04_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L04_0.mp3",
+    "okunan": "İyiyim kuzum, iyiyim.",
+    "benzerlik": 1.0,
+    "sure": 2.28,
+    "hiz": 7.5
+   },
+   {
+    "dosya": "L04_1.mp3",
+    "okunan": "İyiyim kuzum, iyiyim.",
+    "benzerlik": 1.0,
+    "sure": 2.28,
+    "hiz": 7.5
+   }
+  ]
+ },
+ "L05": {
+  "kim": "SANIYE",
+  "metin": "Ne bu gürültü? Gece yarısı bütün evi ayağa kaldırdın!",
+  "etiket": "[angry, sharp, scolding]",
+  "secilen": "L05_1.mp3",
+  "sure": 3.28,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L05_0.mp3",
+   "L05_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L05_0.mp3",
+    "okunan": "Ne bu gürültü? Gece yarısı bütün evi ayağa kaldırdın.",
+    "benzerlik": 1.0,
+    "sure": 3.35,
+    "hiz": 12.9
+   },
+   {
+    "dosya": "L05_1.mp3",
+    "okunan": "Ne bu gürültü? Gece yarısı bütün evi ayağa kaldırdın.",
+    "benzerlik": 1.0,
+    "sure": 3.28,
+    "hiz": 13.1
+   }
+  ]
+ },
+ "L06": {
+  "kim": "ZEYNEP",
+  "metin": "Kaydım anne... merdiven...",
+  "etiket": "[weak, in pain, trying to explain]",
+  "secilen": "L06_0.mp3",
+  "sure": 2.34,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L06_0.mp3",
+   "L06_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L06_0.mp3",
+    "okunan": "Kaydım anne. Merdiven.",
+    "benzerlik": 1.0,
+    "sure": 2.34,
+    "hiz": 7.7
+   },
+   {
+    "dosya": "L06_1.mp3",
+    "okunan": "Kaydım anne. Merdiven.",
+    "benzerlik": 1.0,
+    "sure": 2.44,
+    "hiz": 7.4
+   }
+  ]
+ },
+ "L07": {
+  "kim": "SANIYE",
+  "metin": "Kırk yıldır bu merdivenden inerim. Bir kere bile kaymadım!",
+  "etiket": "[cold, contemptuous]",
+  "secilen": "L07_1.mp3",
+  "sure": 3.68,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L07_0.mp3",
+   "L07_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L07_0.mp3",
+    "okunan": "Kırk yıldır bu merdivenden inerim. Bir kere bile kaymadım.",
+    "benzerlik": 1.0,
+    "sure": 3.82,
+    "hiz": 12.6
+   },
+   {
+    "dosya": "L07_1.mp3",
+    "okunan": "Kırk yıldır bu merdivenden inerim. Bir kere bile kaymadım.",
+    "benzerlik": 1.0,
+    "sure": 3.68,
+    "hiz": 13.0
+   }
+  ]
+ },
+ "L08": {
+  "kim": "SEVDA",
+  "metin": "Anneciğim, bağırma. Zeynep yorgundur... yeni ev, alışamadı daha.",
+  "etiket": "[sweet, fake-caring, smiling]",
+  "secilen": "L08_1.mp3",
+  "sure": 4.99,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L08_0.mp3",
+   "L08_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L08_0.mp3",
+    "okunan": "Anneciğim, bağırma. Zeynep yorgundur. Yeni ev, alışamadı daha.",
+    "benzerlik": 1.0,
+    "sure": 5.04,
+    "hiz": 9.9
+   },
+   {
+    "dosya": "L08_1.mp3",
+    "okunan": "Anneciğim, bağırma. Zeynep yorgundur. Yeni ev, alışamadı daha.",
+    "benzerlik": 1.0,
+    "sure": 4.99,
+    "hiz": 10.0
+   }
+  ]
+ },
+ "L09": {
+  "kim": "ZEYNEP",
+  "metin": "Görümcem Sevda. Bu evde bana gülümseyen tek kişi.",
+  "etiket": "[quiet inner voice, uncertain]",
+  "secilen": "L09_1.mp3",
+  "sure": 3.69,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L09_0.mp3",
+   "L09_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L09_0.mp3",
+    "okunan": "Görümcem Sevda. Bu evde bana gülümseyen tek kişi.",
+    "benzerlik": 1.0,
+    "sure": 3.77,
+    "hiz": 10.6
+   },
+   {
+    "dosya": "L09_1.mp3",
+    "okunan": "Görümcem Sevda, bu evde bana gülümseyen tek kişi.",
+    "benzerlik": 1.0,
+    "sure": 3.69,
+    "hiz": 10.8
+   }
+  ]
+ },
+ "L10": {
+  "kim": "EMRE",
+  "metin": "Zeynep! İyi misin?",
+  "etiket": "[worried, hurrying down the stairs]",
+  "secilen": "L10_0.mp3",
+  "sure": 1.55,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L10_0.mp3",
+   "L10_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L10_0.mp3",
+    "okunan": "Zeynep, iyi misin?",
+    "benzerlik": 1.0,
+    "sure": 1.55,
+    "hiz": 9.0
+   },
+   {
+    "dosya": "L10_1.mp3",
+    "okunan": "Zeynep, iyi misin?",
+    "benzerlik": 1.0,
+    "sure": 1.63,
+    "hiz": 8.6
+   }
+  ]
+ },
+ "L11": {
+  "kim": "SANIYE",
+  "metin": "Sen karışma oğlum! Ayağını basmayı bilmiyor.",
+  "etiket": "[sharp, commanding]",
+  "secilen": "L11_0.mp3",
+  "sure": 2.84,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L11_0.mp3",
+   "L11_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L11_0.mp3",
+    "okunan": "Sen karışma oğlum. Ayağını basmayı bilmiyor.",
+    "benzerlik": 1.0,
+    "sure": 2.84,
+    "hiz": 13.0
+   },
+   {
+    "dosya": "L11_1.mp3",
+    "okunan": "Sen karışma oğlum. Ayağını basmayı bilmiyor.",
+    "benzerlik": 1.0,
+    "sure": 2.9,
+    "hiz": 12.8
+   }
+  ]
+ },
+ "L12": {
+  "kim": "ZEYNEP",
+  "metin": "Emre... yine sustu.",
+  "etiket": "[hurt, quiet inner voice]",
+  "secilen": "L12_1.mp3",
+  "sure": 1.77,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L12_0.mp3",
+   "L12_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L12_0.mp3",
+    "okunan": "Emre yine sustu.",
+    "benzerlik": 1.0,
+    "sure": 1.81,
+    "hiz": 7.2
+   },
+   {
+    "dosya": "L12_1.mp3",
+    "okunan": "Emre yine sustu.",
+    "benzerlik": 1.0,
+    "sure": 1.77,
+    "hiz": 7.3
+   }
+  ]
+ },
+ "L13": {
+  "kim": "ZEYNEP",
+  "metin": "Bu... yağ mı?",
+  "etiket": "[confused, whispering]",
+  "secilen": "L13_1.mp3",
+  "sure": 1.33,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L13_0.mp3",
+   "L13_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L13_0.mp3",
+    "okunan": "Bu Yama.",
+    "benzerlik": 0.75,
+    "sure": 1.49,
+    "hiz": 4.7
+   },
+   {
+    "dosya": "L13_1.mp3",
+    "okunan": "Bu yağ mı?",
+    "benzerlik": 1.0,
+    "sure": 1.33,
+    "hiz": 5.2
+   }
+  ]
+ },
+ "L14": {
+  "kim": "ZEYNEP",
+  "metin": "Merdivene yağı kim dökmüştü?",
+  "etiket": "[suspicious, slow, chilling inner voice]",
+  "secilen": "L14_0.mp3",
+  "sure": 2.29,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L14_0.mp3",
+   "L14_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L14_0.mp3",
+    "okunan": "Merdivene yağı kim dökmüştü?",
+    "benzerlik": 1.0,
+    "sure": 2.29,
+    "hiz": 10.5
+   },
+   {
+    "dosya": "L14_1.mp3",
+    "okunan": "Merdivene yağı kim dökmüştü?",
+    "benzerlik": 1.0,
+    "sure": 2.28,
+    "hiz": 10.5
+   }
+  ]
+ },
+ "L15": {
+  "kim": "ZEYNEP",
+  "metin": "Kayınpederim öleli kırk gün oldu.",
+  "etiket": "[melancholic narration, inner voice]",
+  "secilen": "L15_1.mp3",
+  "sure": 2.07,
+  "benzerlik": 0.903,
+  "denemeler": [
+   "L15_0.mp3",
+   "L15_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L15_0.mp3",
+    "okunan": "Kayınpederim öleli 40 gün oldu.",
+    "benzerlik": 0.903,
+    "sure": 2.04,
+    "hiz": 13.7
+   },
+   {
+    "dosya": "L15_1.mp3",
+    "okunan": "Kayınpederim öleli 40 gün oldu.",
+    "benzerlik": 0.903,
+    "sure": 2.07,
+    "hiz": 13.5
+   }
+  ]
+ },
+ "L16": {
+  "kim": "ZEYNEP",
+  "metin": "Emre, \"Annem yalnız kalmasın\" dedi. Ve biz bu konağa taşındık.",
+  "etiket": "[soft narration, inner voice]",
+  "secilen": "L16_1.mp3",
+  "sure": 5.14,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L16_0.mp3",
+   "L16_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L16_0.mp3",
+    "okunan": "Emre, \"Annem yalnız kalmasın.\" dedi ve biz bu konağa taşındık.",
+    "benzerlik": 1.0,
+    "sure": 5.2,
+    "hiz": 9.2
+   },
+   {
+    "dosya": "L16_1.mp3",
+    "okunan": "Emre, \"Annem yalnız kalmasın.\" dedi ve biz bu konağa taşındık.",
+    "benzerlik": 1.0,
+    "sure": 5.14,
+    "hiz": 9.3
+   }
+  ]
+ },
+ "L17": {
+  "kim": "ZEYNEP",
+  "metin": "Kaynanam beni hiç istemedi.",
+  "etiket": "[bitter, quiet inner voice]",
+  "secilen": "L17_1.mp3",
+  "sure": 1.79,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L17_0.mp3",
+   "L17_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L17_0.mp3",
+    "okunan": "Kaynanam beni hiç istemedi.",
+    "benzerlik": 1.0,
+    "sure": 1.85,
+    "hiz": 12.4
+   },
+   {
+    "dosya": "L17_1.mp3",
+    "okunan": "Kaynanam beni hiç istemedi.",
+    "benzerlik": 1.0,
+    "sure": 1.79,
+    "hiz": 12.8
+   }
+  ]
+ },
+ "L18": {
+  "kim": "ZEYNEP",
+  "metin": "Görümcem ise... hep gülümsedi.",
+  "etiket": "[uneasy, slow inner voice]",
+  "secilen": "L18_1.mp3",
+  "sure": 2.76,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L18_0.mp3",
+   "L18_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L18_0.mp3",
+    "okunan": "Görümcem ise hep gülümsedi.",
+    "benzerlik": 1.0,
+    "sure": 2.8,
+    "hiz": 8.2
+   },
+   {
+    "dosya": "L18_1.mp3",
+    "okunan": "Görümcem ise hep gülümsedi.",
+    "benzerlik": 1.0,
+    "sure": 2.76,
+    "hiz": 8.3
+   }
+  ]
+ },
+ "L19": {
+  "kim": "ZEYNEP",
+  "metin": "Emre, merdivende yağ vardı. Biri bilerek dökmüş.",
+  "etiket": "[softly, holding back tears]",
+  "secilen": "L19_1.mp3",
+  "sure": 4.08,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L19_0.mp3",
+   "L19_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L19_0.mp3",
+    "okunan": "Emre, merdivende yağ vardı. Biri bilerek dökmüş.",
+    "benzerlik": 1.0,
+    "sure": 4.15,
+    "hiz": 9.4
+   },
+   {
+    "dosya": "L19_1.mp3",
+    "okunan": "Emre, merdivende yağ vardı. Biri bilerek dökmüş.",
+    "benzerlik": 1.0,
+    "sure": 4.08,
+    "hiz": 9.6
+   }
+  ]
+ },
+ "L20": {
+  "kim": "EMRE",
+  "metin": "Saçmalama Zeynep. Kim dökecek? Annem mi? Kardeşim mi?",
+  "etiket": "[tired, dismissive]",
+  "secilen": "L20_0.mp3",
+  "sure": 4.17,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L20_0.mp3",
+   "L20_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L20_0.mp3",
+    "okunan": "Saçmalama Zeynep. Kim dökecek? Annem mi, kardeşim mi?",
+    "benzerlik": 1.0,
+    "sure": 4.17,
+    "hiz": 10.1
+   },
+   {
+    "dosya": "L20_1.mp3",
+    "okunan": "Saçmalama Zeynep. Kim dökecek? Annem mi, kardeşim mi?",
+    "benzerlik": 1.0,
+    "sure": 4.16,
+    "hiz": 10.1
+   }
+  ]
+ },
+ "L21": {
+  "kim": "ZEYNEP",
+  "metin": "Ben sadece gördüğümü söylüyorum.",
+  "etiket": "[quiet, hurt but firm]",
+  "secilen": "L21_1.mp3",
+  "sure": 1.9,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L21_0.mp3",
+   "L21_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L21_0.mp3",
+    "okunan": "Ben sadece gördüğümü söylüyorum.",
+    "benzerlik": 1.0,
+    "sure": 1.85,
+    "hiz": 15.2
+   },
+   {
+    "dosya": "L21_1.mp3",
+    "okunan": "Ben sadece gördüğümü söylüyorum.",
+    "benzerlik": 1.0,
+    "sure": 1.9,
+    "hiz": 14.7
+   }
+  ]
+ },
+ "L22": {
+  "kim": "EMRE",
+  "metin": "Babamın kırkı daha yeni çıktı. Lütfen... sorun çıkarma.",
+  "etiket": "[sighs, exhausted, pleading]",
+  "secilen": "L22_3.mp3",
+  "sure": 4.63,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L22_0.mp3",
+   "L22_1.mp3",
+   "L22_2.mp3",
+   "L22_3.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L22_2.mp3",
+    "okunan": "Babamın 40'ı daha yeni çıktı. Lütfen sorun çıkarma.",
+    "benzerlik": 0.939,
+    "sure": 4.53,
+    "hiz": 9.5
+   },
+   {
+    "dosya": "L22_3.mp3",
+    "okunan": "Babamın kırkı daha yeni çıktı. Lütfen sorun çıkarma.",
+    "benzerlik": 1.0,
+    "sure": 4.63,
+    "hiz": 9.3
+   }
+  ]
+ },
+ "L23": {
+  "kim": "ZEYNEP",
+  "metin": "Bu evde bana inanan kimse yoktu.",
+  "etiket": "[inner voice, crying quietly]",
+  "secilen": "L23_1.mp3",
+  "sure": 2.05,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L23_0.mp3",
+   "L23_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L23_0.mp3",
+    "okunan": "Bu evde bana inanan kimse yoktu.",
+    "benzerlik": 1.0,
+    "sure": 2.11,
+    "hiz": 12.3
+   },
+   {
+    "dosya": "L23_1.mp3",
+    "okunan": "Bu evde bana inanan kimse yoktu.",
+    "benzerlik": 1.0,
+    "sure": 2.05,
+    "hiz": 12.7
+   }
+  ]
+ },
+ "L24": {
+  "kim": "NEHIR",
+  "metin": "Ben sana inanıyorum anne.",
+  "etiket": "[small childlike voice, whispering, sweet, comforting]",
+  "secilen": "L24_0.mp3",
+  "sure": 1.63,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L24_0.mp3",
+   "L24_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L24_0.mp3",
+    "okunan": "Ben sana inanıyorum anne.",
+    "benzerlik": 1.0,
+    "sure": 1.63,
+    "hiz": 12.9
+   },
+   {
+    "dosya": "L24_1.mp3",
+    "okunan": "Ben sana inanıyorum anne.",
+    "benzerlik": 1.0,
+    "sure": 1.62,
+    "hiz": 12.9
+   }
+  ]
+ },
+ "L25": {
+  "kim": "NEHIR",
+  "metin": "Anne... ben gördüm.",
+  "etiket": "[small childlike voice, whispering, scared]",
+  "secilen": "L25_0.mp3",
+  "sure": 1.95,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L25_0.mp3",
+   "L25_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L25_0.mp3",
+    "okunan": "Anne, ben gördüm.",
+    "benzerlik": 1.0,
+    "sure": 1.95,
+    "hiz": 6.7
+   },
+   {
+    "dosya": "L25_1.mp3",
+    "okunan": "Anne, ben gördüm.",
+    "benzerlik": 1.0,
+    "sure": 1.95,
+    "hiz": 6.7
+   }
+  ]
+ },
+ "L26": {
+  "kim": "ZEYNEP",
+  "metin": "Neyi gördün bebeğim?",
+  "etiket": "[whispering, alarmed]",
+  "secilen": "L26_0.mp3",
+  "sure": 1.56,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L26_0.mp3",
+   "L26_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L26_0.mp3",
+    "okunan": "Neyi gördün bebeğim?",
+    "benzerlik": 1.0,
+    "sure": 1.56,
+    "hiz": 10.9
+   },
+   {
+    "dosya": "L26_1.mp3",
+    "okunan": "Ne gördün bebeğim?",
+    "benzerlik": 0.944,
+    "sure": 1.2,
+    "hiz": 14.1
+   }
+  ]
+ },
+ "L27": {
+  "kim": "NEHIR",
+  "metin": "Merdivende biri vardı. Elinde bir şişe vardı.",
+  "etiket": "[small childlike voice, whispering, scared]",
+  "secilen": "L27_1.mp3",
+  "sure": 3.49,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L27_0.mp3",
+   "L27_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L27_0.mp3",
+    "okunan": "Merdivende biri vardı. Elinde bir şişe vardı.",
+    "benzerlik": 1.0,
+    "sure": 3.57,
+    "hiz": 10.4
+   },
+   {
+    "dosya": "L27_1.mp3",
+    "okunan": "Merdivende biri vardı. Elinde bir şişe vardı.",
+    "benzerlik": 1.0,
+    "sure": 3.49,
+    "hiz": 10.6
+   }
+  ]
+ },
+ "L28": {
+  "kim": "ZEYNEP",
+  "metin": "Kimdi? Yüzünü gördün mü?",
+  "etiket": "[whispering, urgent]",
+  "secilen": "L28_0.mp3",
+  "sure": 1.78,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L28_0.mp3",
+   "L28_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L28_0.mp3",
+    "okunan": "Kimdi? Yüzünü gördün mü?",
+    "benzerlik": 1.0,
+    "sure": 1.78,
+    "hiz": 10.7
+   },
+   {
+    "dosya": "L28_1.mp3",
+    "okunan": "Kimdi? Yüzünü gördün mü?",
+    "benzerlik": 1.0,
+    "sure": 1.78,
+    "hiz": 10.7
+   }
+  ]
+ },
+ "L29": {
+  "kim": "NEHIR",
+  "metin": "Görmedim... Ama terlikleri pembeydi.",
+  "etiket": "[small childlike voice, whispering]",
+  "secilen": "L29_0.mp3",
+  "sure": 2.85,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L29_0.mp3",
+   "L29_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L29_0.mp3",
+    "okunan": "Görmedim ama terlikleri pembeydi.",
+    "benzerlik": 1.0,
+    "sure": 2.85,
+    "hiz": 10.2
+   },
+   {
+    "dosya": "L29_1.mp3",
+    "okunan": "Görmedim ama terlikleri pembeydi.",
+    "benzerlik": 1.0,
+    "sure": 2.88,
+    "hiz": 10.1
+   }
+  ]
+ },
+ "L30": {
+  "kim": "ZEYNEP",
+  "metin": "Sabah olduğunda ayağım hâlâ zonkluyordu.",
+  "etiket": "[tired inner voice]",
+  "secilen": "L30_1.mp3",
+  "sure": 2.99,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L30_0.mp3",
+   "L30_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L30_0.mp3",
+    "okunan": "Sabah olduğunda ayağım hâlâ zonkluyordu.",
+    "benzerlik": 1.0,
+    "sure": 3.09,
+    "hiz": 11.3
+   },
+   {
+    "dosya": "L30_1.mp3",
+    "okunan": "Sabah olduğunda ayağım hâlâ zonkluyordu.",
+    "benzerlik": 1.0,
+    "sure": 2.99,
+    "hiz": 11.7
+   }
+  ]
+ },
+ "L31": {
+  "kim": "SANIYE",
+  "metin": "Bu ne böyle? Tuzdan yenmiyor!",
+  "etiket": "[disgusted, sharp]",
+  "secilen": "L31_1.mp3",
+  "sure": 2.21,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L31_0.mp3",
+   "L31_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L31_0.mp3",
+    "okunan": "Bu ne böyle? Tuzdan yenmiyor.",
+    "benzerlik": 1.0,
+    "sure": 2.27,
+    "hiz": 10.1
+   },
+   {
+    "dosya": "L31_1.mp3",
+    "okunan": "Bu ne böyle? Tuzdan yenmiyor.",
+    "benzerlik": 1.0,
+    "sure": 2.21,
+    "hiz": 10.4
+   }
+  ]
+ },
+ "L32": {
+  "kim": "ZEYNEP",
+  "metin": "Ama... ben tuz koymadım ki.",
+  "etiket": "[surprised, confused]",
+  "secilen": "L32_0.mp3",
+  "sure": 2.08,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L32_0.mp3",
+   "L32_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L32_0.mp3",
+    "okunan": "Ama ben tuz koymadım ki.",
+    "benzerlik": 1.0,
+    "sure": 2.08,
+    "hiz": 9.1
+   },
+   {
+    "dosya": "L32_1.mp3",
+    "okunan": "Ama ben tuz koymadım ki.",
+    "benzerlik": 1.0,
+    "sure": 2.13,
+    "hiz": 8.9
+   }
+  ]
+ },
+ "L33": {
+  "kim": "SEVDA",
+  "metin": "Boş ver yenge. İlk günden olur böyle şeyler.",
+  "etiket": "[sweet, mocking smile]",
+  "secilen": "L33_1.mp3",
+  "sure": 3.22,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L33_0.mp3",
+   "L33_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L33_0.mp3",
+    "okunan": "Boş ver yenge, ilk günden olur böyle şeyler.",
+    "benzerlik": 1.0,
+    "sure": 3.36,
+    "hiz": 10.4
+   },
+   {
+    "dosya": "L33_1.mp3",
+    "okunan": "Boş ver yenge, ilk günden olur böyle şeyler.",
+    "benzerlik": 1.0,
+    "sure": 3.22,
+    "hiz": 10.9
+   }
+  ]
+ },
+ "L34": {
+  "kim": "NEHIR",
+  "metin": "Annemin yemekleri çok güzeldir ama!",
+  "etiket": "[small childlike voice, defiant, upset]",
+  "secilen": "L34_0.mp3",
+  "sure": 2.3,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L34_0.mp3",
+   "L34_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L34_0.mp3",
+    "okunan": "Annemin yemekleri çok güzeldir ama.",
+    "benzerlik": 1.0,
+    "sure": 2.3,
+    "hiz": 13.1
+   },
+   {
+    "dosya": "L34_1.mp3",
+    "okunan": "Annemin yemekleri çok güzeldir ama.",
+    "benzerlik": 1.0,
+    "sure": 2.32,
+    "hiz": 12.9
+   }
+  ]
+ },
+ "L35": {
+  "kim": "SANIYE",
+  "metin": "Sus! Büyükler konuşurken çocuk konuşmaz!",
+  "etiket": "[snapping, harsh, loud]",
+  "secilen": "L35_1.mp3",
+  "sure": 3.19,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L35_0.mp3",
+   "L35_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L35_0.mp3",
+    "okunan": "Sus! Büyükler konuşurken çocuk konuşmaz.",
+    "benzerlik": 1.0,
+    "sure": 3.31,
+    "hiz": 10.3
+   },
+   {
+    "dosya": "L35_1.mp3",
+    "okunan": "Sus! Büyükler konuşurken çocuk konuşmaz.",
+    "benzerlik": 1.0,
+    "sure": 3.19,
+    "hiz": 10.6
+   }
+  ]
+ },
+ "L36": {
+  "kim": "ZEYNEP",
+  "metin": "Tuzu ben koymamıştım. Tıpkı o yağı dökmediğim gibi.",
+  "etiket": "[hurt, determined inner voice]",
+  "secilen": "L36_0.mp3",
+  "sure": 3.52,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L36_0.mp3",
+   "L36_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L36_0.mp3",
+    "okunan": "Tuzu ben koymamıştım. Tıpkı o yağı dökmediğim gibi.",
+    "benzerlik": 1.0,
+    "sure": 3.52,
+    "hiz": 11.9
+   },
+   {
+    "dosya": "L36_1.mp3",
+    "okunan": "Tuzu ben koymamıştım. Tıpkı o yağı dökmediğim gibi.",
+    "benzerlik": 1.0,
+    "sure": 3.55,
+    "hiz": 11.8
+   }
+  ]
+ },
+ "L37": {
+  "kim": "ZEYNEP",
+  "metin": "Merdiven... tertemiz silinmişti.",
+  "etiket": "[surprised inner voice]",
+  "secilen": "L37_1.mp3",
+  "sure": 2.49,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L37_0.mp3",
+   "L37_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L37_0.mp3",
+    "okunan": "Merdiven tertemiz silinmişti.",
+    "benzerlik": 1.0,
+    "sure": 2.72,
+    "hiz": 9.6
+   },
+   {
+    "dosya": "L37_1.mp3",
+    "okunan": "Merdiven tertemiz silinmişti.",
+    "benzerlik": 1.0,
+    "sure": 2.49,
+    "hiz": 10.4
+   }
+  ]
+ },
+ "L38": {
+  "kim": "ZEYNEP",
+  "metin": "Kanıtı mı siliyordu?",
+  "etiket": "[suspicious inner whisper]",
+  "secilen": "L38_1.mp3",
+  "sure": 1.3,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L38_0.mp3",
+   "L38_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L38_0.mp3",
+    "okunan": "Kanıtı mı siliyordu?",
+    "benzerlik": 1.0,
+    "sure": 1.67,
+    "hiz": 10.2
+   },
+   {
+    "dosya": "L38_1.mp3",
+    "okunan": "Kanıtı mı siliyordu?",
+    "benzerlik": 1.0,
+    "sure": 1.3,
+    "hiz": 13.1
+   }
+  ]
+ },
+ "L39": {
+  "kim": "SANIYE",
+  "metin": "Ne bakıyorsun? Bu evde her şeyi ben temizlerim.",
+  "etiket": "[cold, defensive]",
+  "secilen": "L39_0.mp3",
+  "sure": 2.95,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L39_0.mp3",
+   "L39_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L39_0.mp3",
+    "okunan": "Ne bakıyorsun? Bu evde her şeyi ben temizlerim.",
+    "benzerlik": 1.0,
+    "sure": 2.95,
+    "hiz": 12.9
+   },
+   {
+    "dosya": "L39_1.mp3",
+    "okunan": "Ne bakıyorsun? Bu evde her şeyi ben temizlerim.",
+    "benzerlik": 1.0,
+    "sure": 2.94,
+    "hiz": 12.9
+   }
+  ]
+ },
+ "L40": {
+  "kim": "SANIYE",
+  "metin": "Gözünü dört aç, gelin.",
+  "etiket": "[whispering, low, ominous]",
+  "secilen": "L40_1.mp3",
+  "sure": 1.84,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L40_0.mp3",
+   "L40_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L40_0.mp3",
+    "okunan": "Gözünü dört aç, gelin.",
+    "benzerlik": 1.0,
+    "sure": 1.9,
+    "hiz": 9.0
+   },
+   {
+    "dosya": "L40_1.mp3",
+    "okunan": "Gözünü dört aç gelin.",
+    "benzerlik": 1.0,
+    "sure": 1.84,
+    "hiz": 9.2
+   }
+  ]
+ },
+ "L41": {
+  "kim": "ZEYNEP",
+  "metin": "Bu bir tehdit miydi... yoksa bir uyarı mı?",
+  "etiket": "[confused, tense inner voice]",
+  "secilen": "L41_1.mp3",
+  "sure": 2.96,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L41_0.mp3",
+   "L41_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L41_0.mp3",
+    "okunan": "Bu bir tehdit miydi yoksa bir uyarı mı?",
+    "benzerlik": 1.0,
+    "sure": 2.98,
+    "hiz": 10.4
+   },
+   {
+    "dosya": "L41_1.mp3",
+    "okunan": "Bu bir tehdit miydi yoksa bir uyarı mı?",
+    "benzerlik": 1.0,
+    "sure": 2.96,
+    "hiz": 10.5
+   }
+  ]
+ },
+ "L42": {
+  "kim": "ZEYNEP",
+  "metin": "Ve bu evde pembe terlik giyen...",
+  "etiket": "[slow, chilling inner voice]",
+  "secilen": "L42_0.mp3",
+  "sure": 2.54,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L42_0.mp3",
+   "L42_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L42_0.mp3",
+    "okunan": "Ve bu evde pembe terlik giyen...",
+    "benzerlik": 1.0,
+    "sure": 2.54,
+    "hiz": 9.4
+   },
+   {
+    "dosya": "L42_1.mp3",
+    "okunan": "Ve bu evde pembe terlik giyen...",
+    "benzerlik": 1.0,
+    "sure": 2.73,
+    "hiz": 8.8
+   }
+  ]
+ },
+ "L43": {
+  "kim": "ZEYNEP",
+  "metin": "...iki kişi vardı.",
+  "etiket": "[whispering, chilling]",
+  "secilen": "L43_0.mp3",
+  "sure": 1.08,
+  "benzerlik": 1.0,
+  "denemeler": [
+   "L43_0.mp3",
+   "L43_1.mp3"
+  ],
+  "adaylar": [
+   {
+    "dosya": "L43_0.mp3",
+    "okunan": "İki kişi vardı.",
+    "benzerlik": 1.0,
+    "sure": 1.08,
+    "hiz": 11.1
+   },
+   {
+    "dosya": "L43_1.mp3",
+    "okunan": "İki kişi vardı.",
+    "benzerlik": 1.0,
+    "sure": 1.1,
+    "hiz": 10.9
+   }
+  ]
+ }
+}
