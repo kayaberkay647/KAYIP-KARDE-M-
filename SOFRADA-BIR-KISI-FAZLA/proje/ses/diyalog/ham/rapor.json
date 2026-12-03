@@ -1,0 +1,382 @@
+{
+ "L01": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Üç kişiydik. Ama annem hep dört tabak koyardı.",
+  "bas": 0.06,
+  "son": 3.641,
+  "sure": 3.581,
+  "toplam": 3.84,
+  "kelime": 8
+ },
+ "L06": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Hadi gelin bakalım, yemek hazır!",
+  "bas": 0.093,
+  "son": 2.022,
+  "sure": 1.93,
+  "toplam": 2.24,
+  "kelime": 5
+ },
+ "L23": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Sevil, dört tabağın dördü de bomboş.",
+  "bas": 0.012,
+  "son": 2.732,
+  "sure": 2.719,
+  "toplam": 2.88,
+  "kelime": 6
+ },
+ "L02": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Biz üç kişiydik.",
+  "bas": 0.059,
+  "son": 1.409,
+  "sure": 1.35,
+  "toplam": 1.6,
+  "kelime": 3
+ },
+ "L03": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Annem, babam, bir de ben.",
+  "bas": 0.044,
+  "son": 2.385,
+  "sure": 2.341,
+  "toplam": 2.64,
+  "kelime": 5
+ },
+ "L04": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Ama annem her akşam sofraya dört tabak koyardı.",
+  "bas": 0.098,
+  "son": 3.358,
+  "sure": 3.26,
+  "toplam": 3.52,
+  "kelime": 8
+ },
+ "L05": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Dördüncüsünü hep en sona, boş sandalyenin önüne.",
+  "bas": 0.032,
+  "son": 3.502,
+  "sure": 3.47,
+  "toplam": 3.68,
+  "kelime": 7
+ },
+ "L07": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Ooo, mis gibi kokuyor.",
+  "bas": 0.034,
+  "son": 2.108,
+  "sure": 2.074,
+  "toplam": 2.24,
+  "kelime": 4
+ },
+ "L08": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Senin sevdiğin kuru fasulye var.",
+  "bas": 0.123,
+  "son": 2.166,
+  "sure": 2.043,
+  "toplam": 2.32,
+  "kelime": 5
+ },
+ "L09": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Sağ ol hayatım.",
+  "bas": 0.021,
+  "son": 0.953,
+  "sure": 0.932,
+  "toplam": 1.04,
+  "kelime": 3
+ },
+ "L10": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Sevil... bu dördüncü tabak kimin için?",
+  "bas": 0.008,
+  "son": 2.749,
+  "sure": 2.74,
+  "toplam": 2.88,
+  "kelime": 6
+ },
+ "L11": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Yanlışlıkla koymuşum. Kalsın, ne olacak?",
+  "bas": 0.054,
+  "son": 2.936,
+  "sure": 2.882,
+  "toplam": 3.12,
+  "kelime": 5
+ },
+ "L12": {
+  "kim": "ALPER",
+  "tip": "ic",
+  "metin": "Bu hafta üçüncü kez.",
+  "bas": 0.039,
+  "son": 1.564,
+  "sure": 1.525,
+  "toplam": 1.68,
+  "kelime": 4
+ },
+ "L13": {
+  "kim": "ALPER",
+  "tip": "ic",
+  "metin": "Dalgınlık diyorum kendime. Ama Sevil dalgın biri değildir.",
+  "bas": 0.023,
+  "son": 4.038,
+  "sure": 4.015,
+  "toplam": 4.16,
+  "kelime": 8
+ },
+ "L14": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Ela, kuzum, sen biliyor musun bu tabağın kimin olduğunu?",
+  "bas": 0.025,
+  "son": 3.875,
+  "sure": 3.85,
+  "toplam": 4.08,
+  "kelime": 9
+ },
+ "L15": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Bilmiyordum. Ama biliyordum.",
+  "bas": 0.029,
+  "son": 2.654,
+  "sure": 2.625,
+  "toplam": 2.88,
+  "kelime": 3
+ },
+ "L16": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Çocuğu karıştırma, Alper.",
+  "bas": 0.03,
+  "son": 1.888,
+  "sure": 1.857,
+  "toplam": 2.08,
+  "kelime": 3
+ },
+ "L17": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Annem yemeğe başladığında, dördüncü tabaktaki yemek azalırdı.",
+  "bas": 0.057,
+  "son": 3.995,
+  "sure": 3.938,
+  "toplam": 4.16,
+  "kelime": 7
+ },
+ "L18": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Çatal kendiliğinden kalkardı. Kimse tutmazdı.",
+  "bas": 0.072,
+  "son": 3.417,
+  "sure": 3.345,
+  "toplam": 3.6,
+  "kelime": 5
+ },
+ "L19": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Sormak istedim. Ama annem bana bakmadan konuştu.",
+  "bas": 0.045,
+  "son": 3.821,
+  "sure": 3.777,
+  "toplam": 4.0,
+  "kelime": 7
+ },
+ "L20": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Ela. Yemeğini ye.",
+  "bas": 0.049,
+  "son": 1.608,
+  "sure": 1.559,
+  "toplam": 1.84,
+  "kelime": 3
+ },
+ "L21": {
+  "kim": "SEVIL",
+  "tip": "ic",
+  "metin": "Görmesin kızım. Hiçbirimiz görmeyelim.",
+  "bas": 0.025,
+  "son": 2.65,
+  "sure": 2.625,
+  "toplam": 2.88,
+  "kelime": 4
+ },
+ "L22": {
+  "kim": "SEVIL",
+  "tip": "ic",
+  "metin": "O sofradan aç kalkarsa, ne yapacağını bilmiyorum.",
+  "bas": 0.087,
+  "son": 3.322,
+  "sure": 3.235,
+  "toplam": 3.6,
+  "kelime": 7
+ },
+ "L24": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Ela yemiştir, ne bileyim.",
+  "bas": 0.026,
+  "son": 1.898,
+  "sure": 1.872,
+  "toplam": 2.16,
+  "kelime": 4
+ },
+ "L25": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Ela kendi tabağını bile bitiremiyor.",
+  "bas": 0.053,
+  "son": 2.322,
+  "sure": 2.269,
+  "toplam": 2.48,
+  "kelime": 5
+ },
+ "L26": {
+  "kim": "SEVIL",
+  "tip": "diy",
+  "metin": "Bırak, Alper. Yarın yine dört koyacağım.",
+  "bas": 0.022,
+  "son": 2.648,
+  "sure": 2.626,
+  "toplam": 2.88,
+  "kelime": 6
+ },
+ "L27": {
+  "kim": "ALPER",
+  "tip": "ic",
+  "metin": "Sevil'in annesi öleli üç ay oldu. Belki yas böyle bir şeydir.",
+  "bas": 0.017,
+  "son": 4.716,
+  "sure": 4.699,
+  "toplam": 4.88,
+  "kelime": 11
+ },
+ "L28": {
+  "kim": "ALPER",
+  "tip": "ic",
+  "metin": "Ama karım bana bakmıyor bile. Yüzünden okuyorum: Korkuyor.",
+  "bas": 0.027,
+  "son": 4.478,
+  "sure": 4.451,
+  "toplam": 4.64,
+  "kelime": 8
+ },
+ "L29": {
+  "kim": "ALPER",
+  "tip": "ic",
+  "metin": "Bu gece bunu çözeceğim.",
+  "bas": 0.0,
+  "son": 1.564,
+  "sure": 1.564,
+  "toplam": 1.68,
+  "kelime": 4
+ },
+ "L30": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Hadi yat bakalım, kuzum. Yarın okul var.",
+  "bas": 0.049,
+  "son": 2.599,
+  "sure": 2.55,
+  "toplam": 2.72,
+  "kelime": 7
+ },
+ "L31": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Annen sadece yorgun, o kadar.",
+  "bas": 0.04,
+  "son": 2.486,
+  "sure": 2.447,
+  "toplam": 2.64,
+  "kelime": 5
+ },
+ "L32": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Babam yalan söylerken hep sol kaşı kalkardı.",
+  "bas": 0.03,
+  "son": 3.172,
+  "sure": 3.141,
+  "toplam": 3.36,
+  "kelime": 7
+ },
+ "L33": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "O gece de kalktı.",
+  "bas": 0.116,
+  "son": 1.232,
+  "sure": 1.116,
+  "toplam": 1.52,
+  "kelime": 4
+ },
+ "L34": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Gece yarısı uyandım. Aşağıdan bir ses geliyordu.",
+  "bas": 0.031,
+  "son": 3.605,
+  "sure": 3.574,
+  "toplam": 3.84,
+  "kelime": 7
+ },
+ "L35": {
+  "kim": "ELA",
+  "tip": "ic",
+  "metin": "Bir sandalye sürükleniyordu.",
+  "bas": 0.046,
+  "son": 1.803,
+  "sure": 1.756,
+  "toplam": 2.16,
+  "kelime": 3
+ },
+ "L36": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Bakalım kamera ne görmüş.",
+  "bas": 0.034,
+  "son": 1.805,
+  "sure": 1.771,
+  "toplam": 1.92,
+  "kelime": 4
+ },
+ "L37": {
+  "kim": "SEVIL",
+  "tip": "video",
+  "metin": "Baban bizi izliyor, tatlım. Yarın anlatırım.",
+  "bas": 0.04,
+  "son": 2.775,
+  "sure": 2.735,
+  "toplam": 3.04,
+  "kelime": 6
+ },
+ "L38": {
+  "kim": "ALPER",
+  "tip": "diy",
+  "metin": "Sevil... sen kiminle konuşuyorsun?",
+  "bas": 0.02,
+  "son": 2.589,
+  "sure": 2.569,
+  "toplam": 2.72,
+  "kelime": 4
+ }
+}

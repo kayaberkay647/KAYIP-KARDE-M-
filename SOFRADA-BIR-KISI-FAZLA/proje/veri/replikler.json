@@ -1,0 +1,350 @@
+{
+ "_not": "Tek kaynak: seslendirme, zamanlama, altyazı buradan üretilir. tip: ic = iç ses/anlatım (altyazı italik, ağız kapalı), diy = konuşma (düz altyazı, dudak senkronu), video = telefon kaydından gelen ses. once = önceki repliğin bitişinden sonraki sessizlik (sn). sahne: 1 salon-akşam, 2 sofra, 3 mutfak, 4 Ela'nın odası-gece, 5 sabah.",
+ "sesler": {
+  "ELA": {
+   "ad": "Yetişkin Ela (anlatıcı)",
+   "ses": "xsGHrtxT5AdDzYXTQT0d",
+   "stability": 0.5,
+   "similarity": 0.8
+  },
+  "SEVIL": {
+   "ad": "Anne Sevil",
+   "ses": "Hvrobr8BhLPfiaSv2cHi",
+   "stability": 0.5,
+   "similarity": 0.8
+  },
+  "ALPER": {
+   "ad": "Baba Alper",
+   "ses": "j82ax9yhzfYwq9lDvRWL",
+   "stability": 0.5,
+   "similarity": 0.8
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.15,
+   "metin": "Üç kişiydik. Ama annem hep dört tabak koyardı.",
+   "tts": "Üç kişiydik. Ama annem hep dört tabak koyardı.",
+   "hiz": 1.12
+  },
+  {
+   "id": "L03",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.55,
+   "metin": "Annem, babam, bir de ben.",
+   "tts": "Annem, babam, bir de ben."
+  },
+  {
+   "id": "L05",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.55,
+   "metin": "Dördüncüsünü hep en sona, boş sandalyenin önüne.",
+   "tts": "Dördüncüsünü hep en sona, boş sandalyenin önüne."
+  },
+  {
+   "id": "L06",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.8,
+   "metin": "Hadi gelin bakalım, yemek hazır!",
+   "tts": "Hadi gelin bakalım, yemek hazır!"
+  },
+  {
+   "id": "L07",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 1.0,
+   "metin": "Ooo, mis gibi kokuyor.",
+   "tts": "Ooo, mis gibi kokuyor."
+  },
+  {
+   "id": "L08",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.5,
+   "metin": "Senin sevdiğin kuru fasulye var.",
+   "tts": "Senin sevdiğin kuru fasulye var."
+  },
+  {
+   "id": "L09",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.45,
+   "metin": "Sağ ol hayatım.",
+   "tts": "Sağ ol hayatım."
+  },
+  {
+   "id": "L10",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.8,
+   "metin": "Sevil... bu dördüncü tabak kimin için?",
+   "tts": "Sevil... bu dördüncü tabak kimin için?"
+  },
+  {
+   "id": "L11",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.7,
+   "metin": "Yanlışlıkla koymuşum. Kalsın, ne olacak?",
+   "tts": "Yanlışlıkla koymuşum. Kalsın, ne olacak?"
+  },
+  {
+   "id": "L12",
+   "kim": "ALPER",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 1.3,
+   "metin": "Bu hafta üçüncü kez.",
+   "tts": "Bu hafta üçüncü kez."
+  },
+  {
+   "id": "L13",
+   "kim": "ALPER",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 0.55,
+   "metin": "Dalgınlık diyorum kendime. Ama Sevil dalgın biri değildir.",
+   "tts": "Dalgınlık diyorum kendime. Ama Sevil dalgın biri değildir."
+  },
+  {
+   "id": "L14",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.8,
+   "metin": "Ela, kuzum, sen biliyor musun bu tabağın kimin olduğunu?",
+   "tts": "Ela, kuzum, sen biliyor musun bu tabağın kimin olduğunu?"
+  },
+  {
+   "id": "L15",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 0.9,
+   "metin": "Bilmiyordum. Ama biliyordum.",
+   "tts": "Bilmiyordum. Ama biliyordum."
+  },
+  {
+   "id": "L16",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.9,
+   "metin": "Çocuğu karıştırma, Alper.",
+   "tts": "Çocuğu karıştırma, Alper."
+  },
+  {
+   "id": "L17",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 0.9,
+   "metin": "Annem yemeğe başladığında, dördüncü tabaktaki yemek azalırdı.",
+   "tts": "Annem yemeğe başladığında, dördüncü tabaktaki yemek azalırdı."
+  },
+  {
+   "id": "L18",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 0.6,
+   "metin": "Çatal kendiliğinden kalkardı. Kimse tutmazdı.",
+   "tts": "Çatal kendiliğinden kalkardı. Kimse tutmazdı."
+  },
+  {
+   "id": "L19",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 1.05,
+   "metin": "Sormak istedim. Ama annem bana bakmadan konuştu.",
+   "tts": "Sormak istedim. Ama annem bana bakmadan konuştu."
+  },
+  {
+   "id": "L20",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 2,
+   "once": 0.55,
+   "metin": "Ela. Yemeğini ye.",
+   "tts": "Ela. Yemeğini ye."
+  },
+  {
+   "id": "L21",
+   "kim": "SEVIL",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 1.2,
+   "metin": "Görmesin kızım. Hiçbirimiz görmeyelim.",
+   "tts": "Görmesin kızım. Hiçbirimiz görmeyelim."
+  },
+  {
+   "id": "L22",
+   "kim": "SEVIL",
+   "tip": "ic",
+   "sahne": 2,
+   "once": 0.65,
+   "metin": "O sofradan aç kalkarsa, ne yapacağını bilmiyorum.",
+   "tts": "O sofradan aç kalkarsa, ne yapacağını bilmiyorum."
+  },
+  {
+   "id": "L23",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 1.5,
+   "metin": "Sevil, dört tabağın dördü de bomboş.",
+   "tts": "Sevil, dört tabağın dördü de bomboş."
+  },
+  {
+   "id": "L24",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 0.9,
+   "metin": "Ela yemiştir, ne bileyim.",
+   "tts": "Ela yemiştir, ne bileyim."
+  },
+  {
+   "id": "L25",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 0.6,
+   "metin": "Ela kendi tabağını bile bitiremiyor.",
+   "tts": "Ela kendi tabağını bile bitiremiyor."
+  },
+  {
+   "id": "L26",
+   "kim": "SEVIL",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 0.9,
+   "metin": "Bırak, Alper. Yarın yine dört koyacağım.",
+   "tts": "Bırak, Alper. Yarın yine dört koyacağım."
+  },
+  {
+   "id": "L27",
+   "kim": "ALPER",
+   "tip": "ic",
+   "sahne": 3,
+   "once": 1.2,
+   "metin": "Sevil'in annesi öleli üç ay oldu. Belki yas böyle bir şeydir.",
+   "tts": "Sevil'in annesi öleli üç ay oldu. Belki yas böyle bir şeydir."
+  },
+  {
+   "id": "L28",
+   "kim": "ALPER",
+   "tip": "ic",
+   "sahne": 3,
+   "once": 0.65,
+   "metin": "Ama karım bana bakmıyor bile. Yüzünden okuyorum: Korkuyor.",
+   "tts": "Ama karım bana bakmıyor bile. Yüzünden okuyorum: Korkuyor."
+  },
+  {
+   "id": "L29",
+   "kim": "ALPER",
+   "tip": "ic",
+   "sahne": 3,
+   "once": 0.7,
+   "metin": "Bu gece bunu çözeceğim.",
+   "tts": "Bu gece bunu çözeceğim."
+  },
+  {
+   "id": "L30",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 4,
+   "once": 3.9,
+   "metin": "Hadi yat bakalım, kuzum. Yarın okul var.",
+   "tts": "Hadi yat bakalım, kuzum. Yarın okul var."
+  },
+  {
+   "id": "L31",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 4,
+   "once": 0.9,
+   "metin": "Annen sadece yorgun, o kadar.",
+   "tts": "Annen sadece yorgun, o kadar."
+  },
+  {
+   "id": "L32",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 4,
+   "once": 1.0,
+   "metin": "Babam yalan söylerken hep sol kaşı kalkardı.",
+   "tts": "Babam yalan söylerken hep sol kaşı kalkardı."
+  },
+  {
+   "id": "L33",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 4,
+   "once": 0.75,
+   "metin": "O gece de kalktı.",
+   "tts": "O gece de kalktı."
+  },
+  {
+   "id": "L34",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 4,
+   "once": 2.3,
+   "metin": "Gece yarısı uyandım. Aşağıdan bir ses geliyordu.",
+   "tts": "Gece yarısı uyandım. Aşağıdan bir ses geliyordu."
+  },
+  {
+   "id": "L35",
+   "kim": "ELA",
+   "tip": "ic",
+   "sahne": 4,
+   "once": 0.9,
+   "metin": "Bir sandalye sürükleniyordu.",
+   "tts": "Bir sandalye sürükleniyordu."
+  },
+  {
+   "id": "L36",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 6.0,
+   "metin": "Bakalım kamera ne görmüş.",
+   "tts": "Bakalım kamera ne görmüş."
+  },
+  {
+   "id": "L37",
+   "kim": "SEVIL",
+   "tip": "video",
+   "sahne": 5,
+   "once": 4.0,
+   "metin": "Baban bizi izliyor, tatlım. Yarın anlatırım.",
+   "tts": "Baban bizi izliyor, tatlım. Yarın anlatırım."
+  },
+  {
+   "id": "L38",
+   "kim": "ALPER",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 1.5,
+   "metin": "Sevil... sen kiminle konuşuyorsun?",
+   "tts": "Sevil... sen kiminle konuşuyorsun?"
+  }
+ ]
+}
