@@ -5,6 +5,7 @@ const path = require('path');
 const C = require('./cekirdek');
 const M = require('./mekan');
 const O = require('./ortak');
+const Kr = require('./karakter');
 C.fontlar();
 const { isik, rgba, radyalGrad, dogrusalGrad, egri, sekil, elips, tohum } = C;
 
@@ -59,10 +60,10 @@ function vinyet(ctx) {
 }
 
 // ---------- neşeli, renkli (gündüz) ----------
-function bulut(ctx, x, y, s) {
+function bulut(ctx, x, y, s, renk = '#ffffff', golge = 'rgba(170,200,235,0.35)') {
   ctx.save(); ctx.translate(x, y); ctx.scale(s, s);
-  sekil(ctx, egri([[-150, 30], [-130, -20], [-80, -40], [-40, -85], [30, -80], [70, -40], [130, -45], [160, 5], [140, 35]]), '#ffffff', { lw: 4, kontur: 'rgba(120,150,190,0.35)',
-    golge: (c) => { c.fillStyle = 'rgba(170,200,235,0.35)'; c.fillRect(-160, 12, 330, 40); } });
+  sekil(ctx, egri([[-150, 30], [-130, -20], [-80, -40], [-40, -85], [30, -80], [70, -40], [130, -45], [160, 5], [140, 35]]), renk, { lw: 4, kontur: 'rgba(120,150,190,0.35)',
+    golge: (c) => { c.fillStyle = golge; c.fillRect(-160, 12, 330, 40); } });
   ctx.restore();
 }
 function kartanesi(ctx, x, y, r, renk, a = 1, rot = 0) {
@@ -89,39 +90,77 @@ function gunduzKoy(ctx) {
   M.tepe(ctx, 900, '#8bb85a', 30, 34, -100, N + 100);
   ctx.fillStyle = '#86b055'; ctx.fillRect(0, 940, N, 200);
 }
-function elifNeseli(ctx) {
-  O.kisi(ctx, 'ELIF', 500, 455, 1.35, { t: 0.4, goz: 1, agiz: 0.7, bakis: [0.05, 0.05], egim: -0.06, ifade: { gulus: 1.2, yanak: 0.4, kasKalk: 0.3 }, kolL: 'yan', kolR: [118, 50], nefes: false });
+// ikindi: altın ışık, pembe karlı zirve, zirvede küçük sarı ışık (hikâyeye gönderme)
+function ikindiKoy(ctx) {
+  ctx.fillStyle = dogrusalGrad(ctx, 0, 0, 0, N, [[0, '#5d7ccc'], [0.42, '#e6a0b0'], [0.72, '#ffc98a'], [1, '#ffe2aa']]); ctx.fillRect(0, 0, N, N);
+  isik(ctx, 170, 720, 520, '#ffd27a', 0.55, 'screen');
+  sekil(ctx, elips(170, 730, 70, 70), '#ffd65a', { lw: 4, kontur: '#f2a33a' });
+  bulut(ctx, 230, 170, 0.85, '#ffe3e6', 'rgba(230,150,170,0.45)'); bulut(ctx, 980, 250, 0.6, '#ffe3e6', 'rgba(230,150,170,0.45)');
+  M.dag(ctx, 760, 820, 520, 520);
+  const zx = 760 + 520 * 0.05, zy = 820 - 520 * 0.93;
+  isik(ctx, zx, zy + 60, 200, '#ff9fb0', 0.35, 'screen'); // zirvede pembe akşam ışığı
+  ctx.fillStyle = 'rgba(255,190,160,0.2)'; ctx.fillRect(0, 0, N, N);
+  M.fenerIsigi(ctx, zx, zy, 0.85, 0.4);
+  M.tepe(ctx, 790, '#c4aa55', 40, 33, -100, N + 100);
+  const r = tohum(41);
+  for (let i = 0; i < 7; i++) M.kavak(ctx, -20 + i * 175 + r() * 50, 860, 210 + r() * 70, ['#f4b42e', '#ef8f2a', '#f6c84a'][i % 3], 0);
+  [[30, 905, 0.55], [700, 915, 0.5]].forEach(([x, y, k], i) => { ctx.save(); ctx.translate(x, y); ctx.scale(k, k); M.tasEv(ctx, 0, 0, 300, 230, { t: i, isikli: true, duman: false }); ctx.restore(); });
+  M.tepe(ctx, 900, '#b39a4c', 30, 34, -100, N + 100);
+  ctx.fillStyle = '#a99050'; ctx.fillRect(0, 940, N, 200);
+}
+
+// Elif: kolları aşağıda, yoklama defterini göğsüne bastırmış, sakin gülümseme
+const KOL_DEFTER = [-5, -125];
+function defter(ctx) {
+  ctx.save(); ctx.translate(18, -600); ctx.rotate(-0.1);
+  sekil(ctx, C.yuvarlakDik(-74, -112, 156, 224, 8), '#f4efe2', { lw: 5, golge: (c) => { c.strokeStyle = 'rgba(120,100,80,0.45)'; c.lineWidth = 2; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(82, -100 + i * 8); c.lineTo(82, 100 - i * 8); c.stroke(); } } });
+  sekil(ctx, C.yuvarlakDik(-84, -120, 156, 224, 8), '#3d6b9a', { lw: 5, golge: (c) => { c.fillStyle = '#2c5078'; c.fillRect(-84, -120, 24, 224); c.fillStyle = 'rgba(255,255,255,0.12)'; c.fillRect(-56, -120, 10, 224); } });
+  sekil(ctx, C.yuvarlakDik(-54, -106, 104, 42, 5), '#f6f1e4', { lw: 3 });
+  ctx.fillStyle = '#2b2b2b'; ctx.font = 'bold 17px Sans2'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('YOKLAMA', -2, -84);
+  ctx.restore();
+  // defteri saran kol önde kalsın: kolu (manşetiyle) yeniden çiz
+  const b = Kr.TIP.kadin, kn = Kr.kolNoktalari(b, 1, KOL_DEFTER, 0), renk = Kr.K.ELIF.ust.renk;
+  C.uzuv(ctx, [kn.S, kn.E, kn.El], b.kolG, renk, b.lw);
+  const yx = kn.El[0] - kn.E[0], yy = kn.El[1] - kn.E[1], L = Math.hypot(yx, yy);
+  const m = [kn.El[0] - yx / L * b.el * 0.9, kn.El[1] - yy / L * b.el * 0.9];
+  C.uzuv(ctx, [[m[0] - yx / L * 6, m[1] - yy / L * 6], m], b.kolG * 1.02, C.koyu(renk, 0.12), b.lw * 0.6);
+}
+function elifDuran(ctx) {
+  O.kisi(ctx, 'ELIF', 530, 455, 1.35, { t: 0.4, goz: 1, agiz: 0, bakis: [-0.05, 0.05], egim: -0.04, ifade: { gulus: 0.75, yanak: 0.35, kasKalk: 0.12 }, kolL: 'yan', kolR: KOL_DEFTER, nefes: false, onEl: (c) => defter(c) });
 }
 function segUzak(x, y, a, b) {
   const dx = b[0] - a[0], dy = b[1] - a[1], k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy)));
   return Math.hypot(x - a[0] - k * dx, y - a[1] - k * dy);
 }
-// kar taneleri yüzün, gövdenin ve sallanan kolun üstüne düşmesin
+// kar taneleri yüzün ve gövdenin üstüne düşmesin
 function karSerp(ctx, seed, n, a0, a1, r0, r1) {
   const r = tohum(seed);
   for (let i = 0; i < n; i++) {
     const x = r() * N, y = r() * N, rr = r0 + r() * (r1 - r0), a = a0 + r() * (a1 - a0), rot = r() * 3;
-    if (Math.hypot(x - 500, y - 440) < 260 || (x > 280 && x < 760 && y > 560) || segUzak(x, y, [610, 660], [860, 340]) < 75) continue;
+    if (Math.hypot(x - 530, y - 440) < 260 || (x > 300 && x < 790 && y > 560)) continue;
     kartanesi(ctx, x, y, rr, '#ffffff', a, rot);
   }
 }
 
 const VARYANT = {
-  // C — Elif gülümseyip el sallıyor, güneşli köy (neşeli, renkli)
-  elif_koy: (ctx) => {
-    const arka = katman(gunduzKoy);
+  // C — Elif yoklama defteriyle, ikindi ışığında köy (önerilen)
+  elif_ikindi: (ctx) => {
+    const arka = katman(ikindiKoy);
     const bul = katman((x) => { x.filter = 'blur(3px)'; x.drawImage(arka, 0, 0); x.filter = 'none'; });
     ctx.drawImage(arka, 0, 0); ctx.drawImage(bul, 0, 0); // altta keskin kopya: bulanıklığın kenar halesini örter
-    // karakterin arkasında yumuşak hale
-    ctx.fillStyle = radyalGrad(ctx, 540, 560, 80, 520, [[0, 'rgba(255,250,235,0.45)'], [1, 'rgba(255,250,235,0)']]); ctx.fillRect(0, 0, N, N);
-    elifNeseli(ctx);
-    karSerp(ctx, 88, 30, 0.75, 0.95, 12, 24);
+    ctx.fillStyle = radyalGrad(ctx, 540, 560, 80, 520, [[0, 'rgba(255,240,225,0.35)'], [1, 'rgba(255,240,225,0)']]); ctx.fillRect(0, 0, N, N);
+    elifDuran(ctx);
+    isik(ctx, 160, 700, 600, '#ffcf8a', 0.12, 'screen'); // güneşten sıcak dolgu
+    karSerp(ctx, 88, 26, 0.75, 0.95, 12, 22);
   },
-  // D — Elif, düz renkli zemin + tebeşir kar taneleri (sade, ikon gibi)
-  elif_renkli: (ctx) => {
-    ctx.fillStyle = radyalGrad(ctx, 540, 520, 60, 760, [[0, '#ffe6a6'], [0.55, '#ffb59a'], [1, '#f2789a']]); ctx.fillRect(0, 0, N, N);
-    karSerp(ctx, 17, 40, 0.4, 0.8, 14, 34);
-    elifNeseli(ctx);
+  // D — aynı duruş, güneşli gündüz köy
+  elif_gunduz: (ctx) => {
+    const arka = katman(gunduzKoy);
+    const bul = katman((x) => { x.filter = 'blur(3px)'; x.drawImage(arka, 0, 0); x.filter = 'none'; });
+    ctx.drawImage(arka, 0, 0); ctx.drawImage(bul, 0, 0);
+    ctx.fillStyle = radyalGrad(ctx, 540, 560, 80, 520, [[0, 'rgba(255,250,235,0.45)'], [1, 'rgba(255,250,235,0)']]); ctx.fillRect(0, 0, N, N);
+    elifDuran(ctx);
+    karSerp(ctx, 88, 26, 0.75, 0.95, 12, 22);
   },
   // A — Baran arkadan, dağdaki ışığa bakıyor
   baran: (ctx) => {
