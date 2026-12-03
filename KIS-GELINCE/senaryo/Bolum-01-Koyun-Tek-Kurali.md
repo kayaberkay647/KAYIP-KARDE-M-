@@ -194,7 +194,7 @@ Sınıfta toplam 7 çocuk var. Baran ve Zehra dışındakiler figüran (konuşma
 | ANNE SESİ | 1 | Yumuşak, davetkâr, biraz fazla sakin |
 | ÇOCUKLAR | 1 | 2–3 çocuk sesi üst üste |
 
-Toplam 54 çekim, 56 replik, yaklaşık 1.600 karakter. Denemelerle birlikte bu bölüm için 5.000–6.000 karakter yeterli.
+Toplam 54 çekim, 54 replik, yaklaşık 1.600 karakter. Denemelerle birlikte bu bölüm için 5.000–6.000 karakter yeterli.
 
 ---
 

@@ -1,0 +1,512 @@
+{
+  "sesler": {
+    "ELIF": {
+      "id": "SMRHdMmNcA5RcHlk7xCP",
+      "ad": "Cansu",
+      "stability": 0.45,
+      "similarity": 0.8,
+      "perde": 1.0
+    },
+    "BARAN": {
+      "id": "pDx8Z50wrzWlatwIixrm",
+      "ad": "Zuu",
+      "stability": 0.5,
+      "similarity": 0.8,
+      "perde": 1.22
+    },
+    "ZEHRA": {
+      "id": "BMRQG4PIovkwKTk46STk",
+      "ad": "Ezgi",
+      "stability": 0.45,
+      "similarity": 0.8,
+      "perde": 1.3
+    },
+    "DILAN": {
+      "id": "oPC5I9GKjMReiaM29gjY",
+      "ad": "Gokce Deniz",
+      "stability": 0.4,
+      "similarity": 0.8,
+      "perde": 1.15
+    },
+    "NINE": {
+      "id": "4njU8mjmt6v0pVedKacf",
+      "ad": "Saniye",
+      "stability": 0.5,
+      "similarity": 0.8,
+      "perde": 1.0
+    },
+    "MUHTAR": {
+      "id": "ZsYcqahfiS2dy4J6XYC5",
+      "ad": "Ahmet",
+      "stability": 0.5,
+      "similarity": 0.8,
+      "perde": 1.0
+    },
+    "SOFOR": {
+      "id": "D1xRw7f8ZHedI7xJgfvz",
+      "ad": "Cem",
+      "stability": 0.5,
+      "similarity": 0.8,
+      "perde": 1.0
+    },
+    "ANNE": {
+      "id": "xbDrc2x8CZgoKHbSCuRg",
+      "ad": "Nursel",
+      "stability": 0.6,
+      "similarity": 0.8,
+      "perde": 1.0
+    },
+    "COCUKLAR": {
+      "katman": [
+        [
+          "BMRQG4PIovkwKTk46STk",
+          1.28
+        ],
+        [
+          "pDx8Z50wrzWlatwIixrm",
+          1.22
+        ],
+        [
+          "oPC5I9GKjMReiaM29gjY",
+          1.2
+        ]
+      ],
+      "stability": 0.4,
+      "similarity": 0.8
+    }
+  },
+  "replikler": [
+    {
+      "id": "L01",
+      "cekim": 1,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Atandığım köy haritada bile yok.",
+      "tts": "[thoughtful, quiet] Atandığım köy haritada bile yok."
+    },
+    {
+      "id": "L02",
+      "cekim": 2,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Telefon da çekmiyor...",
+      "tts": "[sighs] Telefon da çekmiyor..."
+    },
+    {
+      "id": "L03",
+      "cekim": 3,
+      "kim": "SOFOR",
+      "tur": "konusma",
+      "altyazi": "Buradan sonrasını yürüyeceksin hocam.",
+      "tts": "[flat, tired] Buradan sonrasını yürüyeceksin hocam."
+    },
+    {
+      "id": "L04",
+      "cekim": 4,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Neden? Yol açık ya.",
+      "tts": "[surprised, confused] Neden? Yol açık ya."
+    },
+    {
+      "id": "L05",
+      "cekim": 5,
+      "kim": "SOFOR",
+      "tur": "konusma",
+      "altyazi": "Yol açık da... / kış yaklaşınca ben o köye girmem.",
+      "tts": "[uneasy, lowering his voice] Yol açık da... [short pause] kış yaklaşınca ben o köye girmem."
+    },
+    {
+      "id": "L06",
+      "cekim": 6,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Kasımın daha başındayız. / Kışa çok var...",
+      "tts": "[reassuring herself, light] Kasımın daha başındayız. Kışa çok var..."
+    },
+    {
+      "id": "L07",
+      "cekim": 7,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Herkes kışa hazırlanıyor...",
+      "tts": "[curious, quiet] Herkes kışa hazırlanıyor..."
+    },
+    {
+      "id": "L08",
+      "cekim": 8,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Neden her kapıda üç sürgü var?",
+      "tts": "[puzzled, quiet] Neden her kapıda üç sürgü var?"
+    },
+    {
+      "id": "L09",
+      "cekim": 9,
+      "kim": "MUHTAR",
+      "tur": "konusma",
+      "altyazi": "Hoş geldin hocam! Ben muhtar Haydar.",
+      "tts": "[warm, welcoming] Hoş geldin hocam! Ben muhtar Haydar."
+    },
+    {
+      "id": "L10",
+      "cekim": 10,
+      "kim": "MUHTAR",
+      "tur": "konusma",
+      "altyazi": "Okul da lojman da hazır. Soban yanıyor.",
+      "tts": "[friendly] Okul da lojman da hazır. Soban yanıyor."
+    },
+    {
+      "id": "L11",
+      "cekim": 11,
+      "kim": "MUHTAR",
+      "tur": "konusma",
+      "altyazi": "Yalnız bu köyün tek bir kuralı var.",
+      "tts": "[suddenly serious, slower] Yalnız bu köyün tek bir kuralı var."
+    },
+    {
+      "id": "L12",
+      "cekim": 12,
+      "kim": "MUHTAR",
+      "tur": "konusma",
+      "altyazi": "İlk kar yağdığı gece / kapını kimseye açmayacaksın.",
+      "tts": "[grave, slow, low voice] İlk kar yağdığı gece... kapını kimseye açmayacaksın."
+    },
+    {
+      "id": "L13",
+      "cekim": 13,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Kim çalacak ki kapımı?",
+      "tts": "[amused, light chuckle] Kim çalacak ki kapımı?"
+    },
+    {
+      "id": "L14",
+      "cekim": 14,
+      "kim": "MUHTAR",
+      "tur": "konusma",
+      "altyazi": "Kim çalarsa çalsın hocam. Açma.",
+      "tts": "[firm, quiet, ominous] Kim çalarsa çalsın hocam. [short pause] Açma."
+    },
+    {
+      "id": "L15",
+      "cekim": 15,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Günaydın çocuklar! / Ben Elif, yeni öğretmeniniz.",
+      "tts": "[cheerful, warm] Günaydın çocuklar! Ben Elif, yeni öğretmeniniz."
+    },
+    {
+      "id": "L16",
+      "cekim": 16,
+      "kim": "COCUKLAR",
+      "tur": "konusma",
+      "altyazi": "Günaydın öğretmenim!",
+      "tts": "[cheerful, sing-song] Günaydın öğretmenim!"
+    },
+    {
+      "id": "L17",
+      "cekim": 17,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Yeni öğretmen de gidecek.",
+      "tts": "[quiet, flat, sad] Yeni öğretmen de gidecek."
+    },
+    {
+      "id": "L18",
+      "cekim": 18,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Hepsi kar yağmadan gidiyor.",
+      "tts": "[quiet, matter-of-fact] Hepsi kar yağmadan gidiyor."
+    },
+    {
+      "id": "L19",
+      "cekim": 19,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Söyleyin bakalım... / Kışın neler yaparsınız?",
+      "tts": "[cheerful, playful] Söyleyin bakalım... Kışın neler yaparsınız?"
+    },
+    {
+      "id": "L20",
+      "cekim": 20,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Neden herkes sustu?",
+      "tts": "[uneasy, quiet] Neden herkes sustu?"
+    },
+    {
+      "id": "L21",
+      "cekim": 21,
+      "kim": "ZEHRA",
+      "tur": "konusma",
+      "altyazi": "Kışın biz... / bir kişi eksiliriz öğretmenim.",
+      "tts": "[innocent, matter-of-fact] Kışın biz... [short pause] bir kişi eksiliriz öğretmenim."
+    },
+    {
+      "id": "L22",
+      "cekim": 22,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Ne demek eksiliriz?",
+      "tts": "[shocked, soft] Ne demek eksiliriz?"
+    },
+    {
+      "id": "L23",
+      "cekim": 23,
+      "kim": "BARAN",
+      "tur": "konusma",
+      "altyazi": "Zehra! Sus.",
+      "tts": "[sharp, urgent] Zehra! Sus."
+    },
+    {
+      "id": "L24",
+      "cekim": 24,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Bu çocuklar neyden bu kadar korkuyor?",
+      "tts": "[worried, quiet] Bu çocuklar neyden bu kadar korkuyor?"
+    },
+    {
+      "id": "L25",
+      "cekim": 25,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Yeni yılın ilk fotoğrafı! Gülümseyin!",
+      "tts": "[cheerful, trying to lighten the mood] Yeni yılın ilk fotoğrafı! Gülümseyin!"
+    },
+    {
+      "id": "L26",
+      "cekim": 26,
+      "kim": "NINE",
+      "tur": "konusma",
+      "altyazi": "Perdeyi kapat Baran. Dağa bakılmaz.",
+      "tts": "[stern, tired] Perdeyi kapat Baran. Dağa bakılmaz."
+    },
+    {
+      "id": "L27",
+      "cekim": 27,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Işık yine yanıyor.",
+      "tts": "[whispering] Işık yine yanıyor."
+    },
+    {
+      "id": "L28",
+      "cekim": 28,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Ablam gittiğinde de böyle yanıyordu.",
+      "tts": "[sad, quiet] Ablam gittiğinde de böyle yanıyordu."
+    },
+    {
+      "id": "L29",
+      "cekim": 29,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "O gece ilk kar yağdı.",
+      "tts": "[remembering, soft] O gece ilk kar yağdı."
+    },
+    {
+      "id": "L30",
+      "cekim": 30,
+      "kim": "ANNE",
+      "tur": "konusma",
+      "altyazi": "Dilan... kızım, benim. Aç kapıyı.",
+      "tts": "[soft, gentle, inviting] Dilan... kızım... [short pause] Benim. [short pause] Aç kapıyı."
+    },
+    {
+      "id": "L31",
+      "cekim": 31,
+      "kim": "DILAN",
+      "tur": "konusma",
+      "altyazi": "Annem! Annem gelmiş!",
+      "tts": "[excited, happy] Annem! Annem gelmiş!"
+    },
+    {
+      "id": "L32",
+      "cekim": 32,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Annem iki yıldır şehirdeydi...",
+      "tts": "[fearful, quiet] Annem iki yıldır şehirdeydi..."
+    },
+    {
+      "id": "L33",
+      "cekim": 33,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Ama ben de açmasını istedim.",
+      "tts": "[guilty, quiet] Ama ben de açmasını istedim."
+    },
+    {
+      "id": "L34",
+      "cekim": 34,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Ablamın izleri dağa gidiyordu. / Hiç geri dönmedi.",
+      "tts": "[sad, slow] Ablamın izleri dağa gidiyordu. [short pause] Hiç geri dönmedi."
+    },
+    {
+      "id": "L35",
+      "cekim": 35,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Atkısı kapının önünde kalmıştı.",
+      "tts": "[holding back tears] Atkısı kapının önünde kalmıştı."
+    },
+    {
+      "id": "L36",
+      "cekim": 36,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Anne, merak etme. Köy çok sakin.",
+      "tts": "[reassuring, warm] Anne, merak etme. Köy çok sakin."
+    },
+    {
+      "id": "L37",
+      "cekim": 37,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Fazla sakin...",
+      "tts": "[uneasy, quiet] Fazla sakin..."
+    },
+    {
+      "id": "L38",
+      "cekim": 38,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Neyse, fotoğraf güzel çıkmış.",
+      "tts": "[relieved, light] Neyse, fotoğraf güzel çıkmış."
+    },
+    {
+      "id": "L39",
+      "cekim": 39,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Bu ne?",
+      "tts": "[startled, whispering] Bu ne?"
+    },
+    {
+      "id": "L40",
+      "cekim": 40,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Sınıftaki fotoğraflar...",
+      "tts": "[realizing, slow] Sınıftaki fotoğraflar..."
+    },
+    {
+      "id": "L41",
+      "cekim": 41,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Her fotoğrafta bir çocuğun yüzü / buz tutmuş gibiydi.",
+      "tts": "[scared, quiet] Her fotoğrafta bir çocuğun yüzü... buz tutmuş gibiydi."
+    },
+    {
+      "id": "L42",
+      "cekim": 42,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Zehra'nın dediği buymuş...",
+      "tts": "[horrified, whispering] Zehra'nın dediği buymuş..."
+    },
+    {
+      "id": "L43",
+      "cekim": 43,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Her kış bir kişi eksiliyorlar.",
+      "tts": "[scared, whispering] Her kış bir kişi eksiliyorlar."
+    },
+    {
+      "id": "L44",
+      "cekim": 44,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Baran? Bu saatte dışarıda ne arıyor?",
+      "tts": "[worried] Baran? Bu saatte dışarıda ne arıyor?"
+    },
+    {
+      "id": "L45",
+      "cekim": 45,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "Baran! Hemen eve gir, donacaksın!",
+      "tts": "[calling out, worried] Baran! Hemen eve gir, donacaksın!"
+    },
+    {
+      "id": "L46",
+      "cekim": 46,
+      "kim": "BARAN",
+      "tur": "konusma",
+      "altyazi": "Işığı sayıyorum öğretmenim.",
+      "tts": "[calm, distant] Işığı sayıyorum öğretmenim."
+    },
+    {
+      "id": "L47",
+      "cekim": 47,
+      "kim": "BARAN",
+      "tur": "konusma",
+      "altyazi": "Her gece biraz daha yaklaşıyor.",
+      "tts": "[calm, eerie, quiet] Her gece biraz daha yaklaşıyor."
+    },
+    {
+      "id": "L48",
+      "cekim": 48,
+      "kim": "ELIF",
+      "tur": "konusma",
+      "altyazi": "O... o ne?",
+      "tts": "[frightened, breathless] O... o ne?"
+    },
+    {
+      "id": "L49",
+      "cekim": 49,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Öğretmenim de görüyor...",
+      "tts": "[surprised, quiet] Öğretmenim de görüyor..."
+    },
+    {
+      "id": "L50",
+      "cekim": 50,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Hiçbir öğretmen görmemişti.",
+      "tts": "[quiet, amazed] Hiçbir öğretmen görmemişti."
+    },
+    {
+      "id": "L51",
+      "cekim": 51,
+      "kim": "NINE",
+      "tur": "konusma",
+      "altyazi": "Baran! İçeri gir dedim sana!",
+      "tts": "[shouting, worried] Baran! İçeri gir dedim sana!"
+    },
+    {
+      "id": "L52",
+      "cekim": 52,
+      "kim": "ELIF",
+      "tur": "ic",
+      "altyazi": "Bu köyde herkes bir şeyi bekliyor.",
+      "tts": "[uneasy, quiet] Bu köyde herkes bir şeyi bekliyor."
+    },
+    {
+      "id": "L53",
+      "cekim": 53,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Ablam gittiğinde ışık / tam bu kadar yakındı...",
+      "tts": "[whispering, scared] Ablam gittiğinde ışık... tam bu kadar yakındı..."
+    },
+    {
+      "id": "L54",
+      "cekim": 54,
+      "kim": "BARAN",
+      "tur": "ic",
+      "altyazi": "Bu kış sıra bende.",
+      "tts": "[whispering, resigned] Bu kış sıra bende."
+    }
+  ]
+}

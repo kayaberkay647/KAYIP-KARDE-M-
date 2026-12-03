@@ -1,0 +1,4 @@
+cikti/
+ses/test/
+*.log
+__pycache__/

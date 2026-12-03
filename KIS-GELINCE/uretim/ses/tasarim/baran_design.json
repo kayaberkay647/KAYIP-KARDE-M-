@@ -1,0 +1,1 @@
+{"detail":{"type":"authorization_error","code":"forbidden","message":"Sorry, this prompt potentially doesn't follow our safety guidelines and therefore has been blocked.","status":"blocked_generation","request_id":"4d345935b8b9138c8b3f41a71c3ea347"}}

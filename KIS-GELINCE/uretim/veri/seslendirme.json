@@ -1,0 +1,1787 @@
+{
+ "L01": {
+  "kim": "ELIF",
+  "sure": 2.299,
+  "stt": "Atandığım köy haritada bile yok.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Atandığım",
+    "a": 0.056,
+    "b": 0.617
+   },
+   {
+    "k": "köy",
+    "a": 0.692,
+    "b": 0.916
+   },
+   {
+    "k": "haritada",
+    "a": 1.159,
+    "b": 1.589
+   },
+   {
+    "k": "bile",
+    "a": 1.645,
+    "b": 1.813
+   },
+   {
+    "k": "yok.",
+    "a": 1.85,
+    "b": 2.131
+   }
+  ],
+  "kaynak": "L01_0.mp3",
+  "tempo": 1.07
+ },
+ "L02": {
+  "kim": "ELIF",
+  "sure": 1.907,
+  "stt": "[iç çeker] Telefon da çekmiyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Telefon",
+    "a": 0.71,
+    "b": 1.103
+   },
+   {
+    "k": "da",
+    "a": 1.14,
+    "b": 1.234
+   },
+   {
+    "k": "çekmiyor.",
+    "a": 1.29,
+    "b": 1.944
+   }
+  ],
+  "kaynak": "L02_0.mp3",
+  "tempo": 1.07
+ },
+ "L03": {
+  "kim": "SOFOR",
+  "sure": 1.726,
+  "stt": "Buradan sonrasını yürüyeceksin, hocam.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Buradan",
+    "a": 0.075,
+    "b": 0.355
+   },
+   {
+    "k": "sonrasını",
+    "a": 0.43,
+    "b": 0.86
+   },
+   {
+    "k": "yürüyeceksin,",
+    "a": 0.897,
+    "b": 1.439
+   },
+   {
+    "k": "hocam.",
+    "a": 1.477,
+    "b": 1.738
+   }
+  ],
+  "kaynak": "L03_0.mp3",
+  "tempo": 1.07
+ },
+ "L04": {
+  "kim": "ELIF",
+  "sure": 1.907,
+  "stt": "Neden? Yol açık ya.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Neden?",
+    "a": 0.168,
+    "b": 0.579
+   },
+   {
+    "k": "Yol",
+    "a": 1.009,
+    "b": 1.178
+   },
+   {
+    "k": "açık",
+    "a": 1.234,
+    "b": 1.495
+   },
+   {
+    "k": "ya.",
+    "a": 1.551,
+    "b": 1.794
+   }
+  ],
+  "kaynak": "L04_0.mp3",
+  "tempo": 1.07
+ },
+ "L05": {
+  "kim": "SOFOR",
+  "sure": 3.607,
+  "stt": "Yol açık da kış yaklaşınca ben o köye girmem.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yol",
+    "a": 0.15,
+    "b": 0.318
+   },
+   {
+    "k": "açık",
+    "a": 0.374,
+    "b": 0.598
+   },
+   {
+    "k": "da",
+    "a": 0.654,
+    "b": 0.86
+   },
+   {
+    "k": "kış",
+    "a": 1.682,
+    "b": 1.869
+   },
+   {
+    "k": "yaklaşınca",
+    "a": 1.925,
+    "b": 2.542
+   },
+   {
+    "k": "ben",
+    "a": 2.729,
+    "b": 2.86
+   },
+   {
+    "k": "o",
+    "a": 2.897,
+    "b": 2.935
+   },
+   {
+    "k": "köye",
+    "a": 2.991,
+    "b": 3.196
+   },
+   {
+    "k": "girmem.",
+    "a": 3.234,
+    "b": 3.57
+   }
+  ],
+  "kaynak": "L05_0.mp3",
+  "tempo": 1.07
+ },
+ "L06": {
+  "kim": "ELIF",
+  "sure": 2.617,
+  "stt": "Kasımın daha başındayız. Kışa çok var.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kasımın",
+    "a": 0.056,
+    "b": 0.411
+   },
+   {
+    "k": "daha",
+    "a": 0.449,
+    "b": 0.617
+   },
+   {
+    "k": "başındayız.",
+    "a": 0.654,
+    "b": 1.383
+   },
+   {
+    "k": "Kışa",
+    "a": 1.664,
+    "b": 1.888
+   },
+   {
+    "k": "çok",
+    "a": 1.963,
+    "b": 2.168
+   },
+   {
+    "k": "var.",
+    "a": 2.206,
+    "b": 2.542
+   }
+  ],
+  "kaynak": "L06_0.mp3",
+  "tempo": 1.07
+ },
+ "L07": {
+  "kim": "ELIF",
+  "sure": 1.477,
+  "stt": "Herkes kışa hazırlanıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Herkes",
+    "a": 0.075,
+    "b": 0.467
+   },
+   {
+    "k": "kışa",
+    "a": 0.523,
+    "b": 0.766
+   },
+   {
+    "k": "hazırlanıyor.",
+    "a": 0.785,
+    "b": 1.514
+   }
+  ],
+  "kaynak": "L07_0.mp3",
+  "tempo": 1.07
+ },
+ "L08": {
+  "kim": "ELIF",
+  "sure": 1.888,
+  "stt": "Neden her kapıda üç sürgü var?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Neden",
+    "a": 0.056,
+    "b": 0.374
+   },
+   {
+    "k": "her",
+    "a": 0.449,
+    "b": 0.579
+   },
+   {
+    "k": "kapıda",
+    "a": 0.654,
+    "b": 1.009
+   },
+   {
+    "k": "üç",
+    "a": 1.065,
+    "b": 1.215
+   },
+   {
+    "k": "sürgü",
+    "a": 1.29,
+    "b": 1.589
+   },
+   {
+    "k": "var?",
+    "a": 1.626,
+    "b": 1.907
+   }
+  ],
+  "kaynak": "L08_0.mp3",
+  "tempo": 1.07
+ },
+ "L09": {
+  "kim": "MUHTAR",
+  "sure": 2.323,
+  "stt": "Hoş geldin hocam. Ben Muhtar Haydar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hoş",
+    "a": 0.056,
+    "b": 0.243
+   },
+   {
+    "k": "geldin",
+    "a": 0.299,
+    "b": 0.542
+   },
+   {
+    "k": "hocam.",
+    "a": 0.579,
+    "b": 0.916
+   },
+   {
+    "k": "Ben",
+    "a": 1.29,
+    "b": 1.458
+   },
+   {
+    "k": "Muhtar",
+    "a": 1.514,
+    "b": 1.813
+   },
+   {
+    "k": "Haydar.",
+    "a": 1.869,
+    "b": 2.28
+   }
+  ],
+  "kaynak": "L09_0.mp3",
+  "tempo": 1.07
+ },
+ "L10": {
+  "kim": "MUHTAR",
+  "sure": 2.505,
+  "stt": "Okul da lojman da hazır. Soban yanıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Okul",
+    "a": 0.093,
+    "b": 0.336
+   },
+   {
+    "k": "da",
+    "a": 0.393,
+    "b": 0.486
+   },
+   {
+    "k": "lojman",
+    "a": 0.523,
+    "b": 0.916
+   },
+   {
+    "k": "da",
+    "a": 0.953,
+    "b": 1.028
+   },
+   {
+    "k": "hazır.",
+    "a": 1.065,
+    "b": 1.421
+   },
+   {
+    "k": "Soban",
+    "a": 1.757,
+    "b": 2.019
+   },
+   {
+    "k": "yanıyor.",
+    "a": 2.075,
+    "b": 2.43
+   }
+  ],
+  "kaynak": "L10_0.mp3",
+  "tempo": 1.07
+ },
+ "L11": {
+  "kim": "MUHTAR",
+  "sure": 2.579,
+  "stt": "Yalnız bu köyün tek bir kuralı var.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yalnız",
+    "a": 0.093,
+    "b": 0.542
+   },
+   {
+    "k": "bu",
+    "a": 0.879,
+    "b": 0.972
+   },
+   {
+    "k": "köyün",
+    "a": 1.009,
+    "b": 1.308
+   },
+   {
+    "k": "tek",
+    "a": 1.458,
+    "b": 1.645
+   },
+   {
+    "k": "bir",
+    "a": 1.682,
+    "b": 1.832
+   },
+   {
+    "k": "kuralı",
+    "a": 1.888,
+    "b": 2.15
+   },
+   {
+    "k": "var.",
+    "a": 2.187,
+    "b": 2.449
+   }
+  ],
+  "kaynak": "L11_0.mp3",
+  "tempo": 1.07
+ },
+ "L12": {
+  "kim": "MUHTAR",
+  "sure": 4.0,
+  "stt": "İlk kar yağdığı gece kapını kimseye açmayacaksın.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İlk",
+    "a": 0.08,
+    "b": 0.3
+   },
+   {
+    "k": "kar",
+    "a": 0.38,
+    "b": 0.58
+   },
+   {
+    "k": "yağdığı",
+    "a": 0.64,
+    "b": 1.04
+   },
+   {
+    "k": "gece",
+    "a": 1.1,
+    "b": 1.42
+   },
+   {
+    "k": "kapını",
+    "a": 2.08,
+    "b": 2.42
+   },
+   {
+    "k": "kimseye",
+    "a": 2.56,
+    "b": 3.06
+   },
+   {
+    "k": "açmayacaksın.",
+    "a": 3.16,
+    "b": 3.92
+   }
+  ],
+  "kaynak": "L12_0.mp3",
+  "tempo": 1.0
+ },
+ "L13": {
+  "kim": "ELIF",
+  "sure": 2.43,
+  "stt": "[güler] Kim çalacak ki kapımı?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kim",
+    "a": 1.065,
+    "b": 1.215
+   },
+   {
+    "k": "çalacak",
+    "a": 1.29,
+    "b": 1.682
+   },
+   {
+    "k": "ki",
+    "a": 1.72,
+    "b": 1.813
+   },
+   {
+    "k": "kapımı?",
+    "a": 1.869,
+    "b": 2.28
+   }
+  ],
+  "kaynak": "L13_0.mp3",
+  "tempo": 1.07
+ },
+ "L14": {
+  "kim": "MUHTAR",
+  "sure": 2.72,
+  "stt": "Kim çalarsa çalsın hocam, açma.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kim",
+    "a": 0.08,
+    "b": 0.26
+   },
+   {
+    "k": "çalarsa",
+    "a": 0.34,
+    "b": 0.82
+   },
+   {
+    "k": "çalsın",
+    "a": 0.88,
+    "b": 1.22
+   },
+   {
+    "k": "hocam,",
+    "a": 1.24,
+    "b": 1.5
+   },
+   {
+    "k": "açma.",
+    "a": 2.24,
+    "b": 2.58
+   }
+  ],
+  "kaynak": "L14_0.mp3",
+  "tempo": 1.0
+ },
+ "L15": {
+  "kim": "ELIF",
+  "sure": 3.327,
+  "stt": "Günaydın çocuklar. Ben Elif, yeni öğretmeniniz.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Günaydın",
+    "a": 0.093,
+    "b": 0.486
+   },
+   {
+    "k": "çocuklar.",
+    "a": 0.542,
+    "b": 1.121
+   },
+   {
+    "k": "Ben",
+    "a": 1.477,
+    "b": 1.664
+   },
+   {
+    "k": "Elif,",
+    "a": 1.72,
+    "b": 2.037
+   },
+   {
+    "k": "yeni",
+    "a": 2.299,
+    "b": 2.467
+   },
+   {
+    "k": "öğretmeniniz.",
+    "a": 2.523,
+    "b": 3.271
+   }
+  ],
+  "kaynak": "L15_0.mp3",
+  "tempo": 1.07
+ },
+ "L16": {
+  "kim": "COCUKLAR",
+  "sure": 1.505,
+  "stt": "Günaydın öğretmenim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Günaydın",
+    "a": 0.056,
+    "b": 0.542
+   },
+   {
+    "k": "öğretmenim.",
+    "a": 0.598,
+    "b": 1.421
+   }
+  ],
+  "kaynak": "koro",
+  "tempo": 1.07
+ },
+ "L17": {
+  "kim": "BARAN",
+  "sure": 1.701,
+  "stt": "Yeni öğretmen de gidecek.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yeni",
+    "a": 0.112,
+    "b": 0.28
+   },
+   {
+    "k": "öğretmen",
+    "a": 0.355,
+    "b": 0.841
+   },
+   {
+    "k": "de",
+    "a": 0.879,
+    "b": 0.953
+   },
+   {
+    "k": "gidecek.",
+    "a": 0.991,
+    "b": 1.514
+   }
+  ],
+  "kaynak": "L17_0.mp3",
+  "tempo": 1.07
+ },
+ "L18": {
+  "kim": "BARAN",
+  "sure": 1.738,
+  "stt": "Hepsi kar yağmadan gidiyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hepsi",
+    "a": 0.037,
+    "b": 0.318
+   },
+   {
+    "k": "kar",
+    "a": 0.393,
+    "b": 0.579
+   },
+   {
+    "k": "yağmadan",
+    "a": 0.636,
+    "b": 1.103
+   },
+   {
+    "k": "gidiyor.",
+    "a": 1.159,
+    "b": 1.645
+   }
+  ],
+  "kaynak": "L18_0.mp3",
+  "tempo": 1.07
+ },
+ "L19": {
+  "kim": "ELIF",
+  "sure": 3.159,
+  "stt": "Söyleyin bakalım, kışın neler yaparsınız?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Söyleyin",
+    "a": 0.15,
+    "b": 0.636
+   },
+   {
+    "k": "bakalım,",
+    "a": 0.673,
+    "b": 1.252
+   },
+   {
+    "k": "kışın",
+    "a": 1.607,
+    "b": 1.925
+   },
+   {
+    "k": "neler",
+    "a": 1.963,
+    "b": 2.224
+   },
+   {
+    "k": "yaparsınız?",
+    "a": 2.28,
+    "b": 3.028
+   }
+  ],
+  "kaynak": "L19_0.mp3",
+  "tempo": 1.07
+ },
+ "L20": {
+  "kim": "ELIF",
+  "sure": 1.327,
+  "stt": "Neden herkes sustu?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Neden",
+    "a": 0.019,
+    "b": 0.318
+   },
+   {
+    "k": "herkes",
+    "a": 0.374,
+    "b": 0.729
+   },
+   {
+    "k": "sustu?",
+    "a": 0.785,
+    "b": 1.215
+   }
+  ],
+  "kaynak": "L20_0.mp3",
+  "tempo": 1.07
+ },
+ "L21": {
+  "kim": "ZEHRA",
+  "sure": 3.028,
+  "stt": "Kışın biz bir kişi eksiliriz öğretmenim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kışın",
+    "a": 0.019,
+    "b": 0.411
+   },
+   {
+    "k": "biz",
+    "a": 0.467,
+    "b": 0.86
+   },
+   {
+    "k": "bir",
+    "a": 1.533,
+    "b": 1.626
+   },
+   {
+    "k": "kişi",
+    "a": 1.682,
+    "b": 1.907
+   },
+   {
+    "k": "eksiliriz",
+    "a": 1.944,
+    "b": 2.449
+   },
+   {
+    "k": "öğretmenim.",
+    "a": 2.486,
+    "b": 3.009
+   }
+  ],
+  "kaynak": "L21_0.mp3",
+  "tempo": 1.07
+ },
+ "L22": {
+  "kim": "ELIF",
+  "sure": 1.421,
+  "stt": "Ne demek eksiliriz?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ne",
+    "a": 0.019,
+    "b": 0.131
+   },
+   {
+    "k": "demek",
+    "a": 0.168,
+    "b": 0.486
+   },
+   {
+    "k": "eksiliriz?",
+    "a": 0.579,
+    "b": 1.308
+   }
+  ],
+  "kaynak": "L22_0.mp3",
+  "tempo": 1.07
+ },
+ "L23": {
+  "kim": "BARAN",
+  "sure": 1.271,
+  "stt": "Zehra, sus!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Zehra,",
+    "a": 0.112,
+    "b": 0.467
+   },
+   {
+    "k": "sus!",
+    "a": 0.86,
+    "b": 1.178
+   }
+  ],
+  "kaynak": "L23_0.mp3",
+  "tempo": 1.07
+ },
+ "L24": {
+  "kim": "ELIF",
+  "sure": 2.075,
+  "stt": "Bu çocuklar neyden bu kadar korkuyor?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.037,
+    "b": 0.112
+   },
+   {
+    "k": "çocuklar",
+    "a": 0.168,
+    "b": 0.636
+   },
+   {
+    "k": "neyden",
+    "a": 0.692,
+    "b": 1.047
+   },
+   {
+    "k": "bu",
+    "a": 1.065,
+    "b": 1.14
+   },
+   {
+    "k": "kadar",
+    "a": 1.178,
+    "b": 1.439
+   },
+   {
+    "k": "korkuyor?",
+    "a": 1.514,
+    "b": 2.0
+   }
+  ],
+  "kaynak": "L24_0.mp3",
+  "tempo": 1.07
+ },
+ "L25": {
+  "kim": "ELIF",
+  "sure": 2.486,
+  "stt": "Yeni yılın ilk fotoğrafı. Gülümseyin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yeni",
+    "a": 0.112,
+    "b": 0.318
+   },
+   {
+    "k": "yılın",
+    "a": 0.355,
+    "b": 0.579
+   },
+   {
+    "k": "ilk",
+    "a": 0.673,
+    "b": 0.804
+   },
+   {
+    "k": "fotoğrafı.",
+    "a": 0.841,
+    "b": 1.458
+   },
+   {
+    "k": "Gülümseyin.",
+    "a": 1.776,
+    "b": 2.393
+   }
+  ],
+  "kaynak": "L25_0.mp3",
+  "tempo": 1.07
+ },
+ "L26": {
+  "kim": "NINE",
+  "sure": 2.374,
+  "stt": "Perdeyi kapat Baran. Daha bakılmaz.",
+  "benzerlik": 0.97,
+  "kelimeler": [
+   {
+    "k": "Perdeyi",
+    "a": 0.037,
+    "b": 0.411
+   },
+   {
+    "k": "kapat",
+    "a": 0.467,
+    "b": 0.766
+   },
+   {
+    "k": "Baran.",
+    "a": 0.804,
+    "b": 1.121
+   },
+   {
+    "k": "Daha",
+    "a": 1.402,
+    "b": 1.589
+   },
+   {
+    "k": "bakılmaz.",
+    "a": 1.626,
+    "b": 2.206
+   }
+  ],
+  "kaynak": "L26_0.mp3",
+  "tempo": 1.07
+ },
+ "L27": {
+  "kim": "BARAN",
+  "sure": 1.458,
+  "stt": "Işık yine yanıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Işık",
+    "a": 0.075,
+    "b": 0.43
+   },
+   {
+    "k": "yine",
+    "a": 0.505,
+    "b": 0.748
+   },
+   {
+    "k": "yanıyor.",
+    "a": 0.804,
+    "b": 1.346
+   }
+  ],
+  "kaynak": "L27_0.mp3",
+  "tempo": 1.07
+ },
+ "L28": {
+  "kim": "BARAN",
+  "sure": 2.0,
+  "stt": "Ablam gittiğinde de böyle yanıyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ablam",
+    "a": 0.112,
+    "b": 0.449
+   },
+   {
+    "k": "gittiğinde",
+    "a": 0.505,
+    "b": 0.991
+   },
+   {
+    "k": "de",
+    "a": 1.047,
+    "b": 1.14
+   },
+   {
+    "k": "böyle",
+    "a": 1.178,
+    "b": 1.439
+   },
+   {
+    "k": "yanıyordu.",
+    "a": 1.495,
+    "b": 2.019
+   }
+  ],
+  "kaynak": "L28_0.mp3",
+  "tempo": 1.07
+ },
+ "L29": {
+  "kim": "BARAN",
+  "sure": 1.78,
+  "stt": "O gece ilk kar yağdı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.14
+   },
+   {
+    "k": "gece",
+    "a": 0.2,
+    "b": 0.58
+   },
+   {
+    "k": "ilk",
+    "a": 0.84,
+    "b": 1.02
+   },
+   {
+    "k": "kar",
+    "a": 1.1,
+    "b": 1.3
+   },
+   {
+    "k": "yağdı.",
+    "a": 1.34,
+    "b": 1.76
+   }
+  ],
+  "kaynak": "L29_0.mp3",
+  "tempo": 1.0
+ },
+ "L30": {
+  "kim": "ANNE",
+  "sure": 3.626,
+  "stt": "Dilan, kızım, benim. Aç kapıyı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dilan,",
+    "a": 0.224,
+    "b": 0.542
+   },
+   {
+    "k": "kızım,",
+    "a": 0.972,
+    "b": 1.327
+   },
+   {
+    "k": "benim.",
+    "a": 2.037,
+    "b": 2.318
+   },
+   {
+    "k": "Aç",
+    "a": 2.991,
+    "b": 3.121
+   },
+   {
+    "k": "kapıyı.",
+    "a": 3.178,
+    "b": 3.57
+   }
+  ],
+  "kaynak": "L30_0.mp3",
+  "tempo": 1.07
+ },
+ "L31": {
+  "kim": "DILAN",
+  "sure": 1.925,
+  "stt": "Annem! Annem gelmiş!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Annem!",
+    "a": 0.093,
+    "b": 0.505
+   },
+   {
+    "k": "Annem",
+    "a": 0.841,
+    "b": 1.14
+   },
+   {
+    "k": "gelmiş!",
+    "a": 1.196,
+    "b": 1.794
+   }
+  ],
+  "kaynak": "L31_0.mp3",
+  "tempo": 1.07
+ },
+ "L32": {
+  "kim": "BARAN",
+  "sure": 1.963,
+  "stt": "Annem iki yıldır şehirdeydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Annem",
+    "a": 0.093,
+    "b": 0.449
+   },
+   {
+    "k": "iki",
+    "a": 0.598,
+    "b": 0.822
+   },
+   {
+    "k": "yıldır",
+    "a": 0.879,
+    "b": 1.14
+   },
+   {
+    "k": "şehirdeydi.",
+    "a": 1.196,
+    "b": 1.832
+   }
+  ],
+  "kaynak": "L32_0.mp3",
+  "tempo": 1.07
+ },
+ "L33": {
+  "kim": "BARAN",
+  "sure": 1.944,
+  "stt": "Ama ben de açmasını istedim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.075,
+    "b": 0.336
+   },
+   {
+    "k": "ben",
+    "a": 0.636,
+    "b": 0.804
+   },
+   {
+    "k": "de",
+    "a": 0.841,
+    "b": 0.897
+   },
+   {
+    "k": "açmasını",
+    "a": 0.953,
+    "b": 1.402
+   },
+   {
+    "k": "istedim.",
+    "a": 1.439,
+    "b": 1.869
+   }
+  ],
+  "kaynak": "L33_0.mp3",
+  "tempo": 1.07
+ },
+ "L34": {
+  "kim": "BARAN",
+  "sure": 4.4,
+  "stt": "Ablamın izleri dağa gidiyordu. Hiç geri dönmedi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ablamın",
+    "a": 0.1,
+    "b": 0.54
+   },
+   {
+    "k": "izleri",
+    "a": 0.6,
+    "b": 1.1
+   },
+   {
+    "k": "dağa",
+    "a": 1.44,
+    "b": 1.7
+   },
+   {
+    "k": "gidiyordu.",
+    "a": 1.76,
+    "b": 2.4
+   },
+   {
+    "k": "Hiç",
+    "a": 3.3,
+    "b": 3.52
+   },
+   {
+    "k": "geri",
+    "a": 3.6,
+    "b": 3.8
+   },
+   {
+    "k": "dönmedi.",
+    "a": 3.84,
+    "b": 4.4
+   }
+  ],
+  "kaynak": "L34_0.mp3",
+  "tempo": 1.0
+ },
+ "L35": {
+  "kim": "BARAN",
+  "sure": 2.28,
+  "stt": "Atkısı kapının önünde kalmıştı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Atkısı",
+    "a": 0.1,
+    "b": 0.56
+   },
+   {
+    "k": "kapının",
+    "a": 0.62,
+    "b": 1.02
+   },
+   {
+    "k": "önünde",
+    "a": 1.08,
+    "b": 1.44
+   },
+   {
+    "k": "kalmıştı.",
+    "a": 1.5,
+    "b": 2.12
+   }
+  ],
+  "kaynak": "L35_0.mp3",
+  "tempo": 1.0
+ },
+ "L36": {
+  "kim": "ELIF",
+  "sure": 2.636,
+  "stt": "Anne, merak etme, köy çok sakin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Anne,",
+    "a": 0.075,
+    "b": 0.374
+   },
+   {
+    "k": "merak",
+    "a": 0.636,
+    "b": 0.935
+   },
+   {
+    "k": "etme,",
+    "a": 0.972,
+    "b": 1.308
+   },
+   {
+    "k": "köy",
+    "a": 1.589,
+    "b": 1.776
+   },
+   {
+    "k": "çok",
+    "a": 1.85,
+    "b": 2.037
+   },
+   {
+    "k": "sakin.",
+    "a": 2.093,
+    "b": 2.523
+   }
+  ],
+  "kaynak": "L36_0.mp3",
+  "tempo": 1.07
+ },
+ "L37": {
+  "kim": "ELIF",
+  "sure": 1.009,
+  "stt": "Fazla sakin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Fazla",
+    "a": 0.0,
+    "b": 0.355
+   },
+   {
+    "k": "sakin.",
+    "a": 0.43,
+    "b": 0.972
+   }
+  ],
+  "kaynak": "L37_0.mp3",
+  "tempo": 1.07
+ },
+ "L38": {
+  "kim": "ELIF",
+  "sure": 2.206,
+  "stt": "Neyse, fotoğraf güzel çıkmış.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Neyse,",
+    "a": 0.056,
+    "b": 0.43
+   },
+   {
+    "k": "fotoğraf",
+    "a": 0.879,
+    "b": 1.271
+   },
+   {
+    "k": "güzel",
+    "a": 1.327,
+    "b": 1.607
+   },
+   {
+    "k": "çıkmış.",
+    "a": 1.664,
+    "b": 2.075
+   }
+  ],
+  "kaynak": "L38_0.mp3",
+  "tempo": 1.07
+ },
+ "L39": {
+  "kim": "ELIF",
+  "sure": 0.62,
+  "stt": "Bu ne?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.02,
+    "b": 0.14
+   },
+   {
+    "k": "ne?",
+    "a": 0.2,
+    "b": 0.44
+   }
+  ],
+  "kaynak": "L39_0.mp3",
+  "tempo": 1.0
+ },
+ "L40": {
+  "kim": "ELIF",
+  "sure": 2.112,
+  "stt": "Sınıftaki fotoğraflar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sınıftaki",
+    "a": 0.224,
+    "b": 0.879
+   },
+   {
+    "k": "fotoğraflar.",
+    "a": 0.953,
+    "b": 1.981
+   }
+  ],
+  "kaynak": "L40_0.mp3",
+  "tempo": 1.07
+ },
+ "L41": {
+  "kim": "ELIF",
+  "sure": 3.346,
+  "stt": "Her fotoğrafta bir çocuğun yüzü buz tutmuş gibiydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.056,
+    "b": 0.206
+   },
+   {
+    "k": "fotoğrafta",
+    "a": 0.28,
+    "b": 0.86
+   },
+   {
+    "k": "bir",
+    "a": 0.897,
+    "b": 0.991
+   },
+   {
+    "k": "çocuğun",
+    "a": 1.047,
+    "b": 1.458
+   },
+   {
+    "k": "yüzü",
+    "a": 1.495,
+    "b": 1.794
+   },
+   {
+    "k": "buz",
+    "a": 2.28,
+    "b": 2.449
+   },
+   {
+    "k": "tutmuş",
+    "a": 2.505,
+    "b": 2.86
+   },
+   {
+    "k": "gibiydi.",
+    "a": 2.897,
+    "b": 3.402
+   }
+  ],
+  "kaynak": "L41_0.mp3",
+  "tempo": 1.07
+ },
+ "L42": {
+  "kim": "ELIF",
+  "sure": 2.093,
+  "stt": "Zehra'nın dediği buymuş.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Zehra'nın",
+    "a": 0.093,
+    "b": 0.766
+   },
+   {
+    "k": "dediği",
+    "a": 0.822,
+    "b": 1.14
+   },
+   {
+    "k": "buymuş.",
+    "a": 1.271,
+    "b": 1.944
+   }
+  ],
+  "kaynak": "L42_0.mp3",
+  "tempo": 1.07
+ },
+ "L43": {
+  "kim": "ELIF",
+  "sure": 2.299,
+  "stt": "Her kış bir kişi eksiliyorlar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.056,
+    "b": 0.243
+   },
+   {
+    "k": "kış",
+    "a": 0.336,
+    "b": 0.636
+   },
+   {
+    "k": "bir",
+    "a": 0.86,
+    "b": 0.953
+   },
+   {
+    "k": "kişi",
+    "a": 1.028,
+    "b": 1.252
+   },
+   {
+    "k": "eksiliyorlar.",
+    "a": 1.308,
+    "b": 2.206
+   }
+  ],
+  "kaynak": "L43_0.mp3",
+  "tempo": 1.07
+ },
+ "L44": {
+  "kim": "ELIF",
+  "sure": 2.449,
+  "stt": "Baran bu saatte dışarıda ne arıyor?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran",
+    "a": 0.056,
+    "b": 0.411
+   },
+   {
+    "k": "bu",
+    "a": 0.879,
+    "b": 0.953
+   },
+   {
+    "k": "saatte",
+    "a": 0.991,
+    "b": 1.364
+   },
+   {
+    "k": "dışarıda",
+    "a": 1.383,
+    "b": 1.794
+   },
+   {
+    "k": "ne",
+    "a": 1.85,
+    "b": 1.944
+   },
+   {
+    "k": "arıyor?",
+    "a": 1.981,
+    "b": 2.449
+   }
+  ],
+  "kaynak": "L44_0.mp3",
+  "tempo": 1.07
+ },
+ "L45": {
+  "kim": "ELIF",
+  "sure": 2.374,
+  "stt": "Baran, hemen eve gir, donacaksın.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran,",
+    "a": 0.093,
+    "b": 0.411
+   },
+   {
+    "k": "hemen",
+    "a": 0.804,
+    "b": 1.009
+   },
+   {
+    "k": "eve",
+    "a": 1.065,
+    "b": 1.196
+   },
+   {
+    "k": "gir,",
+    "a": 1.252,
+    "b": 1.402
+   },
+   {
+    "k": "donacaksın.",
+    "a": 1.589,
+    "b": 2.243
+   }
+  ],
+  "kaynak": "L45_0.mp3",
+  "tempo": 1.07
+ },
+ "L46": {
+  "kim": "BARAN",
+  "sure": 1.514,
+  "stt": "Işığı sayıyorum, öğretmenim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Işığı",
+    "a": 0.075,
+    "b": 0.355
+   },
+   {
+    "k": "sayıyorum,",
+    "a": 0.411,
+    "b": 0.841
+   },
+   {
+    "k": "öğretmenim.",
+    "a": 0.916,
+    "b": 1.421
+   }
+  ],
+  "kaynak": "L46_0.mp3",
+  "tempo": 1.07
+ },
+ "L47": {
+  "kim": "BARAN",
+  "sure": 2.093,
+  "stt": "Her gece biraz daha yaklaşıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.075,
+    "b": 0.224
+   },
+   {
+    "k": "gece",
+    "a": 0.299,
+    "b": 0.636
+   },
+   {
+    "k": "biraz",
+    "a": 0.953,
+    "b": 1.252
+   },
+   {
+    "k": "daha",
+    "a": 1.29,
+    "b": 1.495
+   },
+   {
+    "k": "yaklaşıyor.",
+    "a": 1.533,
+    "b": 2.224
+   }
+  ],
+  "kaynak": "L47_0.mp3",
+  "tempo": 1.07
+ },
+ "L48": {
+  "kim": "ELIF",
+  "sure": 1.308,
+  "stt": "O-o ne?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O-o",
+    "a": 0.075,
+    "b": 0.879
+   },
+   {
+    "k": "ne?",
+    "a": 0.916,
+    "b": 1.14
+   }
+  ],
+  "kaynak": "L48_0.mp3",
+  "tempo": 1.07
+ },
+ "L49": {
+  "kim": "BARAN",
+  "sure": 1.458,
+  "stt": "Öğretmenim de görüyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Öğretmenim",
+    "a": 0.093,
+    "b": 0.673
+   },
+   {
+    "k": "de",
+    "a": 0.71,
+    "b": 0.804
+   },
+   {
+    "k": "görüyor.",
+    "a": 0.86,
+    "b": 1.383
+   }
+  ],
+  "kaynak": "L49_0.mp3",
+  "tempo": 1.07
+ },
+ "L50": {
+  "kim": "BARAN",
+  "sure": 1.776,
+  "stt": "Hiçbir öğretmen görmemişti.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hiçbir",
+    "a": 0.056,
+    "b": 0.393
+   },
+   {
+    "k": "öğretmen",
+    "a": 0.449,
+    "b": 0.953
+   },
+   {
+    "k": "görmemişti.",
+    "a": 1.028,
+    "b": 1.738
+   }
+  ],
+  "kaynak": "L50_0.mp3",
+  "tempo": 1.07
+ },
+ "L51": {
+  "kim": "NINE",
+  "sure": 2.168,
+  "stt": "Baran! İçeri gir dedim sana!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran!",
+    "a": 0.037,
+    "b": 0.411
+   },
+   {
+    "k": "İçeri",
+    "a": 0.841,
+    "b": 1.159
+   },
+   {
+    "k": "gir",
+    "a": 1.215,
+    "b": 1.346
+   },
+   {
+    "k": "dedim",
+    "a": 1.402,
+    "b": 1.664
+   },
+   {
+    "k": "sana!",
+    "a": 1.72,
+    "b": 2.056
+   }
+  ],
+  "kaynak": "L51_0.mp3",
+  "tempo": 1.07
+ },
+ "L52": {
+  "kim": "ELIF",
+  "sure": 2.224,
+  "stt": "Bu köyde herkes bir şeyi bekliyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.037,
+    "b": 0.112
+   },
+   {
+    "k": "köyde",
+    "a": 0.187,
+    "b": 0.542
+   },
+   {
+    "k": "herkes",
+    "a": 0.804,
+    "b": 1.215
+   },
+   {
+    "k": "bir",
+    "a": 1.271,
+    "b": 1.346
+   },
+   {
+    "k": "şeyi",
+    "a": 1.402,
+    "b": 1.589
+   },
+   {
+    "k": "bekliyor.",
+    "a": 1.626,
+    "b": 2.131
+   }
+  ],
+  "kaynak": "L52_0.mp3",
+  "tempo": 1.07
+ },
+ "L53": {
+  "kim": "BARAN",
+  "sure": 3.5,
+  "stt": "Ablam gittiğinde ışık tam bu kadar yakındı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ablam",
+    "a": 0.08,
+    "b": 0.46
+   },
+   {
+    "k": "gittiğinde",
+    "a": 0.52,
+    "b": 1.12
+   },
+   {
+    "k": "ışık",
+    "a": 1.16,
+    "b": 1.6
+   },
+   {
+    "k": "tam",
+    "a": 2.22,
+    "b": 2.4
+   },
+   {
+    "k": "bu",
+    "a": 2.44,
+    "b": 2.52
+   },
+   {
+    "k": "kadar",
+    "a": 2.58,
+    "b": 2.88
+   },
+   {
+    "k": "yakındı.",
+    "a": 2.94,
+    "b": 3.5
+   }
+  ],
+  "kaynak": "L53_0.mp3",
+  "tempo": 1.0
+ },
+ "L54": {
+  "kim": "BARAN",
+  "sure": 1.58,
+  "stt": "Bu kış sıra bende.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.06,
+    "b": 0.16
+   },
+   {
+    "k": "kış",
+    "a": 0.24,
+    "b": 0.5
+   },
+   {
+    "k": "sıra",
+    "a": 0.68,
+    "b": 0.92
+   },
+   {
+    "k": "bende.",
+    "a": 0.98,
+    "b": 1.44
+   }
+  ],
+  "kaynak": "L54_0.mp3",
+  "tempo": 1.0
+ }
+}
