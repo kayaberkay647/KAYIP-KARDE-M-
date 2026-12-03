@@ -254,7 +254,7 @@ S[35] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 960, z: 1.0 }, { x: 540, y: 920, z: 1.08 }, { ease: yumusak });
   ctx.drawImage(evB(), -100, -150, W * 1.4, H * 1.2);
   O.karartma(ctx, 0.12);
-  O.kisi(ctx, 'BARAN', 540, 830, 1.7, { t: s.t, bacak: false, atkiYok: true, goz: s.goz('BARAN', 0.8), bakis: [0, 0.6], egim: 0.05, ifade: { yas: kis(s.u / 1.2), kas: -0.9 }, kolL: 'saril', kolR: 'saril',
+  O.kisi(ctx, 'BARAN', 540, 830, 1.7, { t: s.t, atkiYok: true, goz: s.goz('BARAN', 0.8), bakis: [0, 0.6], egim: 0.05, ifade: { yas: kis(s.u / 1.2), kas: -0.9 }, kolL: 'saril', kolR: 'saril',
     onEl: (c, eL, eR) => {
       const ox = (eL[0] + eR[0]) / 2, oy = (eL[1] + eR[1]) / 2 + 10;
       c.save(); c.translate(ox, oy); c.scale(0.62, 0.62); c.translate(-ox, -oy);
@@ -332,6 +332,7 @@ function elifTelefonda(ctx, s, o) {
   ctx.drawImage(lojB(), -300, -300, W * 1.5, H * 1.3);
   O.kisi(ctx, 'ELIF_EV', 540, 820, 1.7, { t: s.t, bacak: false, goz: s.goz('ELIF_EV', o.goz == null ? 1 : o.goz), bakis: o.bakis || [0, 0.85], don: o.don || 0, egim: o.egim || 0.03, ifade: o.ifade, kolL: [-4, -100], kolR: [-4, -100],
     onEl: (c, eL, eR) => { const ox = (eL[0] + eR[0]) / 2, oy = (eL[1] + eR[1]) / 2 + 20; c.save(); c.translate(ox, oy); c.rotate(0.05); sekil(c, yuvarlakDik(-80, -130, 160, 250, 22), '#1d1f24', { lw: 4 }); c.fillStyle = '#3a3f4a'; c.beginPath(); c.arc(-40, -95, 14, 0, 7); c.fill(); c.restore(); } });
+  battaniye(ctx, 1590); // yatakta oturuyor (36 ile aynı battaniye): gövde havada kalmasın
   O.gece(ctx, 0.62, '#2a3560');
   // telefon ışığı yüze vurur
   ctx.save(); ctx.globalCompositeOperation = 'screen';

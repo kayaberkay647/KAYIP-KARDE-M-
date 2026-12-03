@@ -84,7 +84,7 @@ S[46] = (ctx, s) => {
 // 47 — Baran yakın, atkı rüzgârda
 function baranGece(ctx, s, o = {}) {
   ctx.drawImage(geceB(), -200, -200, W * 1.4, H * 1.2);
-  O.kisi(ctx, 'BARAN', 540, 860, 1.8, { t: s.t, bacak: false, goz: s.goz('BARAN', o.goz == null ? 1 : o.goz), agiz: s.agiz('BARAN'), bakis: o.bakis || [0.15, -0.5], don: o.don || 0, egim: o.egim || 0, ifade: o.ifade || { kas: -0.2 }, ruzgar: rüzgar(s.t, 1.4), kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'BARAN', 540, 860, 1.8, { t: s.t, goz: s.goz('BARAN', o.goz == null ? 1 : o.goz), agiz: s.agiz('BARAN'), bakis: o.bakis || [0.15, -0.5], don: o.don || 0, egim: o.egim || 0, ifade: o.ifade || { kas: -0.2 }, ruzgar: rüzgar(s.t, 1.4), kolL: 'yan', kolR: 'yan' });
   O.gece(ctx, 0.42, '#4a5a8a');
   // dağdan gelen sıcak ışık yansıması
   isik(ctx, 540 + (o.isikX || 0), 700, 520, '#ffcf7a', o.sicak == null ? 0.12 : o.sicak);
@@ -203,6 +203,7 @@ S[54] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 920, z: 1.0 }, { x: 560, y: 880, z: 1.16 }, { ease: yumusak, el: 0.4 });
   ctx.fillStyle = '#4a4a58'; ctx.fillRect(-300, -300, 1700, 2500);
   M.duvar(ctx, -300, -300, 1700, 2500, '#4a4a58', { lekeli: true });
+  M.zemin(ctx, -300, 1640, 1700, 900, '#5a4232'); // tahta zemin: Baran ayakta duruyor
   const px = 560, py = 280, pw = 460, ph = 760;
   M.pencere(ctx, px, py, pw, ph, (c, x, y, w, h) => EV.aksamManzara(c, x, y, w, h, s.t, { gece: true, isik: false }), { bugu: 0.35, cerceve: '#3a3030' });
   // tek kar tanesi
@@ -214,7 +215,7 @@ S[54] = (ctx, s) => {
   for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3 + f * 3; ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx + Math.cos(a) * 10, ky + Math.sin(a) * 10); ctx.stroke(); }
   ctx.restore();
   const by = (ky - 880) / 700;
-  O.kisi(ctx, 'BARAN', 400, 880, 1.6, { t: s.t, bacak: false, goz: s.goz('BARAN'), bakis: [0.85, kis(by, -0.7, 0.8)], don: 0.4, egim: -0.03, ifade: { kas: -0.4 }, kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'BARAN', 400, 880, 1.6, { t: s.t, goz: s.goz('BARAN'), bakis: [0.85, kis(by, -0.7, 0.8)], don: 0.4, egim: -0.03, ifade: { kas: -0.4 }, kolL: 'yan', kolR: 'yan' });
   O.gece(ctx, 0.42, '#3a4a80');
   isik(ctx, px + pw / 2, py + ph / 2, 600, '#8fa6d8', 0.15);
 };

@@ -320,7 +320,7 @@ S[9] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 940, z: 1.0 }, { x: 540, y: 920, z: 1.05 });
   ctx.drawImage(koyBulanik(), -380, -260, W * 1.6, H * 1.4);
   const salla = s.u < 1.5;
-  O.kisi(ctx, 'MUHTAR', 560, 760, 1.25, { t: s.t, bacak: false, goz: s.goz('MUHTAR'), agiz: s.agiz('MUHTAR'), bakis: [-0.25, 0], don: -0.15, ifade: { gulus: 0.55, yanak: 0.1 }, kolL: salla ? 'salla' : 'yan2', kolR: 'tut',
+  O.kisi(ctx, 'MUHTAR', 560, 760, 1.25, { t: s.t, goz: s.goz('MUHTAR'), agiz: s.agiz('MUHTAR'), bakis: [-0.25, 0], don: -0.15, ifade: { gulus: 0.55, yanak: 0.1 }, kolL: salla ? 'salla' : 'yan2', kolR: 'tut',
     sonEl: (c, eL, eR) => O.tespih(c, eR[0], eR[1] + 10, 120, Math.sin(s.t * 2) * 0.1, s.t) });
 };
 
@@ -343,7 +343,7 @@ S[10] = (ctx, s) => {
 function muhtarYakin(ctx, s, o) {
   ctx.drawImage(dagBulanik(), -100, -150, W * 1.2, H * 1.2);
   if (o.karart) O.karartma(ctx, o.karart);
-  O.kisi(ctx, 'MUHTAR', 520, 820, 1.85, { t: s.t, bacak: false, goz: s.goz('MUHTAR'), agiz: s.agiz('MUHTAR'), bakis: o.bakis || [-0.15, 0], don: o.don || -0.1, ifade: { kas: o.kas || 0.45 }, kolL: 'yan', kolR: 'yan', ruzgar: o.ruzgar || 0 });
+  O.kisi(ctx, 'MUHTAR', 520, 820, 1.85, { t: s.t, goz: s.goz('MUHTAR'), agiz: s.agiz('MUHTAR'), bakis: o.bakis || [-0.15, 0], don: o.don || -0.1, ifade: { kas: o.kas || 0.45 }, kolL: 'yan', kolR: 'yan', ruzgar: o.ruzgar || 0 });
 }
 S[11] = (ctx, s) => { O.kamera(ctx, s, { x: 540, y: 960, z: 1.0 }, { x: 535, y: 930, z: 1.06 }); muhtarYakin(ctx, s, {}); };
 S[12] = (ctx, s) => {
@@ -355,7 +355,7 @@ S[12] = (ctx, s) => {
 S[13] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 940, z: 1.0 }, { x: 545, y: 925, z: 1.05 });
   ctx.drawImage(koyBulanik(), -700, -320, W * 1.7, H * 1.45);
-  O.kisi(ctx, 'ELIF', 540, 820, 1.85, { t: s.t, bacak: false, goz: s.goz('ELIF'), agiz: s.agiz('ELIF'), bakis: [0.45, 0], don: 0.2, ifade: { gulus: 0.35, kasKalk: 0.35 }, kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'ELIF', 540, 820, 1.85, { t: s.t, goz: s.goz('ELIF'), agiz: s.agiz('ELIF'), bakis: [0.45, 0], don: 0.2, ifade: { gulus: 0.35, kasKalk: 0.35 }, kolL: 'yan', kolR: 'yan' });
 };
 
 // 14 — muhtar dağa bakar, tespih durur
@@ -364,7 +364,7 @@ S[14] = (ctx, s) => {
   ctx.drawImage(dagBulanik(), -420, -150, W * 1.45, H * 1.2);
   O.karartma(ctx, 0.12);
   const dur = kis((s.u - 1.9) / 0.6), har = 1 - dur;
-  O.kisi(ctx, 'MUHTAR', 400, 820, 1.7, { t: s.t, bacak: false, goz: s.goz('MUHTAR'), agiz: s.agiz('MUHTAR'), bakis: [0.95, -0.35], don: 0.55, ifade: { kas: 0.6 }, kolL: 'yan', kolR: 'tut',
+  O.kisi(ctx, 'MUHTAR', 400, 820, 1.7, { t: s.t, goz: s.goz('MUHTAR'), agiz: s.agiz('MUHTAR'), bakis: [0.95, -0.35], don: 0.55, ifade: { kas: 0.6 }, kolL: 'yan', kolR: 'tut',
     sonEl: (c, eL, eR) => O.tespih(c, eR[0], eR[1] + 10, 130, Math.sin(s.t * 2) * 0.08 * har, s.t * har + 2.0 * dur, '#7a2f22', har) });
 };
 

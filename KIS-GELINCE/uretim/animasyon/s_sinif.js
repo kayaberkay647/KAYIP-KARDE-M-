@@ -130,7 +130,7 @@ S[16] = (ctx, s) => {
 S[17] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 950, z: 1.0 }, { x: 540, y: 935, z: 1.06 });
   ctx.drawImage(arkaB(), -500, -200, W * 1.6, H * 1.3);
-  O.kisi(ctx, 'BARAN', 540, 860, 1.75, { t: s.t, bacak: false, goz: s.goz('BARAN', 0.75), bakis: [0.05, 0.95], egim: 0.08, ifade: { kas: -0.45 }, kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'BARAN', 540, 860, 1.75, { t: s.t, goz: s.goz('BARAN', 0.75), bakis: [0.05, 0.95], egim: 0.08, ifade: { kas: -0.45 }, kolL: 'yan', kolR: 'yan' });
   M.sira(ctx, 540, 1560, 1300, 1.0);
 };
 
@@ -199,7 +199,7 @@ S[18] = (ctx, s) => {
 S[19] = (ctx, s) => {
   O.kamera(ctx, s, { x: 560, y: 900, z: 1.0 }, { x: 570, y: 880, z: 1.06 });
   onDuvar(ctx, s.t, { soru: (s.u - 0.2) / 0.8, masa: false });
-  O.kisi(ctx, 'ELIF', 850, 800, 1.2, { t: s.t, bacak: false, goz: s.goz('ELIF'), agiz: s.agiz('ELIF'), don: -0.15, bakis: [-0.2, 0.05], ifade: { gulus: 0.5, kasKalk: 0.3 }, kolL: 'tahta', kolR: 'yan2',
+  O.kisi(ctx, 'ELIF', 850, 800, 1.2, { t: s.t, goz: s.goz('ELIF'), agiz: s.agiz('ELIF'), don: -0.15, bakis: [-0.2, 0.05], ifade: { gulus: 0.5, kasKalk: 0.3 }, kolL: 'tahta', kolR: 'yan2',
     sonEl: (c, eL) => { c.save(); c.translate(eL[0], eL[1]); c.rotate(-0.6); sekil(c, yuvarlakDik(-8, -60, 16, 50, 6), '#ffffff', { lw: 3 }); c.restore(); } });
 };
 
@@ -217,7 +217,7 @@ S[20] = (ctx, s) => {
 S[21] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 950, z: 1.0 }, { x: 540, y: 920, z: 1.08 }, { ease: yumusak });
   ctx.drawImage(arkaB(), -200, -250, W * 1.6, H * 1.3);
-  O.kisi(ctx, 'ZEHRA', 540, 880, 1.7, { t: s.t, bacak: false, goz: s.goz('ZEHRA'), agiz: s.agiz('ZEHRA'), bakis: [0, s.u > 2.8 ? 0.4 : 0], ifade: { kas: -0.5, kasKalk: 0.1 }, kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'ZEHRA', 540, 880, 1.7, { t: s.t, goz: s.goz('ZEHRA'), agiz: s.agiz('ZEHRA'), bakis: [0, s.u > 2.8 ? 0.4 : 0], ifade: { kas: -0.5, kasKalk: 0.1 }, kolL: 'yan', kolR: 'yan' });
   M.sira(ctx, 540, 1600, 1300, 1.0);
 };
 
@@ -225,7 +225,7 @@ S[21] = (ctx, s) => {
 S[22] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 900, z: 1.0 }, { x: 540, y: 870, z: 1.1 }, { ease: cikis });
   ctx.drawImage(onB(), -300, -250, W * 1.5, H * 1.3);
-  O.kisi(ctx, 'ELIF', 540, 820, 1.85, { t: s.t, bacak: false, goz: s.goz('ELIF'), agiz: s.agiz('ELIF'), bakis: [-0.1, 0.1], ifade: { korku: 0.7, kas: -0.6 }, kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'ELIF', 540, 820, 1.85, { t: s.t, goz: s.goz('ELIF'), agiz: s.agiz('ELIF'), bakis: [-0.1, 0.1], ifade: { korku: 0.7, kas: -0.6 }, kolL: 'yan', kolR: 'yan' });
 };
 
 // 23 — Baran sertçe döner: "Zehra! Sus."
@@ -234,7 +234,7 @@ S[23] = (ctx, s) => {
   O.kamera(ctx, s, { x: 540, y: 900, z }, { x: 540, y: 900, z }, { sars: s.u < 0.3 ? 4 : 0 });
   ctx.drawImage(arkaB(), -620, -250, W * 1.6, H * 1.3);
   const d = cikis(kis(s.u / 0.16));
-  O.kisi(ctx, 'BARAN', 560, 860, 1.7, { t: s.t, bacak: false, goz: s.goz('BARAN'), agiz: s.agiz('BARAN', 1.2), don: lerp(0.5, -0.35, d), bakis: [lerp(0.8, -0.8, d), 0.25], egim: lerp(0.08, -0.03, d), ifade: { kizgin: 0.9, kas: 0.9 }, kolL: 'yan', kolR: 'yan' });
+  O.kisi(ctx, 'BARAN', 560, 860, 1.7, { t: s.t, goz: s.goz('BARAN'), agiz: s.agiz('BARAN', 1.2), don: lerp(0.5, -0.35, d), bakis: [lerp(0.8, -0.8, d), 0.25], egim: lerp(0.08, -0.03, d), ifade: { kizgin: 0.9, kas: 0.9 }, kolL: 'yan', kolR: 'yan' });
   M.sira(ctx, 540, 1600, 1300, 1.0);
 };
 

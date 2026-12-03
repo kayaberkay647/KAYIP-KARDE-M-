@@ -381,6 +381,14 @@ function ciz(ctx, ad, o) {
   ctx.translate(o.x, o.y);
   const s = (o.s || 1) * (k.olcek || 1);
   ctx.scale(s * (o.ayna ? -1 : 1), s);
+  // zemine temas gölgesi: ayakta duran karakter havada durmasın (yürürken zeminde kalır)
+  if (!o.sadeceBas && o.bacak !== false && o.zeminGolge !== false) {
+    const gr = b.kalcaW * 1.9;
+    ctx.save(); ctx.scale(1, 0.15);
+    ctx.fillStyle = radyalGrad(ctx, 0, 0, 0, gr, [[0, 'rgba(24,16,12,0.34)'], [0.55, 'rgba(24,16,12,0.18)'], [1, 'rgba(24,16,12,0)']]);
+    ctx.beginPath(); ctx.arc(0, 0, gr, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+  }
   if (o.yuru != null) ctx.translate(0, -Math.abs(Math.sin(o.yuru)) * 10);
   const arka = o.yon === 'arka';
   const kolL = o.kolL || 'yan', kolR = o.kolR || 'yan';
