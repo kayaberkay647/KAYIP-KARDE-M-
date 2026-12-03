@@ -1,0 +1,352 @@
+{
+ "L01": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Cemal... bu fincanda senin cenazeni gördüm.",
+  "bas": 0.19,
+  "son": 3.296,
+  "sure": 3.107,
+  "toplam": 3.6,
+  "kelime": 6
+ },
+ "L02": {
+  "kim": "BABA",
+  "tip": "diy",
+  "metin": "Nermin, ya... kahve içtim, zehir içmedim.",
+  "bas": 0.052,
+  "son": 3.841,
+  "sure": 3.789,
+  "toplam": 4.0,
+  "kelime": 6
+ },
+ "L03": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Annem yirmi yıldır kahve falına bakardı. Bir kere bile yanılmamıştı.",
+  "bas": 0.204,
+  "son": 4.537,
+  "sure": 4.333,
+  "toplam": 4.72,
+  "kelime": 10
+ },
+ "L04": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Dayımın ölümünü bilmişti. Selma teyzenin boşanmasını da. Benim sınav sonucumu bile.",
+  "bas": 0.024,
+  "son": 5.81,
+  "sure": 5.785,
+  "toplam": 6.0,
+  "kelime": 11
+ },
+ "L05": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Annem fincana bakmaya başlayınca evde saat bile susardı.",
+  "bas": 0.022,
+  "son": 3.852,
+  "sure": 3.83,
+  "toplam": 4.08,
+  "kelime": 8
+ },
+ "L06": {
+  "kim": "BABA",
+  "tip": "diy",
+  "metin": "Peki, bakalım. Başka ne görmüşsün?",
+  "bas": 0.063,
+  "son": 2.467,
+  "sure": 2.405,
+  "toplam": 2.64,
+  "kelime": 5
+ },
+ "L07": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Bir yol. Bir anahtar. Bir de kara kuş.",
+  "bas": 0.184,
+  "son": 3.626,
+  "sure": 3.442,
+  "toplam": 3.76,
+  "kelime": 8
+ },
+ "L08": {
+  "kim": "BABA",
+  "tip": "diy",
+  "metin": "Yol, anahtar, kuş. Tam bir felaket tablosu.",
+  "bas": 0.053,
+  "son": 5.029,
+  "sure": 4.976,
+  "toplam": 5.2,
+  "kelime": 7
+ },
+ "L09": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Pazar sabahına kadar, Cemal. Fincan daha fazlasını göstermiyor.",
+  "bas": 0.059,
+  "son": 4.003,
+  "sure": 3.944,
+  "toplam": 4.16,
+  "kelime": 8
+ },
+ "L10": {
+  "kim": "DEFNE",
+  "tip": "diy",
+  "metin": "Anne, şaka yapıyorsun, değil mi?",
+  "bas": 0.119,
+  "son": 2.164,
+  "sure": 2.045,
+  "toplam": 2.4,
+  "kelime": 5
+ },
+ "L11": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Yirmi yıldır şaka yaptığımı gördün mü?",
+  "bas": 0.043,
+  "son": 2.306,
+  "sure": 2.263,
+  "toplam": 2.48,
+  "kelime": 6
+ },
+ "L12": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Görmemiştim.",
+  "bas": 0.231,
+  "son": 0.999,
+  "sure": 0.768,
+  "toplam": 1.28,
+  "kelime": 1
+ },
+ "L13": {
+  "kim": "DEFNE",
+  "tip": "diy",
+  "metin": "Dur, ben de bakayım.",
+  "bas": 0.021,
+  "son": 1.6,
+  "sure": 1.579,
+  "toplam": 1.6,
+  "kelime": 4
+ },
+ "L14": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Dokunma!",
+  "bas": 0.047,
+  "son": 0.703,
+  "sure": 0.656,
+  "toplam": 0.96,
+  "kelime": 1
+ },
+ "L15": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Annem fincanı kaynar suyla yıkadı. Bir kere. İki kere.",
+  "bas": 0.153,
+  "son": 4.41,
+  "sure": 4.256,
+  "toplam": 4.64,
+  "kelime": 9
+ },
+ "L16": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Yıkanınca fal bozulur. Eskiler öyle derdi.",
+  "bas": 0.154,
+  "son": 3.255,
+  "sure": 3.101,
+  "toplam": 3.52,
+  "kelime": 6
+ },
+ "L17": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Annem eskilere hiç inanmazdı.",
+  "bas": 0.113,
+  "son": 2.3,
+  "sure": 2.187,
+  "toplam": 2.56,
+  "kelime": 4
+ },
+ "L18": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Üçüncüde elleri titremeye başladı.",
+  "bas": 0.058,
+  "son": 2.397,
+  "sure": 2.339,
+  "toplam": 2.64,
+  "kelime": 4
+ },
+ "L19": {
+  "kim": "DEFNE",
+  "tip": "diy",
+  "metin": "Anne, ne gördün gerçekten?",
+  "bas": 0.048,
+  "son": 2.041,
+  "sure": 1.992,
+  "toplam": 2.24,
+  "kelime": 4
+ },
+ "L20": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Babana bir şey söyleme. Sabah olur, geçer.",
+  "bas": 0.121,
+  "son": 3.089,
+  "sure": 2.968,
+  "toplam": 3.28,
+  "kelime": 7
+ },
+ "L21": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "O gece uyuyamadım. Saat üçte mutfaktan çekmece sesi geldi.",
+  "bas": 0.18,
+  "son": 4.503,
+  "sure": 4.322,
+  "toplam": 4.72,
+  "kelime": 9
+ },
+ "L22": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Yol olmasın... anahtar olmasın... kimse bu kapıdan çıkmasın.",
+  "bas": 0.164,
+  "son": 4.375,
+  "sure": 4.211,
+  "toplam": 4.64,
+  "kelime": 8
+ },
+ "L23": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Annem fincanı yanıltmaya çalışıyordu. Daha önce kimse başaramamıştı.",
+  "bas": 0.029,
+  "son": 4.62,
+  "sure": 4.591,
+  "toplam": 4.8,
+  "kelime": 8
+ },
+ "L24": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Sabah babam arabanın anahtarını aradı. Bulamadı.",
+  "bas": 0.029,
+  "son": 3.241,
+  "sure": 3.212,
+  "toplam": 3.44,
+  "kelime": 6
+ },
+ "L25": {
+  "kim": "BABA",
+  "tip": "diy",
+  "metin": "Nermin, anahtarı gördün mü? Buraya asmıştım.",
+  "bas": 0.03,
+  "son": 2.714,
+  "sure": 2.685,
+  "toplam": 2.88,
+  "kelime": 6
+ },
+ "L26": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Görmedim.",
+  "bas": 0.024,
+  "son": 0.687,
+  "sure": 0.663,
+  "toplam": 1.04,
+  "kelime": 1
+ },
+ "L27": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Elini hırkasının cebinden çıkarmadı.",
+  "bas": 0.089,
+  "son": 2.318,
+  "sure": 2.229,
+  "toplam": 2.48,
+  "kelime": 4
+ },
+ "L28": {
+  "kim": "DEFNE",
+  "tip": "diy",
+  "metin": "Baba, bugün evden çıkma.",
+  "bas": 0.036,
+  "son": 1.748,
+  "sure": 1.711,
+  "toplam": 1.92,
+  "kelime": 4
+ },
+ "L29": {
+  "kim": "BABA",
+  "tip": "diy",
+  "metin": "Çıkmayıp ne yapacağım, kuş mu sayacağım?",
+  "bas": 0.052,
+  "son": 3.115,
+  "sure": 3.062,
+  "toplam": 3.28,
+  "kelime": 6
+ },
+ "L30": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "O sırada pencereye kara bir kuş kondu.",
+  "bas": 0.117,
+  "son": 2.702,
+  "sure": 2.584,
+  "toplam": 3.04,
+  "kelime": 7
+ },
+ "L31": {
+  "kim": "BABA",
+  "tip": "diy",
+  "metin": "Bu da mı fincanda vardı?",
+  "bas": 0.112,
+  "son": 1.74,
+  "sure": 1.627,
+  "toplam": 2.0,
+  "kelime": 5
+ },
+ "L32": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Ben o sırada rafta ters duran fincanı kaldırdım.",
+  "bas": 0.022,
+  "son": 3.19,
+  "sure": 3.168,
+  "toplam": 3.36,
+  "kelime": 8
+ },
+ "L33": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Üç kere yıkanmıştı. Ama içinde yine telve vardı.",
+  "bas": 0.054,
+  "son": 3.691,
+  "sure": 3.637,
+  "toplam": 3.92,
+  "kelime": 8
+ },
+ "L34": {
+  "kim": "DEFNE",
+  "tip": "ic",
+  "metin": "Bir yol. Bir anahtar. Bir kuş. Ve elinde kürek tutan bir kız.",
+  "bas": 0.148,
+  "son": 5.425,
+  "sure": 5.277,
+  "toplam": 5.6,
+  "kelime": 12
+ },
+ "L35": {
+  "kim": "ANNE",
+  "tip": "diy",
+  "metin": "Defne. Kahve koy. Bu sefer seninkine bakacağım.",
+  "bas": 0.129,
+  "son": 3.599,
+  "sure": 3.471,
+  "toplam": 3.6,
+  "kelime": 7
+ }
+}

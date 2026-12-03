@@ -1,0 +1,343 @@
+{
+ "_not": "Tek kaynak. tip: ic = iç ses (Defne'nin kendi sesi, italik altyazı, ağız kapalı), diy = konuşma (düz altyazı, dudak senkronu). once = önceki repliğin bitişinden sonraki sessizlik (negatif = üst üste biner). sahne: 1 salon-akşam, 3 mutfak-akşam, 4 Defne'nin odası-gece, 5 sabah-mutfak.",
+ "sesler": {
+  "ANNE": {
+   "ad": "Anne Nermin",
+   "ses": "xbDrc2x8CZgoKHbSCuRg",
+   "stability": 0.34,
+   "similarity": 0.72,
+   "style": 0.38
+  },
+  "DEFNE": {
+   "ad": "Defne (kız, 19)",
+   "ses": "aEJD8mYP0nuof1XHShVY",
+   "stability": 0.3,
+   "similarity": 0.72,
+   "style": 0.4
+  },
+  "BABA": {
+   "ad": "Baba Cemal",
+   "ses": "D1xRw7f8ZHedI7xJgfvz",
+   "stability": 0.34,
+   "similarity": 0.72,
+   "style": 0.38
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.1,
+   "metin": "Cemal... bu fincanda senin cenazeni gördüm.",
+   "tts": "[whispers] Cemal... bu fincanda senin cenazeni gördüm."
+  },
+  {
+   "id": "L02",
+   "kim": "BABA",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.4,
+   "metin": "Nermin, ya... kahve içtim, zehir içmedim.",
+   "tts": "[chuckles] Nermin, ya... kahve içtim, zehir içmedim."
+  },
+  {
+   "id": "L03",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.5,
+   "metin": "Annem yirmi yıldır kahve falına bakardı. Bir kere bile yanılmamıştı.",
+   "tts": "[softly] Annem yirmi yıldır kahve falına bakardı. Bir kere bile yanılmamıştı."
+  },
+  {
+   "id": "L04",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.45,
+   "metin": "Dayımın ölümünü bilmişti. Selma teyzenin boşanmasını da. Benim sınav sonucumu bile.",
+   "tts": "Dayımın ölümünü bilmişti. Selma teyzenin boşanmasını da. Benim sınav sonucumu bile."
+  },
+  {
+   "id": "L05",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.8,
+   "metin": "Annem fincana bakmaya başlayınca evde saat bile susardı.",
+   "tts": "Annem fincana bakmaya başlayınca evde saat bile susardı."
+  },
+  {
+   "id": "L06",
+   "kim": "BABA",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.6,
+   "metin": "Peki, bakalım. Başka ne görmüşsün?",
+   "tts": "Peki, bakalım. Başka ne görmüşsün?"
+  },
+  {
+   "id": "L07",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.9,
+   "metin": "Bir yol. Bir anahtar. Bir de kara kuş.",
+   "tts": "[quietly] Bir yol. Bir anahtar. Bir de kara kuş."
+  },
+  {
+   "id": "L08",
+   "kim": "BABA",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.5,
+   "metin": "Yol, anahtar, kuş. Tam bir felaket tablosu.",
+   "tts": "[laughs softly] Yol, anahtar, kuş. Tam bir felaket tablosu."
+  },
+  {
+   "id": "L09",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 1.2,
+   "metin": "Pazar sabahına kadar, Cemal. Fincan daha fazlasını göstermiyor.",
+   "tts": "Pazar sabahına kadar, Cemal. Fincan daha fazlasını göstermiyor."
+  },
+  {
+   "id": "L10",
+   "kim": "DEFNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.6,
+   "metin": "Anne, şaka yapıyorsun, değil mi?",
+   "tts": "[nervous] Anne, şaka yapıyorsun, değil mi?"
+  },
+  {
+   "id": "L11",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.9,
+   "metin": "Yirmi yıldır şaka yaptığımı gördün mü?",
+   "tts": "Yirmi yıldır şaka yaptığımı gördün mü?"
+  },
+  {
+   "id": "L12",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 1,
+   "once": 0.7,
+   "metin": "Görmemiştim.",
+   "tts": "[softly] Görmemiştim."
+  },
+  {
+   "id": "L13",
+   "kim": "DEFNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": 0.8,
+   "metin": "Dur, ben de bakayım.",
+   "tts": "Dur, ben de bakayım."
+  },
+  {
+   "id": "L14",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 1,
+   "once": -0.1,
+   "metin": "Dokunma!",
+   "tts": "[sharply] Dokunma!"
+  },
+  {
+   "id": "L15",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 3,
+   "once": 1.4,
+   "metin": "Annem fincanı kaynar suyla yıkadı. Bir kere. İki kere.",
+   "tts": "[softly] Annem fincanı kaynar suyla yıkadı. Bir kere. İki kere."
+  },
+  {
+   "id": "L16",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 0.8,
+   "metin": "Yıkanınca fal bozulur. Eskiler öyle derdi.",
+   "tts": "[quietly] Yıkanınca fal bozulur. Eskiler öyle derdi."
+  },
+  {
+   "id": "L17",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 3,
+   "once": 0.5,
+   "metin": "Annem eskilere hiç inanmazdı.",
+   "tts": "Annem eskilere hiç inanmazdı."
+  },
+  {
+   "id": "L18",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 3,
+   "once": 0.6,
+   "metin": "Üçüncüde elleri titremeye başladı.",
+   "tts": "Üçüncüde elleri titremeye başladı."
+  },
+  {
+   "id": "L19",
+   "kim": "DEFNE",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 0.9,
+   "metin": "Anne, ne gördün gerçekten?",
+   "tts": "Anne, ne gördün gerçekten?"
+  },
+  {
+   "id": "L20",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 3,
+   "once": 1.2,
+   "metin": "Babana bir şey söyleme. Sabah olur, geçer.",
+   "tts": "[quietly] Babana bir şey söyleme. Sabah olur, geçer."
+  },
+  {
+   "id": "L21",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 4,
+   "once": 2.0,
+   "metin": "O gece uyuyamadım. Saat üçte mutfaktan çekmece sesi geldi.",
+   "tts": "[softly] O gece uyuyamadım. Saat üçte mutfaktan çekmece sesi geldi."
+  },
+  {
+   "id": "L22",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 4,
+   "once": 1.4,
+   "metin": "Yol olmasın... anahtar olmasın... kimse bu kapıdan çıkmasın.",
+   "tts": "[whispers] Yol olmasın... anahtar olmasın... kimse bu kapıdan çıkmasın."
+  },
+  {
+   "id": "L23",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 4,
+   "once": 0.9,
+   "metin": "Annem fincanı yanıltmaya çalışıyordu. Daha önce kimse başaramamıştı.",
+   "tts": "Annem fincanı yanıltmaya çalışıyordu. Daha önce kimse başaramamıştı."
+  },
+  {
+   "id": "L24",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 5,
+   "once": 2.2,
+   "metin": "Sabah babam arabanın anahtarını aradı. Bulamadı.",
+   "tts": "Sabah babam arabanın anahtarını aradı. Bulamadı."
+  },
+  {
+   "id": "L25",
+   "kim": "BABA",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 0.5,
+   "metin": "Nermin, anahtarı gördün mü? Buraya asmıştım.",
+   "tts": "Nermin, anahtarı gördün mü? Buraya asmıştım."
+  },
+  {
+   "id": "L26",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 0.8,
+   "metin": "Görmedim.",
+   "tts": "Görmedim."
+  },
+  {
+   "id": "L27",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 5,
+   "once": 0.7,
+   "metin": "Elini hırkasının cebinden çıkarmadı.",
+   "tts": "Elini hırkasının cebinden çıkarmadı."
+  },
+  {
+   "id": "L28",
+   "kim": "DEFNE",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 1.0,
+   "metin": "Baba, bugün evden çıkma.",
+   "tts": "Baba, bugün evden çıkma."
+  },
+  {
+   "id": "L29",
+   "kim": "BABA",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 0.5,
+   "metin": "Çıkmayıp ne yapacağım, kuş mu sayacağım?",
+   "tts": "[chuckles] Çıkmayıp ne yapacağım, kuş mu sayacağım?"
+  },
+  {
+   "id": "L30",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 5,
+   "once": 1.4,
+   "metin": "O sırada pencereye kara bir kuş kondu.",
+   "tts": "[softly] O sırada pencereye kara bir kuş kondu."
+  },
+  {
+   "id": "L31",
+   "kim": "BABA",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 1.3,
+   "metin": "Bu da mı fincanda vardı?",
+   "tts": "[nervously] Bu da mı fincanda vardı?"
+  },
+  {
+   "id": "L32",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 5,
+   "once": 1.8,
+   "metin": "Ben o sırada rafta ters duran fincanı kaldırdım.",
+   "tts": "Ben o sırada rafta ters duran fincanı kaldırdım."
+  },
+  {
+   "id": "L33",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 5,
+   "once": 0.7,
+   "metin": "Üç kere yıkanmıştı. Ama içinde yine telve vardı.",
+   "tts": "Üç kere yıkanmıştı. Ama içinde yine telve vardı."
+  },
+  {
+   "id": "L34",
+   "kim": "DEFNE",
+   "tip": "ic",
+   "sahne": 5,
+   "once": 1.3,
+   "metin": "Bir yol. Bir anahtar. Bir kuş. Ve elinde kürek tutan bir kız.",
+   "tts": "[whispers] Bir yol. Bir anahtar. Bir kuş. Ve elinde kürek tutan bir kız."
+  },
+  {
+   "id": "L35",
+   "kim": "ANNE",
+   "tip": "diy",
+   "sahne": 5,
+   "once": 1.6,
+   "metin": "Defne. Kahve koy. Bu sefer seninkine bakacağım.",
+   "tts": "[calmly] Defne. Kahve koy. Bu sefer seninkine bakacağım."
+  }
+ ]
+}
