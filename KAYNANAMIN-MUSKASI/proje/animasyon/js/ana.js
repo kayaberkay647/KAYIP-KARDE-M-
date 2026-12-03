@@ -15,18 +15,20 @@ function zamanKur() {
   const R = window.REPLIKLER, C = BOLUM.cekimler;
   let t = 0;
   const rep = {};
+  const RIT = BOLUM.ritim || 1, SC = BOLUM.sureCarpan || 1;   // bölüm temposu: kısa bekleme/kuyrukları ve sessiz çekimleri uzatır
   for (const c of C) {
     c.t0 = t;
+    if (c.sure && !c.rep) c.sure *= SC;
     let yerel = 0;
     c.repZaman = {};
     (c.rep || []).forEach(([id, bek], i) => {
       if (!R[id]) { console.warn('replik yok', id); return; }
-      const bas = (i === 0 ? 0 : yerel) + bek;
+      const bas = (i === 0 ? 0 : yerel) + (bek <= 0.8 ? bek * RIT : bek);
       c.repZaman[id] = bas;
       rep[id] = { t: c.t0 + bas, kim: R[id].kim, sure: R[id].sure };
       yerel = bas + R[id].sure;
     });
-    c.sure = Math.max(c.sure || 0, (c.rep && c.rep.length ? yerel + (c.son ?? 0.45) : 0));
+    c.sure = Math.max(c.sure || 0, (c.rep && c.rep.length ? yerel + (c.son ?? 0.45) * ((c.son ?? 0.45) <= 0.8 ? RIT : 1) : 0));
     const zc = z => {  // çekim içi zaman: sayı | 'Lxx' | 'Lxx+0.3' | 'Lxx$-0.2' (replik bitimi) | 'son-0.5'
       if (typeof z === 'number') return z;
       if (z.startsWith('son')) return c.sure + (+(z.slice(3) || 0));
@@ -117,7 +119,7 @@ function kisi(ctx, ad, o = {}) {
     agiz,
     isik: o.isik || { dx: 0.9, dy: 0.45 }, sacSal: (o.sacSal || 0) + 0.12 * gur(t * 0.7, sd + 8),
     golgeAlfa: o.golge ?? 0.2, kafaX: o.kafaX || 0, govdeEgim: o.govdeEgim || 0,
-    kesik: !!o.kesik, duvak: o.duvak || 0, gozyasi: o.gozyasi || 0, kiyafet: o.kiyafet, yanakKizar: o.kizar || 0, etekSal: o.etekSal || 0, bosGoz: o.bosGoz,
+    kesik: !!o.kesik, duvak: o.duvak || 0, duvakTip: o.duvakTip, kusak: o.kusak, bilekIp: o.bilekIp, gozyasi: o.gozyasi || 0, kiyafet: o.kiyafet, yanakKizar: o.kizar || 0, etekSal: o.etekSal || 0, bosGoz: o.bosGoz,
   };
   return karakterCizEk(ctx, T, d, { siluet: o.siluet, alfa: o.alfa, renk: o.renk, kenar: o.kenar });
 }
@@ -213,6 +215,17 @@ function tonUygula(ctx, ton, t, c) {
     g.addColorStop(0, 'rgba(255,240,215,0.22)'); g.addColorStop(1, 'rgba(255,240,215,0)');
     ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
     ctx.restore(); vinyet(ctx, 0.32, '#1a120c'); gren(ctx, t, 0.05); return;
+  }
+  if (ton === 'gun') { // dış mekân öğle: parlak, hafif sıcak
+    const g = ctx.createRadialGradient(W * 0.5, H * 0.1, 50, W * 0.5, H * 0.3, H * 0.8);
+    g.addColorStop(0, 'rgba(255,244,220,0.25)'); g.addColorStop(1, 'rgba(255,244,220,0)');
+    ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.restore(); vinyet(ctx, 0.26, '#1a120c'); gren(ctx, t, 0.04); return;
+  }
+  if (ton === 'aksam') { // alacakaranlık: mor-turuncu
+    ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#b58aa6'; ctx.globalAlpha = 0.5; ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = 0.16; ctx.globalCompositeOperation = 'screen'; ctx.fillStyle = '#ff9a50'; ctx.fillRect(0, H * 0.45, W, H * 0.55);
+    ctx.globalAlpha = 1; ctx.restore(); vinyet(ctx, 0.6, '#0a0410', W, H, 0.32); gren(ctx, t, 0.07); return;
   }
   if (ton === 'gece') {
     ctx.globalCompositeOperation = 'multiply'; ctx.fillStyle = '#56648f'; ctx.fillRect(0, 0, W, H);

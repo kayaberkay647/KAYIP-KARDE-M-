@@ -72,6 +72,13 @@ ORTAM = {  # ad: [(efekt dosyası, dB, filtre)]
     "kina_kis": [("kina_def", -31, ("low", 1200)), ("kalabalik", -33, ("low", 1500)), ("mum", -30, None)],
     "kina_gec": [("mum", -27, None), ("kalabalik", -40, ("low", 900))],
     "gece": [("gece", -27, None), ("saat", -31, None)],
+    # 2. ve 3. bölüm
+    "gelin_sabah": [("kus_sabah", -31, None), ("davul_zurna", -34, ("low", 650))],
+    "gelin_gergin": [("kus_sabah", -36, None), ("davul_zurna", -38, ("low", 500))],
+    "sokak": [("davul_zurna", -21, None), ("alkis_dis", -28, None)],
+    "sokak_kis": [("davul_zurna", -33, ("low", 900)), ("alkis_dis", -38, ("low", 900))],
+    "araba": [("araba_ic", -23, None), ("davul_zurna", -40, ("low", 400))],
+    "aksam": [("aksam", -24, None)],
 }
 
 

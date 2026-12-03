@@ -33,7 +33,7 @@
 <script>
   const Q = new URLSearchParams(location.search);
   const BNO = String(Q.get('bolum') || 1).padStart(2, '0');
-  for (const s of [`veri/bolum_${BNO}_diyalog.js`, 'js/cekirdek.js', 'js/karakter.js', 'js/mekan.js', 'js/ekler.js', `js/bolum_${BNO}.js`, 'js/ana.js'])
+  for (const s of [`veri/bolum_${BNO}_diyalog.js`, 'js/cekirdek.js', 'js/karakter.js', 'js/mekan.js', 'js/ekler.js', 'js/sahne_ortak.js', `js/bolum_${BNO}.js`, 'js/ana.js'])
     document.write(`<script src="${s}"><\/script>`);
 </script>
 <script>

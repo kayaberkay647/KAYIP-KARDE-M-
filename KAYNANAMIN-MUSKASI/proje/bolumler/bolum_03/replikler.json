@@ -1,0 +1,169 @@
+{
+ "bolum": 3,
+ "baslik": "Arkamdan Su Döktüler, Ben Geri Dönemedim",
+ "not": "Tüm replikler ekranda konuşan karakterden çıkar (dudak senkronu). İstisna: kapı arkasından seslenme. Köşeli parantezdeki İngilizce etiketler okunmaz; Eleven v4 oyunculuk yönergesi olarak uygular.",
+ "replikler": [
+  {
+   "id": "L01",
+   "kim": "HATICE",
+   "ic": false,
+   "metin": "[crying, loving] Kızım... Yolun su gibi açık olsun."
+  },
+  {
+   "id": "L02",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[teary, smiling] Ağlama anneciğim. Yine geleceğim."
+  },
+  {
+   "id": "L03",
+   "kim": "HATICE",
+   "ic": false,
+   "metin": "[serious, gentle] Arkandan su dökeceğim. Sakın arkana bakma. Bakan gelin geri döner derler."
+  },
+  {
+   "id": "L04",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[soft laugh, teary] Biliyorum anne."
+  },
+  {
+   "id": "L05",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[teary, worried] Kendine iyi bak Zeynep. Bir şey olursa hemen beni ara."
+  },
+  {
+   "id": "L06",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[sweet, slightly impatient] Hadi gelinim, geç kalıyoruz."
+  },
+  {
+   "id": "L07",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[warm, nervous smile] Zeynep... Çok güzel olmuşsun."
+  },
+  {
+   "id": "L08",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[shy, soft] Emre..."
+  },
+  {
+   "id": "L09",
+   "kim": "HATICE",
+   "ic": false,
+   "metin": "[gasps, frightened] Bu... Bu ne?!"
+  },
+  {
+   "id": "L10",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[firm, quiet] Sakın arkana bakma gelinim."
+  },
+  {
+   "id": "L11",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[horrified whisper] Su... Su simsiyah olmuş."
+  },
+  {
+   "id": "L12",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[concerned, gentle] Ne oldu? Titriyorsun."
+  },
+  {
+   "id": "L13",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[scared] Annemin döktüğü su kapkara oldu Emre."
+  },
+  {
+   "id": "L14",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[gentle laugh] Toprak ıslanınca öyle görünür. Heyecandandır."
+  },
+  {
+   "id": "L15",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[cheerful, warm] Annem sana evin en güzel odasını hazırlamış."
+  },
+  {
+   "id": "L16",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[calm, sweet] Emre haklı gelinim. Artık geriye bakmak yok."
+  },
+  {
+   "id": "L17",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[scared whisper] Bu kırmızı ip... Bileğime ne zaman bağlandı?"
+  },
+  {
+   "id": "L18",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[proud, warm] İşte evimiz. Hoş geldin Zeynep."
+  },
+  {
+   "id": "L19",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[warm, welcoming] Eşikten sağ ayağınla gir gelinim."
+  },
+  {
+   "id": "L20",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[uneasy whisper] Eşiğin altında... bir şey var."
+  },
+  {
+   "id": "L21",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[cold, whispering, close] Geri dönüş yok artık gelinim. Bu ev seni bekliyordu."
+  },
+  {
+   "id": "L22",
+   "kim": "HATICE",
+   "ic": false,
+   "metin": "[emotional, firm] Kızımı size emanet ediyorum Nermin Hanım."
+  },
+  {
+   "id": "L23",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[sweet, slow, double meaning] Merak etmeyin. Gelinim artık benim kızım."
+  },
+  {
+   "id": "L24",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[quiet, uneasy] Emre... Annen beni gerçekten seviyor mu?"
+  },
+  {
+   "id": "L25",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[warm laugh] Tabii seviyor. Senin için neler yaptı bir bilsen."
+  },
+  {
+   "id": "L26",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[straining, scared whisper] Çıkmıyor... Düğüm hiç çözülmüyor."
+  },
+  {
+   "id": "L27",
+   "kim": "EMRE",
+   "ic": false,
+   "metin": "[calm, a little proud] Burası dedemin eviydi. Annem bu evden hiç ayrılmadı."
+  }
+ ]
+}

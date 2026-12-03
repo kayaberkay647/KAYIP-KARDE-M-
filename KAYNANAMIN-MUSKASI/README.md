@@ -2,10 +2,14 @@
 
 30 bölümlük dikey 2D korku dizisi. Gelin Zeynep, kaynanası Nermin ve muskalar.
 
-- **1. Bölüm:** "Kına Gecesi Saçımı Kim Kesti?" — 2:29, 1080×1920, 30 fps, Türkçe seslendirme (dudak senkronlu) + altyazı
-- **Çıktı:** `cikti/kaynanamin_muskasi_bolum_01.mp4` (depoya eklenmez; aşağıdaki komutlarla yeniden üretilir)
+| Bölüm | Başlık | Süre | Senaryo |
+|---|---|---|---|
+| 1 | Kına Gecesi Saçımı Kim Kesti? | 2:29 | [`bolum-01/`](bolum-01/SENARYO-VE-CEKIM-LISTESI.md) |
+| 2 | Gelinliğimin Astarına Dikilmiş Muska | 2:24 | [`bolum-02/`](bolum-02/SENARYO-VE-CEKIM-LISTESI.md) |
+| 3 | Arkamdan Su Döktüler, Ben Geri Dönemedim | 2:27 | [`bolum-03/`](bolum-03/SENARYO-VE-CEKIM-LISTESI.md) |
+
+1080×1920, 30 fps, Türkçe seslendirme (dudak senkronlu) + altyazı. Paylaşım sürümleri: `cikti/kaynanamin_muskasi_bolum_XX_paylasim.mp4`.
 - **Seri kuralları ve 30 bölüm akışı:** [`seri/SERI-KITABI.md`](seri/SERI-KITABI.md)
-- **1. bölüm çekim senaryosu (zaman kodlu):** [`bolum-01/SENARYO-VE-CEKIM-LISTESI.md`](bolum-01/SENARYO-VE-CEKIM-LISTESI.md)
 
 ## Klasörler
 
@@ -22,7 +26,8 @@ proje/
     js/mekan.js                     ODA (gündüz/gece) ve kına SALONU
     js/ekler.js                     ara çekimler (avuç + altın, yastık, kilit, makas, çanta, saat) ve kapanış eskizi
     js/ana.js                       zaman çizelgesi, dudak senkronu, renk tonları, geçişler, altyazı
-    js/bolum_01.js                  1. bölümün çekim listesi (kamera, oyunculuk, efekt zamanları)
+    js/sahne_ortak.js               bölümler arası ortak sahne kurulumları (oda, yatak, ayna, salon, misafirler...)
+    js/bolum_01.js … bolum_03.js    bölümlerin çekim listeleri (kamera, oyunculuk, efekt zamanları)
     veri/bolum_01_diyalog.js        (üretilir) replik süreleri, dudak senkronu, altyazı parçaları
     fontlar/                        Merriweather Bold Italic (OFL)
   araclar/
@@ -31,6 +36,8 @@ proje/
     2_ses_mix.py                    diyalog + ortam + efekt + müzik → −14 LUFS miks
     3_render.js                     kareleri çizer, H.264 + AAC MP4
     onizle.js                       seçili anları PNG olarak kaydeder
+    senaryo_yaz.py                  zaman kodlu çekim senaryosunu (bolum-XX/) üretir
+    profil.js                       kanal profil resimleri
   ses/diyalog/bolum_01/ham/         ElevenLabs ham kayıtları (önbellek; yeniden üretim kredi harcamaz)
   ses/efekt/, ses/muzik/            seri boyunca ortak efektler ve tema müziği
 ```
@@ -58,6 +65,8 @@ ElevenLabs anahtarı ortamın bağlı anahtarından ya da `ELEVENLABS_API_KEY` d
 | Zeynep (gelin) | Cansu – Young and Soft |
 | Nermin (kaynana) | Hurrem – Clear, Warm and Narrator (gece fısıltısı aynı ses, yankılı) |
 | Selin (kuzen) | Beyda – Young and Friendly |
+| Emre (damat) | Kaya – Friendly and Powerful |
+| Hatice (anne) | Nursel – Natural and Calm |
 
 Efektler ElevenLabs Sound Effects, tema müziği ElevenLabs Music ile üretildi.
 

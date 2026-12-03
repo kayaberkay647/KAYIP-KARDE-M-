@@ -375,3 +375,224 @@ function kinaTepsisi(ctx, x, y, s, lw, t, kinaVar = 1) {
   for (const [mx, my, b] of [[-19, -1, 11], [-11, 2, 9], [13, 2, 9], [20, -1, 11], [0, 3.5, 7]]) mumCiz(ctx, mx, my, b, lw / s, t + mx);
   ctx.restore();
 }
+
+/* =========================================================================
+   3. BÖLÜM MEKÂNLARI
+   APARTMAN : Zeynep'in baba evinin önü (öğle). Kapı x -120..-30, eşik y -60 (iki basamak), kaldırım, yol, gelin arabası.
+   ARABA_IC : Gelin arabasının içi, arka koltuk; kamera ön camdan arkaya bakar. Yan camlarda akan manzara.
+   DIKIZ    : Arka koltuktan öne bakış: ön cam, yol, dikiz aynası (içinde Nermin'in yüzü).
+   EV       : Kaynananın iki katlı eski ahşap evi (akşam). Kapı x -55..55, eşik y -90.
+   ========================================================================= */
+const APT = { kapi: { x0: -120, x1: -30, ust: -262 }, esik: -60, kaldirim: [-30, 52], yol: 58 };
+function apartmanCiz(ctx, o) {
+  const lw = o.lw, t = o.t || 0;
+  // gökyüzü (üst kat aralığından)
+  const g = ctx.createLinearGradient(0, -900, 0, -300); g.addColorStop(0, '#8fb8dc'); g.addColorStop(1, '#d9e8f2');
+  ctx.fillStyle = g; ctx.fillRect(-700, -1000, 1400, 800);
+  // bina cephesi
+  ctx.fillStyle = '#e6d8c2'; ctx.fillRect(-520, -700, 1040, 670);
+  ctx.strokeStyle = rgba('#cdbda4', 0.7); ctx.lineWidth = lw * 0.6; for (let y = -680; y < -90; y += 42) { ctx.beginPath(); ctx.moveTo(-520, y); ctx.lineTo(520, y); ctx.stroke(); }
+  // zemin kat taş kaplama
+  ctx.fillStyle = '#b8aa94'; ctx.fillRect(-520, -96, 1040, 66);
+  ctx.strokeStyle = rgba('#8f826d', 0.9); ctx.lineWidth = lw * 0.6; for (let y = -96; y < -30; y += 22) { ctx.beginPath(); ctx.moveTo(-520, y); ctx.lineTo(520, y); ctx.stroke(); for (let x = -520 + ((y / 22) % 2) * 30; x < 520; x += 60) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 22); ctx.stroke(); } }
+  // pencereler
+  const pencere = (x0, y0, w, h, cicek) => {
+    kutuCiz(ctx, x0 - 6, y0 - 6, w + 12, h + 12, '#f4f1ea', '#d9d4ca', lw, 2);
+    const gg = ctx.createLinearGradient(0, y0, 0, y0 + h); gg.addColorStop(0, '#5f7488'); gg.addColorStop(1, '#3c4a58');
+    ctx.fillStyle = gg; ctx.fillRect(x0, y0, w, h);
+    ctx.fillStyle = rgba('#ffffff', 0.18); ctx.beginPath(); ctx.moveTo(x0, y0 + h * 0.6); ctx.lineTo(x0 + w * 0.5, y0); ctx.lineTo(x0 + w * 0.7, y0); ctx.lineTo(x0, y0 + h * 0.9); ctx.fill();
+    ctx.strokeStyle = '#f4f1ea'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x0 + w / 2, y0); ctx.lineTo(x0 + w / 2, y0 + h); ctx.stroke();
+    ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.strokeRect(x0 - 6, y0 - 6, w + 12, h + 12);
+    if (cicek) { kutuCiz(ctx, x0 - 4, y0 + h + 6, w + 8, 16, '#a0583a', '#7a4028', lw, 2); for (let i = 0; i < 7; i++) { const cx = x0 + 6 + i * (w - 12) / 6; ctx.fillStyle = '#4e7a3a'; ctx.beginPath(); ctx.ellipse(cx, y0 + h + 2, 7, 9, 0, 0, TAU); ctx.fill(); ctx.fillStyle = ['#d8283c', '#f2c94c', '#e86a9a'][i % 3]; ctx.beginPath(); ctx.arc(cx, y0 + h - 4, 4, 0, TAU); ctx.fill(); } }
+  };
+  pencere(30, -250, 130, 140, true); pencere(-340, -250, 120, 140, true); pencere(-340, -560, 120, 140, false); pencere(30, -560, 130, 140, false);
+  // giriş: saçak, kapı, numara
+  kutuCiz(ctx, -160, -290, 170, 14, '#d6cbb8', '#b8ad99', lw, 2);
+  const K = APT.kapi;
+  kutuCiz(ctx, K.x0 - 8, K.ust - 8, K.x1 - K.x0 + 16, APT.esik - K.ust + 8, '#8e959e', '#6e757e', lw, 1);
+  for (const [a, b] of [[K.x0, (K.x0 + K.x1) / 2], [(K.x0 + K.x1) / 2, K.x1]]) {
+    const gg = ctx.createLinearGradient(0, K.ust, 0, APT.esik); gg.addColorStop(0, '#2c3540'); gg.addColorStop(1, '#4b5866');
+    ctx.fillStyle = gg; ctx.fillRect(a + 3, K.ust + 3, b - a - 6, APT.esik - K.ust - 6);
+    ctx.fillStyle = rgba('#ffffff', 0.12); ctx.beginPath(); ctx.moveTo(a + 3, K.ust + 60); ctx.lineTo(b - 10, K.ust + 3); ctx.lineTo(b - 3, K.ust + 3); ctx.lineTo(a + 3, K.ust + 90); ctx.fill();
+    ctx.strokeStyle = KONTUR; ctx.lineWidth = lw * 0.8; ctx.strokeRect(a + 3, K.ust + 3, b - a - 6, APT.esik - K.ust - 6);
+  }
+  kutuCiz(ctx, -14, -214, 22, 16, '#2b5aa0', null, lw * 0.6, 2); ctx.fillStyle = '#fff'; ctx.font = 'italic 700 11px "Merriweather", serif'; ctx.textAlign = 'center'; ctx.fillText('12', -3, -202);
+  // basamaklar
+  kutuCiz(ctx, -148, -60, 146, 15, '#c9c2b6', '#a8a094', lw, 1);
+  kutuCiz(ctx, -160, -45, 170, 15, '#bdb5a8', '#9c9488', lw, 1);
+  // kaldırım + bordür + yol
+  ctx.fillStyle = '#b5b1aa'; ctx.fillRect(-700, -30, 1400, 82);
+  ctx.strokeStyle = rgba('#8c8882', 0.9); ctx.lineWidth = lw * 0.6;
+  for (let y = -30; y < 52; y += 20) { ctx.beginPath(); ctx.moveTo(-700, y); ctx.lineTo(700, y); ctx.stroke(); }
+  for (let x = -700; x < 700; x += 40) { ctx.beginPath(); ctx.moveTo(x, -30); ctx.lineTo(x + 12, 52); ctx.stroke(); }
+  kutuCiz(ctx, -700, 52, 1400, 8, '#d9d6d0', '#b8b5ae', lw, 0);
+  ctx.fillStyle = '#4a4c52'; ctx.fillRect(-700, 60, 1400, 500);
+  ctx.fillStyle = '#e8e4d6'; for (let x = -700; x < 700; x += 160) ctx.fillRect(x, 300, 80, 8);
+  // ağaç
+  ctx.fillStyle = '#6a4a32'; ctx.fillRect(292, -240, 18, 270); ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.strokeRect(292, -240, 18, 270);
+  for (const [x, y, r, c] of [[300, -300, 80, '#5a8a48'], [250, -260, 55, '#4e7a3e'], [355, -255, 58, '#4e7a3e'], [300, -350, 55, '#6a9a56']]) { const p = new Path2D(); p.arc(x, y, r, 0, TAU); boya(ctx, p, c, { r: karis(c, '#000000', 0.25), dx: 8, dy: 6 }, KONTUR, lw); }
+  // gelin süsü: kapıdan sarkan kurdeleler
+  for (let i = 0; i < 6; i++) { ctx.strokeStyle = i % 2 ? '#d8283c' : '#ffffff'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(-160 + i * 34, -286); ctx.quadraticCurveTo(-143 + i * 34, -270 + Math.sin(t * 2 + i) * 3, -126 + i * 34, -286); ctx.stroke(); }
+}
+// Gelin arabası (yandan, önü solda). x: arabanın ön tamponu, zemin: tekerleklerin bastığı y
+function arabaCiz(ctx, x, zemin, lw, t = 0, o = {}) {
+  ctx.save(); ctx.translate(x, zemin);
+  const L = 440;
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.ellipse(L / 2, 2, L * 0.55, 10, 0, 0, TAU); ctx.fill();
+  const g = new Path2D();
+  g.moveTo(6, -36); g.quadraticCurveTo(0, -70, 30, -82); g.lineTo(110, -92); g.quadraticCurveTo(140, -96, 160, -128); g.quadraticCurveTo(180, -150, 220, -152); g.lineTo(320, -150);
+  g.quadraticCurveTo(350, -148, 372, -118); g.lineTo(392, -96); g.quadraticCurveTo(432, -92, 438, -70); g.lineTo(440, -36); g.quadraticCurveTo(440, -24, 428, -22); g.lineTo(16, -22); g.quadraticCurveTo(6, -24, 6, -36); g.closePath();
+  boya(ctx, g, '#f7f7f4', { r: '#d6dbe0', dx: 0, dy: -10 }, KONTUR, lw);
+  // camlar
+  const cam = (pts) => { cokgen(ctx, pts); const gg = ctx.createLinearGradient(0, -150, 0, -96); gg.addColorStop(0, '#5a6a7a'); gg.addColorStop(1, '#2e3a46'); ctx.fillStyle = gg; ctx.fill(); ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.stroke(); };
+  cam([[168, -100], [186, -136], [220, -144], [262, -144], [262, -100]]); cam([[272, -100], [272, -144], [318, -144], [350, -112], [358, -100]]);
+  if (o.ic) { ctx.save(); cokgen(ctx, [[272, -100], [272, -144], [318, -144], [350, -112], [358, -100]]); ctx.clip(); o.ic(ctx); ctx.restore(); }
+  ctx.fillStyle = rgba('#ffffff', 0.2); ctx.beginPath(); ctx.moveTo(190, -104); ctx.lineTo(214, -140); ctx.lineTo(226, -140); ctx.lineTo(202, -104); ctx.fill();
+  // kapı çizgileri, kollar
+  ctx.strokeStyle = rgba(KONTUR, 0.7); ctx.lineWidth = lw * 0.8; ctx.beginPath(); ctx.moveTo(266, -146); ctx.lineTo(266, -30); ctx.moveTo(164, -96); ctx.lineTo(160, -30); ctx.moveTo(360, -100); ctx.lineTo(364, -30); ctx.stroke();
+  for (const hx of [226, 322]) { const h = new Path2D(); h.roundRect(hx, -86, 22, 5, 2); boya(ctx, h, '#c9ced6', null, KONTUR, lw * 0.6); }
+  // yan ayna
+  const ay = new Path2D(); ay.roundRect(150, -112, 22, 14, 5); boya(ctx, ay, '#f7f7f4', null, KONTUR, lw * 0.8);
+  // farlar
+  const far = new Path2D(); far.ellipse(16, -62, 9, 6, 0, 0, TAU); boya(ctx, far, '#fff6d0', null, KONTUR, lw * 0.7);
+  ctx.fillStyle = '#d8283c'; ctx.fillRect(430, -66, 8, 10);
+  // tekerlekler
+  for (const wx of [86, 362]) { const w = new Path2D(); w.arc(wx, -22, 30, 0, TAU); boya(ctx, w, '#1e1f22', null, KONTUR, lw); const j = new Path2D(); j.arc(wx, -22, 17, 0, TAU); boya(ctx, j, '#b8bdc6', { r: '#8a9099', dx: 2, dy: 0 }, KONTUR, lw * 0.7);
+    ctx.strokeStyle = '#6e747d'; ctx.lineWidth = 2; for (let i = 0; i < 5; i++) { const a = i * TAU / 5 + (o.don || 0); ctx.beginPath(); ctx.moveTo(wx, -22); ctx.lineTo(wx + Math.cos(a) * 15, -22 + Math.sin(a) * 15); ctx.stroke(); } }
+  // gelin süsleri: kaputta güller, aynadan kaputa kurdeleler
+  for (let i = 0; i < 2; i++) { ctx.strokeStyle = i ? '#d8283c' : '#ffffff'; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(160, -106 + i * 3); ctx.quadraticCurveTo(90, -96 + i * 5 + Math.sin(t * 3) * 2, 20, -78 + i * 4); ctx.stroke(); }
+  for (let i = 0; i < 9; i++) { const rx = 70 + (i % 3) * 14 + (i > 2 ? 7 : 0), ry = -96 - Math.floor(i / 3) * 9; const r = new Path2D(); r.arc(rx, ry, 7, 0, TAU); boya(ctx, r, '#c8102e', { r: '#8a0a1e', dx: 1.5, dy: 0 }, KONTUR, lw * 0.6); ctx.strokeStyle = rgba('#5a0814', 0.8); ctx.lineWidth = 0.8; ctx.beginPath(); ctx.arc(rx, ry, 3.5, 0, 4.5); ctx.stroke(); }
+  for (let i = 0; i < 6; i++) { ctx.fillStyle = '#3e6a2e'; ctx.beginPath(); ctx.ellipse(62 + i * 11, -88, 6, 3, 0.4 * (i % 2 ? 1 : -1), 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+
+function arabaIciCiz(ctx, o) {
+  const lw = o.lw, t = o.t || 0;
+  // tavan + direkler
+  ctx.fillStyle = '#4a4b50'; ctx.fillRect(-400, -700, 800, 480);
+  // arka cam: geride kalan yol
+  const ac = [[-100, -236], [100, -236], [112, -150], [-112, -150]];
+  ctx.save(); cokgen(ctx, ac); ctx.clip();
+  const g = ctx.createLinearGradient(0, -236, 0, -150); g.addColorStop(0, o.aksam ? '#d9845a' : '#9cc4e4'); g.addColorStop(1, o.aksam ? '#f0b07a' : '#e4eef4');
+  ctx.fillStyle = g; ctx.fillRect(-120, -240, 240, 100);
+  ctx.fillStyle = '#6a6c72'; ctx.beginPath(); ctx.moveTo(-14, -190); ctx.lineTo(14, -190); ctx.lineTo(112, -150); ctx.lineTo(-112, -150); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#efe9d8'; for (let i = 0; i < 4; i++) { const k = ((t * 0.9 + i / 4) % 1), y = lerp(-188, -150, k * k), w = lerp(1, 6, k * k); ctx.fillRect(-w / 2, y, w, lerp(1, 8, k * k)); }
+  // arkadan gelen konvoy arabası
+  const kk = 0.55 + 0.05 * Math.sin(t * 0.7); ctx.fillStyle = '#e8e8e4'; ctx.beginPath(); ctx.roundRect(-30 * kk - 6, -186 + 18 * kk, 60 * kk + 12, 22 * kk + 4, 4); ctx.fill();
+  ctx.fillStyle = '#c8102e'; ctx.beginPath(); ctx.arc(0, -184 + 18 * kk, 3, 0, TAU); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; cokgen(ctx, ac); ctx.stroke();
+  // yan camlar: akan manzara
+  for (const s of [-1, 1]) {
+    const pts = s < 0 ? [[-200, -232], [-118, -232], [-122, -128], [-200, -110]] : [[118, -232], [200, -232], [200, -110], [122, -128]];
+    ctx.save(); cokgen(ctx, pts); ctx.clip();
+    const gg = ctx.createLinearGradient(0, -232, 0, -110); gg.addColorStop(0, o.aksam ? '#7a5a7e' : '#a9cbe4'); gg.addColorStop(1, o.aksam ? '#e09a6a' : '#e8f0f2'); ctx.fillStyle = gg; ctx.fillRect(-210, -240, 420, 140);
+    const kay = (t * 140 * s) % 400;
+    for (let i = -3; i < 6; i++) { const x = i * 70 + kay * (s < 0 ? -1 : 1) - 200 * s; const h = 40 + (Math.abs(i * 37) % 50); ctx.fillStyle = o.aksam ? '#3a2e3e' : ['#b9a991', '#c9b9a1', '#9fb0a0'][Math.abs(i) % 3]; ctx.fillRect(x, -110 - h, 56, h); }
+    for (let i = -3; i < 6; i++) { const x = i * 90 + (t * 260 * s) % 360 - 180 * s; ctx.fillStyle = o.aksam ? '#2a2230' : '#4e7a3e'; ctx.beginPath(); ctx.arc(x, -130, 22, 0, TAU); ctx.fill(); }
+    ctx.restore();
+    ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; cokgen(ctx, pts); ctx.stroke();
+  }
+  // arka koltuk
+  const sirt = new Path2D(); sirt.roundRect(-150, -156, 300, 120, 18); boya(ctx, sirt, '#d9c4a5', { r: '#b9a483', dx: 6, dy: 0 }, KONTUR, lw);
+  ctx.strokeStyle = rgba('#a8936f', 0.8); ctx.lineWidth = lw * 0.6; for (const x of [-100, -50, 0, 50, 100]) { ctx.beginPath(); ctx.moveTo(x, -150); ctx.lineTo(x, -42); ctx.stroke(); }
+  for (const x of [-72, 72]) { const b = new Path2D(); b.roundRect(x - 24, -192, 48, 38, 10); boya(ctx, b, '#d9c4a5', { r: '#b9a483', dx: 3, dy: 0 }, KONTUR, lw); }
+  const oturak = new Path2D(); oturak.roundRect(-160, -46, 320, 30, 10); boya(ctx, oturak, '#cdb796', { r: '#ad9776', dx: 4, dy: 0 }, KONTUR, lw);
+  ctx.fillStyle = '#2e2f34'; ctx.fillRect(-400, -16, 800, 400);
+}
+// Öndeki koltuk sırtları + kafalar (karakterlerden sonra çizilir). o.nermin: kaynananın başı arkadan
+function arabaOnKoltuk(ctx, o) {
+  const lw = o.lw;
+  for (const s of [-1, 1]) {
+    const x = s * 112;
+    const p = new Path2D(); p.roundRect(x - 78, 20, 156, 260, 30); boya(ctx, p, '#3a3b40', { r: '#26272b', dx: 8 * s, dy: 0 }, KONTUR, lw);
+    const h = new Path2D(); h.roundRect(x - 40, -40, 80, 64, 18); boya(ctx, h, '#44454a', { r: '#2e2f34', dx: 5 * s, dy: 0 }, KONTUR, lw);
+  }
+}
+
+// Dikiz aynası görünümü: ön cam, yol, öndeki konvoy, aynada kaynananın yüzü
+function dikizCiz(ctx, o) {
+  const lw = o.lw, t = o.t || 0;
+  ctx.fillStyle = '#3a3b40'; ctx.fillRect(-500, -700, 1000, 1400);
+  const cam = [[-230, -300], [230, -300], [270, -60], [-270, -60]];
+  ctx.save(); cokgen(ctx, cam); ctx.clip();
+  const g = ctx.createLinearGradient(0, -300, 0, -150); g.addColorStop(0, '#8fb8dc'); g.addColorStop(1, '#e4eef4'); ctx.fillStyle = g; ctx.fillRect(-300, -320, 600, 200);
+  ctx.fillStyle = '#9fb3a0'; ctx.beginPath(); ctx.moveTo(-300, -150); for (let x = -300; x <= 300; x += 30) ctx.lineTo(x, -150 - 20 - Math.abs(Math.sin(x * 0.03)) * 30); ctx.lineTo(300, -150); ctx.fill();
+  ctx.fillStyle = '#5e6066'; ctx.beginPath(); ctx.moveTo(-18, -150); ctx.lineTo(18, -150); ctx.lineTo(270, -60); ctx.lineTo(-270, -60); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#efe9d8'; for (let i = 0; i < 5; i++) { const k = ((t * 0.8 + i / 5) % 1), y = lerp(-150, -60, k * k), w = lerp(1, 10, k * k); ctx.fillRect(-w / 2, y, w, lerp(2, 16, k * k)); }
+  // öndeki süslü konvoy arabası
+  ctx.fillStyle = '#f2f2ee'; ctx.beginPath(); ctx.roundRect(-40, -150, 80, 30, 6); ctx.fill(); ctx.fillStyle = '#2e3a46'; ctx.fillRect(-28, -146, 56, 12);
+  ctx.strokeStyle = '#d8283c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(-40, -138); ctx.quadraticCurveTo(0, -128, 40, -138); ctx.stroke();
+  ctx.restore();
+  ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; cokgen(ctx, cam); ctx.stroke();
+  // torpido
+  const tp = new Path2D(); tp.moveTo(-500, -60); tp.quadraticCurveTo(0, -90, 500, -60); tp.lineTo(500, 300); tp.lineTo(-500, 300); tp.closePath(); boya(ctx, tp, '#2a2b30', { r: '#1c1d21', dx: 0, dy: -6 }, KONTUR, lw);
+  // ayna kolu + ayna
+  ctx.fillStyle = '#1e1f23'; ctx.fillRect(-5, -300, 10, 40);
+  const M = { x: 0, y: -230, w: 150, h: 58 };
+  const ay = new Path2D(); ay.roundRect(M.x - M.w / 2 - 6, M.y - M.h / 2 - 6, M.w + 12, M.h + 12, 16); boya(ctx, ay, '#1e1f23', null, KONTUR, lw);
+  const ic = new Path2D(); ic.roundRect(M.x - M.w / 2, M.y - M.h / 2, M.w, M.h, 12);
+  ctx.save(); ctx.clip(ic);
+  ctx.fillStyle = '#4a4b50'; ctx.fillRect(M.x - M.w, M.y - M.h, M.w * 2, M.h * 2);
+  if (o.aynaIci) o.aynaIci(ctx, M);
+  ctx.fillStyle = rgba('#ffffff', 0.1); ctx.beginPath(); ctx.moveTo(M.x - M.w / 2, M.y + 10); ctx.lineTo(M.x - 20, M.y - M.h / 2); ctx.lineTo(M.x, M.y - M.h / 2); ctx.lineTo(M.x - M.w / 2, M.y + 24); ctx.fill();
+  ctx.restore();
+  ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.stroke(ic);
+}
+
+// Kaynananın evi (akşam)
+const EV = { kapi: { x0: -55, x1: 55, ust: -330 }, esik: -90 };
+function evCiz(ctx, o) {
+  const lw = o.lw, t = o.t || 0;
+  const g = ctx.createLinearGradient(0, -900, 0, -60); g.addColorStop(0, '#231d3c'); g.addColorStop(0.55, '#6a4a6e'); g.addColorStop(1, '#e08a5a');
+  ctx.fillStyle = g; ctx.fillRect(-700, -1000, 1400, 1000);
+  ctx.fillStyle = '#3a2a3e'; ctx.beginPath(); ctx.moveTo(-700, -120); for (let x = -700; x <= 700; x += 50) ctx.lineTo(x, -150 - 40 * Math.abs(Math.sin(x * 0.006 + 1))); ctx.lineTo(700, -120); ctx.closePath(); ctx.fill();
+  // kuru ağaç
+  ctx.strokeStyle = '#1a1418'; ctx.lineCap = 'round';
+  const dal = (x, y, a, l, w, d) => { if (d > 5 || l < 8) return; const x2 = x + Math.cos(a) * l, y2 = y + Math.sin(a) * l; ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x2, y2); ctx.stroke(); dal(x2, y2, a - 0.45 + hash(d * 7 + x) * 0.2, l * 0.72, w * 0.66, d + 1); dal(x2, y2, a + 0.4 - hash(d * 3 + y) * 0.2, l * 0.68, w * 0.62, d + 1); };
+  dal(-330, 40, -PI / 2 - 0.1, 140, 16, 0);
+  ctx.fillStyle = '#0e0b0e'; for (const [x, y] of [[-268, -232], [-375, -214]]) { ctx.beginPath(); ctx.ellipse(x, y, 7, 5, 0, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.arc(x + 6, y - 4, 3.5, 0, TAU); ctx.fill(); ctx.beginPath(); ctx.moveTo(x + 9, y - 4); ctx.lineTo(x + 14, y - 3); ctx.lineTo(x + 9, y - 2); ctx.fill(); }
+  // ev gövdesi
+  ctx.fillStyle = '#7a7268'; ctx.fillRect(-240, -100, 480, 70);
+  ctx.strokeStyle = rgba('#4e483f', 0.9); ctx.lineWidth = lw * 0.7; for (let y = -100; y < -30; y += 18) { ctx.beginPath(); ctx.moveTo(-240, y); ctx.lineTo(240, y); ctx.stroke(); for (let x = -240 + ((y / 18) % 2) * 20; x < 240; x += 40) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 18); ctx.stroke(); } }
+  ctx.fillStyle = '#4a3326'; ctx.fillRect(-230, -560, 460, 460);
+  ctx.strokeStyle = rgba('#2e1f16', 0.9); ctx.lineWidth = lw * 0.6; for (let y = -560; y < -100; y += 14) { ctx.beginPath(); ctx.moveTo(-230, y); ctx.lineTo(230, y); ctx.stroke(); }
+  ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.strokeRect(-230, -560, 460, 460);
+  // çatı saçağı
+  const ct = new Path2D(); ct.moveTo(-290, -560); ct.lineTo(290, -560); ct.lineTo(200, -660); ct.lineTo(-200, -660); ct.closePath(); boya(ctx, ct, '#5a2a22', { r: '#3a1a14', dx: 0, dy: -8 }, KONTUR, lw);
+  ctx.strokeStyle = rgba('#3a1a14', 0.9); for (let x = -270; x < 280; x += 22) { ctx.beginPath(); ctx.moveTo(x, -560); ctx.lineTo(x * 0.7, -660); ctx.stroke(); }
+  // cumba (üst kat çıkması) ve pencereleri
+  kutuCiz(ctx, -130, -500, 260, 150, '#55392a', '#3a2619', lw, 2);
+  for (let i = 0; i < 3; i++) {
+    const x0 = -110 + i * 76, y0 = -482;
+    const gg = ctx.createLinearGradient(0, y0, 0, y0 + 100); const isik = i === 1;
+    gg.addColorStop(0, isik ? '#d9a35a' : '#1a1418'); gg.addColorStop(1, isik ? '#8a5a2a' : '#2a2026');
+    ctx.fillStyle = gg; ctx.fillRect(x0, y0, 60, 100); ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.strokeRect(x0, y0, 60, 100);
+    ctx.strokeStyle = '#3a2619'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(x0 + 30, y0); ctx.lineTo(x0 + 30, y0 + 100); ctx.moveTo(x0, y0 + 50); ctx.lineTo(x0 + 60, y0 + 50); ctx.stroke();
+    if (isik) { isikTopu(ctx, x0 + 30, y0 + 50, 70, '#ffb050', 0.25); if (o.pencereSiluet) { ctx.fillStyle = rgba('#120c0e', 0.85); ctx.beginPath(); ctx.ellipse(x0 + 30, y0 + 46, 10, 13, 0, 0, TAU); ctx.fill(); ctx.fillRect(x0 + 16, y0 + 58, 28, 42); } }
+  }
+  for (const x0 of [-200, 120]) { // alt kat pencereleri + kepenkler
+    ctx.fillStyle = '#16121a'; ctx.fillRect(x0, -260, 80, 110); ctx.strokeStyle = KONTUR; ctx.lineWidth = lw; ctx.strokeRect(x0, -260, 80, 110);
+    for (const s of [-1, 1]) { const k = new Path2D(); k.rect(s < 0 ? x0 - 26 : x0 + 80, -262, 26, 114); boya(ctx, k, '#3a2a1e', null, KONTUR, lw); ctx.strokeStyle = rgba('#24180f', 0.9); for (let y = -255; y < -150; y += 8) { ctx.beginPath(); ctx.moveTo(s < 0 ? x0 - 24 : x0 + 82, y); ctx.lineTo(s < 0 ? x0 - 2 : x0 + 104, y); ctx.stroke(); } }
+  }
+  // kapı
+  const K = EV.kapi;
+  kutuCiz(ctx, K.x0 - 12, K.ust - 14, K.x1 - K.x0 + 24, EV.esik - K.ust + 14, '#3a2619', '#24180f', lw, 2);
+  const ac = clamp(o.kapiAci ?? 0.35);
+  const igg = ctx.createLinearGradient(0, K.ust, 0, EV.esik); igg.addColorStop(0, '#120c0c'); igg.addColorStop(1, '#3a2418'); ctx.fillStyle = igg; ctx.fillRect(K.x0, K.ust, K.x1 - K.x0, EV.esik - K.ust);
+  isikTopu(ctx, 0, (K.ust + EV.esik) / 2 + 60, 80 * ac, '#ff9a40', 0.25);
+  for (const s of [-1, 1]) {
+    const w = (K.x1 - K.x0) / 2 * Math.cos(ac * 1.3), xa = s < 0 ? K.x0 : K.x1 - w;
+    const p = new Path2D(); p.rect(xa, K.ust, w, EV.esik - K.ust); boya(ctx, p, '#5a3a26', { r: '#3e2616', dx: 3 * s, dy: 0 }, KONTUR, lw);
+    if (w > 18) { ctx.strokeStyle = rgba('#2e1d12', 0.9); ctx.lineWidth = lw * 0.8; ctx.strokeRect(xa + w * 0.16, K.ust + 20, w * 0.68, 90); ctx.strokeRect(xa + w * 0.16, K.ust + 130, w * 0.68, 90);
+      ctx.fillStyle = '#c9a25a'; ctx.beginPath(); ctx.arc(s < 0 ? xa + w - 8 : xa + 8, K.ust + 125, 3, 0, TAU); ctx.fill(); }
+  }
+  // eşik + basamaklar
+  kutuCiz(ctx, K.x0 - 16, EV.esik - 6, K.x1 - K.x0 + 32, 10, '#3e2a1c', '#2a1c12', lw, 1);
+  for (let i = 0; i < 3; i++) kutuCiz(ctx, -90 - i * 14, -90 + i * 20, 180 + i * 28, 20, '#8a847a', '#6e6860', lw, 1);
+  // bahçe: toprak, taş duvar, demir kapı
+  ctx.fillStyle = '#3e3428'; ctx.fillRect(-700, -30, 1400, 500);
+  ctx.fillStyle = '#4a3e30'; for (let i = 0; i < 40; i++) ctx.fillRect(-700 + hash(i) * 1400, -30 + hash(i + 9) * 300, 6, 2);
+  for (const s of [-1, 1]) { const w = new Path2D(); w.rect(s < 0 ? -700 : 70, 30, 630, 60); boya(ctx, w, '#7a7268', null, KONTUR, lw); ctx.strokeStyle = rgba('#4e483f', 0.9); ctx.lineWidth = lw * 0.7; for (let y = 30; y < 90; y += 20) { ctx.beginPath(); ctx.moveTo(s < 0 ? -700 : 70, y); ctx.lineTo(s < 0 ? -70 : 700, y); ctx.stroke(); } }
+  for (const x of [-70, 70]) { const d = new Path2D(); d.rect(x - 9, -10, 18, 100); boya(ctx, d, '#6e665c', null, KONTUR, lw); const t2 = new Path2D(); t2.rect(x - 12, -18, 24, 10); boya(ctx, t2, '#5e574e', null, KONTUR, lw); }
+}

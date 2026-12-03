@@ -39,6 +39,21 @@ EFEKTLER = {
     "nefes_korku":  ("A young woman's sharp frightened gasp, close up", 1.2, 0.6),
     "mum":          ("Several candles flickering, soft quiet crackle, close", 6, 0.5),
     "canta":        ("A cloth handbag bumping against a wooden door frame, soft thud with a rustle", 1.2, 0.6),
+    # --- 2. ve 3. bölüm ---
+    "davul_zurna":  ("Traditional Turkish wedding music outdoors: loud davul drum and zurna horn playing a festive folk tune on a street, crowd cheering in the background", 15, 0.6),
+    "korna":        ("A Turkish wedding car convoy honking horns repeatedly on a street, festive", 5, 0.6),
+    "su_dokme":     ("A bowl of water thrown onto stone pavement outdoors, one big splash", 2, 0.7),
+    "tislama":      ("Eerie unnatural hissing and sizzling, like water turning into black tar, dark and creepy", 4, 0.6),
+    "araba_ic":     ("Inside a moving car, steady road noise and engine hum, windows closed", 12, 0.5),
+    "araba_kapi":   ("A car door closing firmly", 1.5, 0.7),
+    "esik":         ("An old wooden threshold floorboard creaking loudly under a single footstep", 2, 0.7),
+    "aksam":        ("Evening outside an old wooden house, cold wind, distant crows cawing, quiet village", 12, 0.5),
+    "igne":         ("A needle and thread pulled slowly through satin fabric, soft close-up rustle", 4, 0.6),
+    "dikis_kesme":  ("Small scissors snipping thread stitches in fabric, three quick snips, close up", 2.5, 0.7),
+    "cekmece":      ("A wooden dresser drawer sliding open, small items rattling inside", 1.8, 0.7),
+    "kagit":        ("Old folded paper being unfolded slowly, crinkling, close up", 2.5, 0.7),
+    "alkis_dis":    ("People clapping and cheering outdoors at a Turkish wedding send-off, women ululating", 8, 0.6),
+    "kapi_normal":  ("A wooden bedroom door opening quickly with a light creak", 1.5, 0.7),
 }
 
 MUZIK = {

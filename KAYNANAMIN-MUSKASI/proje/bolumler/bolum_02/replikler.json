@@ -1,0 +1,170 @@
+{
+ "bolum": 2,
+ "baslik": "Gelinliğimin Astarına Dikilmiş Muska",
+ "not": "Tüm replikler ekranda konuşan karakterden çıkar (dudak senkronu). İstisna: kapı arkasından seslenme. Köşeli parantezdeki İngilizce etiketler okunmaz; Eleven v4 oyunculuk yönergesi olarak uygular.",
+ "replikler": [
+  {
+   "id": "L01",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[gentle, smiling] Bak gördün mü? Duvak hiç belli etmiyor. Çok güzel olmuşsun."
+  },
+  {
+   "id": "L02",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[uneasy, soft] Bu gelinliği kaynanam diktirdi... Neden bu kadar ağır?"
+  },
+  {
+   "id": "L03",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[winces, sharp breath] Ah! Belime bir şey batıyor."
+  },
+  {
+   "id": "L04",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[curious, then worried] Dur bir bakayım... Astarın içinde sert bir şey var."
+  },
+  {
+   "id": "L05",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[determined] Makası uzat bana."
+  },
+  {
+   "id": "L06",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[scared whisper] Selin... Bu ne?"
+  },
+  {
+   "id": "L07",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[whispers, scared] Muska... Kırmızı iple dikilmiş."
+  },
+  {
+   "id": "L08",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[trembling] Aç onu. İçinde ne var?"
+  },
+  {
+   "id": "L09",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[horrified whisper] Zeynep... İçinde saç var. Senin saçın."
+  },
+  {
+   "id": "L10",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[crying, panicked] Benim saçımla muska mı yapmışlar?!"
+  },
+  {
+   "id": "L11",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[sweet, calling out] Gelinim? Hazır mısın? Araba kapıda.",
+   "ortam": "kapi"
+  },
+  {
+   "id": "L12",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[hurried whisper] Çabuk, sakla şunu!"
+  },
+  {
+   "id": "L13",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[admiring, sweet] Maşallah... Gelinlik tam sana göre olmuş."
+  },
+  {
+   "id": "L14",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[eyes narrowing, slow] Astar mı sökülmüş?"
+  },
+  {
+   "id": "L15",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[nervous] İğnesi batıyordu... Selin açtı."
+  },
+  {
+   "id": "L16",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[sweet, calm] Dert etme. Ben dikerim."
+  },
+  {
+   "id": "L17",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[softly, creepy] Kıpırdama gelinim... Kıpırdarsan batar."
+  },
+  {
+   "id": "L18",
+   "kim": "NERMIN",
+   "ic": false,
+   "metin": "[cheerful, cold] Beş dakikaya aşağıda ol."
+  },
+  {
+   "id": "L19",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[shaky, determined] Gitti... Selin, çekmeceyi aç. O muskayı yakacağız."
+  },
+  {
+   "id": "L20",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[confused, scared] Zeynep... Çekmece boş."
+  },
+  {
+   "id": "L21",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[panicked] Olamaz! Kendi ellerimle koydum!"
+  },
+  {
+   "id": "L22",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[whispers, terrified] Zeynep... Beline bak."
+  },
+  {
+   "id": "L23",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[horrified whisper] Geri gelmiş... Muska yine gelinliğimin içinde."
+  },
+  {
+   "id": "L24",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[sad, soft] Aynaya her baktığımda o geceyi hatırlıyorum Selin."
+  },
+  {
+   "id": "L25",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[warm, encouraging] Unut artık. Bugün senin düğün günün."
+  },
+  {
+   "id": "L26",
+   "kim": "SELIN",
+   "ic": false,
+   "metin": "[scared, determined] Bunu herkese anlatacağız. Annene, Emre'ye..."
+  },
+  {
+   "id": "L27",
+   "kim": "ZEYNEP",
+   "ic": false,
+   "metin": "[hopeless whisper] Kimse inanmaz Selin... Ve birazdan o evde, onunla yaşayacağım."
+  }
+ ]
+}

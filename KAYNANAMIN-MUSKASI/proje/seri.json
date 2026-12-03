@@ -3,9 +3,41 @@
   "model": "eleven_v4",
   "dil": "tr",
   "sesler": {
-    "ZEYNEP": {"ses_id": "SMRHdMmNcA5RcHlk7xCP", "ses_adi": "Cansu - Young and Soft", "stability": 0.5, "similarity_boost": 0.8},
-    "NERMIN": {"ses_id": "TASY7VCrU29rEMoYFTGG", "ses_adi": "Hurrem - Clear, Warm and Narrator", "stability": 0.5, "similarity_boost": 0.8},
-    "SELIN":  {"ses_id": "dOQlT8TikdF47jfPQXpe", "ses_adi": "Beyda - Young and Friendly", "stability": 0.5, "similarity_boost": 0.8},
-    "FIGUR":  {"ses_id": "TASY7VCrU29rEMoYFTGG", "ses_adi": "Nermin'in sesi (fısıltı + yankı ile işlenir)", "stability": 0.5, "similarity_boost": 0.75}
+    "ZEYNEP": {
+      "ses_id": "SMRHdMmNcA5RcHlk7xCP",
+      "ses_adi": "Cansu - Young and Soft",
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    },
+    "NERMIN": {
+      "ses_id": "TASY7VCrU29rEMoYFTGG",
+      "ses_adi": "Hurrem - Clear, Warm and Narrator",
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    },
+    "SELIN": {
+      "ses_id": "dOQlT8TikdF47jfPQXpe",
+      "ses_adi": "Beyda - Young and Friendly",
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    },
+    "FIGUR": {
+      "ses_id": "TASY7VCrU29rEMoYFTGG",
+      "ses_adi": "Nermin'in sesi (fısıltı + yankı ile işlenir)",
+      "stability": 0.5,
+      "similarity_boost": 0.75
+    },
+    "EMRE": {
+      "ses_id": "Vv1QW9Yx3WB2mLKFmyZG",
+      "ses_adi": "Kaya – Friendly and Powerful",
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    },
+    "HATICE": {
+      "ses_id": "xbDrc2x8CZgoKHbSCuRg",
+      "ses_adi": "Nursel - Natural and Calm",
+      "stability": 0.5,
+      "similarity_boost": 0.8
+    }
   }
 }

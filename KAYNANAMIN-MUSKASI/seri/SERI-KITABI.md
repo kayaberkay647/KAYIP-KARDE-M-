@@ -56,8 +56,20 @@ Görünüşler `proje/animasyon/js/karakter.js → TASARIM`, kıyafetler `KIYAFE
 - **Ses:** ElevenLabs *Beyda – Young and Friendly* (`dOQlT8TikdF47jfPQXpe`).
 - **Rolü:** Şakacı ama dikkatli; kaynananın tuhaflığını ilk fark eden. Dizinin akıl hocası ve müttefiki.
 
+### Emre — damat, 27 (3. bölümden itibaren)
+- **Görünüş:** Kısa koyu kahve saç, yandan ayrık, kulaklar açık; kahve gözler. Lacivert damatlık, beyaz gömlek, gümüş kravat, yakada beyaz çiçek (`damatlik`).
+- **Ses:** ElevenLabs *Kaya – Friendly and Powerful* (`Vv1QW9Yx3WB2mLKFmyZG`).
+- **Kişilik:** İyi niyetli, neşeli, annesine körü körüne bağlı; tuhaflıkları "heyecan"a yorar. 12. bölümde "ayırma büyüsü" altında.
+
+### Hatice — Zeynep'in annesi, 50 (3. bölümden itibaren)
+- **Görünüş:** Kır düşmüş koyu kahve saç, ensede topuz; başörtüsüz. Adaçayı yeşili hırka, krem bluz, kahve etek (`hatice`). Elinde bakır tas.
+- **Ses:** ElevenLabs *Nursel – Natural and Calm* (`xbDrc2x8CZgoKHbSCuRg`).
+- **Rolü:** Sıcak, geleneklere bağlı. Kızının arkasından döktüğü su kararır; bunu gören tek yetişkin.
+
+### Kostüm notları
+- Zeynep 2. bölümden itibaren düğün günü: beyaz gelinlik (`gelinlik`), beyaz tül duvak + gümüş taç (`duvakTip: 'beyaz'`), 3. bölümde belinde kırmızı kuşak (`kusak`), bileğinde kırmızı ip (`bilekIp`, 3. bölümden itibaren kalıcı).
+
 ### Sonraki bölümlerde girecekler (görünüş/ses o bölümde sabitlenecek)
-- **Emre** — damat, 27. İyi niyetli ama annesine bağlı. 12. bölümde "ayırma büyüsü" altında.
 - **Hoca Sabri** — muskaları yazan yaşlı hoca. 22. bölümde ölmeden önce konuşur.
 - **Eski gelinler** — fotoğraflarda ve defterde görülen altı kadın.
 
@@ -70,7 +82,12 @@ Görünüşler `proje/animasyon/js/karakter.js → TASARIM`, kıyafetler `KIYAFE
 | **ODA** — Zeynep'in baba evindeki odası | Tuvalet masası + oval ayna · duvar saati · pencere (pembe perde, tül) · çerçevede Zeynep–Emre fotoğrafı · tek kişilik yatak (lila yorgan) · komodin + abajur · ahşap kapı (sağda, kol ve anahtar) |
 | **SALON** — kına gecesi | Sedirlerde misafirler · mum sehpası · kırmızı kadife fon ("Kına Gecesi / Zeynep ♥ Emre") · gelin koltuğu · ışık zinciri · kilim |
 
-Kaynananın evi (2. bölümden itibaren) ilk kullanıldığı bölümde aynı kurallarla eklenecek.
+| **APARTMAN** — baba evinin önü (öğle) | Komşular ve Selin solda · bakır taslı anne üst basamakta (eşik y −60) · cam giriş kapısı "12" · çiçekli pencereler · kaldırım · süslü beyaz gelin arabası (önü solda, güller ve kurdeleler) · ağaç |
+| **ARABA İÇİ** | Arka koltukta Zeynep (solda) ve Emre (sağda) · arka camda geride kalan yol ve konvoy · yan camlarda akan manzara |
+| **DİKİZ** | Arka koltuktan öne: ön cam, yol, öndeki konvoy arabası · ortada dikiz aynası (Nermin'in yüzü) · önde sürücü ve Nermin arkadan |
+| **EV** — kaynananın evi (akşam) | İki katlı eski ahşap ev · üst katta cumba, ortadaki pencere ışıklı (siluet) · çift kanatlı kapı, eşik (y −90), taş basamaklar · kuru ağaç ve kargalar · taş bahçe duvarı |
+
+4. bölümden itibaren evin içi (hol, yatak odası, kilitli oda) ilk kullanıldığı bölümde aynı kurallarla eklenecek.
 
 ---
 
