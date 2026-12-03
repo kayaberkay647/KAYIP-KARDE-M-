@@ -221,3 +221,4 @@ S[54] = (ctx, s) => {
 };
 
 module.exports = S;
+module.exports._yardim = { geceArka, isikKonum, ay, rüzgar, fener, geceB, baranGece };

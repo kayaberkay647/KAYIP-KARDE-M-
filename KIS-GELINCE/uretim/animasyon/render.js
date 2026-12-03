@@ -1,4 +1,4 @@
-// KIŞ GELİNCE — 1. Bölüm render: zaman.json → kareler → ffmpeg
+// KIŞ GELİNCE — bölüm render: zaman.json → kareler → ffmpeg  (BOLUM=02 → bolum02/)
 // Kullanım:
 //   node render.js --kontak 1-14 [--an 0.5] [--cikti dosya.png]   (çekim ortası önizleme kontak sayfası)
 //   node render.js --kare 123 [--cikti x.png]                     (tek kare)
@@ -10,11 +10,14 @@ const C = require('./cekirdek');
 const K = require('./katman');
 C.fontlar();
 
-const KOK = path.join(__dirname, '..');
+const BOLUM = process.env.BOLUM || '01';
+const KOK = BOLUM === '01' ? path.join(__dirname, '..') : path.join(__dirname, '..', 'bolum' + BOLUM);
 const Z = JSON.parse(fs.readFileSync(path.join(KOK, 'veri', 'zaman.json'), 'utf8'));
 const FPS = Z.fps;
-const SAHNE = Object.assign({}, require('./s_yol'), require('./s_sinif'), require('./s_ev'), require('./s_gece'));
-const bitis = require('./bitis');
+const SAHNE = BOLUM === '01'
+  ? Object.assign({}, require('./s_yol'), require('./s_sinif'), require('./s_ev'), require('./s_gece'))
+  : require('./b' + BOLUM + '/sahneler');
+const bitis = BOLUM === '01' ? require('./bitis') : require('./b' + BOLUM + '/bitis');
 
 const COCUK = new Set(['ZEHRA', 'COCUK_A', 'COCUK_B', 'COCUK_C', 'COCUK_D', 'COCUK_E']);
 function hash(s) { let h = 2166136261; for (const c of s) h = Math.imul(h ^ c.charCodeAt(0), 16777619); return (h >>> 0) / 4294967296; }
@@ -29,6 +32,7 @@ function S_olustur(c, t, kare) {
   const reps = Z.replikler.filter((r) => r.cekim === c.no);
   return {
     t, u, d, p: u / d, kare, no: c.no, replik: reps[0],
+    efektler: Z.efekt.filter((e) => e.t >= c.a - 0.01 && e.t < c.b).map((e) => ({ ad: e.ad, u: e.t - c.a })),
     agiz(kim, kazanc = 1) {
       for (const r of reps) {
         if (r.tur !== 'konusma') continue;

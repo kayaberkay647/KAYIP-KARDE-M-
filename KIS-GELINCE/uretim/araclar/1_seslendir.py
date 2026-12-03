@@ -14,13 +14,15 @@ Kullanım: python3 araclar/1_seslendir.py            # eksikleri üretir
 import difflib, json, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
+import shutil
+import yol as Y
 from el import tts, oku_pcm, konusma_araligi, abonelik
 
-KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERI = json.load(open(os.path.join(KOK, "veri", "replikler.json"), encoding="utf-8"))
-HAM = os.path.join(KOK, "ses", "diyalog", "ham")
-CIK = os.path.join(KOK, "ses", "diyalog")
-RAPOR = os.path.join(KOK, "veri", "seslendirme.json")
+KOK = Y.KOK
+VERI = json.load(open(os.path.join(Y.VERI, "replikler.json"), encoding="utf-8"))
+HAM = os.path.join(Y.DIYALOG, "ham")
+CIK = Y.DIYALOG
+RAPOR = os.path.join(Y.VERI, "seslendirme.json")
 SR = 48000
 DENEME = 3
 
@@ -98,6 +100,12 @@ def main():
                 if f.startswith(r["id"] + "_") or f.startswith(r["id"] + "k"):
                     os.remove(os.path.join(HAM, f))
         print(f"{r['id']} {r['kim']}: {r['altyazi']}", flush=True)
+        if r.get("kopya"):  # 1. bölümdeki kaydın aynısı (ör. hatırlanan replik)
+            shutil.copy(os.path.join(Y.DIYALOG_01, r["kopya"] + ".wav"), cikti)
+            rapor[r["id"]] = dict(json.load(open(os.path.join(Y.VERI_01, "seslendirme.json"), encoding="utf-8"))[r["kopya"]], kaynak="01/" + r["kopya"])
+            json.dump(rapor, open(RAPOR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            print("  → 1. bölümden kopyalandı", flush=True)
+            continue
         ses = VERI["sesler"][r["kim"]]
         if "katman" in ses:  # koro: birkaç sesi üst üste bindir
             parcalar = []

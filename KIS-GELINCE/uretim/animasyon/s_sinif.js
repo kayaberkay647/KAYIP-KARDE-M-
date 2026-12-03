@@ -45,8 +45,8 @@ function onDuvar(ctx, t, o = {}) {
     const r = tohum(3); c.fillStyle = 'rgba(255,255,255,0.05)'; for (let i = 0; i < 18; i++) { c.beginPath(); c.ellipse(232 + r() * 696, 510 + r() * 426, 60 + r() * 80, 20 + r() * 20, r(), 0, 7); c.fill(); }
   } });
   ctx.fillStyle = 'rgba(245,245,235,0.88)'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.font = '96px ElYazisi'; ctx.fillText('Hoş geldiniz!', 580, 640);
-  ctx.font = '34px ElYazisi'; ctx.textAlign = 'right'; ctx.fillText('3 Kasım 2025', 910, 545);
+  ctx.font = '96px ElYazisi'; ctx.fillText(o.yazi || 'Hoş geldiniz!', 580, 640);
+  ctx.font = '34px ElYazisi'; ctx.textAlign = 'right'; ctx.fillText(o.tarih || '3 Kasım 2025', 910, 545);
   if (o.soru) { const g = kis(o.soru); ctx.save(); ctx.globalAlpha = g; ctx.font = '52px ElYazisi'; ctx.textAlign = 'left'; ctx.fillText('Kışın neler', 380, 770); ctx.fillText('yaparız?', 400, 830); ctx.restore(); }
   // tebeşir güneş + kar tanesi
   ctx.strokeStyle = 'rgba(245,230,140,0.8)'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(300, 860, 30, 0, 7); ctx.stroke();

@@ -5,10 +5,13 @@ zaman.json + diyalog + efekt + ortam + müzik → cikti/ses_mix.wav (stereo 48 k
 """
 import json, os, subprocess, sys
 import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+import yol as Y
 
-KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KOK = Y.KOK
+P = Y.plan()  # 1. bölümde None
 SR = 48000
-Z = json.load(open(os.path.join(KOK, "veri", "zaman.json"), encoding="utf-8"))
+Z = json.load(open(os.path.join(Y.VERI, "zaman.json"), encoding="utf-8"))
 N = int(Z["toplam"] * SR) + SR // 4
 BUL = {c["no"]: c for c in Z["cekimler"]}
 
@@ -97,18 +100,23 @@ def yankı(x, oda=0.5, kuru=1.0, islak=0.28, seed=1):
 
 # ---------------- diyalog ----------------
 dia = np.zeros(N)
-BAGIR = {"L23": 2.0, "L45": 2.5, "L51": 2.5, "L31": 1.0, "L16": 0.5, "L09": 0.5}
-ANI = {f"L{i:02d}" for i in range(29, 35)}
+BAGIR = P.BAGIR if P else {"L23": 2.0, "L45": 2.5, "L51": 2.5, "L31": 1.0, "L16": 0.5, "L09": 0.5}
+ANI = P.ANI if P else {f"L{i:02d}" for i in range(29, 35)}
 for r in Z["replikler"]:
-    yol = os.path.join(KOK, "ses", "diyalog", r["id"] + ".wav")
-    if r["kim"] == "ANNE":  # kapının ardından, boğuk
+    yol = os.path.join(Y.DIYALOG, r["id"] + ".wav")
+    isle = r.get("isle") or ("kapi" if r["kim"] == "ANNE" else None)
+    if isle == "kapi":  # kapının ardından, boğuk
         x = oku(yol, filtre="highpass=f=180,lowpass=f=1100,volume=1.0")
         x = yankı(x, 0.7, 0.85, 0.35, 3)
-        hedef = -25.0
+        hedef = -25.0 + BAGIR.get(r["id"], 0)
+    elif isle == "fisilti":  # bedensiz fısıltı: geniş, soğuk yankı
+        x = oku(yol, filtre="highpass=f=260")
+        x = yankı(x, 1.6, 0.75, 0.55, 11)
+        hedef = -23.0 + BAGIR.get(r["id"], 0)
     else:
         x = oku(yol)
         hedef = -20.0 + (-0.8 if r["tur"] == "ic" else 0) + BAGIR.get(r["id"], 0)
-        if r["id"] in ANI:
+        if r["id"] in ANI or isle == "ani":
             x = yankı(x, 0.9, 0.9, 0.22, 5)
         else:
             x = yankı(x, 0.25, 1.0, 0.06, 7)  # hafif mekân
@@ -120,7 +128,7 @@ sfx = np.zeros(N)
 
 
 def efekt_oku(ad):
-    return oku(os.path.join(KOK, "ses", "efekt", ad + ".mp3"))
+    return oku(os.path.join(Y.EFEKT, ad + ".mp3"))
 
 
 def surgu_uc():
@@ -134,6 +142,12 @@ def surgu_uc():
     return out
 
 
+def surgu_tek():
+    """Tek bir sürgü açılışı (surgu3 kaydından tek vuruş)."""
+    x = efekt_oku("surgu3")
+    return fade(x[int(0.80 * SR): int(1.22 * SR)], 0.004, 0.12)
+
+
 OZEL = {  # ad: (başlangıç kırpma sn, uzunluk sn|None, zaman kaydırma sn)
     "kapi_vurus3": (0.0, 0.80, -0.16),
     "deklansor": (0.0, None, -0.09),
@@ -143,11 +157,13 @@ OZEL = {  # ad: (başlangıç kırpma sn, uzunluk sn|None, zaman kaydırma sn)
     "tespih": (0.0, 2.2, 0.0),
     "fren_cakil": (0.0, None, -0.05),
 }
+if P:
+    OZEL.update(getattr(P, "OZEL", {}))
 _onb = {}
 for e in Z["efekt"]:
     ad = e["ad"]
     if ad not in _onb:
-        x = surgu_uc() if ad == "surgu3" else efekt_oku(ad)
+        x = surgu_uc() if ad == "surgu3" else surgu_tek() if ad == "surgu1" else efekt_oku(ad)
         k, u, _ = OZEL.get(ad, (0, None, 0))
         x = x[int(k * SR):]
         if u:
@@ -160,15 +176,18 @@ for e in Z["efekt"]:
 amb = np.zeros((N, 2))
 ORTAM = [dict(o) for o in Z["ortam"]]
 # sınıf susunca uğultu kesilir (20. çekimden itibaren), saat 20–24 boyunca tıklar
-for o in ORTAM:
-    if o["ad"] == "sinif":
-        o["b"] = BUL[20]["a"] + 0.25
-    if o["ad"] == "saat":
-        o["b"] = BUL[24]["b"]
+if P:
+    getattr(P, "ortam_ayar", lambda o, b: None)(ORTAM, BUL)
+else:
+    for o in ORTAM:
+        if o["ad"] == "sinif":
+            o["b"] = BUL[20]["a"] + 0.25
+        if o["ad"] == "saat":
+            o["b"] = BUL[24]["b"]
 _ao = {}
 for o in ORTAM:
     if o["ad"] not in _ao:
-        x = oku(os.path.join(KOK, "ses", "efekt", o["ad"] + ".mp3"), 2)
+        x = oku(os.path.join(Y.EFEKT, o["ad"] + ".mp3"), 2)
         _ao[o["ad"]] = x / (np.sqrt((x ** 2).mean()) + 1e-9) * db(-20)
     L = o["b"] - o["a"]
     y = dongu(_ao[o["ad"]], L + 0.3)
@@ -179,10 +198,13 @@ for o in ORTAM:
 mus = np.zeros((N, 2))
 MUZIK = [dict(m) for m in Z["muzik"]]
 GIR_CIK = {"m1_yol": (0.6, 2.0), "m2_sinif": (0.8, 1.0), "m3_ninni": (1.2, 1.0), "m4_gece": (1.5, 1.2), "m5_son": (0.3, 0.6)}
+if P:
+    GIR_CIK.update(getattr(P, "GIR_CIK", {}))
+    getattr(P, "muzik_ayar", lambda m, b: None)(MUZIK, BUL)
 for m in MUZIK:
-    if m["ad"] == "m2_sinif":  # sınıf susunca müzik de çekilir
+    if not P and m["ad"] == "m2_sinif":  # sınıf susunca müzik de çekilir
         m["b"] = BUL[20]["a"] + 0.6
-    x = oku(os.path.join(KOK, "ses", "muzik", m["ad"] + ".mp3"), 2)
+    x = oku(os.path.join(Y.MUZIK, m["ad"] + ".mp3"), 2)
     x = x / rms_yuksek(x, 0.6) * db(-18)
     L = m["b"] - m["a"]
     y = x[int(m["ofs"] * SR): int((m["ofs"] + L) * SR)]
@@ -214,8 +236,8 @@ mix += mus * duk_m
 # son siyahta sessizlik
 son = int((Z["toplam"] - 0.25) * SR)
 mix[son:] *= 0
-os.makedirs(os.path.join(KOK, "cikti"), exist_ok=True)
-ham = os.path.join(KOK, "cikti", "ses_ham.f32")
+os.makedirs(Y.CIKTI, exist_ok=True)
+ham = os.path.join(Y.CIKTI, "ses_ham.f32")
 
 
 def lufs(x):
@@ -269,7 +291,7 @@ for tur in range(6):
     g += -14.0 - I
     if TP > -1.0:
         esik -= TP + 1.2
-cikti = os.path.join(KOK, "cikti", "ses_mix.wav")
+cikti = os.path.join(Y.CIKTI, "ses_mix.wav")
 y.astype(np.float32).tofile(ham)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", ham, "-c:a", "pcm_s24le", cikti], check=True)
 os.remove(ham)

@@ -369,4 +369,4 @@ S[14] = (ctx, s) => {
 };
 
 module.exports = S;
-module.exports._yardim = { gokIkindi, koyManzara, okul, yolManzara, Kr_basY };
+module.exports._yardim = { gokIkindi, koyManzara, okul, yolManzara, Kr_basY, muhtarYakin, dagBulanik, koyBulanik };

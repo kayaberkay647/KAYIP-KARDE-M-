@@ -8,8 +8,9 @@ import json, os, re, subprocess, sys
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 from el import oku_pcm
+import yol as Y
 
-KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+KOK = Y.KOK
 FPS = 30
 ONCE, SONRA = 0.12, 0.32      # kesmeden sonra replik başlangıcı, replikten sonra çekimin sürmesi
 BITIS_KARTI, SON_SIYAH = 4.8, 0.5
@@ -59,6 +60,12 @@ MUZIK = [
 ]
 
 
+_P = Y.plan()
+if _P:  # bölüme özel plan
+    PLAN, EFEKT, ORTAM, MUZIK = _P.PLAN, _P.EFEKT, _P.ORTAM, _P.MUZIK
+    BITIS_KARTI = getattr(_P, "BITIS_KARTI", BITIS_KARTI)
+
+
 def zarf(yol):
     x = oku_pcm(yol, 48000)
     pen = 48000 // FPS
@@ -91,8 +98,8 @@ def kartlar(r, a, b, ses):
 
 
 def main():
-    rep = json.load(open(os.path.join(KOK, "veri", "replikler.json"), encoding="utf-8"))["replikler"]
-    ses = json.load(open(os.path.join(KOK, "veri", "seslendirme.json"), encoding="utf-8"))
+    rep = json.load(open(os.path.join(Y.VERI, "replikler.json"), encoding="utf-8"))["replikler"]
+    ses = json.load(open(os.path.join(Y.VERI, "seslendirme.json"), encoding="utf-8"))
     cekim_replik = {r["cekim"]: r for r in rep}
     t = 0.0
     cekimler, replikler = [], []
@@ -107,10 +114,11 @@ def main():
             sure = max(plan, ofs + s + SONRA + ek)
             ra, rb = a + ofs, a + ofs + s
             gorunur_b = min(rb + 0.35, a + sure - 0.03)
-            replikler.append(dict(id=r["id"], kim=r["kim"], tur=r["tur"], cekim=no, a=round(ra, 3), b=round(rb, 3),
+            ek_alan = {"isle": r["isle"]} if r.get("isle") else {}
+            replikler.append(dict(id=r["id"], kim=r["kim"], tur=r["tur"], cekim=no, a=round(ra, 3), b=round(rb, 3), **ek_alan,
                                   kartlar=[{**k, "a": round(k["a"] - 0.04, 3), "b": round(k["b"], 3)}
                                            for k in kartlar(r, ra, gorunur_b, ses[r["id"]])],
-                                  zarf=zarf(os.path.join(KOK, "ses", "diyalog", r["id"] + ".wav"))))
+                                  zarf=zarf(os.path.join(Y.DIYALOG, r["id"] + ".wav"))))
         sure = round(sure * FPS) / FPS
         cekimler.append(dict(no=no, a=round(a, 4), b=round(a + sure, 4), giris=giris))
         t += sure
@@ -122,10 +130,10 @@ def main():
     ortam = [dict(ad=ad, a=bul[i]["a"], b=bul[j]["b"], db=db) for ad, i, j, db in ORTAM]
     muzik = [dict(ad=ad, a=bul[i]["a"], b=bul[j]["b"], db=db, ofs=o) for ad, i, j, db, o in MUZIK]
     cikti = dict(fps=FPS, toplam=toplam, cekimler=cekimler, replikler=replikler, efekt=efekt, ortam=ortam, muzik=muzik)
-    json.dump(cikti, open(os.path.join(KOK, "veri", "zaman.json"), "w", encoding="utf-8"), ensure_ascii=False)
+    json.dump(cikti, open(os.path.join(Y.VERI, "zaman.json"), "w", encoding="utf-8"), ensure_ascii=False)
     print(f"Toplam {toplam:.2f} sn ({int(toplam // 60)}:{toplam % 60:05.2f}), {len(cekimler) - 1} çekim + bitiş kartı")
     for c in cekimler:
-        if c["no"] in (1, 15, 26, 36, 44, "son"): print("  çekim", c["no"], "başlar", round(c["a"], 2))
+        if c["no"] in getattr(_P, "SAHNE_BASI", (1, 15, 26, 36, 44)) + ("son",): print("  çekim", c["no"], "başlar", round(c["a"], 2))
 
 
 if __name__ == "__main__":

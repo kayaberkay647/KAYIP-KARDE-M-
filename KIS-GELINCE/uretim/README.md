@@ -29,3 +29,20 @@ ElevenLabs anahtarı ortamın ağ vekili tarafından eklenir; dosyalarda anahtar
 - `render.js` — önizleme: `node render.js --kontak 1-14 --cikti x.png`, tek kare: `--kare N`
 
 Filigran adı `katman.js` içindeki `FILIGRAN_AD` sabitidir (şimdilik `@kisgelince`).
+
+## 2. Bölüm — "Yoklamada Okunmayan İsim"
+
+Aynı hat, `BOLUM=02` ortam değişkeniyle çalışır (1. bölüm dosyalarına dokunmaz; değişken verilmezse `01`):
+
+```bash
+BOLUM=02 python3 araclar/3_zaman.py
+BOLUM=02 python3 araclar/4_mix.py
+BOLUM=02 bash araclar/5_render.sh
+BOLUM=02 bash araclar/6_birlestir.sh   # → bolum02/cikti/KIS-GELINCE_Bolum-02.mp4
+```
+
+- `bolum02/plan.py` — çekim süreleri, efekt/ortam/müzik yerleşimi; `bolum02/veri/`, `bolum02/ses/diyalog/` bölüme özel
+- `araclar/yol.py` — bölüme göre dosya yolları; efekt ve müzik kütüphanesi (`ses/efekt`, `ses/muzik`) ortaktır
+- `animasyon/b02/` — `ortak2.js` (yoklama defteri, kırağı, lojman kapısı ve sürgüler, kol IK), `s1_sinif.js` (1–22),
+  `s3_koy.js` (23–30), `s4_nine.js` (31–38), `s5_gece.js` (39–54), `bitis.js` (bitiş kartı)
+- Önizleme: `BOLUM=02 node render.js --kontak 39-54 --cikti x.png`

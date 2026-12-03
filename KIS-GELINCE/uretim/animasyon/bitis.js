@@ -120,4 +120,4 @@ function ciz(ctx, S) {
   const c2 = kis((u - (S.d - 0.45)) / 0.45); if (c2 > 0) { ctx.fillStyle = `rgba(0,0,0,${c2})`; ctx.fillRect(0, 0, W, H); }
 }
 
-module.exports = { ciz };
+module.exports = { ciz, mum, tara, kismi, incele };

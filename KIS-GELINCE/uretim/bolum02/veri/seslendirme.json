@@ -1,0 +1,1630 @@
+{
+ "L01": {
+  "kim": "ELIF",
+  "sure": 2.56,
+  "stt": "Ertesi sabah ilk iş yoklama aldım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ertesi",
+    "a": 0.08,
+    "b": 0.5
+   },
+   {
+    "k": "sabah",
+    "a": 0.56,
+    "b": 0.94
+   },
+   {
+    "k": "ilk",
+    "a": 1.06,
+    "b": 1.26
+   },
+   {
+    "k": "iş",
+    "a": 1.34,
+    "b": 1.56
+   },
+   {
+    "k": "yoklama",
+    "a": 1.62,
+    "b": 2.06
+   },
+   {
+    "k": "aldım.",
+    "a": 2.14,
+    "b": 2.44
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "ELIF",
+  "sure": 1.86,
+  "stt": "Listede sekiz isim vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Listede",
+    "a": 0.04,
+    "b": 0.52
+   },
+   {
+    "k": "sekiz",
+    "a": 0.58,
+    "b": 0.92
+   },
+   {
+    "k": "isim",
+    "a": 0.98,
+    "b": 1.26
+   },
+   {
+    "k": "vardı.",
+    "a": 1.3,
+    "b": 1.74
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "ELIF",
+  "sure": 2.4,
+  "stt": "Sınıfta ise yedi çocuk.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sınıfta",
+    "a": 0.16,
+    "b": 0.64
+   },
+   {
+    "k": "ise",
+    "a": 0.68,
+    "b": 1.06
+   },
+   {
+    "k": "yedi",
+    "a": 1.42,
+    "b": 1.68
+   },
+   {
+    "k": "çocuk.",
+    "a": 1.76,
+    "b": 2.18
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "ELIF",
+  "sure": 1.06,
+  "stt": "Zehra Demir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Zehra",
+    "a": 0.12,
+    "b": 0.5
+   },
+   {
+    "k": "Demir.",
+    "a": 0.56,
+    "b": 1.02
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "ZEHRA",
+  "sure": 1.2,
+  "stt": "Burada öğretmenim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Burada",
+    "a": 0.1,
+    "b": 0.44
+   },
+   {
+    "k": "öğretmenim.",
+    "a": 0.48,
+    "b": 1.1
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "ELIF",
+  "sure": 1.1,
+  "stt": "Baran Yıldız.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran",
+    "a": 0.14,
+    "b": 0.44
+   },
+   {
+    "k": "Yıldız.",
+    "a": 0.5,
+    "b": 1.02
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "BARAN",
+  "sure": 0.68,
+  "stt": "Burada.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Burada.",
+    "a": 0.06,
+    "b": 0.44
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L08": {
+  "kim": "ELIF",
+  "sure": 3.28,
+  "stt": "Son isim Baran'la aynı soyadını taşıyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Son",
+    "a": 0.14,
+    "b": 0.34
+   },
+   {
+    "k": "isim",
+    "a": 0.4,
+    "b": 0.76
+   },
+   {
+    "k": "Baran'la",
+    "a": 1.16,
+    "b": 1.68
+   },
+   {
+    "k": "aynı",
+    "a": 1.74,
+    "b": 1.98
+   },
+   {
+    "k": "soyadını",
+    "a": 2.02,
+    "b": 2.46
+   },
+   {
+    "k": "taşıyordu.",
+    "a": 2.52,
+    "b": 3.18
+   }
+  ],
+  "kaynak": "L08_0.mp3"
+ },
+ "L09": {
+  "kim": "ELIF",
+  "sure": 2.46,
+  "stt": "Dilan. Yıldız?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dilan.",
+    "a": 0.16,
+    "b": 0.68
+   },
+   {
+    "k": "Yıldız?",
+    "a": 1.82,
+    "b": 2.38
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "ELIF",
+  "sure": 1.96,
+  "stt": "Bütün sınıf bir anda sustu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bütün",
+    "a": 0.06,
+    "b": 0.4
+   },
+   {
+    "k": "sınıf",
+    "a": 0.46,
+    "b": 0.8
+   },
+   {
+    "k": "bir",
+    "a": 0.92,
+    "b": 1.04
+   },
+   {
+    "k": "anda",
+    "a": 1.1,
+    "b": 1.34
+   },
+   {
+    "k": "sustu.",
+    "a": 1.42,
+    "b": 1.92
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "DILAN",
+  "sure": 0.7,
+  "stt": "Burada.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Burada.",
+    "a": 0.06,
+    "b": 0.52
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "ELIF",
+  "sure": 2.38,
+  "stt": "Kim? Kim söyledi onu?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kim?",
+    "a": 0.08,
+    "b": 0.38
+   },
+   {
+    "k": "Kim",
+    "a": 1.24,
+    "b": 1.42
+   },
+   {
+    "k": "söyledi",
+    "a": 1.5,
+    "b": 1.88
+   },
+   {
+    "k": "onu?",
+    "a": 1.94,
+    "b": 2.16
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L13": {
+  "kim": "ZEHRA",
+  "sure": 1.56,
+  "stt": "Kimse söylemedi öğretmenim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kimse",
+    "a": 0.06,
+    "b": 0.38
+   },
+   {
+    "k": "söylemedi",
+    "a": 0.44,
+    "b": 0.98
+   },
+   {
+    "k": "öğretmenim.",
+    "a": 1.04,
+    "b": 1.7
+   }
+  ],
+  "kaynak": "L13_0.mp3"
+ },
+ "L14": {
+  "kim": "BARAN",
+  "sure": 1.26,
+  "stt": "Ablamın sesiydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ablamın",
+    "a": 0.1,
+    "b": 0.56
+   },
+   {
+    "k": "sesiydi.",
+    "a": 0.64,
+    "b": 1.22
+   }
+  ],
+  "kaynak": "L14_0.mp3"
+ },
+ "L15": {
+  "kim": "ELIF",
+  "sure": 2.16,
+  "stt": "Teneffüste o boş sıraya gittim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Teneffüste",
+    "a": 0.04,
+    "b": 0.74
+   },
+   {
+    "k": "o",
+    "a": 1.0,
+    "b": 1.06
+   },
+   {
+    "k": "boş",
+    "a": 1.14,
+    "b": 1.38
+   },
+   {
+    "k": "sıraya",
+    "a": 1.42,
+    "b": 1.72
+   },
+   {
+    "k": "gittim.",
+    "a": 1.78,
+    "b": 2.2
+   }
+  ],
+  "kaynak": "L15_0.mp3"
+ },
+ "L16": {
+  "kim": "ELIF",
+  "sure": 2.22,
+  "stt": "Sıranın buzunda bir yazı vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sıranın",
+    "a": 0.18,
+    "b": 0.66
+   },
+   {
+    "k": "buzunda",
+    "a": 0.88,
+    "b": 1.32
+   },
+   {
+    "k": "bir",
+    "a": 1.36,
+    "b": 1.44
+   },
+   {
+    "k": "yazı",
+    "a": 1.48,
+    "b": 1.74
+   },
+   {
+    "k": "vardı.",
+    "a": 1.78,
+    "b": 2.2
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "BARAN",
+  "sure": 1.46,
+  "stt": "Silmeyin öğretmenim!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Silmeyin",
+    "a": 0.12,
+    "b": 0.6
+   },
+   {
+    "k": "öğretmenim!",
+    "a": 0.66,
+    "b": 1.3
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "ELIF",
+  "sure": 1.54,
+  "stt": "Bunu sen mi yazdın, Baran?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bunu",
+    "a": 0.04,
+    "b": 0.24
+   },
+   {
+    "k": "sen",
+    "a": 0.34,
+    "b": 0.58
+   },
+   {
+    "k": "mi",
+    "a": 0.62,
+    "b": 0.7
+   },
+   {
+    "k": "yazdın,",
+    "a": 0.74,
+    "b": 1.06
+   },
+   {
+    "k": "Baran?",
+    "a": 1.12,
+    "b": 1.42
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "BARAN",
+  "sure": 2.84,
+  "stt": "Ablam yazdı. Her kış yazar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ablam",
+    "a": 0.1,
+    "b": 0.44
+   },
+   {
+    "k": "yazdı.",
+    "a": 0.5,
+    "b": 0.92
+   },
+   {
+    "k": "Her",
+    "a": 1.82,
+    "b": 1.96
+   },
+   {
+    "k": "kış",
+    "a": 2.06,
+    "b": 2.24
+   },
+   {
+    "k": "yazar.",
+    "a": 2.3,
+    "b": 2.72
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "BARAN",
+  "sure": 2.92,
+  "stt": "Kar yaklaşınca sınıfa geri gelir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kar",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "yaklaşınca",
+    "a": 0.34,
+    "b": 1.12
+   },
+   {
+    "k": "sınıfa",
+    "a": 1.72,
+    "b": 2.1
+   },
+   {
+    "k": "geri",
+    "a": 2.16,
+    "b": 2.34
+   },
+   {
+    "k": "gelir.",
+    "a": 2.4,
+    "b": 2.78
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ },
+ "L21": {
+  "kim": "ELIF",
+  "sure": 3.16,
+  "stt": "Baran, ablan iki yıl önce kayboldu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran,",
+    "a": 0.08,
+    "b": 0.42
+   },
+   {
+    "k": "ablan",
+    "a": 1.2,
+    "b": 1.56
+   },
+   {
+    "k": "iki",
+    "a": 1.78,
+    "b": 2.0
+   },
+   {
+    "k": "yıl",
+    "a": 2.06,
+    "b": 2.14
+   },
+   {
+    "k": "önce",
+    "a": 2.22,
+    "b": 2.42
+   },
+   {
+    "k": "kayboldu.",
+    "a": 2.5,
+    "b": 3.14
+   }
+  ],
+  "kaynak": "L21_0.mp3"
+ },
+ "L22": {
+  "kim": "BARAN",
+  "sure": 2.3,
+  "stt": "Kaybolmadı, çağrıldı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kaybolmadı,",
+    "a": 0.06,
+    "b": 0.8
+   },
+   {
+    "k": "çağrıldı.",
+    "a": 1.56,
+    "b": 2.18
+   }
+  ],
+  "kaynak": "L22_0.mp3"
+ },
+ "L23": {
+  "kim": "ELIF",
+  "sure": 1.96,
+  "stt": "Muhtar Bey, Dilan Yıldız kim?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Muhtar",
+    "a": 0.06,
+    "b": 0.38
+   },
+   {
+    "k": "Bey,",
+    "a": 0.42,
+    "b": 0.58
+   },
+   {
+    "k": "Dilan",
+    "a": 1.0,
+    "b": 1.26
+   },
+   {
+    "k": "Yıldız",
+    "a": 1.32,
+    "b": 1.6
+   },
+   {
+    "k": "kim?",
+    "a": 1.68,
+    "b": 1.9
+   }
+  ],
+  "kaynak": "L23_0.mp3"
+ },
+ "L24": {
+  "kim": "MUHTAR",
+  "sure": 2.06,
+  "stt": "O ismi nereden duydun hocam?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.18
+   },
+   {
+    "k": "ismi",
+    "a": 0.24,
+    "b": 0.6
+   },
+   {
+    "k": "nereden",
+    "a": 0.92,
+    "b": 1.32
+   },
+   {
+    "k": "duydun",
+    "a": 1.36,
+    "b": 1.64
+   },
+   {
+    "k": "hocam?",
+    "a": 1.66,
+    "b": 2.0
+   }
+  ],
+  "kaynak": "L24_0.mp3"
+ },
+ "L25": {
+  "kim": "ELIF",
+  "sure": 2.3,
+  "stt": "Yoklama listesinde hâlâ yazıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yoklama",
+    "a": 0.06,
+    "b": 0.52
+   },
+   {
+    "k": "listesinde",
+    "a": 0.56,
+    "b": 1.16
+   },
+   {
+    "k": "hâlâ",
+    "a": 1.24,
+    "b": 1.62
+   },
+   {
+    "k": "yazıyor.",
+    "a": 1.68,
+    "b": 2.3
+   }
+  ],
+  "kaynak": "L25_0.mp3"
+ },
+ "L26": {
+  "kim": "MUHTAR",
+  "sure": 3.28,
+  "stt": "Kaydını silmeye kimse cesaret edemedi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kaydını",
+    "a": 0.06,
+    "b": 0.48
+   },
+   {
+    "k": "silmeye",
+    "a": 0.54,
+    "b": 1.04
+   },
+   {
+    "k": "kimse",
+    "a": 1.72,
+    "b": 2.1
+   },
+   {
+    "k": "cesaret",
+    "a": 2.14,
+    "b": 2.64
+   },
+   {
+    "k": "edemedi.",
+    "a": 2.7,
+    "b": 3.14
+   }
+  ],
+  "kaynak": "L26_0.mp3"
+ },
+ "L27": {
+  "kim": "MUHTAR",
+  "sure": 1.94,
+  "stt": "Bir daha o ismi okuma hocam.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bir",
+    "a": 0.1,
+    "b": 0.26
+   },
+   {
+    "k": "daha",
+    "a": 0.32,
+    "b": 0.54
+   },
+   {
+    "k": "o",
+    "a": 0.62,
+    "b": 0.7
+   },
+   {
+    "k": "ismi",
+    "a": 0.76,
+    "b": 1.02
+   },
+   {
+    "k": "okuma",
+    "a": 1.1,
+    "b": 1.4
+   },
+   {
+    "k": "hocam.",
+    "a": 1.42,
+    "b": 1.8
+   }
+  ],
+  "kaynak": "L27_0.mp3"
+ },
+ "L28": {
+  "kim": "MUHTAR",
+  "sure": 2.86,
+  "stt": "Okunan isim cevap verir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Okunan",
+    "a": 0.08,
+    "b": 0.6
+   },
+   {
+    "k": "isim",
+    "a": 0.72,
+    "b": 1.14
+   },
+   {
+    "k": "cevap",
+    "a": 1.82,
+    "b": 2.18
+   },
+   {
+    "k": "verir.",
+    "a": 2.24,
+    "b": 2.68
+   }
+  ],
+  "kaynak": "L28_0.mp3"
+ },
+ "L29": {
+  "kim": "MUHTAR",
+  "sure": 3.36,
+  "stt": "Bulutlar indi. Bu gece kar yağacak.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bulutlar",
+    "a": 0.12,
+    "b": 0.6
+   },
+   {
+    "k": "indi.",
+    "a": 0.66,
+    "b": 1.0
+   },
+   {
+    "k": "Bu",
+    "a": 2.04,
+    "b": 2.1
+   },
+   {
+    "k": "gece",
+    "a": 2.16,
+    "b": 2.44
+   },
+   {
+    "k": "kar",
+    "a": 2.48,
+    "b": 2.68
+   },
+   {
+    "k": "yağacak.",
+    "a": 2.72,
+    "b": 3.18
+   }
+  ],
+  "kaynak": "L29_0.mp3"
+ },
+ "L30": {
+  "kim": "ELIF",
+  "sure": 1.78,
+  "stt": "İlk kar bu gece.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İlk",
+    "a": 0.06,
+    "b": 0.3
+   },
+   {
+    "k": "kar",
+    "a": 0.36,
+    "b": 0.66
+   },
+   {
+    "k": "bu",
+    "a": 1.2,
+    "b": 1.28
+   },
+   {
+    "k": "gece.",
+    "a": 1.34,
+    "b": 1.7
+   }
+  ],
+  "kaynak": "L30_0.mp3"
+ },
+ "L31": {
+  "kim": "NINE",
+  "sure": 2.46,
+  "stt": "Hocam, bu saatte ne işin var?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hocam,",
+    "a": 0.02,
+    "b": 0.5
+   },
+   {
+    "k": "bu",
+    "a": 1.02,
+    "b": 1.12
+   },
+   {
+    "k": "saatte",
+    "a": 1.16,
+    "b": 1.54
+   },
+   {
+    "k": "ne",
+    "a": 1.6,
+    "b": 1.7
+   },
+   {
+    "k": "işin",
+    "a": 1.74,
+    "b": 2.04
+   },
+   {
+    "k": "var?",
+    "a": 2.1,
+    "b": 2.34
+   }
+  ],
+  "kaynak": "L31_0.mp3"
+ },
+ "L32": {
+  "kim": "ELIF",
+  "sure": 2.64,
+  "stt": "Baran için geldim, Nine. Çok korkuyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran",
+    "a": 0.04,
+    "b": 0.3
+   },
+   {
+    "k": "için",
+    "a": 0.36,
+    "b": 0.6
+   },
+   {
+    "k": "geldim,",
+    "a": 0.64,
+    "b": 0.98
+   },
+   {
+    "k": "Nine.",
+    "a": 1.04,
+    "b": 1.34
+   },
+   {
+    "k": "Çok",
+    "a": 1.84,
+    "b": 2.06
+   },
+   {
+    "k": "korkuyor.",
+    "a": 2.08,
+    "b": 2.74
+   }
+  ],
+  "kaynak": "L32_0.mp3"
+ },
+ "L33": {
+  "kim": "NINE",
+  "sure": 3.3,
+  "stt": "Korksun. Korkan çocuk kapıyı açmaz.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Korksun.",
+    "a": 0.06,
+    "b": 0.64
+   },
+   {
+    "k": "Korkan",
+    "a": 1.42,
+    "b": 1.8
+   },
+   {
+    "k": "çocuk",
+    "a": 1.86,
+    "b": 2.14
+   },
+   {
+    "k": "kapıyı",
+    "a": 2.2,
+    "b": 2.56
+   },
+   {
+    "k": "açmaz.",
+    "a": 2.62,
+    "b": 3.16
+   }
+  ],
+  "kaynak": "L33_0.mp3"
+ },
+ "L34": {
+  "kim": "NINE",
+  "sure": 3.6,
+  "stt": "Dağdaki ışık çocukları adıyla çağırır.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dağdaki",
+    "a": 0.04,
+    "b": 0.58
+   },
+   {
+    "k": "ışık",
+    "a": 0.62,
+    "b": 1.08
+   },
+   {
+    "k": "çocukları",
+    "a": 1.68,
+    "b": 2.24
+   },
+   {
+    "k": "adıyla",
+    "a": 2.38,
+    "b": 2.8
+   },
+   {
+    "k": "çağırır.",
+    "a": 2.86,
+    "b": 3.44
+   }
+  ],
+  "kaynak": "L34_0.mp3"
+ },
+ "L35": {
+  "kim": "NINE",
+  "sure": 2.58,
+  "stt": "Hem de sevdikleri birinin sesiyle.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hem",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "de",
+    "a": 0.36,
+    "b": 0.52
+   },
+   {
+    "k": "sevdikleri",
+    "a": 0.78,
+    "b": 1.42
+   },
+   {
+    "k": "birinin",
+    "a": 1.48,
+    "b": 1.86
+   },
+   {
+    "k": "sesiyle.",
+    "a": 1.92,
+    "b": 2.5
+   }
+  ],
+  "kaynak": "L35_0.mp3"
+ },
+ "L36": {
+  "kim": "ELIF",
+  "sure": 2.7,
+  "stt": "Dilan'ı da annesinin sesiyle çağırmışlardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dilan'ı",
+    "a": 0.06,
+    "b": 0.42
+   },
+   {
+    "k": "da",
+    "a": 0.46,
+    "b": 0.56
+   },
+   {
+    "k": "annesinin",
+    "a": 0.62,
+    "b": 1.18
+   },
+   {
+    "k": "sesiyle",
+    "a": 1.24,
+    "b": 1.66
+   },
+   {
+    "k": "çağırmışlardı.",
+    "a": 1.74,
+    "b": 2.7
+   }
+  ],
+  "kaynak": "L36_0.mp3"
+ },
+ "L37": {
+  "kim": "NINE",
+  "sure": 3.62,
+  "stt": "Bu gece kim çağırırsa çağırsın cevap verme kızım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.08,
+    "b": 0.16
+   },
+   {
+    "k": "gece",
+    "a": 0.24,
+    "b": 0.52
+   },
+   {
+    "k": "kim",
+    "a": 0.68,
+    "b": 0.88
+   },
+   {
+    "k": "çağırırsa",
+    "a": 0.98,
+    "b": 1.54
+   },
+   {
+    "k": "çağırsın",
+    "a": 1.62,
+    "b": 2.14
+   },
+   {
+    "k": "cevap",
+    "a": 2.58,
+    "b": 2.88
+   },
+   {
+    "k": "verme",
+    "a": 2.94,
+    "b": 3.22
+   },
+   {
+    "k": "kızım.",
+    "a": 3.3,
+    "b": 3.58
+   }
+  ],
+  "kaynak": "L37_0.mp3"
+ },
+ "L38": {
+  "kim": "BARAN",
+  "sure": 2.42,
+  "stt": "Uşak hiç bu kadar aşağı inmemişti.",
+  "benzerlik": 0.939,
+  "kelimeler": [
+   {
+    "k": "Uşak",
+    "a": 0.1,
+    "b": 0.52
+   },
+   {
+    "k": "hiç",
+    "a": 0.58,
+    "b": 0.78
+   },
+   {
+    "k": "bu",
+    "a": 0.84,
+    "b": 0.92
+   },
+   {
+    "k": "kadar",
+    "a": 0.96,
+    "b": 1.22
+   },
+   {
+    "k": "aşağı",
+    "a": 1.28,
+    "b": 1.62
+   },
+   {
+    "k": "inmemişti.",
+    "a": 1.68,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L38_0.mp3"
+ },
+ "L39": {
+  "kim": "ELIF",
+  "sure": 2.36,
+  "stt": "Hayatımda ilk kez kapımı sürgüledim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hayatımda",
+    "a": 0.02,
+    "b": 0.64
+   },
+   {
+    "k": "ilk",
+    "a": 0.78,
+    "b": 0.98
+   },
+   {
+    "k": "kez",
+    "a": 1.02,
+    "b": 1.22
+   },
+   {
+    "k": "kapımı",
+    "a": 1.28,
+    "b": 1.62
+   },
+   {
+    "k": "sürgüledim.",
+    "a": 1.7,
+    "b": 2.36
+   }
+  ],
+  "kaynak": "L39_0.mp3"
+ },
+ "L40": {
+  "kim": "ELIF",
+  "sure": 1.78,
+  "stt": "Gece yarısı kar başladı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gece",
+    "a": 0.06,
+    "b": 0.3
+   },
+   {
+    "k": "yarısı",
+    "a": 0.36,
+    "b": 0.76
+   },
+   {
+    "k": "kar",
+    "a": 0.98,
+    "b": 1.16
+   },
+   {
+    "k": "başladı.",
+    "a": 1.22,
+    "b": 1.8
+   }
+  ],
+  "kaynak": "L40_0.mp3"
+ },
+ "L41": {
+  "kim": "ELIF",
+  "sure": 1.88,
+  "stt": "Saat üçü geçiyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Saat",
+    "a": 0.18,
+    "b": 0.62
+   },
+   {
+    "k": "üçü",
+    "a": 0.76,
+    "b": 0.98
+   },
+   {
+    "k": "geçiyordu.",
+    "a": 1.04,
+    "b": 1.78
+   }
+  ],
+  "kaynak": "L41_0.mp3"
+ },
+ "L43": {
+  "kim": "ELIF",
+  "sure": 1.4,
+  "stt": "Biri kapıyı çalıyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Biri",
+    "a": 0.04,
+    "b": 0.26
+   },
+   {
+    "k": "kapıyı",
+    "a": 0.32,
+    "b": 0.68
+   },
+   {
+    "k": "çalıyordu.",
+    "a": 0.74,
+    "b": 1.44
+   }
+  ],
+  "kaynak": "L43_0.mp3"
+ },
+ "L44": {
+  "kim": "BARAN",
+  "sure": 2.46,
+  "stt": "Öğretmenim, benim, Baran.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Öğretmenim,",
+    "a": 0.08,
+    "b": 0.72
+   },
+   {
+    "k": "benim,",
+    "a": 1.34,
+    "b": 1.6
+   },
+   {
+    "k": "Baran.",
+    "a": 2.04,
+    "b": 2.34
+   }
+  ],
+  "kaynak": "L44_0.mp3"
+ },
+ "L45": {
+  "kim": "BARAN",
+  "sure": 2.66,
+  "stt": "Çok üşüyorum. Aç kapıyı lütfen.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Çok",
+    "a": 0.12,
+    "b": 0.32
+   },
+   {
+    "k": "üşüyorum.",
+    "a": 0.38,
+    "b": 0.96
+   },
+   {
+    "k": "Aç",
+    "a": 1.48,
+    "b": 1.62
+   },
+   {
+    "k": "kapıyı",
+    "a": 1.68,
+    "b": 2.02
+   },
+   {
+    "k": "lütfen.",
+    "a": 2.06,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L45_0.mp3"
+ },
+ "L46": {
+  "kim": "ELIF",
+  "sure": 2.4,
+  "stt": "Sesi tıpkı Baran'ın sesiydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sesi",
+    "a": 0.1,
+    "b": 0.52
+   },
+   {
+    "k": "tıpkı",
+    "a": 0.72,
+    "b": 1.16
+   },
+   {
+    "k": "Baran'ın",
+    "a": 1.3,
+    "b": 1.74
+   },
+   {
+    "k": "sesiydi.",
+    "a": 1.8,
+    "b": 2.44
+   }
+  ],
+  "kaynak": "L46_0.mp3"
+ },
+ "L47": {
+  "kim": "MUHTAR",
+  "sure": 2.72,
+  "stt": "Kim çalarsa çalsın hocam, açma.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kim",
+    "a": 0.08,
+    "b": 0.26
+   },
+   {
+    "k": "çalarsa",
+    "a": 0.34,
+    "b": 0.82
+   },
+   {
+    "k": "çalsın",
+    "a": 0.88,
+    "b": 1.22
+   },
+   {
+    "k": "hocam,",
+    "a": 1.24,
+    "b": 1.5
+   },
+   {
+    "k": "açma.",
+    "a": 2.24,
+    "b": 2.58
+   }
+  ],
+  "kaynak": "01/L14",
+  "tempo": 1.0
+ },
+ "L48": {
+  "kim": "ELIF",
+  "sure": 2.88,
+  "stt": "Kapının önünde kırmızı atkılı bir çocuk vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapının",
+    "a": 0.06,
+    "b": 0.48
+   },
+   {
+    "k": "önünde",
+    "a": 0.54,
+    "b": 0.9
+   },
+   {
+    "k": "kırmızı",
+    "a": 1.0,
+    "b": 1.4
+   },
+   {
+    "k": "atkılı",
+    "a": 1.46,
+    "b": 1.86
+   },
+   {
+    "k": "bir",
+    "a": 1.88,
+    "b": 1.98
+   },
+   {
+    "k": "çocuk",
+    "a": 2.04,
+    "b": 2.36
+   },
+   {
+    "k": "vardı.",
+    "a": 2.42,
+    "b": 2.92
+   }
+  ],
+  "kaynak": "L48_0.mp3"
+ },
+ "L49": {
+  "kim": "ELIF",
+  "sure": 2.42,
+  "stt": "Ama Baran'ın saçları uzun değildi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.1,
+    "b": 0.34
+   },
+   {
+    "k": "Baran'ın",
+    "a": 0.44,
+    "b": 0.84
+   },
+   {
+    "k": "saçları",
+    "a": 0.92,
+    "b": 1.42
+   },
+   {
+    "k": "uzun",
+    "a": 1.48,
+    "b": 1.8
+   },
+   {
+    "k": "değildi.",
+    "a": 1.86,
+    "b": 2.5
+   }
+  ],
+  "kaynak": "L49_0.mp3"
+ },
+ "L50": {
+  "kim": "DILAN",
+  "sure": 2.78,
+  "stt": "Öğretmenim, yoklamada adımı okudun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Öğretmenim,",
+    "a": 0.12,
+    "b": 0.78
+   },
+   {
+    "k": "yoklamada",
+    "a": 1.34,
+    "b": 1.94
+   },
+   {
+    "k": "adımı",
+    "a": 2.0,
+    "b": 2.3
+   },
+   {
+    "k": "okudun.",
+    "a": 2.34,
+    "b": 2.8
+   }
+  ],
+  "kaynak": "L50_0.mp3"
+ },
+ "L51": {
+  "kim": "ELIF",
+  "sure": 2.08,
+  "stt": "Okunan isim cevap verir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Okunan",
+    "a": 0.06,
+    "b": 0.52
+   },
+   {
+    "k": "isim",
+    "a": 0.6,
+    "b": 0.96
+   },
+   {
+    "k": "cevap",
+    "a": 1.04,
+    "b": 1.4
+   },
+   {
+    "k": "verir.",
+    "a": 1.46,
+    "b": 1.96
+   }
+  ],
+  "kaynak": "L51_0.mp3"
+ },
+ "L52": {
+  "kim": "ELIF",
+  "sure": 2.08,
+  "stt": "İzler Baran'ın evine gidiyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İzler",
+    "a": 0.04,
+    "b": 0.48
+   },
+   {
+    "k": "Baran'ın",
+    "a": 0.6,
+    "b": 1.0
+   },
+   {
+    "k": "evine",
+    "a": 1.08,
+    "b": 1.4
+   },
+   {
+    "k": "gidiyordu.",
+    "a": 1.44,
+    "b": 2.08
+   }
+  ],
+  "kaynak": "L52_0.mp3"
+ },
+ "L53": {
+  "kim": "DILAN",
+  "sure": 3.52,
+  "stt": "Baran, benim, ablan. Aç kapıyı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baran,",
+    "a": 0.04,
+    "b": 0.46
+   },
+   {
+    "k": "benim,",
+    "a": 1.06,
+    "b": 1.42
+   },
+   {
+    "k": "ablan.",
+    "a": 1.84,
+    "b": 2.26
+   },
+   {
+    "k": "Aç",
+    "a": 2.9,
+    "b": 3.08
+   },
+   {
+    "k": "kapıyı.",
+    "a": 3.12,
+    "b": 3.6
+   }
+  ],
+  "kaynak": "L53_0.mp3"
+ },
+ "L54": {
+  "kim": "BARAN",
+  "sure": 1.98,
+  "stt": "İki yıldır bu sesi bekliyordum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İki",
+    "a": 0.08,
+    "b": 0.36
+   },
+   {
+    "k": "yıldır",
+    "a": 0.4,
+    "b": 0.72
+   },
+   {
+    "k": "bu",
+    "a": 0.78,
+    "b": 0.88
+   },
+   {
+    "k": "sesi",
+    "a": 0.94,
+    "b": 1.2
+   },
+   {
+    "k": "bekliyordum.",
+    "a": 1.26,
+    "b": 2.02
+   }
+  ],
+  "kaynak": "L54_0.mp3"
+ }
+}
