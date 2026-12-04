@@ -44,6 +44,7 @@ proje/
   ses/sfx/                         ElevenLabs efektleri ve müzikleri
   ses/bolum_01_ses.flac            son ses miksi
 cikti/                             MP4
+marka/                             profil resmi (2048 ve 800 px kare PNG, daire kırpma önizlemesi)
 ```
 
 ## Yeniden üretmek
@@ -58,6 +59,7 @@ python3 2_ses_mix.py             # → ses/bolum_01_ses.wav / .flac
 node 3_render.js 4               # 4 paralel işçi → ../../cikti/milyonluk_soru_bolum_01.mp4
 ALTYAZI=0 node 3_render.js 4     # altyazısız sürüm
 ./4_kontrol.sh                   # çıktı kontrolü
+node 5_profil_resmi.js           # profil resmi → ../../marka/
 ```
 
 İzlemek ya da sahneye bakmak için `proje/animasyon/index.html` dosyasını açın (Boşluk tuşu oynatır). Belirli bir kareye gitmek için: `index.html?t=135`.
@@ -76,3 +78,7 @@ Bütün sesler **ElevenLabs** ile üretildi: replikler, efektler ve müzikler.
 - **30 bölüm boyunca ses ID'lerini ve ayarlarını değiştirmeyin.** Karakter tutarlılığı buna bağlı.
 - Dudak senkronu, ElevenLabs'in karakter zaman hizalamasından (ağız şekli) ve ses enerjisinden (ağız açıklığı) kare kare hesaplanır.
 - Mekân akustiği `1_diyalog_uret.py` içinde eklenir: dış ses (L01) geniş stüdyo yankısı alır, seyirciden seslenen Zeynep (L08) uzak salon sesi, hatıra (L23) yumuşak ve tizi kısılmış rüya yankısı.
+
+## Profil resmi
+
+`marka/milyonluk_soru_profil_2048.png` (yüksek çözünürlük) ve `marka/milyonluk_soru_profil_800.png` (YouTube'un önerdiği boyut). Kare görseldir. Instagram, YouTube ve TikTok profil resmini daire olarak kırptığı için bütün yazı ve amblem iç halkanın içinde kalır. Kırpılmış hâli `marka/milyonluk_soru_profil_daire_onizleme.png` dosyasında görülebilir. Tasarım dosyası: `proje/animasyon/profil.html`.

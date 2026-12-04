@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Milyonluk Soru · Profil Resmi</title>
+<style>
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("fontlar/montserrat-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Montserrat"; font-weight: 600; src: url("fontlar/montserrat-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("fontlar/montserrat-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Montserrat"; font-weight: 700; src: url("fontlar/montserrat-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fontlar/montserrat-latin-800-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Montserrat"; font-weight: 800; src: url("fontlar/montserrat-latin-ext-800-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Montserrat"; font-weight: 900; src: url("fontlar/montserrat-latin-900-normal.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+  @font-face { font-family: "Montserrat"; font-weight: 900; src: url("fontlar/montserrat-latin-ext-900-normal.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+  @font-face { font-family: "Permanent Marker"; font-weight: 400; src: url("fontlar/permanent-marker-latin-400-normal.woff2") format("woff2"); }
+  html, body { margin: 0; background: #050915; }
+  canvas { display: block; width: min(100vw, 100vh); height: min(100vw, 100vh); margin: 0 auto; }
+</style>
+</head>
+<body>
+<canvas id="c" width="2048" height="2048"></canvas>
+<script src="js/cekirdek.js"></script>
+<script src="js/studyo.js"></script>
+<script src="js/arayuz.js"></script>
+<script>
+/* Profil resmi: kare, daire kırpmasına güvenli (tüm öğeler iç halkanın içinde) */
+function profilCiz(ctx, S, daire) {
+  const c = S / 2, u = S / 1000;   // u: 1000 birimlik tasarım ızgarası
+  ctx.save();
+  if (daire) { ctx.beginPath(); ctx.arc(c, c, c, 0, TAU); ctx.clip(); }
+  // zemin
+  const zg = ctx.createRadialGradient(c, 430 * u, 40 * u, c, c, 760 * u);
+  zg.addColorStop(0, '#2a52b0'); zg.addColorStop(0.35, '#132a6a'); zg.addColorStop(0.75, '#08132f'); zg.addColorStop(1, '#030714');
+  ctx.fillStyle = zg; ctx.fillRect(0, 0, S, S);
+  // altın ışınlar (amblemden yayılır)
+  ctx.save(); ctx.translate(c, 360 * u);
+  for (let i = 0; i < 36; i++) {
+    const a0 = i / 36 * TAU - Math.PI / 2;
+    ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 1100 * u, a0, a0 + TAU / 72); ctx.closePath();
+    ctx.fillStyle = i % 2 ? 'rgba(233,185,73,0.05)' : 'rgba(233,185,73,0.085)'; ctx.fill();
+  }
+  ctx.restore();
+  isikTopu(ctx, c, 360 * u, 420 * u, '#ffcf6a', 0.38, 'lighter');
+  // ampullü halka (stüdyo LED duvarından)
+  const R = 448 * u, ag = altinDegrade(ctx, c - R, c - R, c + R, c + R);
+  ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 34 * u; ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = ag; ctx.lineWidth = 9 * u; ctx.beginPath(); ctx.arc(c, c, R, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = rgba('#e9b949', 0.45); ctx.lineWidth = 2.5 * u; ctx.beginPath(); ctx.arc(c, c, R - 24 * u, 0, TAU); ctx.stroke();
+  for (let i = 0; i < 60; i++) {
+    const a = i / 60 * TAU, x = c + Math.cos(a) * R, y = c + Math.sin(a) * R, parlak = i % 3 === 0;
+    isikTopu(ctx, x, y, (parlak ? 30 : 20) * u, '#ffd27a', parlak ? 0.55 : 0.3, 'lighter');
+    ctx.fillStyle = parlak ? '#fff6d8' : '#ffe08a'; ctx.beginPath(); ctx.arc(x, y, (parlak ? 7 : 5.5) * u, 0, TAU); ctx.fill();
+  }
+  // amblem: altın çerçeveli elmas + soru işareti
+  isikTopu(ctx, c, 340 * u, 260 * u, '#ffe3a0', 0.35, 'lighter');
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.55)'; ctx.shadowBlur = 40 * u; ctx.shadowOffsetY = 14 * u;
+  amblem(ctx, c, 330 * u, 172 * u, 0.6, 0, 1); ctx.restore();
+  amblem(ctx, c, 330 * u, 172 * u, 0.6, 0, 1);
+  // MİLYONLUK
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  let px = 200 * u; ctx.font = `900 ${px}px "Montserrat", sans-serif`;
+  while (ctx.measureText('MİLYONLUK').width > 700 * u) { px -= 2 * u; ctx.font = `900 ${px}px "Montserrat", sans-serif`; }
+  const ty = 622 * u;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,0.6)'; ctx.shadowBlur = 30 * u; ctx.shadowOffsetY = 12 * u;
+  ctx.lineJoin = 'round'; ctx.strokeStyle = '#060d26'; ctx.lineWidth = px * 0.16; ctx.strokeText('MİLYONLUK', c, ty);
+  ctx.restore();
+  const yg = ctx.createLinearGradient(0, ty - px * 0.5, 0, ty + px * 0.5);
+  yg.addColorStop(0, '#fff3c4'); yg.addColorStop(0.42, '#ffd767'); yg.addColorStop(0.55, '#d9a233'); yg.addColorStop(1, '#a8711c');
+  ctx.fillStyle = yg; ctx.fillText('MİLYONLUK', c, ty);
+  // SORU — ayraçlı
+  const sy = 772 * u, spx = px * 0.6;
+  ctx.font = `800 ${spx}px "Montserrat", sans-serif`;
+  const harfler = ['S', 'O', 'R', 'U'], aralik = spx * 0.32;
+  const gen = harfler.reduce((s, h) => s + ctx.measureText(h).width, 0) + aralik * 3;
+  const cizgi = 120 * u;
+  ctx.strokeStyle = altinDegrade(ctx, c - gen / 2 - cizgi - 40 * u, 0, c + gen / 2 + cizgi + 40 * u, 0); ctx.lineWidth = 7 * u; ctx.lineCap = 'round';
+  for (const s of [-1, 1]) {
+    const x0 = c + s * (gen / 2 + 34 * u), x1 = x0 + s * cizgi;
+    ctx.beginPath(); ctx.moveTo(x0, sy); ctx.lineTo(x1, sy); ctx.stroke();
+    ctx.save(); ctx.translate(x1 + s * 20 * u, sy); ctx.rotate(Math.PI / 4); ctx.fillStyle = '#ffe08a'; ctx.fillRect(-11 * u, -11 * u, 22 * u, 22 * u); ctx.restore();
+  }
+  let x = c - gen / 2;
+  ctx.textAlign = 'left';
+  for (const h of harfler) {
+    ctx.lineJoin = 'round'; ctx.strokeStyle = '#060d26'; ctx.lineWidth = spx * 0.2; ctx.strokeText(h, x, sy + spx * 0.04);
+    ctx.fillStyle = '#ffffff'; ctx.fillText(h, x, sy + spx * 0.04);
+    x += ctx.measureText(h).width + aralik;
+  }
+  // yıldız parıltıları
+  const yildiz = (x, y, r, a) => { ctx.save(); ctx.translate(x, y); ctx.globalCompositeOperation = 'lighter'; ctx.fillStyle = `rgba(255,246,214,${a})`; ctx.beginPath();
+    for (let i = 0; i < 8; i++) { const rr = i % 2 ? r * 0.16 : r, aa = i / 8 * TAU; ctx.lineTo(Math.cos(aa) * rr, Math.sin(aa) * rr); } ctx.closePath(); ctx.fill(); ctx.restore(); isikTopu(ctx, x, y, r * 0.9, '#fff1c0', a * 0.6, 'lighter'); };
+  yildiz(c + 128 * u, 205 * u, 46 * u, 0.95);
+  yildiz(c + 338 * u, ty - px * 0.42, 34 * u, 0.85);
+  yildiz(c - 322 * u, ty + px * 0.36, 26 * u, 0.7);
+  // kenar karartma (daire kırpmasında kenar temiz kalır)
+  const vg = ctx.createRadialGradient(c, c, 400 * u, c, c, 720 * u); vg.addColorStop(0, 'rgba(2,4,12,0)'); vg.addColorStop(1, 'rgba(2,4,12,0.55)');
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, S, S);
+  ctx.restore();
+}
+(async () => {
+  try { await Promise.all(['800', '900'].map(w => document.fonts.load(`${w} 80px "Montserrat"`, 'MİLYONLUK SORU?'))); } catch (e) { }
+  await document.fonts.ready;
+  const q = new URLSearchParams(location.search), cv = document.getElementById('c');
+  const S = +(q.get('boyut') || 2048); cv.width = cv.height = S;
+  const ctx = cv.getContext('2d'); ctx.clearRect(0, 0, S, S);
+  profilCiz(ctx, S, q.get('daire') === '1');
+  window.HAZIR = true;
+})();
+</script>
+</body>
+</html>
