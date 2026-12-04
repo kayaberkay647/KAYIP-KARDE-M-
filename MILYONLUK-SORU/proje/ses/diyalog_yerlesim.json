@@ -1,0 +1,198 @@
+[
+ {
+  "id": "L01",
+  "kim": "TARIK",
+  "dosya": "L01_TARIK.wav",
+  "t": 0.8,
+  "ortam": "dis_ses"
+ },
+ {
+  "id": "L02",
+  "kim": "TARIK",
+  "dosya": "L02_TARIK.wav",
+  "t": 8.4,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L03",
+  "kim": "TARIK",
+  "dosya": "L03_TARIK.wav",
+  "t": 11.9,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L04",
+  "kim": "TARIK",
+  "dosya": "L04_TARIK.wav",
+  "t": 20.4,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L05",
+  "kim": "HASAN",
+  "dosya": "L05_HASAN.wav",
+  "t": 23.8,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L06",
+  "kim": "TARIK",
+  "dosya": "L06_TARIK.wav",
+  "t": 31.2,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L07",
+  "kim": "HASAN",
+  "dosya": "L07_HASAN.wav",
+  "t": 33.9,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L08",
+  "kim": "ZEYNEP",
+  "dosya": "L08_ZEYNEP.wav",
+  "t": 39.2,
+  "ortam": "seyirci"
+ },
+ {
+  "id": "L09",
+  "kim": "TARIK",
+  "dosya": "L09_TARIK.wav",
+  "t": 42.6,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L10",
+  "kim": "HASAN",
+  "dosya": "L10_HASAN.wav",
+  "t": 47.9,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L11",
+  "kim": "TARIK",
+  "dosya": "L11_TARIK.wav",
+  "t": 53.6,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L12",
+  "kim": "HASAN",
+  "dosya": "L12_HASAN.wav",
+  "t": 56.2,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L13",
+  "kim": "HASAN",
+  "dosya": "L13_HASAN.wav",
+  "t": 59.6,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L14",
+  "kim": "HASAN",
+  "dosya": "L14_HASAN.wav",
+  "t": 62.9,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L15",
+  "kim": "TARIK",
+  "dosya": "L15_TARIK.wav",
+  "t": 67.2,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L16",
+  "kim": "HASAN",
+  "dosya": "L16_HASAN.wav",
+  "t": 77.0,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L17",
+  "kim": "HASAN",
+  "dosya": "L17_HASAN.wav",
+  "t": 82.6,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L18",
+  "kim": "TARIK",
+  "dosya": "L18_TARIK.wav",
+  "t": 87.9,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L19",
+  "kim": "HASAN",
+  "dosya": "L19_HASAN.wav",
+  "t": 90.0,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L20",
+  "kim": "HASAN",
+  "dosya": "L20_HASAN.wav",
+  "t": 95.0,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L21",
+  "kim": "TARIK",
+  "dosya": "L21_TARIK.wav",
+  "t": 100.3,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L22",
+  "kim": "HASAN",
+  "dosya": "L22_HASAN.wav",
+  "t": 105.6,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L23",
+  "kim": "ZEYNEP",
+  "dosya": "L23_ZEYNEP.wav",
+  "t": 110.3,
+  "ortam": "hatira"
+ },
+ {
+  "id": "L24",
+  "kim": "HASAN",
+  "dosya": "L24_HASAN.wav",
+  "t": 115.2,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L25",
+  "kim": "TARIK",
+  "dosya": "L25_TARIK.wav",
+  "t": 120.2,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L26",
+  "kim": "HASAN",
+  "dosya": "L26_HASAN.wav",
+  "t": 123.9,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L27",
+  "kim": "TARIK",
+  "dosya": "L27_TARIK.wav",
+  "t": 128.6,
+  "ortam": "studyo"
+ },
+ {
+  "id": "L28",
+  "kim": "TARIK",
+  "dosya": "L28_TARIK.wav",
+  "t": 139.8,
+  "ortam": "studyo"
+ }
+]

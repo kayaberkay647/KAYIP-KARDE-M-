@@ -1,0 +1,413 @@
+{
+ "L01": {
+  "kim": "TARIK",
+  "t": 0.8,
+  "metin": "[mysterious, low, slow, dramatic] Bir soru... [short pause] Bir hayat... [short pause] Ve tam bir milyon lira.",
+  "secilen": "L01_1.mp3",
+  "sure": 4.47,
+  "hedef": 4.3,
+  "enfazla": 4.6,
+  "hiz": 1.06,
+  "sigiyor": true,
+  "denemeler": [
+   "L01_0.mp3",
+   "L01_1.mp3"
+  ]
+ },
+ "L02": {
+  "kim": "TARIK",
+  "t": 8.5,
+  "metin": "[warm, energetic TV host, smiling] İyi akşamlar! Milyonluk Soru'ya hoş geldiniz!",
+  "secilen": "L02_0.mp3",
+  "sure": 2.85,
+  "hedef": 3.0,
+  "enfazla": 3.3,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L02_0.mp3"
+  ]
+ },
+ "L03": {
+  "kim": "TARIK",
+  "t": 12.2,
+  "metin": "[enthusiastic, building excitement] Bu akşamki yarışmacımız Ankara'dan... [short pause] Dolmuş şoförü Hasan Yıldız!",
+  "secilen": "L03_0.mp3",
+  "sure": 4.81,
+  "hedef": 4.3,
+  "enfazla": 4.6,
+  "hiz": 1.0,
+  "sigiyor": false,
+  "denemeler": [
+   "L03_0.mp3",
+   "L03_1.mp3",
+   "L03_2.mp3"
+  ]
+ },
+ "L04": {
+  "kim": "TARIK",
+  "t": 20.5,
+  "metin": "[friendly, smiling] Hasan Bey, hoş geldiniz. Heyecanlı mısınız?",
+  "secilen": "L04_0.mp3",
+  "sure": 2.87,
+  "hedef": 2.9,
+  "enfazla": 3.3,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L04_0.mp3"
+  ]
+ },
+ "L05": {
+  "kim": "HASAN",
+  "t": 24.0,
+  "metin": "[nervous laugh, joking] Hocam, otuz yıldır direksiyon sallıyorum. [short pause] Ama bu koltuk beni daha çok sallıyor!",
+  "secilen": "L05_1.mp3",
+  "sure": 6.06,
+  "hedef": 5.3,
+  "enfazla": 5.8,
+  "hiz": 1.06,
+  "sigiyor": false,
+  "denemeler": [
+   "L05_0.mp3",
+   "L05_1.mp3",
+   "L05_2.mp3"
+  ]
+ },
+ "L06": {
+  "kim": "TARIK",
+  "t": 31.0,
+  "metin": "[curious, gentle] Milyonu kazanırsanız ne yapacaksınız?",
+  "secilen": "L06_0.mp3",
+  "sure": 2.17,
+  "hedef": 2.5,
+  "enfazla": 2.8,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L06_0.mp3"
+  ]
+ },
+ "L07": {
+  "kim": "HASAN",
+  "t": 34.0,
+  "metin": "[voice softening, emotional, proud] Kızım Zeynep tıp fakültesini kazandı. [short pause] Okulu yarım kalmasın istiyorum.",
+  "secilen": "L07_0.mp3",
+  "sure": 4.68,
+  "hedef": 5.0,
+  "enfazla": 5.4,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L07_0.mp3"
+  ]
+ },
+ "L08": {
+  "kim": "ZEYNEP",
+  "t": 39.6,
+  "metin": "[calling out from the audience, emotional, cheering] Baba, sen yaparsın!",
+  "secilen": "L08_0.mp3",
+  "sure": 1.98,
+  "hedef": 1.4,
+  "enfazla": 2.0,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L08_0.mp3"
+  ]
+ },
+ "L09": {
+  "kim": "TARIK",
+  "t": 42.5,
+  "metin": "[playful, upbeat] Bin lira için ilk soru geliyor. [short pause] Hangisi bir meyve değildir?",
+  "secilen": "L09_0.mp3",
+  "sure": 4.18,
+  "hedef": 3.8,
+  "enfazla": 4.4,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L09_0.mp3"
+  ]
+ },
+ "L10": {
+  "kim": "HASAN",
+  "t": 48.0,
+  "metin": "[laughing, confident] Hocam, patatese meyve diyen manavı dolmuşuma almam! [short pause] Ce!",
+  "secilen": "L10_1.mp3",
+  "sure": 5.35,
+  "hedef": 3.6,
+  "enfazla": 4.0,
+  "hiz": 1.06,
+  "sigiyor": false,
+  "denemeler": [
+   "L10_0.mp3",
+   "L10_1.mp3",
+   "L10_2.mp3"
+  ]
+ },
+ "L11": {
+  "kim": "TARIK",
+  "t": 52.3,
+  "metin": "[cheerful] Doğru!",
+  "secilen": "L11_0.mp3",
+  "sure": 0.67,
+  "hedef": 0.8,
+  "enfazla": 1.4,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L11_0.mp3"
+  ]
+ },
+ "L12": {
+  "kim": "HASAN",
+  "t": 55.2,
+  "metin": "[fast, happy] Göl olur! A!",
+  "secilen": "L12_0.mp3",
+  "sure": 1.11,
+  "hedef": 1.2,
+  "enfazla": 1.6,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L12_0.mp3"
+  ]
+ },
+ "L13": {
+  "kim": "HASAN",
+  "t": 58.8,
+  "metin": "[fast, confident] Mars! Be!",
+  "secilen": "L13_0.mp3",
+  "sure": 1.18,
+  "hedef": 1.0,
+  "enfazla": 1.5,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L13_0.mp3"
+  ]
+ },
+ "L14": {
+  "kim": "HASAN",
+  "t": 61.5,
+  "metin": "[excited, triumphant] Bin dört yüz elli üç! [short pause] Direksiyon bende!",
+  "secilen": "L14_0.mp3",
+  "sure": 2.83,
+  "hedef": 3.0,
+  "enfazla": 3.6,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L14_0.mp3"
+  ]
+ },
+ "L15": {
+  "kim": "TARIK",
+  "t": 66.3,
+  "metin": "[serious, slow, low, building suspense] Hasan Bey, ilk barajdasınız. [short pause] Bilirseniz on bin lira garanti. [long pause] Bilemezseniz... eli boş dönersiniz.",
+  "secilen": "L15_2.mp3",
+  "sure": 7.86,
+  "hedef": 7.0,
+  "enfazla": 7.5,
+  "hiz": 1.12,
+  "sigiyor": false,
+  "denemeler": [
+   "L15_0.mp3",
+   "L15_1.mp3",
+   "L15_2.mp3"
+  ]
+ },
+ "L16": {
+  "kim": "HASAN",
+  "t": 76.0,
+  "metin": "[smile freezing, surprised, then a nervous joke] Ahtapot mu? [short pause] Hocam, ben hamsiyi bile tavada görürüm!",
+  "secilen": "L16_0.mp3",
+  "sure": 4.99,
+  "hedef": 3.8,
+  "enfazla": 4.3,
+  "hiz": 1.0,
+  "sigiyor": false,
+  "denemeler": [
+   "L16_0.mp3",
+   "L16_1.mp3",
+   "L16_2.mp3"
+  ]
+ },
+ "L17": {
+  "kim": "HASAN",
+  "t": 80.5,
+  "metin": "[nervous, muttering to himself] Hay Allah'ım... [short pause] Sekiz kolu var, onu biliyorum. Ama kalbi...",
+  "secilen": "L17_0.mp3",
+  "sure": 4.84,
+  "hedef": 4.5,
+  "enfazla": 5.0,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L17_0.mp3"
+  ]
+ },
+ "L18": {
+  "kim": "TARIK",
+  "t": 85.6,
+  "metin": "[calm, reassuring] Üç jokeriniz de duruyor Hasan Bey.",
+  "secilen": "L18_0.mp3",
+  "sure": 1.72,
+  "hedef": 2.4,
+  "enfazla": 2.8,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L18_0.mp3"
+  ]
+ },
+ "L19": {
+  "kim": "HASAN",
+  "t": 88.6,
+  "metin": "[decisive but nervous] Yarı yarıya, hocam! [short pause] İki şık gitsin, kafam rahatlasın.",
+  "secilen": "L19_0.mp3",
+  "sure": 3.69,
+  "hedef": 3.6,
+  "enfazla": 4.2,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L19_0.mp3"
+  ]
+ },
+ "L20": {
+  "kim": "HASAN",
+  "t": 95.0,
+  "metin": "[comically desperate] İki mi, üç mü... [sighs] Eyvah, en zoru kaldı!",
+  "secilen": "L20_1.mp3",
+  "sure": 4.85,
+  "hedef": 3.2,
+  "enfazla": 4.0,
+  "hiz": 1.06,
+  "sigiyor": false,
+  "denemeler": [
+   "L20_0.mp3",
+   "L20_1.mp3",
+   "L20_2.mp3"
+  ]
+ },
+ "L21": {
+  "kim": "TARIK",
+  "t": 99.5,
+  "metin": "[soft, warm, slightly teasing, mysterious] Ahtapotu bilmem ama sizin bir kalbiniz var. [short pause] O ne diyor?",
+  "secilen": "L21_0.mp3",
+  "sure": 4.71,
+  "hedef": 4.2,
+  "enfazla": 5.0,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L21_0.mp3"
+  ]
+ },
+ "L22": {
+  "kim": "HASAN",
+  "t": 105.0,
+  "metin": "[slowly, remembering, distant] Bir dakika... [short pause] Zeynep geçen ay belgesel izliyordu...",
+  "secilen": "L22_1.mp3",
+  "sure": 4.22,
+  "hedef": 3.6,
+  "enfazla": 4.0,
+  "hiz": 1.06,
+  "sigiyor": false,
+  "denemeler": [
+   "L22_0.mp3",
+   "L22_1.mp3",
+   "L22_2.mp3"
+  ]
+ },
+ "L23": {
+  "kim": "ZEYNEP",
+  "t": 109.2,
+  "metin": "[cheerful, excited, showing something to her dad] Baba, bak! Ahtapotun kalbi bizden iki tane fazlaymış!",
+  "secilen": "L23_0.mp3",
+  "sure": 4.03,
+  "hedef": 3.4,
+  "enfazla": 4.0,
+  "hiz": 1.0,
+  "sigiyor": false,
+  "denemeler": [
+   "L23_0.mp3",
+   "L23_1.mp3",
+   "L23_2.mp3"
+  ]
+ },
+ "L24": {
+  "kim": "HASAN",
+  "t": 113.5,
+  "metin": "[getting excited, counting, speeding up] Bizim bir kalbimiz var... İki fazla... [short pause] Üç! Ce, hocam! Son kararım!",
+  "secilen": "L24_0.mp3",
+  "sure": 4.51,
+  "hedef": 4.8,
+  "enfazla": 5.3,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L24_0.mp3"
+  ]
+ },
+ "L25": {
+  "kim": "TARIK",
+  "t": 119.2,
+  "metin": "[serious, slow, firm] Ce... [short pause] Üç kalp. [short pause] Kilitliyoruz.",
+  "secilen": "L25_1.mp3",
+  "sure": 3.18,
+  "hedef": 2.8,
+  "enfazla": 3.0,
+  "hiz": 1.06,
+  "sigiyor": false,
+  "denemeler": [
+   "L25_0.mp3",
+   "L25_1.mp3",
+   "L25_2.mp3"
+  ]
+ },
+ "L26": {
+  "kim": "HASAN",
+  "t": 122.4,
+  "metin": "[sudden panic, half-whisper] Hocam... [short pause] Ya Zeynep \"iki tane\" dediyse?",
+  "secilen": "L26_0.mp3",
+  "sure": 2.98,
+  "hedef": 2.6,
+  "enfazla": 3.4,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L26_0.mp3"
+  ]
+ },
+ "L27": {
+  "kim": "TARIK",
+  "t": 127.0,
+  "metin": "[very slow, low, suspenseful] Hasan Bey... [long pause] Bu stüdyoda nice yarışmacı bu basamakta veda etti.",
+  "secilen": "L27_0.mp3",
+  "sure": 5.83,
+  "hedef": 5.5,
+  "enfazla": 6.5,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L27_0.mp3"
+  ]
+ },
+ "L28": {
+  "kim": "TARIK",
+  "t": 137.0,
+  "metin": "[almost a whisper, dramatic] Ve doğru cevap...",
+  "secilen": "L28_0.mp3",
+  "sure": 1.2,
+  "hedef": 2.0,
+  "enfazla": 2.6,
+  "hiz": 1.0,
+  "sigiyor": true,
+  "denemeler": [
+   "L28_0.mp3"
+  ]
+ }
+}
