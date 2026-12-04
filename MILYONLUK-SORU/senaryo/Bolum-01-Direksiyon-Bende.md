@@ -53,7 +53,7 @@ Süreler, üretilen videodaki kesin kurgu zamanlarıdır (`proje/animasyon/js/sa
 
 ## 4. Ses ve müzik ipuçları
 
-Tüm efektler ve müzikler ElevenLabs ile üretildi (`proje/araclar/0b_efekt_uret.py`); kalp atışı ve stüdyo uğultusu sentezlenir. Miks: `proje/araclar/2_ses_mix.py` (-14 LUFS, tepe ≤ -1.5 dBFS).
+Tüm efektler ve müzikler ElevenLabs ile üretildi (`proje/araclar/0b_efekt_uret.py`); kalp atışı ve stüdyo uğultusu sentezlenir. Miks: `proje/araclar/2_ses_mix.py` (-14 LUFS, gerçek tepe ≈ -1.4 dBTP).
 
 | Zaman | Ses |
 |---|---|

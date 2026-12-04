@@ -2,7 +2,7 @@
 
 30 bölümlük bilgi yarışması dizisinin ilk bölümü. 150 saniye, 9:16 dikey (1080×1920, 30 fps), Türkçe seslendirmeli 2D animasyon.
 
-**Çıktı:** `cikti/milyonluk_soru_bolum_01.mp4` (H.264 High + AAC 256 kbps, -14 LUFS, tepe ≤ -1.5 dBFS)
+**Çıktı:** `cikti/milyonluk_soru_bolum_01.mp4` (H.264 High + AAC 256 kbps, -14 LUFS, gerçek tepe ≈ -1.4 dBTP)
 **Altyazı:** videoya gömülü. Ayrı dosya: `proje/altyazi/milyonluk_soru_bolum_01.srt`
 
 Dizi kendi adını, logosunu ve görsel dilini kullanır. Lacivert ve altın renkler, elmas soru amblemi ve tek sütun yuvarlak şıklar diziye özeldir. Karakterlerin hepsi kurgusaldır.

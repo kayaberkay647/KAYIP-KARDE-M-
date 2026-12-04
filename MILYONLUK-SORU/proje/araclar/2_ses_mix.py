@@ -5,7 +5,7 @@ Adım 2: Diyalog + ElevenLabs efekt/müzik + sentez (kalp atışı, stüdyo uğu
 
 Girdi : ses/diyalog_yerlesim.json + ses/diyalog/islenmis/*.wav  (1_diyalog_uret.py)
         ses/sfx/*.mp3                                            (0b_efekt_uret.py)
-Çıktı : ses/bolum_01_ses.wav / .flac  (48 kHz, stereo, tam 150.000 sn, -14 LUFS, tepe ≤ -1.5 dBFS)
+Çıktı : ses/bolum_01_ses.wav / .flac  (48 kHz, stereo, tam 150.000 sn, -14 LUFS, tepe ≤ -2.5 dBFS)
         ses/katman/katman_{diyalog,efekt,muzik,ortam}.wav
 
 Efekt zamanları animasyondaki görsel anlarla eşleşir (animasyon/js/sahneler.js).
@@ -224,13 +224,13 @@ def main():
         try: print(f"  katman {ad:8s} {meter.integrated_loudness(x.T):6.1f} LUFS")
         except Exception: pass
     lufs = meter.integrated_loudness(mix.T); kaz = HEDEF_LUFS - lufs
-    for _ in range(4):   # kazanç + yumuşak tepe sınırlayıcı (-1.5 dBFS), hedefe yakınsa
+    for _ in range(4):   # kazanç + yumuşak tepe sınırlayıcı (-2.5 dBFS; AAC sonrası gerçek tepe ≈ -1.4 dBTP), hedefe yakınsa
         y = mix * db(kaz)
-        env = np.max(np.abs(y), axis=0); g = np.minimum(1.0, db(-1.5) / (env + 1e-12))
+        env = np.max(np.abs(y), axis=0); g = np.minimum(1.0, db(-2.5) / (env + 1e-12))
         w = int(0.006 * SR); g = minimum_filter1d(g, w); g = np.convolve(g, np.hanning(w) / np.hanning(w).sum(), "same")
         y = y * np.minimum(1.0, g)[None, :]
         kaz += HEDEF_LUFS - meter.integrated_loudness(y.T)
-    y = np.clip(y, -db(-1.0), db(-1.0))
+    y = np.clip(y, -db(-2.0), db(-2.0))
     print(f"LUFS önce {lufs:.1f} → sonra {meter.integrated_loudness(y.T):.1f}, tepe {20 * np.log10(np.max(np.abs(y))):.2f} dBFS")
     for ad, x in [("diyalog", D), ("efekt", E), ("muzik", M), ("ortam", O)]:
         sf.write(os.path.join(KOK, "ses", "katman", f"katman_{ad}.wav"), (x * db(kaz)).T.astype(np.float32), SR, subtype="FLOAT")
