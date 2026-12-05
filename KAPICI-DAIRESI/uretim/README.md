@@ -63,6 +63,22 @@ BOLUM=02 SINIR=10M bash araclar/6_birlestir.sh   # → bolum02/cikti/KAPICI-DAIR
 - **Yeni miksaj işlemi:** `telefon` (dar bant, hafif bozulma). Gece kaydında Rıza'nın "Kayıt alınmaz kızım" repliği telefon mikrofonundan duyulur.
 - **`bolum02/plan.py`:** `SON_TIK`, 54. çekimdeki son "tık"ın anıdır. Görüntü (`b02/s5_kazan.js`) aynı formülü kullanır.
 
+## 3. Bölüm — "Satılık Daire"
+
+Senaryo: `../senaryo/Bolum-03-Satilik-Daire.md`
+
+```bash
+BOLUM=03 python3 araclar/1_seslendir.py      # 52 replik, aynı sesler
+BOLUM=03 python3 araclar/3_zaman.py
+BOLUM=03 python3 araclar/4_mix.py
+BOLUM=03 bash araclar/5_render.sh
+BOLUM=03 SINIR=10M bash araclar/6_birlestir.sh   # → bolum03/cikti/KAPICI-DAIRESI_Bolum-03.mp4
+```
+
+- **Yeni efektler:** `kapi_vurma`, `telefon_zil`, `kilit`, `komur_kayma`, `demir_carpma`, `demir_vurma`, `fener`, `komurluk`.
+- **Yeni müzik:** `k10_komurluk`.
+- **`bolum03/plan.py`:** `SON_TIK`, 54. çekimde ekranın karardığı andır. Görüntü (`b03/s5_komurluk.js`) aynı formülü kullanır.
+
 ## Animasyon (`animasyon/`)
 
 - **`cekirdek.js`, `karakter.js`, `ortak.js`, `katman.js`, `render.js`:** motor, Kış Gelince'den uyarlandı.
@@ -94,6 +110,19 @@ BOLUM=02 SINIR=10M bash araclar/6_birlestir.sh   # → bolum02/cikti/KAPICI-DAIR
   - `b02/s4_kayit.js` (31–38)
   - `b02/s5_kazan.js` (39–54)
   - `b02/bitis.js` (bitiş kartı)
+- **`b03/ortak3.js`** (3. bölüm):
+  - Satılık ilanı, 4 numaralı kapı, Necdet'in holü ve anahtar panosu, demir kömürlük kapısı ve kilit deliği.
+  - Kömürlük: numaralı terlikler, kömür yığını, kayan kapak.
+  - `karanlikMaske` ve `fenerIsigi`: telefon feneriyle karanlık sahneler (mutlak koordinatlı radyal gradyan; `destination-out` dönüşümlü yolda hatalı sildiği için kullanılmaz).
+  - Kurumlu karakter, karanlıkta parlayan gözler, Arda'nın 3. resmi, mum boya Emine ve anahtarlı Necdet.
+- **`b01/ortak1.js` `kazanDairesi`:** `arka` (kömür yığınının arkasına çizim, ör. kömürlük kapısı) ve `komur` (yığın yeri ve boyu) seçenekleri. Eski bölümler değişmeden çalışır.
+- **3. bölüm çekim dosyaları:**
+  - `b03/s1_satilik.js` (1–12)
+  - `b03/s2_resim.js` (13–21)
+  - `b03/s3_anahtar.js` (22–30)
+  - `b03/s4_kapi.js` (31–38)
+  - `b03/s5_komurluk.js` (39–54)
+  - `b03/bitis.js` (bitiş kartı)
 
 Önizleme:
 

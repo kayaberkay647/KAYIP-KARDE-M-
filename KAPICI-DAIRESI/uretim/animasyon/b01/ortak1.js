@@ -699,8 +699,10 @@ function kazanDairesi(ctx, o = {}) {
   // zemin
   ctx.fillStyle = '#3a3532'; ctx.fillRect(-600, 1500, 2400, 1200);
   ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.fillRect(-600, 1500, 2400, 40);
-  // kömürlük (sağ)
-  komurYigini(ctx, 680, 1560, 620, 360);
+  // kömürlük (sağ); o.arka: yığının arkasına çizilecek (ör. kömürlük kapısı), o.komur: yığın yeri/boyu
+  if (o.arka) o.arka(ctx, { t });
+  const ky0 = o.komur || {};
+  komurYigini(ctx, ky0.x == null ? 680 : ky0.x, 1560, ky0.w == null ? 620 : ky0.w, ky0.h == null ? 360 : ky0.h);
   // duvarda gölgeler (kazan + kürek) — adamın gölgesi YOK
   if (o.golgeler) {
     ctx.save(); ctx.globalAlpha = 0.55; ctx.fillStyle = '#140c08';

@@ -49,6 +49,15 @@ EFEKT = {
     "kosu":           ("A woman running fast up echoing marble apartment stairs in slippers at night, heavy breathing", 3.5, False),
     "basinc":         ("An old boiler pressure gauge creaking, pipes groaning and hot steam hissing under pressure, metallic, basement", 3, False),
     "kapi_aralik":    ("An old apartment door opening a few centimeters and stopping against a door chain with a metallic clack, close", 1.5, False),
+    # 3. bölüm
+    "kapi_vurma":     ("Three slow firm knocks with knuckles on an old wooden apartment door, echoing marble stairwell, then silence", 2.5, False),
+    "telefon_zil":    ("An old mobile phone ringing with a simple generic electronic ring tone, in a quiet apartment hallway, close", 2.5, False),
+    "kilit":          ("A large old iron key being inserted into a heavy rusty iron door lock and turning with a loud mechanical clunk, basement, close", 2, False),
+    "komur_kayma":    ("A pile of coal sliding and collapsing, coal lumps rolling and clattering on a stone floor, a shovel digging into coal, dark basement", 4, False),
+    "demir_carpma":   ("A heavy iron basement door slamming shut with a loud metallic bang and long echo, dark basement", 2.5, False),
+    "demir_vurma":    ("A woman banging her fists desperately on a heavy iron door, muffled metallic thuds, echoing basement", 3, False),
+    "fener":          ("A small smartphone flashlight being switched off with a tiny click, then silence", 1, False),
+    "komurluk":       ("Enclosed tight coal cellar room tone, muffled roaring furnace behind a brick wall, faint coal crackling, hot and claustrophobic, no music, no voices", 12, True),
 }
 
 MUZIK = {
@@ -63,6 +72,8 @@ MUZIK = {
     "k7_ninni":  ("Slightly detuned music box playing a slow childlike lullaby over a soft low pad, a child's crayon drawing of something he should not have seen, innocent but eerie, light horror, no percussion, no vocals", 40000),
     "k8_defter": ("Tense low pizzicato strings and a slow ticking clock pulse with dark muted piano notes, a nervous building manager hiding an old ledger, suspense, light horror, no vocals, cinematic", 40000),
     "k9_kazan":  ("Dark driving horror score in an old coal boiler room, a deep heartbeat drum pulse slowly accelerating, low brass and cello, metallic scrapes, rising dread, a sudden swell near the end, no vocals, cinematic", 60000),
+    # 3. bölüm
+    "k10_komurluk": ("Claustrophobic dark ambient horror score inside a coal cellar, slow breathing-like swells of low strings and a muffled distant furnace rumble, a faint detuned music box note returning, tension slowly tightening, no percussion, no vocals, cinematic", 60000),
 }
 
 
