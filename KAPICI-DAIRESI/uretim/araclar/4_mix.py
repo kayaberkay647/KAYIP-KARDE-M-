@@ -117,6 +117,10 @@ for r in Z["replikler"]:
         x = oku(yol, filtre="highpass=f=80,lowpass=f=6500")
         x = yankı(x, 1.0, 0.95, 0.3, 17)
         hedef = -20.0 + BAGIR.get(r["id"], 0)
+    elif isle == "telefon":  # telefon kaydından: dar bant, hafif bozulma, kuru
+        x = oku(yol, filtre="highpass=f=380,lowpass=f=3200,acrusher=bits=10:mix=0.25,equalizer=f=1400:t=q:w=1:g=4")
+        x = yankı(x, 0.3, 1.0, 0.08, 19)
+        hedef = -20.5 + BAGIR.get(r["id"], 0)
     elif isle == "fisilti":  # bedensiz fısıltı: geniş, soğuk yankı
         x = oku(yol, filtre="highpass=f=260")
         x = yankı(x, 1.6, 0.75, 0.55, 11)

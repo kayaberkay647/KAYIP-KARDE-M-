@@ -4,6 +4,7 @@ cd "$(dirname "$0")/.."
 BOLUM=${BOLUM:-01}
 case "$BOLUM" in
   01) BASLIK="Kapıcı Dairesi — 1. Bölüm: Çöpünü Unutma" ;;
+  02) BASLIK="Kapıcı Dairesi — 2. Bölüm: Kazan Dairesi" ;;
   *) BASLIK="Kapıcı Dairesi — $((10#$BOLUM)). Bölüm" ;;
 esac
 D="bolum$BOLUM"

@@ -20,6 +20,9 @@ const K = {
   DEFNE_GECE: { tip: 'kadin', ten: '#f3d2bb', goz: '#3b2a22', kas: '#1f1a22', sac: { stil: 'kakul', renk: '#211c26', parlak: '#4c465c' }, kiz: true,
             gozluk: { renk: '#4a3328', tur: 'yuvarlak' },
             ust: { tur: 'hirka', renk: '#d9a033', ic: '#c9bfe0' }, alt: { tur: 'pantolon', renk: '#c9bfe0', desen: 'nokta' }, ayakkabi: '#e6dfd2', yanak: 0.25 },
+  DEFNE_ONLUK: { tip: 'kadin', ten: '#f3d2bb', goz: '#3b2a22', kas: '#1f1a22', sac: { stil: 'kakul', renk: '#211c26', parlak: '#4c465c' }, kiz: true,
+            gozluk: { renk: '#4a3328', tur: 'yuvarlak' },
+            ust: { tur: 'hirka', renk: '#c9bfe0', ic: '#c9bfe0' }, alt: { tur: 'pantolon', renk: '#c9bfe0', desen: 'nokta' }, ayakkabi: '#e6dfd2', yanak: 0.2, onluk: '#8e9194' },
   RIZA:   { tip: 'yasli', ten: '#e2b896', goz: '#3a2a20', kas: '#d9d4cc', sac: { stil: 'kel', renk: '#e6e2da', parlak: '#ffffff' },
             ust: { tur: 'yelek', renk: '#5a4f45', ic: '#d8d2c4' }, alt: { tur: 'pantolon', renk: '#3d3a38' }, ayakkabi: '#2d2f3a', biyik: '#cfcac2', biyikKalin: true,
             onluk: '#8e9194', yanak: 0.1, kirisik: 0.8, olcek: 1.06 },
@@ -527,7 +530,7 @@ function ciz(ctx, ad, o) {
     uzuv(ctx, [[m[0] - yon[0] / L * 6, m[1] - yon[1] / L * 6], m], b.kolG * 1.02, koyu(renk, 0.12), b.lw * 0.6);
     return elRenk;
   };
-  const elCiz = (kn) => sekil(ctx, elips(kn.El[0], kn.El[1] + 2, b.el, b.el * 1.12, Math.atan2(kn.El[0] - kn.E[0], kn.El[1] - kn.E[1]) * -0.5), k.ten, { lw: b.lw * 0.9 });
+  const elCiz = (kn) => sekil(ctx, elips(kn.El[0], kn.El[1] + 2, b.el, b.el * 1.12, Math.atan2(kn.El[0] - kn.E[0], kn.El[1] - kn.E[1]) * -0.5), o.elRenk || k.ten, { lw: b.lw * 0.9 });
   const kolRenk = k.ust.tur === 'yelek' ? k.ust.ic : k.ust.renk;
 
   if (!o.sadeceBas) {

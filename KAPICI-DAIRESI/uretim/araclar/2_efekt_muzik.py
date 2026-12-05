@@ -40,6 +40,15 @@ EFEKT = {
     "yukselen":       ("Eerie rising tension riser, reversed reverb whoosh building up, horror trailer, short", 2.5, False),
     "kombi":          ("A wall mounted gas combi boiler clicking and igniting with a soft whoosh, then humming", 2.5, False),
     "saat_gece":      ("An old wall clock ticking in a completely silent apartment at night, close", 6, True),
+    # ---- 2. bölüm ----
+    "sabah_kus":      ("Morning birds chirping outside an open window of a quiet old apartment bedroom, sparrows, faint distant city, calm, no music", 10, True),
+    "lavabo":         ("Water running from an old tap into a ceramic sink, hands scrubbing hard under the water with soap, close, bathroom", 4, False),
+    "kayit_bip":      ("A smartphone camera starting video recording, a short electronic double beep, quiet room", 1.2, False),
+    "cizirti":        ("Harsh digital video glitch and static noise burst, distorted phone microphone crackle, short", 2, False),
+    "kukreme":        ("An old iron furnace door banging open and a huge fire roaring up with a deep whoosh, flames bursting, basement", 3, False),
+    "kosu":           ("A woman running fast up echoing marble apartment stairs in slippers at night, heavy breathing", 3.5, False),
+    "basinc":         ("An old boiler pressure gauge creaking, pipes groaning and hot steam hissing under pressure, metallic, basement", 3, False),
+    "kapi_aralik":    ("An old apartment door opening a few centimeters and stopping against a door chain with a metallic clack, close", 1.5, False),
 }
 
 MUZIK = {
@@ -50,6 +59,10 @@ MUZIK = {
     "k4_not":    ("Sparse mysterious solo piano with soft low strings, finding an old note left by a missing previous tenant, unsettling, slow, quiet, light horror, no percussion, no vocals", 40000),
     "k5_bodrum": ("Dark tense ambient score for a night in an old apartment building, a low pulse like a slow heartbeat, deep cello, distant metallic scrapes, cold high strings, slowly rising dread towards a basement furnace, light horror, no vocals, cinematic", 75000),
     "k6_son":    ("Short mysterious music box motif with a faint baglama note, soft and eerie, ending on a single held note, no percussion, no vocals", 9000),
+    # ---- 2. bölüm ----
+    "k7_ninni":  ("Slightly detuned music box playing a slow childlike lullaby over a soft low pad, a child's crayon drawing of something he should not have seen, innocent but eerie, light horror, no percussion, no vocals", 40000),
+    "k8_defter": ("Tense low pizzicato strings and a slow ticking clock pulse with dark muted piano notes, a nervous building manager hiding an old ledger, suspense, light horror, no vocals, cinematic", 40000),
+    "k9_kazan":  ("Dark driving horror score in an old coal boiler room, a deep heartbeat drum pulse slowly accelerating, low brass and cello, metallic scrapes, rising dread, a sudden swell near the end, no vocals, cinematic", 60000),
 }
 
 

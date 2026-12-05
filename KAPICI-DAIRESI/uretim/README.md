@@ -44,6 +44,25 @@ ElevenLabs anahtarı ortamın ağ vekili tarafından eklenir; dosyalarda anahtar
 - Efekt, ortam ve müzik yerleşimi.
 - `SON_TIK`: 54. çekimde ışığın son kez söndüğü an. Görüntü (`b01/s5_bodrum.js`) aynı formülü kullanır.
 
+## 2. Bölüm — "Kazan Dairesi"
+
+Senaryo: `../senaryo/Bolum-02-Kazan-Dairesi.md`
+
+Aynı hat, `BOLUM=02` ile çalışır:
+
+```bash
+BOLUM=02 python3 araclar/1_seslendir.py      # 51 replik, aynı sesler
+BOLUM=02 python3 araclar/3_zaman.py
+BOLUM=02 python3 araclar/4_mix.py
+BOLUM=02 bash araclar/5_render.sh
+BOLUM=02 bash araclar/6_birlestir.sh         # → bolum02/cikti/KAPICI-DAIRESI_Bolum-02.mp4
+```
+
+- **Yeni efektler:** `sabah_kus`, `lavabo`, `kayit_bip`, `cizirti`, `kukreme`, `kosu`, `basinc`, `kapi_aralik`.
+- **Yeni müzikler:** `k7_ninni` (Arda'nın müzik kutusu), `k8_defter`, `k9_kazan`.
+- **Yeni miksaj işlemi:** `telefon` (dar bant, hafif bozulma). Gece kaydında Rıza'nın "Kayıt alınmaz kızım" repliği telefon mikrofonundan duyulur.
+- **`bolum02/plan.py`:** `SON_TIK`, 54. çekimdeki son "tık"ın anıdır. Görüntü (`b02/s5_kazan.js`) aynı formülü kullanır.
+
 ## Animasyon (`animasyon/`)
 
 - **`cekirdek.js`, `karakter.js`, `ortak.js`, `katman.js`, `render.js`:** motor, Kış Gelince'den uyarlandı.
@@ -62,6 +81,19 @@ ElevenLabs anahtarı ortamın ağ vekili tarafından eklenir; dosyalarda anahtar
   - `b01/s4_kiraci.js` (31–38)
   - `b01/s5_bodrum.js` (39–54)
   - `b01/bitis.js` (bitiş kartı)
+- **`b02/ortak2.js`** (2. bölüm):
+  - Mekânlar: yatak odası, banyo lavabosu.
+  - Kömür karası eller, yatakta doğrulan karakter.
+  - Arda'nın resim defteri (mum boya çizimler, sayfa çevirme).
+  - Aidat defterindeki kapıcılar listesi, basınç saati.
+  - `geceKaydi`: telefonun yeşil gece görüşü (gürültü, tarama çizgisi, REC, saat, bozulma).
+- **2. bölüm çekim dosyaları:**
+  - `b02/s1_sabah.js` (1–12)
+  - `b02/s2_arda.js` (13–21)
+  - `b02/s3_kurek.js` (22–30)
+  - `b02/s4_kayit.js` (31–38)
+  - `b02/s5_kazan.js` (39–54)
+  - `b02/bitis.js` (bitiş kartı)
 
 Önizleme:
 
