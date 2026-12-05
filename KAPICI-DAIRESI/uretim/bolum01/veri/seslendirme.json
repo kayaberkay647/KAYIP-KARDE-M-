@@ -1,0 +1,1628 @@
+{
+ "L01": {
+  "kim": "DEFNE",
+  "sure": 3.98,
+  "stt": "Taşındığım apartmanın kapıcısı beş yıl önce ölmüş.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Taşındığım",
+    "a": 0.04,
+    "b": 0.64
+   },
+   {
+    "k": "apartmanın",
+    "a": 0.68,
+    "b": 1.26
+   },
+   {
+    "k": "kapıcısı",
+    "a": 1.32,
+    "b": 1.96
+   },
+   {
+    "k": "beş",
+    "a": 2.6,
+    "b": 2.84
+   },
+   {
+    "k": "yıl",
+    "a": 2.86,
+    "b": 2.98
+   },
+   {
+    "k": "önce",
+    "a": 3.06,
+    "b": 3.28
+   },
+   {
+    "k": "ölmüş.",
+    "a": 3.38,
+    "b": 3.84
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "DEFNE",
+  "sure": 2.7,
+  "stt": "Ama her sabah kapıma sıcak ekmek bırakıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.06,
+    "b": 0.32
+   },
+   {
+    "k": "her",
+    "a": 0.66,
+    "b": 0.84
+   },
+   {
+    "k": "sabah",
+    "a": 0.92,
+    "b": 1.22
+   },
+   {
+    "k": "kapıma",
+    "a": 1.3,
+    "b": 1.68
+   },
+   {
+    "k": "sıcak",
+    "a": 1.72,
+    "b": 2.0
+   },
+   {
+    "k": "ekmek",
+    "a": 2.06,
+    "b": 2.36
+   },
+   {
+    "k": "bırakıyor.",
+    "a": 2.42,
+    "b": 2.98
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "DEFNE",
+  "sure": 2.04,
+  "stt": "Her şey taşındığım gün başladı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.04,
+    "b": 0.2
+   },
+   {
+    "k": "şey",
+    "a": 0.3,
+    "b": 0.56
+   },
+   {
+    "k": "taşındığım",
+    "a": 0.74,
+    "b": 1.32
+   },
+   {
+    "k": "gün",
+    "a": 1.38,
+    "b": 1.52
+   },
+   {
+    "k": "başladı.",
+    "a": 1.58,
+    "b": 2.1
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "DEFNE",
+  "sure": 3.38,
+  "stt": "\"Kira bu kadar ucuzsa bir sebebi vardır.\" derler.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "\"Kira",
+    "a": -0.02,
+    "b": 0.3
+   },
+   {
+    "k": "bu",
+    "a": 0.34,
+    "b": 0.44
+   },
+   {
+    "k": "kadar",
+    "a": 0.48,
+    "b": 0.78
+   },
+   {
+    "k": "ucuzsa",
+    "a": 0.88,
+    "b": 1.5
+   },
+   {
+    "k": "bir",
+    "a": 1.82,
+    "b": 1.92
+   },
+   {
+    "k": "sebebi",
+    "a": 1.98,
+    "b": 2.34
+   },
+   {
+    "k": "vardır.\"",
+    "a": 2.38,
+    "b": 2.76
+   },
+   {
+    "k": "derler.",
+    "a": 2.84,
+    "b": 3.32
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "NECDET",
+  "sure": 2.64,
+  "stt": "Dokuz numara. Dördüncü kat. Asansör yok.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dokuz",
+    "a": 0.08,
+    "b": 0.34
+   },
+   {
+    "k": "numara.",
+    "a": 0.38,
+    "b": 0.68
+   },
+   {
+    "k": "Dördüncü",
+    "a": 0.88,
+    "b": 1.24
+   },
+   {
+    "k": "kat.",
+    "a": 1.3,
+    "b": 1.5
+   },
+   {
+    "k": "Asansör",
+    "a": 1.8,
+    "b": 2.2
+   },
+   {
+    "k": "yok.",
+    "a": 2.26,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "DEFNE",
+  "sure": 1.92,
+  "stt": "Kapıcı kolilere yardım eder mi?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapıcı",
+    "a": 0.06,
+    "b": 0.4
+   },
+   {
+    "k": "kolilere",
+    "a": 0.46,
+    "b": 0.9
+   },
+   {
+    "k": "yardım",
+    "a": 0.94,
+    "b": 1.26
+   },
+   {
+    "k": "eder",
+    "a": 1.32,
+    "b": 1.58
+   },
+   {
+    "k": "mi?",
+    "a": 1.64,
+    "b": 1.78
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "NECDET",
+  "sure": 4.08,
+  "stt": "Kapıcımız sabahları çok erken çalışır.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapıcımız",
+    "a": 0.08,
+    "b": 0.82
+   },
+   {
+    "k": "sabahları",
+    "a": 2.12,
+    "b": 2.7
+   },
+   {
+    "k": "çok",
+    "a": 2.9,
+    "b": 3.06
+   },
+   {
+    "k": "erken",
+    "a": 3.14,
+    "b": 3.44
+   },
+   {
+    "k": "çalışır.",
+    "a": 3.5,
+    "b": 3.959
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L08": {
+  "kim": "DEFNE",
+  "sure": 2.24,
+  "stt": "Girişte sararmış bir kâğıt asılıydı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Girişte",
+    "a": 0.0,
+    "b": 0.56
+   },
+   {
+    "k": "sararmış",
+    "a": 0.72,
+    "b": 1.24
+   },
+   {
+    "k": "bir",
+    "a": 1.3,
+    "b": 1.4
+   },
+   {
+    "k": "kâğıt",
+    "a": 1.46,
+    "b": 1.74
+   },
+   {
+    "k": "asılıydı.",
+    "a": 1.8,
+    "b": 2.38
+   }
+  ],
+  "kaynak": "L08_0.mp3"
+ },
+ "L09": {
+  "kim": "DEFNE",
+  "sure": 2.46,
+  "stt": "Bodruma inilmez.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bodruma",
+    "a": 0.22,
+    "b": 0.98
+   },
+   {
+    "k": "inilmez.",
+    "a": 1.56,
+    "b": 2.32
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "EMINE",
+  "sure": 2.02,
+  "stt": "Yeni kiracı sen misin kızım?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yeni",
+    "a": 0.14,
+    "b": 0.36
+   },
+   {
+    "k": "kiracı",
+    "a": 0.42,
+    "b": 0.88
+   },
+   {
+    "k": "sen",
+    "a": 0.96,
+    "b": 1.14
+   },
+   {
+    "k": "misin",
+    "a": 1.18,
+    "b": 1.5
+   },
+   {
+    "k": "kızım?",
+    "a": 1.56,
+    "b": 1.92
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "EMINE",
+  "sure": 2.4,
+  "stt": "Çöpünü her gece kapının önüne koy.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Çöpünü",
+    "a": 0.1,
+    "b": 0.54
+   },
+   {
+    "k": "her",
+    "a": 0.68,
+    "b": 0.86
+   },
+   {
+    "k": "gece",
+    "a": 0.94,
+    "b": 1.22
+   },
+   {
+    "k": "kapının",
+    "a": 1.28,
+    "b": 1.68
+   },
+   {
+    "k": "önüne",
+    "a": 1.76,
+    "b": 2.08
+   },
+   {
+    "k": "koy.",
+    "a": 2.14,
+    "b": 2.42
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "EMINE",
+  "sure": 3.36,
+  "stt": "Unutursan Rıza Efendi içeri girip kendisi alır.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Unutursan",
+    "a": 0.08,
+    "b": 0.76
+   },
+   {
+    "k": "Rıza",
+    "a": 0.92,
+    "b": 1.18
+   },
+   {
+    "k": "Efendi",
+    "a": 1.28,
+    "b": 1.64
+   },
+   {
+    "k": "içeri",
+    "a": 1.72,
+    "b": 2.02
+   },
+   {
+    "k": "girip",
+    "a": 2.06,
+    "b": 2.32
+   },
+   {
+    "k": "kendisi",
+    "a": 2.4,
+    "b": 2.8
+   },
+   {
+    "k": "alır.",
+    "a": 2.86,
+    "b": 3.2
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L13": {
+  "kim": "DEFNE",
+  "sure": 2.84,
+  "stt": "İlk gece kolileri açarken uyuyakalmışım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İlk",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "gece",
+    "a": 0.32,
+    "b": 0.64
+   },
+   {
+    "k": "kolileri",
+    "a": 0.86,
+    "b": 1.3
+   },
+   {
+    "k": "açarken",
+    "a": 1.36,
+    "b": 1.88
+   },
+   {
+    "k": "uyuyakalmışım.",
+    "a": 1.96,
+    "b": 2.9
+   }
+  ],
+  "kaynak": "L13_0.mp3"
+ },
+ "L15": {
+  "kim": "RIZA",
+  "sure": 2.82,
+  "stt": "Dokuz numara çöpünü koymadı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dokuz",
+    "a": 0.04,
+    "b": 0.38
+   },
+   {
+    "k": "numara",
+    "a": 0.46,
+    "b": 0.84
+   },
+   {
+    "k": "çöpünü",
+    "a": 1.84,
+    "b": 2.24
+   },
+   {
+    "k": "koymadı.",
+    "a": 2.28,
+    "b": 2.82
+   }
+  ],
+  "kaynak": "L15_0.mp3"
+ },
+ "L16": {
+  "kim": "DEFNE",
+  "sure": 1.9,
+  "stt": "Gece 03:00'te bir sesle uyandım.",
+  "benzerlik": 0.862,
+  "kelimeler": [
+   {
+    "k": "Gece",
+    "a": 0.04,
+    "b": 0.32
+   },
+   {
+    "k": "03:00'te",
+    "a": 0.4,
+    "b": 0.78
+   },
+   {
+    "k": "bir",
+    "a": 0.96,
+    "b": 1.08
+   },
+   {
+    "k": "sesle",
+    "a": 1.16,
+    "b": 1.48
+   },
+   {
+    "k": "uyandım.",
+    "a": 1.52,
+    "b": 2.1
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "DEFNE",
+  "sure": 1.68,
+  "stt": "Biri merdivenleri yıkıyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Biri",
+    "a": 0.04,
+    "b": 0.24
+   },
+   {
+    "k": "merdivenleri",
+    "a": 0.3,
+    "b": 1.06
+   },
+   {
+    "k": "yıkıyordu.",
+    "a": 1.1,
+    "b": 1.76
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "DEFNE",
+  "sure": 2.8,
+  "stt": "Islak ayak izleri kapımda bitiyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Islak",
+    "a": 0.02,
+    "b": 0.36
+   },
+   {
+    "k": "ayak",
+    "a": 0.4,
+    "b": 0.62
+   },
+   {
+    "k": "izleri",
+    "a": 0.66,
+    "b": 1.1
+   },
+   {
+    "k": "kapımda",
+    "a": 1.66,
+    "b": 2.14
+   },
+   {
+    "k": "bitiyordu.",
+    "a": 2.16,
+    "b": 2.8
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "DEFNE",
+  "sure": 1.32,
+  "stt": "Kalorifer yanıyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kalorifer",
+    "a": 0.04,
+    "b": 0.62
+   },
+   {
+    "k": "yanıyordu.",
+    "a": 0.7,
+    "b": 1.22
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "DEFNE",
+  "sure": 3.48,
+  "stt": "Oysa bina yıllar önce doğalgaza geçmişti.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Oysa",
+    "a": 0.06,
+    "b": 0.56
+   },
+   {
+    "k": "bina",
+    "a": 0.98,
+    "b": 1.38
+   },
+   {
+    "k": "yıllar",
+    "a": 1.52,
+    "b": 1.86
+   },
+   {
+    "k": "önce",
+    "a": 1.94,
+    "b": 2.18
+   },
+   {
+    "k": "doğalgaza",
+    "a": 2.24,
+    "b": 2.8
+   },
+   {
+    "k": "geçmişti.",
+    "a": 2.86,
+    "b": 3.58
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ },
+ "L21": {
+  "kim": "RIZA",
+  "sure": 1.42,
+  "stt": "Kazan aç kalmamalı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kazan",
+    "a": 0.06,
+    "b": 0.46
+   },
+   {
+    "k": "aç",
+    "a": 0.6,
+    "b": 0.78
+   },
+   {
+    "k": "kalmamalı.",
+    "a": 0.86,
+    "b": 1.5
+   }
+  ],
+  "kaynak": "L21_0.mp3"
+ },
+ "L22": {
+  "kim": "DEFNE",
+  "sure": 1.92,
+  "stt": "Sabah çöp kovam bomboştu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sabah",
+    "a": 0.12,
+    "b": 0.5
+   },
+   {
+    "k": "çöp",
+    "a": 0.58,
+    "b": 0.8
+   },
+   {
+    "k": "kovam",
+    "a": 0.86,
+    "b": 1.16
+   },
+   {
+    "k": "bomboştu.",
+    "a": 1.22,
+    "b": 1.94
+   }
+  ],
+  "kaynak": "L22_0.mp3"
+ },
+ "L23": {
+  "kim": "DEFNE",
+  "sure": 3.7,
+  "stt": "Kapının zinciri ise hâlâ içeriden takılıydı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapının",
+    "a": 0.06,
+    "b": 0.52
+   },
+   {
+    "k": "zinciri",
+    "a": 0.6,
+    "b": 1.06
+   },
+   {
+    "k": "ise",
+    "a": 1.12,
+    "b": 1.52
+   },
+   {
+    "k": "hâlâ",
+    "a": 2.12,
+    "b": 2.54
+   },
+   {
+    "k": "içeriden",
+    "a": 2.6,
+    "b": 3.12
+   },
+   {
+    "k": "takılıydı.",
+    "a": 3.18,
+    "b": 3.78
+   }
+  ],
+  "kaynak": "L23_0.mp3"
+ },
+ "L25": {
+  "kim": "RIZA",
+  "sure": 2.84,
+  "stt": "Hoş geldin kızım. Çöpünü unutmuşsun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hoş",
+    "a": 0.02,
+    "b": 0.2
+   },
+   {
+    "k": "geldin",
+    "a": 0.26,
+    "b": 0.56
+   },
+   {
+    "k": "kızım.",
+    "a": 0.64,
+    "b": 0.96
+   },
+   {
+    "k": "Çöpünü",
+    "a": 1.76,
+    "b": 2.1
+   },
+   {
+    "k": "unutmuşsun.",
+    "a": 2.12,
+    "b": 2.74
+   }
+  ],
+  "kaynak": "L25_0.mp3"
+ },
+ "L26": {
+  "kim": "DEFNE",
+  "sure": 2.24,
+  "stt": "Rıza Efendi'ye teşekkür etmek istiyorum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Rıza",
+    "a": 0.06,
+    "b": 0.3
+   },
+   {
+    "k": "Efendi'ye",
+    "a": 0.42,
+    "b": 0.94
+   },
+   {
+    "k": "teşekkür",
+    "a": 1.0,
+    "b": 1.4
+   },
+   {
+    "k": "etmek",
+    "a": 1.44,
+    "b": 1.72
+   },
+   {
+    "k": "istiyorum.",
+    "a": 1.76,
+    "b": 2.28
+   }
+  ],
+  "kaynak": "L26_0.mp3"
+ },
+ "L27": {
+  "kim": "EMINE",
+  "sure": 1.56,
+  "stt": "İlk gecenden mi unuttun?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İlk",
+    "a": 0.1,
+    "b": 0.3
+   },
+   {
+    "k": "gecenden",
+    "a": 0.3,
+    "b": 0.82
+   },
+   {
+    "k": "mi",
+    "a": 0.86,
+    "b": 0.9
+   },
+   {
+    "k": "unuttun?",
+    "a": 0.96,
+    "b": 1.48
+   }
+  ],
+  "kaynak": "L27_0.mp3"
+ },
+ "L28": {
+  "kim": "EMINE",
+  "sure": 3.14,
+  "stt": "Rıza Efendi beş yıl önce öldü, kızım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Rıza",
+    "a": 0.06,
+    "b": 0.36
+   },
+   {
+    "k": "Efendi",
+    "a": 0.44,
+    "b": 0.98
+   },
+   {
+    "k": "beş",
+    "a": 1.62,
+    "b": 1.86
+   },
+   {
+    "k": "yıl",
+    "a": 1.9,
+    "b": 2.04
+   },
+   {
+    "k": "önce",
+    "a": 2.1,
+    "b": 2.36
+   },
+   {
+    "k": "öldü,",
+    "a": 2.46,
+    "b": 2.68
+   },
+   {
+    "k": "kızım.",
+    "a": 2.76,
+    "b": 3.1
+   }
+  ],
+  "kaynak": "L28_0.mp3"
+ },
+ "L29": {
+  "kim": "EMINE",
+  "sure": 2.98,
+  "stt": "Bodrum'da, kazanın başında bulmuşlar onu.",
+  "benzerlik": 0.987,
+  "kelimeler": [
+   {
+    "k": "Bodrum'da,",
+    "a": 0.06,
+    "b": 0.7
+   },
+   {
+    "k": "kazanın",
+    "a": 1.18,
+    "b": 1.66
+   },
+   {
+    "k": "başında",
+    "a": 1.72,
+    "b": 2.14
+   },
+   {
+    "k": "bulmuşlar",
+    "a": 2.18,
+    "b": 2.7
+   },
+   {
+    "k": "onu.",
+    "a": 2.74,
+    "b": 2.98
+   }
+  ],
+  "kaynak": "L29_3.mp3"
+ },
+ "L30": {
+  "kim": "ARDA",
+  "sure": 2.74,
+  "stt": "Rıza amca bana her sabah simit bırakıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Rıza",
+    "a": 0.1,
+    "b": 0.4
+   },
+   {
+    "k": "amca",
+    "a": 0.46,
+    "b": 0.74
+   },
+   {
+    "k": "bana",
+    "a": 0.78,
+    "b": 1.02
+   },
+   {
+    "k": "her",
+    "a": 1.1,
+    "b": 1.28
+   },
+   {
+    "k": "sabah",
+    "a": 1.36,
+    "b": 1.66
+   },
+   {
+    "k": "simit",
+    "a": 1.74,
+    "b": 2.0
+   },
+   {
+    "k": "bırakıyor.",
+    "a": 2.06,
+    "b": 2.66
+   }
+  ],
+  "kaynak": "L30_0.mp3"
+ },
+ "L31": {
+  "kim": "DEFNE",
+  "sure": 2.22,
+  "stt": "Buzdolabının arkasında bir not buldum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Buzdolabının",
+    "a": 0.0,
+    "b": 0.7
+   },
+   {
+    "k": "arkasında",
+    "a": 0.78,
+    "b": 1.34
+   },
+   {
+    "k": "bir",
+    "a": 1.38,
+    "b": 1.48
+   },
+   {
+    "k": "not",
+    "a": 1.54,
+    "b": 1.74
+   },
+   {
+    "k": "buldum.",
+    "a": 1.84,
+    "b": 2.2
+   }
+  ],
+  "kaynak": "L31_0.mp3"
+ },
+ "L32": {
+  "kim": "DEFNE",
+  "sure": 2.56,
+  "stt": "Her geceyi tek tek işaretlemişti.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.06,
+    "b": 0.24
+   },
+   {
+    "k": "geceyi",
+    "a": 0.3,
+    "b": 0.74
+   },
+   {
+    "k": "tek",
+    "a": 0.96,
+    "b": 1.2
+   },
+   {
+    "k": "tek",
+    "a": 1.26,
+    "b": 1.42
+   },
+   {
+    "k": "işaretlemişti.",
+    "a": 1.48,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L32_0.mp3"
+ },
+ "L33": {
+  "kim": "DEFNE",
+  "sure": 3.38,
+  "stt": "Unuttuğum gece bodrumdan adımı seslendi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Unuttuğum",
+    "a": 0.04,
+    "b": 0.62
+   },
+   {
+    "k": "gece",
+    "a": 0.7,
+    "b": 1.08
+   },
+   {
+    "k": "bodrumdan",
+    "a": 1.68,
+    "b": 2.3
+   },
+   {
+    "k": "adımı",
+    "a": 2.4,
+    "b": 2.68
+   },
+   {
+    "k": "seslendi.",
+    "a": 2.74,
+    "b": 3.42
+   }
+  ],
+  "kaynak": "L33_0.mp3"
+ },
+ "L34": {
+  "kim": "DEFNE",
+  "sure": 2.68,
+  "stt": "Benden önce oturan Selin nereye taşındı?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Benden",
+    "a": 0.1,
+    "b": 0.46
+   },
+   {
+    "k": "önce",
+    "a": 0.52,
+    "b": 0.72
+   },
+   {
+    "k": "oturan",
+    "a": 0.76,
+    "b": 1.1
+   },
+   {
+    "k": "Selin",
+    "a": 1.2,
+    "b": 1.52
+   },
+   {
+    "k": "nereye",
+    "a": 1.62,
+    "b": 1.92
+   },
+   {
+    "k": "taşındı?",
+    "a": 2.0,
+    "b": 2.56
+   }
+  ],
+  "kaynak": "L34_0.mp3"
+ },
+ "L35": {
+  "kim": "NECDET",
+  "sure": 3.8,
+  "stt": "Taşındı işte. Bir gece. Eşyalarını bile almadan.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Taşındı",
+    "a": 0.04,
+    "b": 0.5
+   },
+   {
+    "k": "işte.",
+    "a": 0.54,
+    "b": 0.9
+   },
+   {
+    "k": "Bir",
+    "a": 1.46,
+    "b": 1.56
+   },
+   {
+    "k": "gece.",
+    "a": 1.6,
+    "b": 1.92
+   },
+   {
+    "k": "Eşyalarını",
+    "a": 2.42,
+    "b": 3.02
+   },
+   {
+    "k": "bile",
+    "a": 3.06,
+    "b": 3.24
+   },
+   {
+    "k": "almadan.",
+    "a": 3.32,
+    "b": 3.74
+   }
+  ],
+  "kaynak": "L35_0.mp3"
+ },
+ "L36": {
+  "kim": "NECDET",
+  "sure": 1.88,
+  "stt": "Siz kurallara uyun, yeter.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Siz",
+    "a": 0.1,
+    "b": 0.32
+   },
+   {
+    "k": "kurallara",
+    "a": 0.38,
+    "b": 0.82
+   },
+   {
+    "k": "uyun,",
+    "a": 0.88,
+    "b": 1.12
+   },
+   {
+    "k": "yeter.",
+    "a": 1.4,
+    "b": 1.76
+   }
+  ],
+  "kaynak": "L36_0.mp3"
+ },
+ "L37": {
+  "kim": "DEFNE",
+  "sure": 2.74,
+  "stt": "Posta kutusu hâlâ onun adına doluyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Posta",
+    "a": 0.0,
+    "b": 0.36
+   },
+   {
+    "k": "kutusu",
+    "a": 0.42,
+    "b": 0.88
+   },
+   {
+    "k": "hâlâ",
+    "a": 1.16,
+    "b": 1.54
+   },
+   {
+    "k": "onun",
+    "a": 1.64,
+    "b": 1.84
+   },
+   {
+    "k": "adına",
+    "a": 1.9,
+    "b": 2.18
+   },
+   {
+    "k": "doluyordu.",
+    "a": 2.22,
+    "b": 2.82
+   }
+  ],
+  "kaynak": "L37_0.mp3"
+ },
+ "L38": {
+  "kim": "RIZA",
+  "sure": 3.56,
+  "stt": "Selin iyi kızdı. Bir kere unuttu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Selin",
+    "a": 0.14,
+    "b": 0.6
+   },
+   {
+    "k": "iyi",
+    "a": 0.8,
+    "b": 0.98
+   },
+   {
+    "k": "kızdı.",
+    "a": 1.06,
+    "b": 1.46
+   },
+   {
+    "k": "Bir",
+    "a": 2.52,
+    "b": 2.62
+   },
+   {
+    "k": "kere",
+    "a": 2.68,
+    "b": 2.92
+   },
+   {
+    "k": "unuttu.",
+    "a": 2.98,
+    "b": 3.44
+   }
+  ],
+  "kaynak": "L38_0.mp3"
+ },
+ "L39": {
+  "kim": "DEFNE",
+  "sure": 2.72,
+  "stt": "İkinci gece çöpümü tam saatinde koydum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İkinci",
+    "a": 0.04,
+    "b": 0.44
+   },
+   {
+    "k": "gece",
+    "a": 0.5,
+    "b": 0.8
+   },
+   {
+    "k": "çöpümü",
+    "a": 1.04,
+    "b": 1.44
+   },
+   {
+    "k": "tam",
+    "a": 1.58,
+    "b": 1.82
+   },
+   {
+    "k": "saatinde",
+    "a": 1.9,
+    "b": 2.44
+   },
+   {
+    "k": "koydum.",
+    "a": 2.5,
+    "b": 2.88
+   }
+  ],
+  "kaynak": "L39_2.mp3"
+ },
+ "L41": {
+  "kim": "DEFNE",
+  "sure": 1.16,
+  "stt": "Bu kez uyumadım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.04,
+    "b": 0.12
+   },
+   {
+    "k": "kez",
+    "a": 0.18,
+    "b": 0.46
+   },
+   {
+    "k": "uyumadım.",
+    "a": 0.58,
+    "b": 1.14
+   }
+  ],
+  "kaynak": "L41_0.mp3"
+ },
+ "L42": {
+  "kim": "DEFNE",
+  "sure": 2.34,
+  "stt": "Torbalar teker teker kayboluyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Torbalar",
+    "a": 0.06,
+    "b": 0.62
+   },
+   {
+    "k": "teker",
+    "a": 0.74,
+    "b": 1.08
+   },
+   {
+    "k": "teker",
+    "a": 1.16,
+    "b": 1.46
+   },
+   {
+    "k": "kayboluyordu.",
+    "a": 1.56,
+    "b": 2.38
+   }
+  ],
+  "kaynak": "L42_0.mp3"
+ },
+ "L43": {
+  "kim": "DEFNE",
+  "sure": 1.94,
+  "stt": "Ama hiç ayak sesi yoktu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.08,
+    "b": 0.36
+   },
+   {
+    "k": "hiç",
+    "a": 0.44,
+    "b": 0.68
+   },
+   {
+    "k": "ayak",
+    "a": 0.76,
+    "b": 1.04
+   },
+   {
+    "k": "sesi",
+    "a": 1.1,
+    "b": 1.4
+   },
+   {
+    "k": "yoktu.",
+    "a": 1.44,
+    "b": 1.88
+   }
+  ],
+  "kaynak": "L43_0.mp3"
+ },
+ "L44": {
+  "kim": "DEFNE",
+  "sure": 1.52,
+  "stt": "Kuralı biliyordum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kuralı",
+    "a": -0.08,
+    "b": 0.42
+   },
+   {
+    "k": "biliyordum.",
+    "a": 0.68,
+    "b": 1.42
+   }
+  ],
+  "kaynak": "L44_0.mp3"
+ },
+ "L45": {
+  "kim": "DEFNE",
+  "sure": 2.1,
+  "stt": "Ama ıslak izleri takip ettim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.1,
+    "b": 0.36
+   },
+   {
+    "k": "ıslak",
+    "a": 0.62,
+    "b": 0.96
+   },
+   {
+    "k": "izleri",
+    "a": 1.0,
+    "b": 1.32
+   },
+   {
+    "k": "takip",
+    "a": 1.38,
+    "b": 1.72
+   },
+   {
+    "k": "ettim.",
+    "a": 1.76,
+    "b": 2.04
+   }
+  ],
+  "kaynak": "L45_0.mp3"
+ },
+ "L47": {
+  "kim": "RIZA",
+  "sure": 2.18,
+  "stt": "Kazan her gece doymalı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kazan",
+    "a": 0.08,
+    "b": 0.62
+   },
+   {
+    "k": "her",
+    "a": 0.88,
+    "b": 1.1
+   },
+   {
+    "k": "gece",
+    "a": 1.18,
+    "b": 1.48
+   },
+   {
+    "k": "doymalı.",
+    "a": 1.56,
+    "b": 2.14
+   }
+  ],
+  "kaynak": "L47_0.mp3"
+ },
+ "L48": {
+  "kim": "RIZA",
+  "sure": 3.04,
+  "stt": "Doymazsa kendisi seçer.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Doymazsa",
+    "a": 0.1,
+    "b": 0.86
+   },
+   {
+    "k": "kendisi",
+    "a": 1.96,
+    "b": 2.4
+   },
+   {
+    "k": "seçer.",
+    "a": 2.46,
+    "b": 2.92
+   }
+  ],
+  "kaynak": "L48_0.mp3"
+ },
+ "L49": {
+  "kim": "DEFNE",
+  "sure": 2.1,
+  "stt": "Duvarda kazanın gölgesi vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Duvarda",
+    "a": 0.06,
+    "b": 0.5
+   },
+   {
+    "k": "kazanın",
+    "a": 0.58,
+    "b": 1.04
+   },
+   {
+    "k": "gölgesi",
+    "a": 1.1,
+    "b": 1.58
+   },
+   {
+    "k": "vardı.",
+    "a": 1.64,
+    "b": 2.08
+   }
+  ],
+  "kaynak": "L49_0.mp3"
+ },
+ "L50": {
+  "kim": "DEFNE",
+  "sure": 2.04,
+  "stt": "Ama adamın gölgesi yoktu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.08,
+    "b": 0.32
+   },
+   {
+    "k": "adamın",
+    "a": 0.4,
+    "b": 0.86
+   },
+   {
+    "k": "gölgesi",
+    "a": 0.9,
+    "b": 1.48
+   },
+   {
+    "k": "yoktu.",
+    "a": 1.52,
+    "b": 2.04
+   }
+  ],
+  "kaynak": "L50_0.mp3"
+ },
+ "L52": {
+  "kim": "RIZA",
+  "sure": 2.5,
+  "stt": "Kızım, bodruma inilmez.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kızım,",
+    "a": 0.06,
+    "b": 0.4
+   },
+   {
+    "k": "bodruma",
+    "a": 1.2,
+    "b": 1.66
+   },
+   {
+    "k": "inilmez.",
+    "a": 1.72,
+    "b": 2.38
+   }
+  ],
+  "kaynak": "L52_0.mp3"
+ },
+ "L53": {
+  "kim": "RIZA",
+  "sure": 2.06,
+  "stt": "Ama madem indin...",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.08,
+    "b": 0.4
+   },
+   {
+    "k": "madem",
+    "a": 0.88,
+    "b": 1.36
+   },
+   {
+    "k": "indin...",
+    "a": 1.44,
+    "b": 1.9
+   }
+  ],
+  "kaynak": "L53_0.mp3"
+ },
+ "L54": {
+  "kim": "RIZA",
+  "sure": 1.56,
+  "stt": "Kürek artık senin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kürek",
+    "a": 0.06,
+    "b": 0.46
+   },
+   {
+    "k": "artık",
+    "a": 0.8,
+    "b": 1.12
+   },
+   {
+    "k": "senin.",
+    "a": 1.2,
+    "b": 1.5
+   }
+  ],
+  "kaynak": "L54_0.mp3"
+ }
+}

@@ -1,0 +1,5 @@
+cikti/
+ses/test/
+*.log
+__pycache__/
+node_modules

@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+"""
+KAPICI DAİRESİ — Adım 2: Ses efektleri ve müzik (ElevenLabs)
+Çıktı: ses/efekt/<ad>.mp3 , ses/muzik/<ad>.mp3
+Kullanım: python3 araclar/2_efekt_muzik.py [ad ...]   (verilmezse eksikleri üretir)
+"""
+import os, sys, json
+from concurrent.futures import ThreadPoolExecutor
+sys.path.insert(0, os.path.dirname(__file__))
+from el import efekt, istek, abonelik
+
+KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+
+EFEKT = {
+    # ad: (ElevenLabs açıklaması, süre sn, döngü mü)
+    "tik":            ("A single sharp mechanical click of an old apartment stairwell timer light push button, followed by the faint electric buzz of a bulb turning on, echoing marble stairwell, close", 1.5, False),
+    "tik_son":        ("An old stairwell timer light switching off with a dry mechanical click, the bulb hum stops, then silence in an echoing marble stairwell", 1.5, False),
+    "supurge":        ("Slow steady broom strokes sweeping marble stairs at night, echoing empty apartment stairwell, distant, no voices", 5, True),
+    "paspas":         ("A wet mop sloshing in a metal bucket, wringing water, then mopping a wet marble floor, echoing stairwell at night", 4.5, False),
+    "damla":          ("Slow water drops dripping onto a wet marble floor in a silent echoing stairwell", 5, True),
+    "kalorifer":      ("Old cast iron radiator ticking, knocking and gurgling as hot water flows through old pipes, quiet room at night", 6, True),
+    "kazan":          ("Old coal boiler furnace roaring low in a basement, deep rumble, fire crackling inside an iron furnace, no music", 12, True),
+    "kurek":          ("A metal shovel scraping into a pile of coal and throwing it into a burning furnace, clattering coal, close", 3, False),
+    "zincir":         ("A metal door chain rattling on an old apartment door, close", 1.5, False),
+    "sehir_gun":      ("Old Istanbul neighborhood street ambience on a sunny afternoon, distant seagulls, light traffic far away, a faint distant street vendor, no music", 12, True),
+    "taksi":          ("A yellow taxi trunk closing, car door shut, then the taxi driving away down a narrow cobblestone street", 4, False),
+    "koli":           ("Cardboard moving boxes being dropped and dragged on a wooden floor, close", 2.5, False),
+    "merdiven":       ("Footsteps of a woman climbing marble apartment stairs carrying a heavy box, breathing, echoing stairwell", 4, False),
+    "demir_kapi":     ("A heavy old green iron basement door slowly creaking open, long rusty metal hinge groan, echoing basement", 3.5, False),
+    "anahtar":        ("A bunch of keys jingling, then a key turning in an old apartment door lock and the door opening", 2.5, False),
+    "posta":          ("A small brass mailbox door squeaking open, a few envelopes sliding out", 2, False),
+    "kagit":          ("Unfolding an old crumpled paper note, close", 1.5, False),
+    "buzdolabi":      ("Pulling an old refrigerator away from a wall, scraping on the kitchen floor, bottles clinking inside", 2.5, False),
+    "poset":          ("A plastic garbage bag rustling as it is picked up and tied, close", 2, False),
+    "ekmek_poset":    ("A paper bakery bag with warm bread rustling as it is taken off a door handle", 1.8, False),
+    "apartman_gece":  ("Very quiet old apartment building at night, faint distant city hum, a refrigerator humming softly, room tone, no music, no voices", 12, True),
+    "bodrum":         ("Dark basement ambience, low electrical hum, slow water dripping from old pipes, a distant boiler rumble, eerie, no music, no voices", 12, True),
+    "mirilti":        ("An old man softly humming a slow sad wordless Anatolian folk melody to himself, far away in an echoing marble stairwell at night, no words", 9, False),
+    "korku_vurus":    ("Deep cinematic horror impact boom with a long dark reverb tail", 3, False),
+    "yukselen":       ("Eerie rising tension riser, reversed reverb whoosh building up, horror trailer, short", 2.5, False),
+    "kombi":          ("A wall mounted gas combi boiler clicking and igniting with a soft whoosh, then humming", 2.5, False),
+    "saat_gece":      ("An old wall clock ticking in a completely silent apartment at night, close", 6, True),
+}
+
+MUZIK = {
+    # ad: (istem, süre ms)
+    "k1_tema":   ("Light acoustic guitar with soft pizzicato strings and a gentle clarinet, a young woman moving into an old Istanbul apartment building, curious, warm and slightly quirky with a subtle mysterious undertone, slow tempo, no percussion, no vocals, animation score", 30000),
+    "k2_gece":   ("Dark minimal ambient drone with low cello and a faint ticking pulse, an old apartment stairwell at three in the morning, quiet creeping tension, light horror, no percussion, no vocals, cinematic", 50000),
+    "k3_sabah":  ("Slow nostalgic melody on a solo baglama saz with a soft string pad, an old Istanbul apartment in the morning, the kindness of a caretaker who died long ago, warm but eerie and sad, no percussion, no vocals", 42000),
+    "k4_not":    ("Sparse mysterious solo piano with soft low strings, finding an old note left by a missing previous tenant, unsettling, slow, quiet, light horror, no percussion, no vocals", 40000),
+    "k5_bodrum": ("Dark tense ambient score for a night in an old apartment building, a low pulse like a slow heartbeat, deep cello, distant metallic scrapes, cold high strings, slowly rising dread towards a basement furnace, light horror, no vocals, cinematic", 75000),
+    "k6_son":    ("Short mysterious music box motif with a faint baglama note, soft and eerie, ending on a single held note, no percussion, no vocals", 9000),
+}
+
+
+def uret_efekt(ad):
+    yol = os.path.join(KOK, "ses", "efekt", ad + ".mp3")
+    if os.path.exists(yol): return ad, "var"
+    aciklama, sure, dongu = EFEKT[ad]
+    open(yol, "wb").write(efekt(aciklama, sure, etki=0.6, dongu=dongu))
+    return ad, "üretildi"
+
+
+def uret_muzik(ad):
+    yol = os.path.join(KOK, "ses", "muzik", ad + ".mp3")
+    if os.path.exists(yol): return ad, "var"
+    prompt, ms = MUZIK[ad]
+    b = istek("/v1/music?output_format=mp3_44100_192",
+              {"prompt": prompt, "music_length_ms": ms, "model_id": "music_v1"}, "POST", ham=True, zaman=600)
+    open(yol, "wb").write(b)
+    return ad, "üretildi"
+
+
+def main():
+    os.makedirs(os.path.join(KOK, "ses", "efekt"), exist_ok=True)
+    os.makedirs(os.path.join(KOK, "ses", "muzik"), exist_ok=True)
+    secili = [a for a in sys.argv[1:] if not a.startswith("--")]
+    for ad in secili:
+        for klasor in ("efekt", "muzik"):
+            p = os.path.join(KOK, "ses", klasor, ad + ".mp3")
+            if os.path.exists(p): os.remove(p)
+    ef = [a for a in EFEKT if not secili or a in secili]
+    mz = [a for a in MUZIK if not secili or a in secili]
+    print("kota:", abonelik())
+    with ThreadPoolExecutor(1 if "--sirali" in sys.argv else 2) as ex:
+        for ad, d in ex.map(lambda a: _guvenli(uret_efekt, a), ef): print("efekt", ad, d, flush=True)
+        for ad, d in ex.map(lambda a: _guvenli(uret_muzik, a), mz): print("müzik", ad, d, flush=True)
+    print("kota:", abonelik())
+
+
+def _guvenli(f, a):
+    try: return f(a)
+    except Exception as e: return a, "HATA " + str(e)[:300]
+
+
+if __name__ == "__main__":
+    main()
