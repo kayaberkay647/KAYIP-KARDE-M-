@@ -55,7 +55,7 @@ BOLUM=02 python3 araclar/1_seslendir.py      # 51 replik, aynı sesler
 BOLUM=02 python3 araclar/3_zaman.py
 BOLUM=02 python3 araclar/4_mix.py
 BOLUM=02 bash araclar/5_render.sh
-BOLUM=02 bash araclar/6_birlestir.sh         # → bolum02/cikti/KAPICI-DAIRESI_Bolum-02.mp4
+BOLUM=02 SINIR=10M bash araclar/6_birlestir.sh   # → bolum02/cikti/KAPICI-DAIRESI_Bolum-02.mp4 (gece kaydı greni için bit hızı tavanı)
 ```
 
 - **Yeni efektler:** `sabah_kus`, `lavabo`, `kayit_bip`, `cizirti`, `kukreme`, `kosu`, `basinc`, `kapi_aralik`.
