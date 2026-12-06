@@ -361,12 +361,13 @@ function kapicilarSayfasi(ctx, x, y, w, h, rot, f = 1, cizik = 1) {
 }
 
 // ---------- basınç saati ----------
-function basincSaati(ctx, x, y, r, deger, t) {
+function basincSaati(ctx, x, y, r, deger, t, o = {}) {
   ctx.save(); ctx.translate(x, y);
   sekil(ctx, elips(0, 0, r * 1.12, r * 1.12), '#8a6a2a', { lw: 6, golge: (c) => { c.fillStyle = 'rgba(255,220,150,0.25)'; c.beginPath(); c.arc(-r * 0.3, -r * 0.5, r * 0.6, 0, 7); c.fill(); } });
   sekil(ctx, elips(0, 0, r, r), '#efe8d6', { lw: 5 });
   const a0 = -Math.PI * 1.25, a1 = Math.PI * 0.25;
   ctx.lineWidth = r * 0.12; ctx.strokeStyle = '#c0392b'; ctx.beginPath(); ctx.arc(0, 0, r * 0.8, lerp(a0, a1, 0.75), a1); ctx.stroke();
+  if (o.yesil) { ctx.strokeStyle = `rgba(46,160,80,${o.yesil})`; ctx.beginPath(); ctx.arc(0, 0, r * 0.8, lerp(a0, a1, 0.08), lerp(a0, a1, 0.45)); ctx.stroke(); }
   ctx.strokeStyle = '#2a2a2e'; ctx.fillStyle = '#2a2a2e'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `bold ${Math.round(r * 0.16)}px Sans2`;
   for (let i = 0; i <= 10; i++) { const a = lerp(a0, a1, i / 10), L = i % 2 ? 0.08 : 0.15; ctx.lineWidth = i % 2 ? 3 : 6; ctx.beginPath(); ctx.moveTo(Math.cos(a) * r * 0.9, Math.sin(a) * r * 0.9); ctx.lineTo(Math.cos(a) * r * (0.9 - L), Math.sin(a) * r * (0.9 - L)); ctx.stroke(); if (i % 2 === 0) ctx.fillText(String(i), Math.cos(a) * r * 0.6, Math.sin(a) * r * 0.6); }
   ctx.font = `bold ${Math.round(r * 0.11)}px Sans2`; ctx.fillText('kg/cm²', 0, r * 0.42);

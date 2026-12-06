@@ -6,6 +6,8 @@ case "$BOLUM" in
   01) BASLIK="Kapıcı Dairesi — 1. Bölüm: Çöpünü Unutma" ;;
   02) BASLIK="Kapıcı Dairesi — 2. Bölüm: Kazan Dairesi" ;;
   03) BASLIK="Kapıcı Dairesi — 3. Bölüm: Satılık Daire" ;;
+  04) BASLIK="Kapıcı Dairesi — 4. Bölüm: Yeni Kapıcı" ;;
+  05) BASLIK="Kapıcı Dairesi — 5. Bölüm: Son Torba" ;;
   *) BASLIK="Kapıcı Dairesi — $((10#$BOLUM)). Bölüm" ;;
 esac
 D="bolum$BOLUM"

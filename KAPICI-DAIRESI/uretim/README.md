@@ -79,6 +79,41 @@ BOLUM=03 SINIR=10M bash araclar/6_birlestir.sh   # → bolum03/cikti/KAPICI-DAIR
 - **Yeni müzik:** `k10_komurluk`.
 - **`bolum03/plan.py`:** `SON_TIK`, 54. çekimde ekranın karardığı andır. Görüntü (`b03/s5_komurluk.js`) aynı formülü kullanır.
 
+## 4. Bölüm — "Yeni Kapıcı"
+
+Senaryo: `../senaryo/Bolum-04-Yeni-Kapici.md`
+
+```bash
+BOLUM=04 python3 araclar/replik_cikar.py ../senaryo/Bolum-04-Yeni-Kapici.md   # → bolum04/veri/replikler.json
+BOLUM=04 python3 araclar/1_seslendir.py      # 54 replik, aynı sesler
+BOLUM=04 python3 araclar/3_zaman.py
+BOLUM=04 python3 araclar/4_mix.py
+BOLUM=04 bash araclar/5_render.sh
+BOLUM=04 SINIR=10M bash araclar/6_birlestir.sh   # → bolum04/cikti/KAPICI-DAIRESI_Bolum-04.mp4
+```
+
+- **Yeni efektler:** `ates_merdiven`, `sicak_kapi`.
+- **Yeni müzik:** `k11_kapici`.
+- **`araclar/replik_cikar.py`:** senaryo markdown tablolarını okuyup `replikler.json` üretir; sesleri 3. bölümden alır.
+- **`bolum04/plan.py`:** `SON_TIK`, 54. çekimde ekranın karardığı andır (0,45 + L54 + 0,45). Görüntü (`b04/s5_yarisi.js`) aynı formülü kullanır.
+
+## 5. Bölüm — "Son Torba" (sezon finali)
+
+Senaryo: `../senaryo/Bolum-05-Son-Torba.md`
+
+```bash
+BOLUM=05 python3 araclar/replik_cikar.py ../senaryo/Bolum-05-Son-Torba.md   # 53 replik (44. çekim sessiz)
+BOLUM=05 python3 araclar/1_seslendir.py
+BOLUM=05 python3 araclar/3_zaman.py
+BOLUM=05 python3 araclar/4_mix.py
+BOLUM=05 bash araclar/5_render.sh
+BOLUM=05 SINIR=10M bash araclar/6_birlestir.sh   # → bolum05/cikti/KAPICI-DAIRESI_Bolum-05.mp4
+```
+
+- **Yeni efektler:** `keceli`, `ates_sonme`, `ruh_isilti`, `bavul`.
+- **Yeni müzik:** `k12_final` (45–54. çekimler ve bitiş kartı).
+- **`bolum05/plan.py`:** bitiş kartı 5,5 sn; `SON_TIK` = 0,4 + L54 + 0,45. Görüntü (`b05/s5_soner.js`) aynı formülü kullanır.
+
 ## Animasyon (`animasyon/`)
 
 - **`cekirdek.js`, `karakter.js`, `ortak.js`, `katman.js`, `render.js`:** motor, Kış Gelince'den uyarlandı.
@@ -123,6 +158,19 @@ BOLUM=03 SINIR=10M bash araclar/6_birlestir.sh   # → bolum03/cikti/KAPICI-DAIR
   - `b03/s4_kapi.js` (31–38)
   - `b03/s5_komurluk.js` (39–54)
   - `b03/bitis.js` (bitiş kartı)
+
+- **Kadraj kuralı (4. bölümden itibaren): hiçbir karakter yarım görünmez.**
+  - Her karakter her çekimde baştan ayağa kadrajdadır; kopuk el/kol çizilmez; yakın plan yalnızca nesnelerdir.
+  - `kadraj.js` bunu denetler: her çekimi birkaç anda çizer, her kişinin tam boy kutusu ekran dışına taşıyorsa, belden yukarı çizildiyse ya da kopuk el çizildiyse bildirir.
+  - `BOLUM=04 node kadraj.js 1-54 [--an 0.05,0.5,0.95]` → "Kadraj tamam" yazmalı.
+- **`karakter.js`:** yeni kıyafetler `DEFNE_KAPICI` (hırka + gri kapıcı önlüğü), `NECDET_GECE` (bordo sabahlık), yeni karakter `SELIN`.
+- **`b04/ortak4.js`** (4. ve 5. bölüm ortak):
+  - "Yeni kapıcımız" ilanı ve hol panosu, 1 numaralı kapı (ateş/duman, satılık ilanı), kömürlük kapısının içi.
+  - Kazan dairesi (taşan alev), merdivenden tırmanan ateş dalgası, kapı altından sızan ateş, numaralı torba sırası.
+  - `kisi`: tam boy karakter (göz kırpma ve ağız otomatik); Rıza siluet/sırt; kürek, torba, defter, anahtarlık tutma; Arda'nın 4. resmi.
+- **`b02/ortak2.js` `basincSaati`:** isteğe bağlı yeşil bölge (`{ yesil }`). **`b03/ortak3.js` `ilan`:** daire ve bilgi metni seçenekleri.
+- **4. bölüm çekim dosyaları:** `b04/s1_dun.js` (1–12), `b04/s2_kurallar.js` (13–21), `b04/s3_ruya.js` (22–30), `b04/s4_gece.js` (31–38), `b04/s5_yarisi.js` (39–54), `b04/bitis.js`.
+- **5. bölüm çekim dosyaları:** `b05/s1_ekmek.js` (1–12), `b05/s2_sir.js` (13–21), `b05/s3_defter.js` (22–30), `b05/s4_torba.js` (31–38), `b05/s5_soner.js` (39–54), `b05/bitis.js`.
 
 Önizleme:
 

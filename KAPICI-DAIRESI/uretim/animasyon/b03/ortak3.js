@@ -29,10 +29,10 @@ function ilan(ctx, x, y, w, rot = 0, o = {}) {
   ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
   ctx.fillStyle = '#c0392b'; ctx.fillRect(-w / 2 + 20 * k, -h / 2 + 22 * k, w - 40 * k, 98 * k);
   ctx.font = `bold ${Math.round(76 * k)}px Sans2`; ctx.fillStyle = '#ffffff'; ctx.letterSpacing = `${Math.max(1, Math.round(5 * k))}px`; ctx.fillText('SATILIK', 0, -h / 2 + 99 * k); ctx.letterSpacing = '0px';
-  ctx.font = `bold ${Math.round(44 * k)}px Sans2`; ctx.fillStyle = '#1e1e22'; ctx.fillText('DAİRE 4', 0, -h / 2 + 176 * k);
+  ctx.font = `bold ${Math.round(44 * k)}px Sans2`; ctx.fillStyle = '#1e1e22'; ctx.fillText(o.daire || 'DAİRE 4', 0, -h / 2 + 176 * k);
   ctx.font = `${Math.round(28 * k)}px Sans2`; ctx.fillStyle = '#3a3a40'; ctx.fillText('Bilgi için:', 0, -h / 2 + 232 * k);
-  ctx.font = `bold ${Math.round(33 * k)}px Sans2`; ctx.fillStyle = '#1e1e22'; ctx.fillText('Yönetici Necdet Bey', 0, -h / 2 + 276 * k);
-  ctx.font = `${Math.round(31 * k)}px Sans2`; ctx.fillText('Daire 1', 0, -h / 2 + 316 * k);
+  ctx.font = `bold ${Math.round(33 * k)}px Sans2`; ctx.fillStyle = '#1e1e22'; ctx.fillText(o.bilgi || 'Yönetici Necdet Bey', 0, -h / 2 + 276 * k);
+  ctx.font = `${Math.round(31 * k)}px Sans2`; ctx.fillText(o.bilgiNo || 'Daire 1', 0, -h / 2 + 316 * k);
   ctx.fillStyle = '#a0a0a8'; ctx.fillRect(-w / 2 + 70 * k, -h / 2 + 344 * k, w - 140 * k, Math.max(1, 2 * k));
   ctx.font = `${Math.round(25 * k)}px Sans2`; ctx.fillStyle = '#4a4a52'; ctx.fillText('Eşyalı. Hemen teslim.', 0, -h / 2 + 386 * k);
   for (const [bx, by, br] of [[-w / 2 + 8 * k, -h / 2 + 4 * k, -0.7], [w / 2 - 8 * k, -h / 2 + 6 * k, 0.7], [-w / 2 + 8 * k, h / 2 - 6 * k, 0.7]]) {

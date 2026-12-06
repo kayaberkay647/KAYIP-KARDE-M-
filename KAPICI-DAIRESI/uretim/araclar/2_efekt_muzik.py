@@ -58,6 +58,14 @@ EFEKT = {
     "demir_vurma":    ("A woman banging her fists desperately on a heavy iron door, muffled metallic thuds, echoing basement", 3, False),
     "fener":          ("A small smartphone flashlight being switched off with a tiny click, then silence", 1, False),
     "komurluk":       ("Enclosed tight coal cellar room tone, muffled roaring furnace behind a brick wall, faint coal crackling, hot and claustrophobic, no music, no voices", 12, True),
+    # 4. bölüm
+    "ates_merdiven":  ("A wave of fire light and heat creeping up an old marble stairwell, low roaring flames, crackling, wood creaking from heat, rising whoosh, no music", 3.5, False),
+    "sicak_kapi":     ("An old wooden apartment door heating up, wood crackling and ticking, faint smoke hiss from under the door, tense, close", 3, False),
+    # 5. bölüm
+    "keceli":         ("A thick felt tip marker writing a number on a plastic garbage bag, squeaky marker strokes, close, quiet room", 1.5, False),
+    "ates_sonme":     ("A huge furnace fire suddenly dying out, a burst of hot steam hissing, embers crackling out, iron cooling and ticking, then deep silence, basement", 4, False),
+    "ruh_isilti":     ("Soft magical shimmering chime, gentle airy whoosh fading upward, calm and warm, ethereal, subtle", 3, False),
+    "bavul":          ("A rolling suitcase being pulled across a marble floor of an apartment lobby, wheels clicking over tiles, an iron entrance door opening", 3.5, False),
 }
 
 MUZIK = {
@@ -73,6 +81,8 @@ MUZIK = {
     "k8_defter": ("Tense low pizzicato strings and a slow ticking clock pulse with dark muted piano notes, a nervous building manager hiding an old ledger, suspense, light horror, no vocals, cinematic", 40000),
     "k9_kazan":  ("Dark driving horror score in an old coal boiler room, a deep heartbeat drum pulse slowly accelerating, low brass and cello, metallic scrapes, rising dread, a sudden swell near the end, no vocals, cinematic", 60000),
     # 3. bölüm
+    "k11_kapici": ("Tense determined dark score for a young woman doing her first night shift as the caretaker of a cursed apartment building, low pulsing strings, slow ticking clock rhythm, muted brass, building suspense, light horror, no vocals, cinematic", 45000),
+    "k12_final": ("Warm bittersweet finale theme, a solo baglama saz melody over soft strings and a gentle piano, a tired old caretaker ghost finally at peace, hopeful and sad, slow, no percussion, no vocals, cinematic", 60000),
     "k10_komurluk": ("Claustrophobic dark ambient horror score inside a coal cellar, slow breathing-like swells of low strings and a muffled distant furnace rumble, a faint detuned music box note returning, tension slowly tightening, no percussion, no vocals, cinematic", 60000),
 }
 

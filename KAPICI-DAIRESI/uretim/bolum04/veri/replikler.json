@@ -1,0 +1,483 @@
+{
+ "sesler": {
+  "DEFNE": {
+   "id": "aEJD8mYP0nuof1XHShVY",
+   "ad": "Gözde Arıkan",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "RIZA": {
+   "id": "QAABwpMjK3YR9pYW5FDO",
+   "ad": "Recep Sağlık",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "EMINE": {
+   "id": "gyxPK6bLXQAkBSCeAKvk",
+   "ad": "Sultan (tiyatro)",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "NECDET": {
+   "id": "LCHGt3rsPMP50Vs28amI",
+   "ad": "Mehmet Derindağ",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ARDA": {
+   "id": "6GYyziau4Hk8qdg7od5c",
+   "ad": "Betül Tuna",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Sabah ilan panosunda / benim adım yazıyordu.",
+   "tts": "[quiet, surprised] Sabah ilan panosunda benim adım yazıyordu."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Yeni kapıcımız... / Defne Hanım.",
+   "tts": "[slow, reading, disbelieving] Yeni kapıcımız... Defne Hanım."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Dün gece küreği / geri vermemiştim.",
+   "tts": "[low, remembering] Dün gece küreği geri vermemiştim."
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "Küreği ver, / kızım.",
+   "tts": "[low, slow, ominous] Küreği ver, kızım.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Hayır. / Kürek bende kalacak.",
+   "tts": "[frightened but firm] Hayır. Kürek bende kalacak."
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "O zaman / kapıcı sensin.",
+   "tts": "[low, amused, grave] O zaman kapıcı sensin.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Kilit kendiliğinden / döndü.",
+   "tts": "[hushed, amazed] Kilit kendiliğinden döndü."
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Emine Teyze'yi / evine çıkardım.",
+   "tts": "[quiet, tired] Emine Teyze'yi evine çıkardım."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "EMINE",
+   "tur": "konusma",
+   "altyazi": "Necdet ilanı / sabah sessizce söktü.",
+   "tts": "[whispering, nervous] Necdet ilanı sabah sessizce söktü."
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "EMINE",
+   "tur": "konusma",
+   "altyazi": "Kimse bir şey / sormadı kızım.",
+   "tts": "[whispering, worried] Kimse bir şey sormadı kızım."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "EMINE",
+   "tur": "konusma",
+   "altyazi": "Bu apartmanda / kapıcılar emekli olmaz.",
+   "tts": "[whispering, warning, grave] Bu apartmanda kapıcılar emekli olmaz."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Ben kimseyi / kazana vermeyeceğim.",
+   "tts": "[determined, quiet] Ben kimseyi kazana vermeyeceğim."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Öğlen yönetici / önlüğü getirdi.",
+   "tts": "[quiet, wary] Öğlen yönetici önlüğü getirdi."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Tebrikler Defne Hanım. / Kapıcımız oldunuz.",
+   "tts": "[fake cheerful, smooth] Tebrikler Defne Hanım. Kapıcımız oldunuz."
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Kurallar basit: / çöpler 23.00'te kapıda.",
+   "tts": "[businesslike, smooth] Kurallar basit: çöpler yirmi üçte kapıda."
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Gece yarısı / kazan doyar.",
+   "tts": "[calm, cold] Gece yarısı kazan doyar."
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Ya bir kapı / boş kalırsa?",
+   "tts": "[tense, careful] Ya bir kapı boş kalırsa?"
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "O zaman / siz seçersiniz.",
+   "tts": "[smiling, sinister, calm] O zaman siz seçersiniz."
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Ben kimseyi / seçmem.",
+   "tts": "[firm, quiet] Ben kimseyi seçmem."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Rıza da / öyle derdi.",
+   "tts": "[quiet, knowing, cold] Rıza da öyle derdi."
+  },
+  {
+   "id": "L21",
+   "cekim": 21,
+   "kim": "RIZA",
+   "tur": "ic",
+   "altyazi": "Kapıcı seçmezse... / kazan seçer.",
+   "tts": "[low, slow, ominous] Kapıcı seçmezse... kazan seçer.",
+   "isle": "ruh"
+  },
+  {
+   "id": "L22",
+   "cekim": 22,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Arda merdivende / beni bekliyordu.",
+   "tts": "[warm, quiet] Arda merdivende beni bekliyordu."
+  },
+  {
+   "id": "L23",
+   "cekim": 23,
+   "kim": "ARDA",
+   "tur": "konusma",
+   "altyazi": "Abla! Artık kapıcı / sen misin?",
+   "tts": "[excited, childlike] Abla! Artık kapıcı sen misin?"
+  },
+  {
+   "id": "L24",
+   "cekim": 24,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Öyleymiş.",
+   "tts": "[amused, tired] Öyleymiş."
+  },
+  {
+   "id": "L25",
+   "cekim": 25,
+   "kim": "ARDA",
+   "tur": "konusma",
+   "altyazi": "Sana bir resim / yaptım.",
+   "tts": "[shy, childlike] Sana bir resim yaptım."
+  },
+  {
+   "id": "L26",
+   "cekim": 26,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Kazanın yanında / bir çocuk vardı.",
+   "tts": "[hushed, uneasy] Kazanın yanında bir çocuk vardı."
+  },
+  {
+   "id": "L27",
+   "cekim": 27,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Bu çocuk kim, / Arda?",
+   "tts": "[gentle, worried] Bu çocuk kim, Arda?"
+  },
+  {
+   "id": "L28",
+   "cekim": 28,
+   "kim": "ARDA",
+   "tur": "konusma",
+   "altyazi": "Bilmiyorum. / Rüyamda gördüm.",
+   "tts": "[innocent, childlike] Bilmiyorum. Rüyamda gördüm."
+  },
+  {
+   "id": "L29",
+   "cekim": 29,
+   "kim": "ARDA",
+   "tur": "konusma",
+   "altyazi": "Annem bu gece / nöbette, abla.",
+   "tts": "[casual, childlike] Annem bu gece nöbette, abla."
+  },
+  {
+   "id": "L30",
+   "cekim": 30,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Arda bu gece / evde yalnızdı.",
+   "tts": "[low, worried] Arda bu gece evde yalnızdı."
+  },
+  {
+   "id": "L31",
+   "cekim": 31,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Saat 23.00'te / torbaları topladım.",
+   "tts": "[quiet, steady] Saat yirmi üçte torbaları topladım."
+  },
+  {
+   "id": "L32",
+   "cekim": 32,
+   "kim": "ARDA",
+   "tur": "konusma",
+   "altyazi": "Torbamı koydum, / abla!",
+   "tts": "[cheerful, childlike] Torbamı koydum, abla!"
+  },
+  {
+   "id": "L33",
+   "cekim": 33,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Bir numaranın önü / boştu.",
+   "tts": "[tense, hushed] Bir numaranın önü boştu."
+  },
+  {
+   "id": "L34",
+   "cekim": 34,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Bu gece çöpüm yok, / Defne Hanım.",
+   "tts": "[cold, smug] Bu gece çöpüm yok, Defne Hanım."
+  },
+  {
+   "id": "L35",
+   "cekim": 35,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Kural / herkes için.",
+   "tts": "[firm] Kural herkes için."
+  },
+  {
+   "id": "L36",
+   "cekim": 36,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Kuralı / ben yazdım.",
+   "tts": "[cold, whispering] Kuralı ben yazdım."
+  },
+  {
+   "id": "L37",
+   "cekim": 37,
+   "kim": "RIZA",
+   "tur": "ic",
+   "altyazi": "Kazan / on torba sayar.",
+   "tts": "[low, slow, ominous] Kazan on torba sayar.",
+   "isle": "ruh"
+  },
+  {
+   "id": "L38",
+   "cekim": 38,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Elimde dokuz torba / vardı.",
+   "tts": "[hushed, worried] Elimde dokuz torba vardı."
+  },
+  {
+   "id": "L39",
+   "cekim": 39,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Gece yarısı kazanı / doyurmaya başladım.",
+   "tts": "[tense, determined] Gece yarısı kazanı doyurmaya başladım."
+  },
+  {
+   "id": "L40",
+   "cekim": 40,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "Dokuz torba / yetmez, kızım.",
+   "tts": "[low, calm, without turning] Dokuz torba yetmez, kızım.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L41",
+   "cekim": 41,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Necdet bilerek / koymadı!",
+   "tts": "[angry, desperate] Necdet bilerek koymadı!"
+  },
+  {
+   "id": "L42",
+   "cekim": 42,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "Kazan bilmez. / Sayar.",
+   "tts": "[low, grave] Kazan bilmez. Sayar.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L43",
+   "cekim": 43,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "Bir kapı boş kalırsa / kazan kendisi seçer.",
+   "tts": "[low, slow, ominous] Bir kapı boş kalırsa kazan kendisi seçer.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L44",
+   "cekim": 44,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Ateşin ışığı / merdivenden yukarı çıktı.",
+   "tts": "[terrified, breathless] Ateşin ışığı merdivenden yukarı çıktı."
+  },
+  {
+   "id": "L45",
+   "cekim": 45,
+   "kim": "ARDA",
+   "tur": "konusma",
+   "altyazi": "Abla? / Kapım çok sıcak!",
+   "tts": "[scared, muffled, childlike] Abla? Kapım çok sıcak!",
+   "isle": "kapi"
+  },
+  {
+   "id": "L46",
+   "cekim": 46,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Kazan Arda'yı / seçiyordu.",
+   "tts": "[terrified, running, breathless] Kazan Arda'yı seçiyordu."
+  },
+  {
+   "id": "L47",
+   "cekim": 47,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Kapıcının her kapıda / anahtarı vardır.",
+   "tts": "[breathless, determined] Kapıcının her kapıda anahtarı vardır."
+  },
+  {
+   "id": "L48",
+   "cekim": 48,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Necdet'in torbası / kapının arkasındaydı.",
+   "tts": "[breathless, whispering] Necdet'in torbası kapının arkasındaydı."
+  },
+  {
+   "id": "L49",
+   "cekim": 49,
+   "kim": "NECDET",
+   "tur": "konusma",
+   "altyazi": "Ne yapıyorsunuz?!",
+   "tts": "[shocked, angry] Ne yapıyorsunuz?!"
+  },
+  {
+   "id": "L50",
+   "cekim": 50,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Kapıcılık, / Necdet Bey.",
+   "tts": "[cold, firm] Kapıcılık, Necdet Bey."
+  },
+  {
+   "id": "L51",
+   "cekim": 51,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Bir numarayı / kazana verdim.",
+   "tts": "[breathless, grave] Bir numarayı kazana verdim."
+  },
+  {
+   "id": "L52",
+   "cekim": 52,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "Kazan doydu.",
+   "tts": "[low, satisfied] Kazan doydu.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L53",
+   "cekim": 53,
+   "kim": "RIZA",
+   "tur": "konusma",
+   "altyazi": "İlk seçimini yaptın, / kapıcı.",
+   "tts": "[low, slow, proud, ominous] İlk seçimini yaptın, kapıcı.",
+   "isle": "bodrum"
+  },
+  {
+   "id": "L54",
+   "cekim": 54,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Kazan artık / bir numarayı tanıyordu.",
+   "tts": "[slow, haunted, quiet] Kazan artık bir numarayı tanıyordu."
+  }
+ ]
+}
