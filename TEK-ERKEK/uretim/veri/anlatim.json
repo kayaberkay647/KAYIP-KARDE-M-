@@ -1,0 +1,1461 @@
+{
+ "L01": {
+  "kim": "ANLATICI",
+  "metin": "Dünyadaki tek erkek sensin.",
+  "sure": 1.98,
+  "stt": "Dünyadaki tek erkek sensin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dünyadaki",
+    "a": 0.1,
+    "b": 0.66
+   },
+   {
+    "k": "tek",
+    "a": 0.82,
+    "b": 1.02
+   },
+   {
+    "k": "erkek",
+    "a": 1.08,
+    "b": 1.42
+   },
+   {
+    "k": "sensin.",
+    "a": 1.5,
+    "b": 1.94
+   }
+  ]
+ },
+ "L02": {
+  "kim": "ANLATICI",
+  "metin": "Ve sekiz milyar mutant seni arıyor.",
+  "sure": 2.4,
+  "stt": "Ve 8 milyar mutant seni arıyor.",
+  "benzerlik": 0.833,
+  "kelimeler": [
+   {
+    "k": "Ve",
+    "a": 0.08,
+    "b": 0.18
+   },
+   {
+    "k": "8",
+    "a": 0.32,
+    "b": 0.7
+   },
+   {
+    "k": "milyar",
+    "a": 0.74,
+    "b": 1.08
+   },
+   {
+    "k": "mutant",
+    "a": 1.16,
+    "b": 1.54
+   },
+   {
+    "k": "seni",
+    "a": 1.6,
+    "b": 1.84
+   },
+   {
+    "k": "arıyor.",
+    "a": 1.9,
+    "b": 2.3
+   }
+  ]
+ },
+ "L03": {
+  "kim": "ANLATICI",
+  "metin": "Her şey üç hafta önce, bir hapşırıkla başladı.",
+  "sure": 2.99,
+  "stt": "Her şey üç hafta önce bir hapşırıkla başladı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.04,
+    "b": 0.18
+   },
+   {
+    "k": "şey",
+    "a": 0.26,
+    "b": 0.44
+   },
+   {
+    "k": "üç",
+    "a": 0.6,
+    "b": 0.7
+   },
+   {
+    "k": "hafta",
+    "a": 0.76,
+    "b": 1.04
+   },
+   {
+    "k": "önce",
+    "a": 1.12,
+    "b": 1.46
+   },
+   {
+    "k": "bir",
+    "a": 1.74,
+    "b": 1.84
+   },
+   {
+    "k": "hapşırıkla",
+    "a": 1.88,
+    "b": 2.44
+   },
+   {
+    "k": "başladı.",
+    "a": 2.48,
+    "b": 2.92
+   }
+  ]
+ },
+ "L04": {
+  "kim": "ANLATICI",
+  "metin": "Adını bile koyamadılar. Haberlerde sadece \"Yeşil Grip\" dendi.",
+  "sure": 4.22,
+  "stt": "Adını bile koyamadılar. Haberlerde sadece \"Yeşil Grip\" dendi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Adını",
+    "a": 0.06,
+    "b": 0.34
+   },
+   {
+    "k": "bile",
+    "a": 0.38,
+    "b": 0.56
+   },
+   {
+    "k": "koyamadılar.",
+    "a": 0.62,
+    "b": 1.32
+   },
+   {
+    "k": "Haberlerde",
+    "a": 1.78,
+    "b": 2.42
+   },
+   {
+    "k": "sadece",
+    "a": 2.48,
+    "b": 3.0
+   },
+   {
+    "k": "\"Yeşil",
+    "a": 3.18,
+    "b": 3.52
+   },
+   {
+    "k": "Grip\"",
+    "a": 3.62,
+    "b": 3.84
+   },
+   {
+    "k": "dendi.",
+    "a": 3.92,
+    "b": 4.2
+   }
+  ]
+ },
+ "L05": {
+  "kim": "ANLATICI",
+  "metin": "Önce ateş. Sonra uykusuzluk. Sonra... gözler.",
+  "sure": 4.68,
+  "stt": "Önce ateş, sonra uykusuzluk, sonra gözler.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Önce",
+    "a": 0.06,
+    "b": 0.34
+   },
+   {
+    "k": "ateş,",
+    "a": 0.42,
+    "b": 0.82
+   },
+   {
+    "k": "sonra",
+    "a": 1.36,
+    "b": 1.66
+   },
+   {
+    "k": "uykusuzluk,",
+    "a": 1.7,
+    "b": 2.44
+   },
+   {
+    "k": "sonra",
+    "a": 3.04,
+    "b": 3.42
+   },
+   {
+    "k": "gözler.",
+    "a": 4.0,
+    "b": 4.56
+   }
+  ]
+ },
+ "L06": {
+  "kim": "ANLATICI",
+  "metin": "Yedi günde bütün dünya değişti.",
+  "sure": 2.18,
+  "stt": "Yedi günde bütün dünya değişti.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yedi",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "günde",
+    "a": 0.36,
+    "b": 0.7
+   },
+   {
+    "k": "bütün",
+    "a": 0.82,
+    "b": 1.14
+   },
+   {
+    "k": "dünya",
+    "a": 1.22,
+    "b": 1.56
+   },
+   {
+    "k": "değişti.",
+    "a": 1.62,
+    "b": 2.1
+   }
+  ]
+ },
+ "L07": {
+  "kim": "ANLATICI",
+  "metin": "Biri hariç.",
+  "sure": 0.96,
+  "stt": "Biri hariç.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Biri",
+    "a": 0.08,
+    "b": 0.3
+   },
+   {
+    "k": "hariç.",
+    "a": 0.36,
+    "b": 0.82
+   }
+  ]
+ },
+ "L08": {
+  "kim": "ANLATICI",
+  "metin": "O bir kişi sensin. Burak, yirmi altı yaşında. Motokurye.",
+  "sure": 4.47,
+  "stt": "O bir kişi sensin. Burak, 26 yaşında, motokurye.",
+  "benzerlik": 0.824,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.14
+   },
+   {
+    "k": "bir",
+    "a": 0.26,
+    "b": 0.42
+   },
+   {
+    "k": "kişi",
+    "a": 0.5,
+    "b": 0.74
+   },
+   {
+    "k": "sensin.",
+    "a": 0.84,
+    "b": 1.28
+   },
+   {
+    "k": "Burak,",
+    "a": 1.82,
+    "b": 2.14
+   },
+   {
+    "k": "26",
+    "a": 2.68,
+    "b": 3.0
+   },
+   {
+    "k": "yaşında,",
+    "a": 3.04,
+    "b": 3.44
+   },
+   {
+    "k": "motokurye.",
+    "a": 3.84,
+    "b": 4.42
+   }
+  ]
+ },
+ "L09": {
+  "kim": "ANLATICI",
+  "metin": "Virüs sana neden bulaşmadı, bilmiyorsun. Ama onlar biliyor.",
+  "sure": 4.2,
+  "stt": "Virüs sana neden bulaşmadı bilmiyorsun ama onlar biliyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Virüs",
+    "a": 0.1,
+    "b": 0.38
+   },
+   {
+    "k": "sana",
+    "a": 0.44,
+    "b": 0.68
+   },
+   {
+    "k": "neden",
+    "a": 0.72,
+    "b": 1.04
+   },
+   {
+    "k": "bulaşmadı",
+    "a": 1.08,
+    "b": 1.64
+   },
+   {
+    "k": "bilmiyorsun",
+    "a": 1.7,
+    "b": 2.38
+   },
+   {
+    "k": "ama",
+    "a": 2.96,
+    "b": 3.22
+   },
+   {
+    "k": "onlar",
+    "a": 3.3,
+    "b": 3.62
+   },
+   {
+    "k": "biliyor.",
+    "a": 3.7,
+    "b": 4.14
+   }
+  ]
+ },
+ "L10": {
+  "kim": "ANLATICI",
+  "metin": "Kanında aşı var.",
+  "sure": 1.03,
+  "stt": "Kanında aşı var.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kanında",
+    "a": 0.06,
+    "b": 0.46
+   },
+   {
+    "k": "aşı",
+    "a": 0.56,
+    "b": 0.78
+   },
+   {
+    "k": "var.",
+    "a": 0.84,
+    "b": 0.98
+   }
+  ]
+ },
+ "L11": {
+  "kim": "ANLATICI",
+  "metin": "Kural bir: Gece dışarı çıkma.",
+  "sure": 2.37,
+  "stt": "Kural bir: Gece dışarı çıkma.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kural",
+    "a": 0.06,
+    "b": 0.36
+   },
+   {
+    "k": "bir:",
+    "a": 0.42,
+    "b": 0.66
+   },
+   {
+    "k": "Gece",
+    "a": 1.28,
+    "b": 1.52
+   },
+   {
+    "k": "dışarı",
+    "a": 1.56,
+    "b": 1.92
+   },
+   {
+    "k": "çıkma.",
+    "a": 1.98,
+    "b": 2.3
+   }
+  ]
+ },
+ "L12": {
+  "kim": "ANLATICI",
+  "metin": "Mutantlar gündüz uyuyor. Gece ise sokaklar onların.",
+  "sure": 3.66,
+  "stt": "Mutantlar gündüz uyuyor, gece ise sokaklar onların.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Mutantlar",
+    "a": 0.06,
+    "b": 0.64
+   },
+   {
+    "k": "gündüz",
+    "a": 0.76,
+    "b": 1.12
+   },
+   {
+    "k": "uyuyor,",
+    "a": 1.2,
+    "b": 1.62
+   },
+   {
+    "k": "gece",
+    "a": 2.08,
+    "b": 2.34
+   },
+   {
+    "k": "ise",
+    "a": 2.4,
+    "b": 2.7
+   },
+   {
+    "k": "sokaklar",
+    "a": 2.76,
+    "b": 3.22
+   },
+   {
+    "k": "onların.",
+    "a": 3.3,
+    "b": 3.64
+   }
+  ]
+ },
+ "L13": {
+  "kim": "ANLATICI",
+  "metin": "Sen de öğle saatinde motoruna binip markete gidiyorsun.",
+  "sure": 3.27,
+  "stt": "Sen de öğle saatinde motoruna binip markete gidiyorsun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sen",
+    "a": 0.1,
+    "b": 0.26
+   },
+   {
+    "k": "de",
+    "a": 0.32,
+    "b": 0.52
+   },
+   {
+    "k": "öğle",
+    "a": 0.6,
+    "b": 0.8
+   },
+   {
+    "k": "saatinde",
+    "a": 0.86,
+    "b": 1.38
+   },
+   {
+    "k": "motoruna",
+    "a": 1.44,
+    "b": 1.86
+   },
+   {
+    "k": "binip",
+    "a": 1.92,
+    "b": 2.22
+   },
+   {
+    "k": "markete",
+    "a": 2.26,
+    "b": 2.66
+   },
+   {
+    "k": "gidiyorsun.",
+    "a": 2.7,
+    "b": 3.24
+   }
+  ]
+ },
+ "L14": {
+  "kim": "ANLATICI",
+  "metin": "Kasada biri uyuyor. Gözleri açık.",
+  "sure": 2.45,
+  "stt": "Kasada biri uyuyor. Gözleri açık.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kasada",
+    "a": 0.04,
+    "b": 0.4
+   },
+   {
+    "k": "biri",
+    "a": 0.48,
+    "b": 0.68
+   },
+   {
+    "k": "uyuyor.",
+    "a": 0.78,
+    "b": 1.24
+   },
+   {
+    "k": "Gözleri",
+    "a": 1.68,
+    "b": 2.08
+   },
+   {
+    "k": "açık.",
+    "a": 2.16,
+    "b": 2.42
+   }
+  ]
+ },
+ "L15": {
+  "kim": "ANLATICI",
+  "metin": "Kural iki: Kalbin hızlı atmasın.",
+  "sure": 2.55,
+  "stt": "Kural iki: Kalbin hızlı atmasın.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kural",
+    "a": 0.04,
+    "b": 0.3
+   },
+   {
+    "k": "iki:",
+    "a": 0.4,
+    "b": 0.62
+   },
+   {
+    "k": "Kalbin",
+    "a": 1.18,
+    "b": 1.58
+   },
+   {
+    "k": "hızlı",
+    "a": 1.64,
+    "b": 1.96
+   },
+   {
+    "k": "atmasın.",
+    "a": 2.02,
+    "b": 2.5
+   }
+  ]
+ },
+ "L16": {
+  "kim": "ANLATICI",
+  "metin": "Çünkü artık kalp atışını duyabiliyorlar.",
+  "sure": 2.47,
+  "stt": "Çünkü artık kalp atışını duyabiliyorlar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Çünkü",
+    "a": 0.06,
+    "b": 0.38
+   },
+   {
+    "k": "artık",
+    "a": 0.46,
+    "b": 0.8
+   },
+   {
+    "k": "kalp",
+    "a": 0.86,
+    "b": 1.1
+   },
+   {
+    "k": "atışını",
+    "a": 1.16,
+    "b": 1.52
+   },
+   {
+    "k": "duyabiliyorlar.",
+    "a": 1.58,
+    "b": 2.38
+   }
+  ]
+ },
+ "L17": {
+  "kim": "ANLATICI",
+  "metin": "Kasiyer birden başını kaldırıyor. Nabzın yüz otuz.",
+  "sure": 3.51,
+  "stt": "Kasiyer birden başını kaldırıyor. Nabzın 130.",
+  "benzerlik": 0.769,
+  "kelimeler": [
+   {
+    "k": "Kasiyer",
+    "a": 0.04,
+    "b": 0.48
+   },
+   {
+    "k": "birden",
+    "a": 0.6,
+    "b": 0.96
+   },
+   {
+    "k": "başını",
+    "a": 1.0,
+    "b": 1.3
+   },
+   {
+    "k": "kaldırıyor.",
+    "a": 1.34,
+    "b": 1.92
+   },
+   {
+    "k": "Nabzın",
+    "a": 2.5,
+    "b": 2.88
+   },
+   {
+    "k": "130.",
+    "a": 2.96,
+    "b": 3.42
+   }
+  ]
+ },
+ "L18": {
+  "kim": "ANLATICI",
+  "metin": "Nefesini tutuyorsun. O, yavaşça tekrar uykuya dalıyor.",
+  "sure": 3.84,
+  "stt": "Nefesini tutuyorsun. O yavaşça tekrar uykuya dalıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Nefesini",
+    "a": 0.06,
+    "b": 0.5
+   },
+   {
+    "k": "tutuyorsun.",
+    "a": 0.54,
+    "b": 1.1
+   },
+   {
+    "k": "O",
+    "a": 1.66,
+    "b": 1.76
+   },
+   {
+    "k": "yavaşça",
+    "a": 2.06,
+    "b": 2.54
+   },
+   {
+    "k": "tekrar",
+    "a": 2.62,
+    "b": 2.94
+   },
+   {
+    "k": "uykuya",
+    "a": 2.98,
+    "b": 3.3
+   },
+   {
+    "k": "dalıyor.",
+    "a": 3.34,
+    "b": 3.78
+   }
+  ]
+ },
+ "L19": {
+  "kim": "ANLATICI",
+  "metin": "Kural üç: Kimseye güvenme.",
+  "sure": 2.25,
+  "stt": "Kural üç: Kimseye güvenme.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kural",
+    "a": 0.02,
+    "b": 0.32
+   },
+   {
+    "k": "üç:",
+    "a": 0.44,
+    "b": 0.64
+   },
+   {
+    "k": "Kimseye",
+    "a": 1.26,
+    "b": 1.74
+   },
+   {
+    "k": "güvenme.",
+    "a": 1.82,
+    "b": 2.22
+   }
+  ]
+ },
+ "L20": {
+  "kim": "ANLATICI",
+  "metin": "Çünkü bazıları hâlâ konuşabiliyor. Hem de tıpkı bir insan gibi.",
+  "sure": 4.85,
+  "stt": "Çünkü bazıları hâlâ konuşabiliyor. Hem de tıpkı bir insan gibi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Çünkü",
+    "a": 0.06,
+    "b": 0.34
+   },
+   {
+    "k": "bazıları",
+    "a": 0.42,
+    "b": 1.1
+   },
+   {
+    "k": "hâlâ",
+    "a": 1.16,
+    "b": 1.52
+   },
+   {
+    "k": "konuşabiliyor.",
+    "a": 1.58,
+    "b": 2.4
+   },
+   {
+    "k": "Hem",
+    "a": 2.86,
+    "b": 3.0
+   },
+   {
+    "k": "de",
+    "a": 3.06,
+    "b": 3.46
+   },
+   {
+    "k": "tıpkı",
+    "a": 3.52,
+    "b": 3.84
+   },
+   {
+    "k": "bir",
+    "a": 3.88,
+    "b": 3.98
+   },
+   {
+    "k": "insan",
+    "a": 4.12,
+    "b": 4.52
+   },
+   {
+    "k": "gibi.",
+    "a": 4.58,
+    "b": 4.8
+   }
+  ]
+ },
+ "L21": {
+  "kim": "ANLATICI",
+  "metin": "Dokuzuncu gün. Telsizden bir kadın sesi geliyor.",
+  "sure": 3.41,
+  "stt": "Dokuzuncu gün. Telsizden bir kadın sesi geliyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dokuzuncu",
+    "a": 0.08,
+    "b": 0.6
+   },
+   {
+    "k": "gün.",
+    "a": 0.66,
+    "b": 0.86
+   },
+   {
+    "k": "Telsizden",
+    "a": 1.44,
+    "b": 2.04
+   },
+   {
+    "k": "bir",
+    "a": 2.08,
+    "b": 2.24
+   },
+   {
+    "k": "kadın",
+    "a": 2.3,
+    "b": 2.56
+   },
+   {
+    "k": "sesi",
+    "a": 2.6,
+    "b": 2.84
+   },
+   {
+    "k": "geliyor.",
+    "a": 2.88,
+    "b": 3.34
+   }
+  ]
+ },
+ "L22": {
+  "kim": "TELSIZ",
+  "metin": "Sağlam kalan var mı? Haydarpaşa Limanı. Cumartesi şafakta bir gemi kalkıyor.",
+  "sure": 5.77,
+  "stt": "Sağlam kalan var mı? Haydarpaşa Limanı. Cumartesi şafakta bir gemi kalkıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sağlam",
+    "a": 0.1,
+    "b": 0.42
+   },
+   {
+    "k": "kalan",
+    "a": 0.48,
+    "b": 0.76
+   },
+   {
+    "k": "var",
+    "a": 0.8,
+    "b": 0.96
+   },
+   {
+    "k": "mı?",
+    "a": 1.04,
+    "b": 1.16
+   },
+   {
+    "k": "Haydarpaşa",
+    "a": 1.8,
+    "b": 2.44
+   },
+   {
+    "k": "Limanı.",
+    "a": 2.48,
+    "b": 2.84
+   },
+   {
+    "k": "Cumartesi",
+    "a": 3.4,
+    "b": 3.96
+   },
+   {
+    "k": "şafakta",
+    "a": 4.019,
+    "b": 4.62
+   },
+   {
+    "k": "bir",
+    "a": 4.68,
+    "b": 4.82
+   },
+   {
+    "k": "gemi",
+    "a": 4.88,
+    "b": 5.1
+   },
+   {
+    "k": "kalkıyor.",
+    "a": 5.16,
+    "b": 5.74
+   }
+  ]
+ },
+ "L23": {
+  "kim": "ANLATICI",
+  "metin": "Cumartesiye iki gün var.",
+  "sure": 1.69,
+  "stt": "Cumartesiye iki gün var.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Cumartesiye",
+    "a": 0.1,
+    "b": 0.8
+   },
+   {
+    "k": "iki",
+    "a": 0.9,
+    "b": 1.08
+   },
+   {
+    "k": "gün",
+    "a": 1.14,
+    "b": 1.3
+   },
+   {
+    "k": "var.",
+    "a": 1.34,
+    "b": 1.58
+   }
+  ]
+ },
+ "L24": {
+  "kim": "ANLATICI",
+  "metin": "O gece kapın çalıyor.",
+  "sure": 1.28,
+  "stt": "O gece kapın çalıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.04,
+    "b": 0.08
+   },
+   {
+    "k": "gece",
+    "a": 0.16,
+    "b": 0.44
+   },
+   {
+    "k": "kapın",
+    "a": 0.5,
+    "b": 0.78
+   },
+   {
+    "k": "çalıyor.",
+    "a": 0.84,
+    "b": 1.26
+   }
+  ]
+ },
+ "L25": {
+  "kim": "ANLATICI",
+  "metin": "Kapı deliğinden bakıyorsun.",
+  "sure": 1.55,
+  "stt": "Kapı deliğinden bakıyorsun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapı",
+    "a": 0.06,
+    "b": 0.26
+   },
+   {
+    "k": "deliğinden",
+    "a": 0.3,
+    "b": 0.84
+   },
+   {
+    "k": "bakıyorsun.",
+    "a": 0.88,
+    "b": 1.48
+   }
+  ]
+ },
+ "L26": {
+  "kim": "ANLATICI",
+  "metin": "Küçük bir kız. Gözleri normal.",
+  "sure": 2.35,
+  "stt": "Küçük bir kız. Gözleri normal.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Küçük",
+    "a": 0.04,
+    "b": 0.3
+   },
+   {
+    "k": "bir",
+    "a": 0.36,
+    "b": 0.48
+   },
+   {
+    "k": "kız.",
+    "a": 0.58,
+    "b": 0.84
+   },
+   {
+    "k": "Gözleri",
+    "a": 1.4,
+    "b": 1.84
+   },
+   {
+    "k": "normal.",
+    "a": 1.92,
+    "b": 2.3
+   }
+  ]
+ },
+ "L27": {
+  "kim": "KIZ",
+  "metin": "Abi, annem limanda. Beni de götür.",
+  "sure": 2.75,
+  "stt": "Abi, annem limanda. Beni de götür.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abi,",
+    "a": 0.1,
+    "b": 0.36
+   },
+   {
+    "k": "annem",
+    "a": 0.76,
+    "b": 1.02
+   },
+   {
+    "k": "limanda.",
+    "a": 1.06,
+    "b": 1.52
+   },
+   {
+    "k": "Beni",
+    "a": 1.88,
+    "b": 2.06
+   },
+   {
+    "k": "de",
+    "a": 2.1,
+    "b": 2.18
+   },
+   {
+    "k": "götür.",
+    "a": 2.22,
+    "b": 2.6
+   }
+  ]
+ },
+ "L28": {
+  "kim": "ANLATICI",
+  "metin": "Ama kızın bileğinde... yeşil bir leke var.",
+  "sure": 3.12,
+  "stt": "Ama kızın bileğinde yeşil bir leke var.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.06,
+    "b": 0.28
+   },
+   {
+    "k": "kızın",
+    "a": 0.56,
+    "b": 0.86
+   },
+   {
+    "k": "bileğinde",
+    "a": 0.9,
+    "b": 1.5
+   },
+   {
+    "k": "yeşil",
+    "a": 2.14,
+    "b": 2.46
+   },
+   {
+    "k": "bir",
+    "a": 2.5,
+    "b": 2.6
+   },
+   {
+    "k": "leke",
+    "a": 2.64,
+    "b": 2.9
+   },
+   {
+    "k": "var.",
+    "a": 2.94,
+    "b": 3.1
+   }
+  ]
+ },
+ "L29": {
+  "kim": "ANLATICI",
+  "metin": "Sen olsan ne yapardın?",
+  "sure": 1.5,
+  "stt": "Sen olsan ne yapardın?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sen",
+    "a": 0.1,
+    "b": 0.24
+   },
+   {
+    "k": "olsan",
+    "a": 0.3,
+    "b": 0.66
+   },
+   {
+    "k": "ne",
+    "a": 0.76,
+    "b": 0.86
+   },
+   {
+    "k": "yapardın?",
+    "a": 0.9,
+    "b": 1.38
+   }
+  ]
+ },
+ "L05b": {
+  "kim": "ANLATICI",
+  "metin": "Gözleri yeşil yanan kimse, bir daha uyumadı. Bir daha insan olmadı.",
+  "sure": 4.94,
+  "stt": "Gözleri yeşil yanan kimse bir daha uyumadı, bir daha insan olmadı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gözleri",
+    "a": 0.1,
+    "b": 0.54
+   },
+   {
+    "k": "yeşil",
+    "a": 0.62,
+    "b": 0.9
+   },
+   {
+    "k": "yanan",
+    "a": 0.96,
+    "b": 1.22
+   },
+   {
+    "k": "kimse",
+    "a": 1.3,
+    "b": 1.72
+   },
+   {
+    "k": "bir",
+    "a": 2.1,
+    "b": 2.24
+   },
+   {
+    "k": "daha",
+    "a": 2.3,
+    "b": 2.5
+   },
+   {
+    "k": "uyumadı,",
+    "a": 2.6,
+    "b": 3.04
+   },
+   {
+    "k": "bir",
+    "a": 3.7,
+    "b": 3.84
+   },
+   {
+    "k": "daha",
+    "a": 3.9,
+    "b": 4.12
+   },
+   {
+    "k": "insan",
+    "a": 4.26,
+    "b": 4.6
+   },
+   {
+    "k": "olmadı.",
+    "a": 4.68,
+    "b": 4.92
+   }
+  ]
+ },
+ "L10b": {
+  "kim": "ANLATICI",
+  "metin": "Tek bir damlası, bütün dünyayı geri getirebilir. Ya da seni bir laboratuvara kilitleyebilir.",
+  "sure": 6.27,
+  "stt": "Tek bir damlası bütün dünyayı geri getirebilir ya da seni bir laboratuvara kilitleyebilir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Tek",
+    "a": 0.06,
+    "b": 0.22
+   },
+   {
+    "k": "bir",
+    "a": 0.28,
+    "b": 0.4
+   },
+   {
+    "k": "damlası",
+    "a": 0.46,
+    "b": 1.0
+   },
+   {
+    "k": "bütün",
+    "a": 1.26,
+    "b": 1.58
+   },
+   {
+    "k": "dünyayı",
+    "a": 1.64,
+    "b": 2.08
+   },
+   {
+    "k": "geri",
+    "a": 2.16,
+    "b": 2.34
+   },
+   {
+    "k": "getirebilir",
+    "a": 2.38,
+    "b": 3.0
+   },
+   {
+    "k": "ya",
+    "a": 3.64,
+    "b": 3.72
+   },
+   {
+    "k": "da",
+    "a": 3.78,
+    "b": 3.96
+   },
+   {
+    "k": "seni",
+    "a": 4.28,
+    "b": 4.48
+   },
+   {
+    "k": "bir",
+    "a": 4.52,
+    "b": 4.64
+   },
+   {
+    "k": "laboratuvara",
+    "a": 4.72,
+    "b": 5.34
+   },
+   {
+    "k": "kilitleyebilir.",
+    "a": 5.4,
+    "b": 6.16
+   }
+  ]
+ },
+ "L18b": {
+  "kim": "ANLATICI",
+  "metin": "İki şişe su, bir paket pil. Kapıdan çıkarken arkana bakmıyorsun.",
+  "sure": 4.89,
+  "stt": "İki şişe su, bir paket pil. Kapıdan çıkarken arkana bakmıyorsun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İki",
+    "a": 0.08,
+    "b": 0.26
+   },
+   {
+    "k": "şişe",
+    "a": 0.3,
+    "b": 0.58
+   },
+   {
+    "k": "su,",
+    "a": 0.7,
+    "b": 0.88
+   },
+   {
+    "k": "bir",
+    "a": 1.28,
+    "b": 1.42
+   },
+   {
+    "k": "paket",
+    "a": 1.5,
+    "b": 1.82
+   },
+   {
+    "k": "pil.",
+    "a": 1.94,
+    "b": 2.18
+   },
+   {
+    "k": "Kapıdan",
+    "a": 2.68,
+    "b": 3.06
+   },
+   {
+    "k": "çıkarken",
+    "a": 3.12,
+    "b": 3.7
+   },
+   {
+    "k": "arkana",
+    "a": 3.78,
+    "b": 4.12
+   },
+   {
+    "k": "bakmıyorsun.",
+    "a": 4.16,
+    "b": 4.84
+   }
+  ]
+ },
+ "L20b": {
+  "kim": "ANLATICI",
+  "metin": "Annenin sesiyle. Kardeşinin sesiyle.",
+  "sure": 2.85,
+  "stt": "Annenin sesiyle, kardeşinin sesiyle.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Annenin",
+    "a": 0.08,
+    "b": 0.48
+   },
+   {
+    "k": "sesiyle,",
+    "a": 0.58,
+    "b": 1.04
+   },
+   {
+    "k": "kardeşinin",
+    "a": 1.68,
+    "b": 2.26
+   },
+   {
+    "k": "sesiyle.",
+    "a": 2.34,
+    "b": 2.8
+   }
+  ]
+ },
+ "L23b": {
+  "kim": "ANLATICI",
+  "metin": "Liman on dört kilometre. Yürüyerek, gündüz, tek başına.",
+  "sure": 4.48,
+  "stt": "Liman 14 kilometre. Yürüyerek, gündüz, tek başına.",
+  "benzerlik": 0.8,
+  "kelimeler": [
+   {
+    "k": "Liman",
+    "a": 0.08,
+    "b": 0.4
+   },
+   {
+    "k": "14",
+    "a": 0.58,
+    "b": 0.9
+   },
+   {
+    "k": "kilometre.",
+    "a": 0.96,
+    "b": 1.52
+   },
+   {
+    "k": "Yürüyerek,",
+    "a": 2.08,
+    "b": 2.62
+   },
+   {
+    "k": "gündüz,",
+    "a": 3.04,
+    "b": 3.5
+   },
+   {
+    "k": "tek",
+    "a": 3.9,
+    "b": 4.059
+   },
+   {
+    "k": "başına.",
+    "a": 4.12,
+    "b": 4.46
+   }
+  ]
+ },
+ "L24b": {
+  "kim": "ANLATICI",
+  "metin": "Saat gece üç.",
+  "sure": 1.32,
+  "stt": "Saat gece 03.00.",
+  "benzerlik": 0.667,
+  "kelimeler": [
+   {
+    "k": "Saat",
+    "a": 0.1,
+    "b": 0.42
+   },
+   {
+    "k": "gece",
+    "a": 0.54,
+    "b": 0.8
+   },
+   {
+    "k": "03.00.",
+    "a": 0.88,
+    "b": 1.2
+   }
+  ]
+ },
+ "L28b": {
+  "kim": "ANLATICI",
+  "metin": "Uzaktan bir uğultu yükseliyor. Sürü bu sokağa geliyor.",
+  "sure": 3.79,
+  "stt": "Uzaktan bir uğultu yükseliyor. Sürü bu sokağa geliyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Uzaktan",
+    "a": 0.06,
+    "b": 0.56
+   },
+   {
+    "k": "bir",
+    "a": 0.6,
+    "b": 0.78
+   },
+   {
+    "k": "uğultu",
+    "a": 0.88,
+    "b": 1.2
+   },
+   {
+    "k": "yükseliyor.",
+    "a": 1.26,
+    "b": 1.86
+   },
+   {
+    "k": "Sürü",
+    "a": 2.46,
+    "b": 2.7
+   },
+   {
+    "k": "bu",
+    "a": 2.74,
+    "b": 2.82
+   },
+   {
+    "k": "sokağa",
+    "a": 2.88,
+    "b": 3.22
+   },
+   {
+    "k": "geliyor.",
+    "a": 3.28,
+    "b": 3.7
+   }
+  ]
+ }
+}
