@@ -65,6 +65,16 @@ EFEKT = {
     "keceli":         ("A thick felt tip marker writing a number on a plastic garbage bag, squeaky marker strokes, close, quiet room", 1.5, False),
     "ates_sonme":     ("A huge furnace fire suddenly dying out, a burst of hot steam hissing, embers crackling out, iron cooling and ticking, then deep silence, basement", 4, False),
     "ruh_isilti":     ("Soft magical shimmering chime, gentle airy whoosh fading upward, calm and warm, ethereal, subtle", 3, False),
+    # 2. sezon 1. bölüm
+    "asansor":        ("Inside a small modern elevator cabin moving, steady low electric motor hum, faint cable whir, subtle mechanical rumble, no music, no voices", 12, True),
+    "ding":           ("A single clean elevator arrival chime ding, soft bell tone with short decay, quiet echoing hallway", 1.5, False),
+    "asansor_kapi":   ("Stainless steel automatic elevator doors sliding open with a smooth mechanical whoosh and soft thud, quiet hallway", 2.2, False),
+    "asansor_kapan":  ("Stainless steel automatic elevator doors sliding closed with a smooth mechanical whoosh and a soft metal thud", 2.2, False),
+    "alkis":          ("A few neighbors politely applauding in an apartment lobby, a pair of scissors cutting a ribbon, small cheerful crowd, short", 3, False),
+    "floresan":       ("A flickering fluorescent tube light buzzing and crackling with electrical ticks, inside a small elevator cabin, eerie", 4, True),
+    "surukleme":      ("Something heavy in a plastic garbage bag being slowly dragged across a floor above, muffled through the ceiling, creepy, quiet stairwell", 3.5, False),
+    "hat_kesilme":    ("A phone call suddenly cutting off with a crackle of static, followed by three short beeps of a dropped call tone", 2, False),
+    "kilit_kucuk":    ("A small key sliding into a little lock on an elevator control panel and turning with a crisp click", 1.5, False),
     "bavul":          ("A rolling suitcase being pulled across a marble floor of an apartment lobby, wheels clicking over tiles, an iron entrance door opening", 3.5, False),
 }
 
@@ -83,6 +93,9 @@ MUZIK = {
     # 3. bölüm
     "k11_kapici": ("Tense determined dark score for a young woman doing her first night shift as the caretaker of a cursed apartment building, low pulsing strings, slow ticking clock rhythm, muted brass, building suspense, light horror, no vocals, cinematic", 45000),
     "k12_final": ("Warm bittersweet finale theme, a solo baglama saz melody over soft strings and a gentle piano, a tired old caretaker ghost finally at peace, hopeful and sad, slow, no percussion, no vocals, cinematic", 60000),
+    # 2. sezon
+    "k13_asansor": ("Cheerful cheesy bossa nova elevator music with soft electric piano and light brushed drums, polite and bright but slightly off and detuned, as if something is wrong, no vocals", 40000),
+    "k14_altinci": ("Dark ambient horror score in an elevator rising to a floor that should not exist, a low mechanical drone, slow cold strings, faint detuned music box note, a distant furnace rumble returning, rising dread, no percussion, no vocals, cinematic", 75000),
     "k10_komurluk": ("Claustrophobic dark ambient horror score inside a coal cellar, slow breathing-like swells of low strings and a muffled distant furnace rumble, a faint detuned music box note returning, tension slowly tightening, no percussion, no vocals, cinematic", 60000),
 }
 

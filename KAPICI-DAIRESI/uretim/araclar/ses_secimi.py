@@ -18,6 +18,8 @@ ADAY = {
               ("ywzrmJ3AgYiLqAeZAGrq", "Yasemin")],
     "NECDET": [("tILIOdKERNNbBHVEXk7I", "HasanYasin"), ("LCHGt3rsPMP50Vs28amI", "MehmetDerindag"), ("c9eIhSvMHBxtYhLX4oBt", "OrcunTogan"),
                ("GLHtjkeLJ9Rxcv9JhLmh", "Muhammer")],
+    "NERIMAN": [("EaGhLW8G52a4yYz9ESds", "Saadet"), ("Xen0soH4tcGo78ododZU", "Zuhal"), ("fX2E2RN5ErvSbyB10f04", "Ladin"),
+                ("uKVeTbj0O6ca7CnOrZXx", "ZeynepElegant"), ("9nu9B4zyoRSUNfwDafvh", "SelinConfident")],
     "ARDA": [("6GYyziau4Hk8qdg7od5c", "BetulTuna"), ("thA2p3ELEBfF8SJXBXM1", "PolatGunduz"), ("NNn9dv8zq2kUo7d3JSGG", "DeryaCocuk")],
 }
 METIN = {
@@ -25,6 +27,7 @@ METIN = {
     "RIZA": "[warm, gentle] Hoş geldin kızım. Çöpünü unutmuşsun. [pause] [low, calm] Ama madem indin... kürek artık senin.",
     "EMINE": "[whispering, nervous] Çöpünü her gece kapının önüne koy. Unutursan Rıza Efendi içeri girip kendisi alır.",
     "NECDET": "[hurried] Dokuz numara, dördüncü kat. Asansör yok. [hesitant] Kapıcımız... sabahları çok erken çalışır.",
+    "NERIMAN": "[polite, smiling] Yeni yöneticiniz Neriman. Bir numara. [pause] [cold, quiet] Altıya basmayın canım. Henüz hazır değil.",
     "ARDA": "[excited, cheerful] Rıza amca bana her sabah simit bırakıyor!",
 }
 

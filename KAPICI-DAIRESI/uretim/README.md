@@ -114,6 +114,25 @@ BOLUM=05 SINIR=10M bash araclar/6_birlestir.sh   # → bolum05/cikti/KAPICI-DAIR
 - **Yeni müzik:** `k12_final` (45–54. çekimler ve bitiş kartı).
 - **`bolum05/plan.py`:** bitiş kartı 5,5 sn; `SON_TIK` = 0,4 + L54 + 0,45. Görüntü (`b05/s5_soner.js`) aynı formülü kullanır.
 
+## 2. Sezon, 1. Bölüm — "Altıncı Kat" (üretim kodu `BOLUM=06`)
+
+Senaryo: `../senaryo/Sezon2-Bolum-01-Altinci-Kat.md`
+
+```bash
+BOLUM=06 python3 araclar/replik_cikar.py ../senaryo/Sezon2-Bolum-01-Altinci-Kat.md   # 53 replik (43. çekim sessiz)
+BOLUM=06 python3 araclar/1_seslendir.py
+BOLUM=06 python3 araclar/3_zaman.py
+BOLUM=06 python3 araclar/4_mix.py
+BOLUM=06 bash araclar/5_render.sh
+BOLUM=06 SINIR=10M bash araclar/6_birlestir.sh   # → bolum06/cikti/KAPICI-DAIRESI_S2-Bolum-01.mp4
+```
+
+- **Yeni karakter:** Neriman Güvercin (yönetici, Daire 1). Ses: Zuhal (`Xen0soH4tcGo78ododZU`), `bolum06/plan.py` içinde `SESLER_EK` ile eklenir. Çizim: `karakter.js` → `NERIMAN` (topuz saç, ruj, inci kolye). Ayrıca `ARDA_PIJAMA`.
+- **Yeni efektler:** `asansor`, `ding`, `asansor_kapi`, `asansor_kapan`, `alkis`, `floresan`, `surukleme`, `hat_kesilme`, `kilit_kucuk`.
+- **Yeni müzik:** `k13_asansor` (açılış töreni), `k14_altinci` (altıncı kat).
+- **`animasyon/b06/ortak6.js`:** asansör kapısı + kabin, düğme paneli (6 ve kilit), kat göstergesi, kat düzeni (`hol` / `kat4` / `kat6`), cephe kulesi, kurallar kâğıdı, telefon ekranı, anahtarlık.
+- **`bolum06/plan.py`:** bitiş kartı 5,5 sn; `SON_TIK` = 0,7 + L54 + 0,4. Görüntü (`b06/s5_altinci.js`) aynı formülü kullanır.
+
 ## Animasyon (`animasyon/`)
 
 - **`cekirdek.js`, `karakter.js`, `ortak.js`, `katman.js`, `render.js`:** motor, Kış Gelince'den uyarlandı.

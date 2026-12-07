@@ -10,7 +10,8 @@ import yol as Y
 md = open(sys.argv[1], encoding="utf-8").read()
 P = Y.plan()
 sesler = json.load(open(os.path.join(Y.KOK, "bolum03", "veri", "replikler.json"), encoding="utf-8"))["sesler"]
-KIM = {"DEFNE": "DEFNE", "RIZA": "RIZA", "EMİNE": "EMINE", "NECDET": "NECDET", "ARDA": "ARDA"}
+sesler.update(getattr(P, "SESLER_EK", {}))  # yeni karakterlerin sesleri (2. sezon: Neriman)
+KIM = {"DEFNE": "DEFNE", "RIZA": "RIZA", "EMİNE": "EMINE", "NECDET": "NECDET", "ARDA": "ARDA", "NERİMAN": "NERIMAN"}
 out = []
 for satir in md.splitlines():
     m = re.match(r"\|\s*(\d+)\s*\|[^|]*\|\s*(.*?)\s*\|", satir)
