@@ -78,9 +78,9 @@ function Users() {
             <thead>
               <tr>
                 <th>Ad soyad</th>
-                <th>Kullanıcı adı</th>
+                <th className="hide-mobile">Kullanıcı adı</th>
                 <th>Rol</th>
-                <th>Son giriş</th>
+                <th className="hide-mobile">Son giriş</th>
                 <th />
               </tr>
             </thead>
@@ -89,10 +89,11 @@ function Users() {
                 <tr key={u.id} className={u.aktif ? '' : 'dim'}>
                   <td>
                     {u.adSoyad} {u.id === me.id && <Badge tone="brand">Siz</Badge>} {!u.aktif && <Badge>Pasif</Badge>}
+                    <small className="muted block only-mobile">{u.kullaniciAdi}</small>
                   </td>
-                  <td>{u.kullaniciAdi}</td>
+                  <td className="hide-mobile">{u.kullaniciAdi}</td>
                   <td>{u.rolAdi}</td>
-                  <td className="nowrap">{tarih(u.sonGiris)}</td>
+                  <td className="nowrap hide-mobile">{tarih(u.sonGiris)}</td>
                   <td className="num">
                     <Button size="sm" icon={<Pencil size={14} />} onClick={() => setEdit(u)}>
                       Düzenle
@@ -259,17 +260,17 @@ function Warehouses() {
           <table className="table">
             <thead>
               <tr>
-                <th>Kod</th>
+                <th className="hide-mobile">Kod</th>
                 <th>Depo adı</th>
-                <th>Kaynak</th>
-                <th>Durum</th>
+                <th className="hide-mobile">Kaynak</th>
+                <th className="hide-mobile">Durum</th>
                 <th />
               </tr>
             </thead>
             <tbody>
               {list.map((w) => (
                 <tr key={w.id} className={w.aktif ? '' : 'dim'}>
-                  <td>{w.kod}</td>
+                  <td className="hide-mobile">{w.kod}</td>
                   <td>
                     {editing?.id === w.id ? (
                       <div className="inline-form">
@@ -279,11 +280,16 @@ function Warehouses() {
                         </Button>
                       </div>
                     ) : (
-                      w.ad
+                      <>
+                        {w.ad}
+                        <small className="muted block only-mobile">
+                          {w.kod} · {w.kaynak === 'eta' ? 'ETA' : 'Uygulama'} · {w.aktif ? 'Aktif' : 'Pasif'}
+                        </small>
+                      </>
                     )}
                   </td>
-                  <td>{w.kaynak === 'eta' ? <Badge tone="eta">ETA</Badge> : 'Uygulama'}</td>
-                  <td>{w.aktif ? <Badge tone="good">Aktif</Badge> : <Badge>Pasif</Badge>}</td>
+                  <td className="hide-mobile">{w.kaynak === 'eta' ? <Badge tone="eta">ETA</Badge> : 'Uygulama'}</td>
+                  <td className="hide-mobile">{w.aktif ? <Badge tone="good">Aktif</Badge> : <Badge>Pasif</Badge>}</td>
                   <td className="num nowrap">
                     <Button size="sm" variant="ghost" icon={<Pencil size={14} />} onClick={() => setEditing({ id: w.id, ad: w.ad })} aria-label="Adını değiştir" />
                     <Button size="sm" onClick={() => run(() => api(`/depolar/${w.id}`, { method: 'PUT', body: { aktif: !w.aktif } }), w.aktif ? 'Depo pasife alındı.' : 'Depo aktifleştirildi.')}>
@@ -456,7 +462,7 @@ function Backups() {
   return (
     <div className="stack">
       <Notice tone="bilgi" title="Yedekler">
-        Veritabanının yedeği her gün otomatik alınır ve son 30 gün saklanır. Yedekler sunucu bilgisayarda <code>{dir}</code> klasöründedir. Bilgisayar bozulmasına karşı ara sıra bir yedeği USB belleğe
+        Veritabanının yedeği her gün otomatik alınır ve son 30 gün saklanır. Yedekler sunucu bilgisayarda <code className="break">{dir}</code> klasöründedir. Bilgisayar bozulmasına karşı ara sıra bir yedeği USB belleğe
         veya başka bir yere kopyalamanızı öneririz.
       </Notice>
       <div className="filters">
@@ -488,18 +494,21 @@ function Backups() {
             <table className="table">
               <thead>
                 <tr>
-                  <th>Dosya</th>
+                  <th className="hide-mobile">Dosya</th>
                   <th>Tarih</th>
-                  <th className="num">Boyut</th>
+                  <th className="num hide-mobile">Boyut</th>
                   <th />
                 </tr>
               </thead>
               <tbody>
                 {list.map((b) => (
                   <tr key={b.ad}>
-                    <td>{b.ad}</td>
-                    <td className="nowrap">{tarih(b.tarih)}</td>
-                    <td className="num">{(b.boyut / 1024 / 1024).toFixed(1)} MB</td>
+                    <td className="hide-mobile">{b.ad}</td>
+                    <td>
+                      {tarih(b.tarih)}
+                      <small className="muted block only-mobile">{(b.boyut / 1024 / 1024).toFixed(1)} MB</small>
+                    </td>
+                    <td className="num hide-mobile">{(b.boyut / 1024 / 1024).toFixed(1)} MB</td>
                     <td className="num">
                       <Button size="sm" icon={<Download size={14} />} onClick={() => download(`/yedekler/${encodeURIComponent(b.ad)}`).catch((e) => store.toast(errorMessage(e), 'hata'))}>
                         İndir

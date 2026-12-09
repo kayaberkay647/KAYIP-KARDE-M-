@@ -217,24 +217,31 @@ export function ProductDetail() {
                   <tr>
                     <th>Tarih</th>
                     <th>İşlem</th>
-                    <th>Depo</th>
+                    <th className="hide-mobile">Depo</th>
                     <th className="num">Miktar</th>
                     <th className="num">Birim fiyat</th>
-                    <th>Kullanıcı / not</th>
+                    <th className="hide-mobile">Kullanıcı / not</th>
                   </tr>
                 </thead>
                 <tbody>
                   {detail.hareketler.map((m) => (
                     <tr key={m.id}>
-                      <td className="nowrap">{tarih(m.tarih)}</td>
-                      <td>{m.turAdi}</td>
-                      <td>{m.depoAd}</td>
+                      <td className="date-cell">{tarih(m.tarih)}</td>
+                      <td>
+                        {m.turAdi}
+                        <small className="muted block only-mobile">
+                          {m.depoAd}
+                          {m.kullanici && ` · ${m.kullanici}`}
+                        </small>
+                        {m.not && <small className="muted block only-mobile">{m.not}</small>}
+                      </td>
+                      <td className="hide-mobile">{m.depoAd}</td>
                       <td className={`num strong ${m.miktar < 0 ? 'text-out' : 'text-in'}`}>
                         {m.miktar > 0 ? '+' : ''}
                         {miktar(m.miktar)}
                       </td>
                       <td className="num">{m.birimFiyat != null ? tl(m.birimFiyat) : '—'}</td>
-                      <td>
+                      <td className="hide-mobile">
                         {m.kullanici ?? '—'}
                         {m.not && <small className="muted block">{m.not}</small>}
                       </td>
@@ -256,7 +263,7 @@ export function ProductDetail() {
                   <th className="num">Eski</th>
                   <th className="num">Yeni</th>
                   <th className="num">Değişim</th>
-                  <th>Kaynak</th>
+                  <th className="hide-mobile">Kaynak</th>
                 </tr>
               </thead>
               <tbody>
@@ -264,12 +271,15 @@ export function ProductDetail() {
                   const pct = h.eski && h.yeni != null ? ((h.yeni - h.eski) / h.eski) * 100 : null;
                   return (
                     <tr key={i}>
-                      <td className="nowrap">{tarih(h.tarih)}</td>
-                      <td>{h.alanAdi}</td>
+                      <td className="date-cell">{tarih(h.tarih)}</td>
+                      <td>
+                        {h.alanAdi}
+                        <small className="muted block only-mobile">{SOURCE_LABEL[h.kaynak] ?? h.kaynak}</small>
+                      </td>
                       <td className="num">{tl(h.eski)}</td>
                       <td className="num strong">{tl(h.yeni)}</td>
                       <td className="num">{pct === null ? '—' : `${pct > 0 ? '+' : ''}${yuzde(pct)}`}</td>
-                      <td>
+                      <td className="hide-mobile">
                         {SOURCE_LABEL[h.kaynak] ?? h.kaynak}
                         {h.kullanici && <small className="muted block">{h.kullanici}</small>}
                       </td>

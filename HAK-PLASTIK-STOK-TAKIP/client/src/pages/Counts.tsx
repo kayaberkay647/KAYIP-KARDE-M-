@@ -348,10 +348,10 @@ export function CountDetail() {
               <thead>
                 <tr>
                   <th>Ürün</th>
-                  <th className="num">Sistem</th>
+                  <th className="num hide-mobile">Sistem</th>
                   <th className="num">Sayılan</th>
                   <th className="num">Fark</th>
-                  {can('alis_fiyati_gor') && <th className="num">Fark tutarı</th>}
+                  {can('alis_fiyati_gor') && <th className="num hide-mobile">Fark tutarı</th>}
                   {open && <th />}
                 </tr>
               </thead>
@@ -372,8 +372,9 @@ export function CountDetail() {
                             </>
                           )}
                         </small>
+                        <small className="muted block only-mobile">Sistemde: {miktar(i.sistem)}</small>
                       </td>
-                      <td className="num">{miktar(i.sistem)}</td>
+                      <td className="num hide-mobile">{miktar(i.sistem)}</td>
                       <td className="num strong">{miktar(i.sayilan)}</td>
                       <td className="num">
                         {i.fark === 0 ? (
@@ -387,7 +388,7 @@ export function CountDetail() {
                           </Badge>
                         )}
                       </td>
-                      {can('alis_fiyati_gor') && <td className="num">{i.farkTutari != null ? tl(i.farkTutari) : '—'}</td>}
+                      {can('alis_fiyati_gor') && <td className="num hide-mobile">{i.farkTutari != null ? tl(i.farkTutari) : '—'}</td>}
                       {open && (
                         <td>
                           <button

@@ -213,9 +213,9 @@ function Critical() {
               <thead>
                 <tr>
                   <th>Ürün</th>
-                  <th>Raf</th>
+                  <th className="hide-mobile">Raf</th>
                   <th className="num">Stok</th>
-                  <th className="num">Kritik seviye</th>
+                  <th className="num hide-mobile">Kritik seviye</th>
                   <th className="num">Eksik</th>
                 </tr>
               </thead>
@@ -227,13 +227,14 @@ function Critical() {
                       <small className="muted block">
                         {p.kod}
                         {p.kategori && ` · ${p.kategori}`}
+                        {p.raf && <span className="only-mobile"> · Raf {p.raf}</span>}
                       </small>
                     </td>
-                    <td>{p.raf || '—'}</td>
+                    <td className="hide-mobile">{p.raf || '—'}</td>
                     <td className={`num strong ${p.toplamStok <= 0 ? 'text-critical' : ''}`}>
                       {miktar(p.toplamStok)} {p.birim}
                     </td>
-                    <td className="num">{miktar(p.kritik)}</td>
+                    <td className="num hide-mobile">{miktar(p.kritik)}</td>
                     <td className="num">{miktar(p.kritik - p.toplamStok)}</td>
                   </tr>
                 ))}

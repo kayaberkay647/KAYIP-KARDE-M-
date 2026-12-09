@@ -109,9 +109,9 @@ function IssuesTab() {
                 <tr>
                   <th>Uyarı</th>
                   <th>Ürün</th>
-                  <th className="num">Alış</th>
-                  <th className="num">Perakende</th>
-                  <th className="num">Toptan</th>
+                  <th className="num hide-mobile">Alış</th>
+                  <th className="num hide-mobile">Perakende</th>
+                  <th className="num hide-mobile">Toptan</th>
                 </tr>
               </thead>
               <tbody>
@@ -129,10 +129,13 @@ function IssuesTab() {
                         {s.kod}
                         {s.fiyatEta && ' · fiyat ETA\'dan'}
                       </small>
+                      <small className="block only-mobile">
+                        Alış {tl(s.alis)} · Perakende {tl(s.perakende)} · Toptan {tl(s.toptan)}
+                      </small>
                     </td>
-                    <td className="num">{tl(s.alis)}</td>
-                    <td className="num">{tl(s.perakende)}</td>
-                    <td className="num">{tl(s.toptan)}</td>
+                    <td className="num hide-mobile">{tl(s.alis)}</td>
+                    <td className="num hide-mobile">{tl(s.perakende)}</td>
+                    <td className="num hide-mobile">{tl(s.toptan)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -430,28 +433,31 @@ function HistoryTab() {
             <table className="table">
               <thead>
                 <tr>
-                  <th>Tarih</th>
+                  <th className="hide-mobile">Tarih</th>
                   <th>Ürün</th>
-                  <th>Fiyat</th>
+                  <th className="hide-mobile">Fiyat</th>
                   <th className="num">Eski</th>
                   <th className="num">Yeni</th>
-                  <th className="num">Değişim</th>
-                  <th>Kaynak</th>
+                  <th className="num hide-mobile">Değişim</th>
+                  <th className="hide-mobile">Kaynak</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((h, i) => (
                   <tr key={i}>
-                    <td className="nowrap">{tarih(h.tarih)}</td>
+                    <td className="nowrap hide-mobile">{tarih(h.tarih)}</td>
                     <td>
                       <Link to={`/urunler/${h.urunId}`}>{h.ad}</Link>
                       <small className="muted block">{h.kod}</small>
+                      <small className="muted block only-mobile">
+                        {h.alanAdi} · {tarih(h.tarih)}
+                      </small>
                     </td>
-                    <td>{h.alanAdi}</td>
+                    <td className="hide-mobile">{h.alanAdi}</td>
                     <td className="num">{tl(h.eski)}</td>
                     <td className="num strong">{tl(h.yeni)}</td>
-                    <td className="num">{h.degisimYuzde === null ? '—' : `${h.degisimYuzde > 0 ? '+' : ''}${yuzde(h.degisimYuzde)}`}</td>
-                    <td>
+                    <td className="num hide-mobile">{h.degisimYuzde === null ? '—' : `${h.degisimYuzde > 0 ? '+' : ''}${yuzde(h.degisimYuzde)}`}</td>
+                    <td className="hide-mobile">
                       {SRC[h.kaynak] ?? h.kaynak}
                       {h.kullanici && <small className="muted block">{h.kullanici}</small>}
                     </td>

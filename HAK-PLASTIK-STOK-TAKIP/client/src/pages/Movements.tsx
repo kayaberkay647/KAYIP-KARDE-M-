@@ -117,34 +117,41 @@ export function Movements() {
             <table className="table">
               <thead>
                 <tr>
-                  <th>Tarih</th>
+                  <th className="hide-mobile">Tarih</th>
                   <th>İşlem</th>
                   <th>Ürün</th>
-                  <th>Depo</th>
+                  <th className="hide-mobile">Depo</th>
                   <th className="num">Miktar</th>
-                  <th className="num">Birim fiyat</th>
-                  <th>Kullanıcı</th>
+                  <th className="num hide-mobile">Birim fiyat</th>
+                  <th className="hide-mobile">Kullanıcı</th>
                 </tr>
               </thead>
               <tbody>
                 {rows.map((m) => (
                   <tr key={m.id}>
-                    <td className="nowrap">{tarih(m.tarih)}</td>
-                    <td>{m.turAdi}</td>
+                    <td className="nowrap hide-mobile">{tarih(m.tarih)}</td>
+                    <td>
+                      {m.turAdi}
+                      <small className="muted block only-mobile">{tarih(m.tarih)}</small>
+                    </td>
                     <td>
                       <Link to={`/urunler/${m.urunId}`}>{m.urunAd}</Link>
                       <small className="muted block">
                         {m.urunKod}
                         {m.not && ` · ${m.not}`}
                       </small>
+                      <small className="muted block only-mobile">
+                        {m.depoAd}
+                        {m.kullanici && ` · ${m.kullanici}`}
+                      </small>
                     </td>
-                    <td>{m.depoAd}</td>
+                    <td className="hide-mobile">{m.depoAd}</td>
                     <td className={`num strong nowrap ${m.miktar < 0 ? 'text-out' : 'text-in'}`}>
                       {m.miktar > 0 ? '+' : ''}
                       {miktar(m.miktar)} {m.birim}
                     </td>
-                    <td className="num">{m.birimFiyat != null ? tl(m.birimFiyat) : '—'}</td>
-                    <td>{m.kullanici ?? '—'}</td>
+                    <td className="num hide-mobile">{m.birimFiyat != null ? tl(m.birimFiyat) : '—'}</td>
+                    <td className="hide-mobile">{m.kullanici ?? '—'}</td>
                   </tr>
                 ))}
               </tbody>
