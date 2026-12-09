@@ -45,7 +45,7 @@ PLAN = {
 
 # ---- seslendirme ----
 TTS_ETIKET = {
- "L01": "quiet, slow, heavy, haunting", "L02": "hushed, eerie, slow", "L03": "whispering, afraid, slow",
+ "L01": "slow, haunting, clear, steady voice", "L02": "hushed, eerie, slow", "L03": "whispering, afraid, slow",
  "L04": "warm, wistful, nostalgic", "L05": "excited, proud, warm", "L06": "overjoyed, breathless, disbelieving",
  "L07": "warm, smiling", "L08": "hopeful, emotional",
  "L09": "uneasy, slowing down", "L10": "quiet, nervous", "L11": "uneasy, quiet", "L12": "cold, slow, dismissive",
@@ -62,7 +62,7 @@ TTS_ETIKET = {
  "L46": "whispering, reading slowly, terrified", "L47": "cold, quiet, menacing", "L48": "cold, slow, sinister",
 }
 TTS_METIN = {
- "L01": "On altı yaşındaydım... Kocam, kırk bir.",
+ "L01": "On altı yaşındaydım. Kocam kırk bir.",
  "L03": "Benden önceki gelin de... on altı yaşındaymış.",
  "L30": "Bana anne deme. Ben sana, gelin derim.",
  "L45": "İçinde bir duvak vardı. Üstünde bir isim... Gülizar.",
@@ -95,7 +95,7 @@ EFEKT = [
  ("kargalar", 29, 0.1, -18), ("kurt", 29, 0.9, -12), ("tespih", 31, 0.0, -13), ("korku_vurus", 32, 1.8, -20),
  ("asma_kilit", 33, 1.4, -20), ("korku_vurus", 35, 0.6, -17), ("korku_vurus", 36, 1.4, -23),
  ("ayak_koridor", 40, 0.0, -13), ("kapi_vurma", 42, 0.15, -5), ("asma_kilit", 42, 1.9, -6), ("korku_vurus", 42, 1.9, -10),
- ("kosu_tahta", 43, 0.0, -11), ("kapi_kapan", 43, 1.2, -10), ("sandik", 44, 0.1, -10), ("yukselen", 45, 1.4, -19),
+ ("kosu_tahta", 43, 0.0, -11), ("kapi_kapan", 43, 1.7, -10), ("sandik", 44, 0.1, -10), ("yukselen", 45, 1.4, -19),
  ("kagit", 46, 0.1, -15), ("korku_vurus", 46, 1.9, -12), ("kapi_gicirti", 47, 0.0, -10),
  ("lamba_ufle", 48, UFLE, -4), ("korku_vurus", 48, UFLE + 0.08, -10),
 ]
@@ -116,7 +116,7 @@ MUZIK = [
 ]
 
 # ---- miksaj ----
-BAGIR = {"L06": 0.5, "L15": 1.0, "L16": 1.5, "L26": 1.5}
+BAGIR = {"L01": 2.5, "L02": 1.0, "L03": 1.5, "L06": 0.5, "L15": 1.0, "L16": 1.5, "L26": 1.5}
 ANI = {"L01", "L02", "L03"}
 GIR_CIK = {"m1_acilis": (0.6, 0.6), "m2_okul": (0.8, 0.8), "m3_baba": (1.0, 1.0), "m4_kina": (1.0, 0.8),
            "m5_halay": (0.2, 0.25), "m6_konak": (1.2, 0.8), "m7_gece": (1.5, 0.15), "m8_son": (0.3, 0.6)}

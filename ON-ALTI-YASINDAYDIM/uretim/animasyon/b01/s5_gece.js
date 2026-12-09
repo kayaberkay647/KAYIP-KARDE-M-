@@ -59,17 +59,18 @@ S[41] = (c, s) => {
 
 // 42 — Kapı (insert): içeriden üç vuruş, kapı altındaki ışık söner, asma kilit sarsılır.
 S[42] = (c, s) => {
-  const vur = darbe(s.u, [0.38, 0.67, 1.05]);
-  const kilit = s.u > 2.05 && s.u < 2.65 ? Math.sin((s.u - 2.05) / 0.6 * Math.PI) : 0;
+  const kv = A.efektAn(s, 'kapi_vurma', 0, 0.15), ka = A.efektAn(s, 'asma_kilit', 0.15, 2.05), ks = A.efektAn(s, 'korku_vurus', 0, 1.9);
+  const vur = darbe(s.u, [kv + 0.23, kv + 0.52, kv + 0.9]);
+  const kilit = s.u > ka && s.u < ka + 0.6 ? Math.sin((s.u - ka) / 0.6 * Math.PI) : 0;
   O.kamera(c, s, { x: 540, y: 1040, z: 2.9 }, { x: 540, y: 1050, z: 3.15 }, { ease: (x) => x, el: 0.3, sars: vur * 5 + kilit * 2 });
-  const son = s.u > 1.9 ? 1 - kis((s.u - 1.9) / 0.1) : 1;
+  const son = s.u > ks ? 1 - kis((s.u - ks) / 0.1) : 1;
   const L = A.konakKoridor(c, s, { lamba: 0, kapiIsik: 0.95 * son, vur, sars: kilit });
   A.karanlik(c, [...L, [600, 1260, 420 * A.titre(s.t), 0.75]], 0.9);
 };
 
 // 43 — Zelal odasına koşar; arkasında kapı kendiliğinden çarpar. "Koşarak odama / döndüm."
 S[43] = (c, s) => {
-  const CARP = 1.87;
+  const CARP = A.efektAn(s, 'kapi_kapan', 0.27, 1.97); // plan OZEL: ses 0.4 sn öne kaydırılır, çarpma kaydın 0.67. sn'sinde
   const kap = ioCubic(kis((s.u - 1.6) / (CARP - 1.6)));
   O.kamera(c, s, { x: 620, y: 1320, z: 1.1 }, { x: 600, y: 1320, z: 1.14 }, { ease: yumusak, el: 0.5, sars: s.u > CARP && s.u < CARP + 0.3 ? 5 : 0 });
   const L = A.zelalOda(c, s, { lamba: 0.5, kapiAcik: 1 - kap, kapiSars: s.u > CARP ? s.u - CARP : 0 });
@@ -129,7 +130,7 @@ S[47] = (c, s) => {
 
 // 48 — Zelal donakalır; Hatice lambayı yüzüne kaldırır ve üfler. Lamba söner. Siyah. "Gülizar da / çok meraklıydı."
 S[48] = (c, s) => {
-  const SON = 3.85;
+  const SON = A.efektAn(s, 'lamba_ufle', 0.12, 3.85);
   const kalk = ioCubic(kis((s.u - 2.9) / 0.6));
   const sonme = s.u < SON ? 1 : 0;
   O.kamera(c, s, { x: 660, y: 1320, z: 1.2 }, { x: 690, y: 1300, z: 1.3 }, { ease: yumusak, el: 0.75 });

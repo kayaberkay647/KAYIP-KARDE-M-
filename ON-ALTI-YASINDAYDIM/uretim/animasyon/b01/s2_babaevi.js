@@ -73,7 +73,7 @@ S[13] = (c, s) => {
 S[14] = (c, s) => {
   O.kamera(c, s, { x: 560, y: 1300, z: 1.12 }, { x: 560, y: 1300, z: 1.18 }, { ease: yumusak, el: 0.4 });
   A.babaEviIc(c, s);
-  const FD = 2.94, dus = s.u > FD - 0.2;
+  const FD = A.efektAn(s, 'fincan', 0, 2.94), dus = s.u > FD - 0.2;
   A.kisi(c, s, 'BABA', 380, 1740, 0.82, { bakis: [0.6, 0], don: 0.3, ifade: { kas: 0.5 }, kolL: 'bel', kolR: 'yan' });
   const sok = kis((s.u - 2.2) / 0.3);
   A.kisi(c, s, 'ZELAL', 760, 1740, 0.82, { bakis: [-0.6, 0], don: -0.3, ifade: { korku: 0.7 * sok, kas: -0.6 * sok, kasKalk: 0.3 }, kolL: 'onde', kolR: 'onde', egim: -0.03 * sok, onEl: (q, eL, eR) => { q.save(); const p = (eL[0] + eR[0]) / 2, y = eL[1]; q.translate(p, y); q.rotate(dus ? 0.12 : 0); q.translate(-p, -y); A.tepsi(q, eL, eR, dus ? 2 : 3); q.restore(); } });

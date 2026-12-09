@@ -32,8 +32,18 @@ def tr_kucuk(s):
     return s.replace("I", "ı").replace("İ", "i").lower()
 
 
+BIR = ["", "bir", "iki", "üç", "dört", "beş", "altı", "yedi", "sekiz", "dokuz"]
+ON = ["", "on", "yirmi", "otuz", "kırk", "elli", "altmış", "yetmiş", "seksen", "doksan"]
+
+
+def sayi_yazi(m):  # STT rakam yazar ("41"), metin yazıyla ("kırk bir"): karşılaştırma için 0–99 yazıya çevir
+    n = int(m.group(0))
+    return " " + (" ".join(w for w in (ON[n // 10], BIR[n % 10]) if w) if 0 < n < 100 else m.group(0)) + " "
+
+
 def sade(s):
     s = re.sub(r"\[[^\]]*\]", " ", s)
+    s = re.sub(r"\d+", sayi_yazi, s)
     s = tr_kucuk(s)
     s = re.sub(r"[^a-zçğıöşü0-9 ]", " ", s)
     return " ".join(s.split())
@@ -55,6 +65,17 @@ def isle(giris, cikis, perde):
     if perde and abs(perde - 1.0) > 1e-3:
         filt = f"rubberband=pitch={perde}:pitchq=quality:formant=shifted,aresample=48000"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", giris, "-ac", "1", "-af", filt, "-c:a", "pcm_s16le", cikis], check=True)
+
+
+def aralik(x):
+    """Konuşma aralığı: başlangıç sıkı eşikle; son, kısık biten cümleler (fısıltı, iç ses) kesilmesin diye gevşek eşikle."""
+    a, b = konusma_araligi(x, SR)
+    pen = int(SR * 0.02); n = len(x) // pen
+    if n == 0: return a, b
+    db = 20 * np.log10(np.sqrt((x[:n * pen].reshape(n, pen) ** 2).mean(1) + 1e-12))
+    aktif = np.where(db > max(-60, db.max() - 48))[0]
+    if len(aktif): b = max(b, (aktif[-1] + 1) * pen / SR)
+    return a, b
 
 
 def kirp(yol, a, b, pay=0.04):
@@ -91,6 +112,18 @@ def main():
     os.makedirs(HAM, exist_ok=True)
     secili = set(sys.argv[1:])
     rapor = json.load(open(RAPOR, encoding="utf-8")) if os.path.exists(RAPOR) else {}
+    if "--kirp" in secili:  # yalnız yeniden kırp: ham kayıttan işle, yeni aralıkla kes (TTS çağrısı yok)
+        ses_of = {r["id"]: VERI["sesler"][r["kim"]] for r in VERI["replikler"]}
+        for rid, v in rapor.items():
+            if v.get("kaynak") in (None, "koro") or "/" in v["kaynak"]: continue
+            cikti = os.path.join(CIK, rid + ".wav")
+            isle(os.path.join(HAM, v["kaynak"]), cikti, ses_of[rid].get("perde", 1.0))
+            a, b = aralik(oku_pcm(cikti, SR))
+            bas, sure = kirp(cikti, a, b)
+            if abs(sure - v["sure"]) > 0.01: print(f"{rid}: {v['sure']:.2f} → {sure:.2f} sn", flush=True)
+            v["sure"] = round(sure, 3)
+        json.dump(rapor, open(RAPOR, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        return
     print("ElevenLabs kota:", abonelik())
     for r in VERI["replikler"]:
         cikti = os.path.join(CIK, r["id"] + ".wav")
@@ -131,7 +164,7 @@ def main():
         else:
             yol, metin, kel, oran = tek_ses(r, ses)
             isle(yol, cikti, ses.get("perde", 1.0))
-            a, b = konusma_araligi(oku_pcm(cikti, SR), SR)
+            a, b = aralik(oku_pcm(cikti, SR))
             bas, sure = kirp(cikti, a, b)
             kel = [dict(k=w["k"], a=round(w["a"] - bas, 3), b=round(w["b"] - bas, 3)) for w in kel]
         rapor[r["id"]] = dict(kim=r["kim"], sure=round(sure, 3), stt=metin, benzerlik=round(oran, 3),

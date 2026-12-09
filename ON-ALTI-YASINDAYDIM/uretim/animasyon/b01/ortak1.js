@@ -26,6 +26,9 @@ function elDunya(ad, x, zy, sc, kol, taraf, t = 0) {
   return [x + n.El[0] * ss, zy + n.El[1] * ss];
 }
 
+// çekimdeki efektin (plan.py) başladığı an + sesin vurduğu ofset; efekt yoksa varsayılan
+function efektAn(s, ad, ofset = 0, vars = 0) { const e = (s.efektler || []).find((x) => x.ad === ad); return e ? e.u + ofset : vars; }
+
 // ---------- ışık ----------
 // tek kaynaklı karanlık: verilen ışık noktaları dışında her yer kararır
 function karanlik(c, isiklar, g = 0.85, renk = '6,8,18') {
@@ -573,7 +576,7 @@ function lambaAlevi(ad, x, zy, sc, kol, t, lsc = LSC) {
 const elMum = (t, seed = 0) => (q, eL, eR) => mum(q, eR[0], eR[1] + 6, 1.1, t, seed);
 
 module.exports = {
-  SC, titre, kisi, oturan, elDunya, karanlik, sicak, gazLambasi, kilitliKapi, yerdeDuvak, KOR, konakKoridor,
+  SC, titre, efektAn, kisi, oturan, elDunya, karanlik, sicak, gazLambasi, kilitliKapi, yerdeDuvak, KOR, konakKoridor,
   bahar, aksamGok, cicekler, konakSiluet, okulBina, koyPanorama, okulAvlu, koyYolu, siyahAraba,
   EV, babaEviIc, babaEviIsik, tepsi, kayitKagidi, kagitParca, YARI, DORT, mum, kinaTasi, kinaOdasi, kinaIsik, dugunAvlu, davul, zurna, canta,
   konakDis, konakHol, konakKarart, LSC, elLamba, lambaAlevi, elMum, sini, minder, ODA, zelalOda, sandik, sandikIci, notKagidi,

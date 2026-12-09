@@ -1,41 +1,41 @@
 {
  "L01": {
   "kim": "ZELAL",
-  "sure": 3.28,
+  "sure": 3.26,
   "stt": "On altı yaşındaydım. Kocam 41.",
-  "benzerlik": 0.839,
+  "benzerlik": 1.0,
   "kelimeler": [
    {
     "k": "On",
     "a": 0.08,
-    "b": 0.2
+    "b": 0.18
    },
    {
     "k": "altı",
     "a": 0.26,
-    "b": 0.52
+    "b": 0.5
    },
    {
     "k": "yaşındaydım.",
-    "a": 0.56,
-    "b": 1.34
+    "a": 0.54,
+    "b": 1.28
    },
    {
     "k": "Kocam",
-    "a": 2.26,
-    "b": 2.72
+    "a": 1.9,
+    "b": 2.34
    },
    {
     "k": "41.",
-    "a": 3.08,
-    "b": 3.62
+    "a": 2.54,
+    "b": 3.08
    }
   ],
   "kaynak": "L01_0.mp3"
  },
  "L02": {
   "kim": "ZELAL",
-  "sure": 4.26,
+  "sure": 4.62,
   "stt": "Evinde kilitli bir oda vardı. İçinden ninni gelirdi.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -84,7 +84,7 @@
  },
  "L03": {
   "kim": "ZELAL",
-  "sure": 2.94,
+  "sure": 3.46,
   "stt": "Benden önceki gelin de 16 yaşındaymış.",
   "benzerlik": 0.886,
   "kelimeler": [
@@ -123,7 +123,7 @@
  },
  "L04": {
   "kim": "ZELAL",
-  "sure": 2.78,
+  "sure": 3.12,
   "stt": "Üç ay önce hayalim öğretmen olmaktı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -162,7 +162,7 @@
  },
  "L05": {
   "kim": "OGRETMEN",
-  "sure": 2.32,
+  "sure": 2.34,
   "stt": "Zelal, yatılı okulu kazandın!",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -191,7 +191,7 @@
  },
  "L06": {
   "kim": "ZELAL",
-  "sure": 1.5,
+  "sure": 1.66,
   "stt": "Gerçekten mi öğretmenim?",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -215,7 +215,7 @@
  },
  "L07": {
   "kim": "OGRETMEN",
-  "sure": 2.36,
+  "sure": 2.54,
   "stt": "Babam bu kâğıdı imzalasın yeter.",
   "benzerlik": 0.968,
   "kelimeler": [
@@ -249,7 +249,7 @@
  },
  "L08": {
   "kim": "ZELAL",
-  "sure": 1.98,
+  "sure": 2.3,
   "stt": "O kağıt benim bütün dünyamdı.",
   "benzerlik": 0.964,
   "kelimeler": [
@@ -283,7 +283,7 @@
  },
  "L09": {
   "kim": "ZELAL",
-  "sure": 3.38,
+  "sure": 3.74,
   "stt": "Eve geldiğimde kapıda siyah bir araba vardı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -327,7 +327,7 @@
  },
  "L10": {
   "kim": "ANNE",
-  "sure": 2.18,
+  "sure": 2.4,
   "stt": "Kahveleri sen götür kızım.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -356,7 +356,7 @@
  },
  "L11": {
   "kim": "ZELAL",
-  "sure": 2.04,
+  "sure": 2.68,
   "stt": "Adam babamdan bile yaşlı görünüyordu.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -390,7 +390,7 @@
  },
  "L12": {
   "kim": "HUSNU",
-  "sure": 2.62,
+  "sure": 2.78,
   "stt": "Okumuş kız laf dinlemez, Ahmet.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -424,7 +424,7 @@
  },
  "L13": {
   "kim": "BABA",
-  "sure": 2.08,
+  "sure": 2.2,
   "stt": "Bizim kız laf dinler, ağam.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -458,7 +458,7 @@
  },
  "L14": {
   "kim": "BABA",
-  "sure": 2.34,
+  "sure": 2.4,
   "stt": "Seni Hüsnü Ağa'ya söz verdim.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -492,7 +492,7 @@
  },
  "L15": {
   "kim": "ZELAL",
-  "sure": 2.04,
+  "sure": 2.22,
   "stt": "Baba, ben okulu kazandım.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -521,7 +521,7 @@
  },
  "L16": {
   "kim": "BABA",
-  "sure": 1.76,
+  "sure": 1.8,
   "stt": "Kız kısmı okuyup ne olacak?",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -555,7 +555,7 @@
  },
  "L17": {
   "kim": "ZELAL",
-  "sure": 1.92,
+  "sure": 2.38,
   "stt": "Hayalim yerde dört parçaydı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -584,7 +584,7 @@
  },
  "L18": {
   "kim": "ANNE",
-  "sure": 2.46,
+  "sure": 2.68,
   "stt": "[iç çeker] Sabret kızım. Biz de sabrettik.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -618,7 +618,7 @@
  },
  "L19": {
   "kim": "BERFIN",
-  "sure": 3.3,
+  "sure": 3.32,
   "stt": "Abla, sen gidersen ben kiminle uyurum?",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -657,7 +657,7 @@
  },
  "L20": {
   "kim": "ZELAL",
-  "sure": 2.06,
+  "sure": 2.54,
   "stt": "Kınamı gözyaşımla yaktılar.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -681,7 +681,7 @@
  },
  "L21": {
   "kim": "FADIME",
-  "sure": 2.78,
+  "sure": 2.9,
   "stt": "Hüsnünün ilk gelini dereye düştü derler.",
   "benzerlik": 0.987,
   "kelimeler": [
@@ -720,7 +720,7 @@
  },
  "L22": {
   "kim": "ZELAL",
-  "sure": 0.96,
+  "sure": 1.08,
   "stt": "İlk gelini mi?",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -744,7 +744,7 @@
  },
  "L23": {
   "kim": "FADIME",
-  "sure": 1.38,
+  "sure": 2.12,
   "stt": "Cesedi hiç bulunmadı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -768,7 +768,7 @@
  },
  "L24": {
   "kim": "ANNE",
-  "sure": 2.2,
+  "sure": 2.44,
   "stt": "Fadime Ana, sus! Duyan olur.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -802,7 +802,7 @@
  },
  "L25": {
   "kim": "ZELAL",
-  "sure": 2.64,
+  "sure": 3.1,
   "stt": "Düğünümde herkes oynadı, ben hariç.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -836,7 +836,7 @@
  },
  "L26": {
   "kim": "BERFIN",
-  "sure": 2.08,
+  "sure": 2.14,
   "stt": "Abla, çantanı unuttun.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -860,7 +860,7 @@
  },
  "L27": {
   "kim": "HUSNU",
-  "sure": 1.92,
+  "sure": 2.2,
   "stt": "Gittiği yerde çanta lazım değil.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -894,7 +894,7 @@
  },
  "L28": {
   "kim": "ZELAL",
-  "sure": 2.26,
+  "sure": 2.62,
   "stt": "Kardeşim çantamı göğsüne bastırdı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -923,7 +923,7 @@
  },
  "L29": {
   "kim": "ZELAL",
-  "sure": 3.26,
+  "sure": 3.7,
   "stt": "Hüsnü'nün konağı köyün en tepesindeydi.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -957,7 +957,7 @@
  },
  "L30": {
   "kim": "HATICE",
-  "sure": 3.82,
+  "sure": 3.9,
   "stt": "\"Bana anne deme. Ben sana gelin derim.\"",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1001,7 +1001,7 @@
  },
  "L31": {
   "kim": "HATICE",
-  "sure": 2.24,
+  "sure": 2.34,
   "stt": "Bu evde iki kural var. Gelin.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1040,7 +1040,7 @@
  },
  "L32": {
   "kim": "HATICE",
-  "sure": 4.6,
+  "sure": 4.72,
   "stt": "Gece odandan çıkmazsın. Kilitli odaya yaklaşmazsın.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1079,7 +1079,7 @@
  },
  "L33": {
   "kim": "ZELAL",
-  "sure": 2.6,
+  "sure": 2.74,
   "stt": "Koridorun sonunda kilitli bir kapı vardı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1118,7 +1118,7 @@
  },
  "L34": {
   "kim": "ZELAL",
-  "sure": 1.08,
+  "sure": 1.16,
   "stt": "O-o da kimin?",
   "benzerlik": 0.957,
   "kelimeler": [
@@ -1142,7 +1142,7 @@
  },
  "L35": {
   "kim": "HATICE",
-  "sure": 1.0,
+  "sure": 1.06,
   "stt": "Hiç kimsenin.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1161,7 +1161,7 @@
  },
  "L36": {
   "kim": "HUSNU",
-  "sure": 2.78,
+  "sure": 2.84,
   "stt": "Bu evde okul lafı bir daha geçmeyecek.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1205,7 +1205,7 @@
  },
  "L37": {
   "kim": "ZELAL",
-  "sure": 2.28,
+  "sure": 2.72,
   "stt": "O gün kimse bana adımla seslenmedi.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1244,7 +1244,7 @@
  },
  "L38": {
   "kim": "ZELAL",
-  "sure": 2.3,
+  "sure": 2.7,
   "stt": "Odamda eski bir çeyiz sandığı vardı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1283,7 +1283,7 @@
  },
  "L39": {
   "kim": "ZELAL",
-  "sure": 2.78,
+  "sure": 2.92,
   "stt": "Gece yarısı biri ninni söylemeye başladı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1322,7 +1322,7 @@
  },
  "L40": {
   "kim": "ZELAL",
-  "sure": 1.72,
+  "sure": 2.26,
   "stt": "Ses kilitli odadan geliyordu.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1351,7 +1351,7 @@
  },
  "L41": {
   "kim": "ZELAL",
-  "sure": 1.06,
+  "sure": 1.24,
   "stt": "Kim var orada?",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1375,7 +1375,7 @@
  },
  "L43": {
   "kim": "ZELAL",
-  "sure": 1.32,
+  "sure": 1.66,
   "stt": "Koşarak odama döndüm.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1399,7 +1399,7 @@
  },
  "L44": {
   "kim": "ZELAL",
-  "sure": 2.04,
+  "sure": 2.22,
   "stt": "Sandığın kapağı açılmıştı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1423,7 +1423,7 @@
  },
  "L45": {
   "kim": "ZELAL",
-  "sure": 4.8,
+  "sure": 5.02,
   "stt": "İçinde bir duvak vardı. Üstünde bir isim: Gülizar.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1472,7 +1472,7 @@
  },
  "L46": {
   "kim": "ZELAL",
-  "sure": 2.4,
+  "sure": 2.58,
   "stt": "Kaç. Beni dere almadı.",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1501,7 +1501,7 @@
  },
  "L47": {
   "kim": "HATICE",
-  "sure": 2.08,
+  "sure": 2.16,
   "stt": "O sandığı kim açtı, gelin?",
   "benzerlik": 1.0,
   "kelimeler": [
@@ -1535,7 +1535,7 @@
  },
  "L48": {
   "kim": "HATICE",
-  "sure": 2.78,
+  "sure": 2.82,
   "stt": "Gülizar da çok meraklıydı.",
   "benzerlik": 1.0,
   "kelimeler": [
