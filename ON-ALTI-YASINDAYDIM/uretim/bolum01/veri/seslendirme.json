@@ -1,0 +1,1565 @@
+{
+ "L01": {
+  "kim": "ZELAL",
+  "sure": 3.28,
+  "stt": "On altı yaşındaydım. Kocam 41.",
+  "benzerlik": 0.839,
+  "kelimeler": [
+   {
+    "k": "On",
+    "a": 0.08,
+    "b": 0.2
+   },
+   {
+    "k": "altı",
+    "a": 0.26,
+    "b": 0.52
+   },
+   {
+    "k": "yaşındaydım.",
+    "a": 0.56,
+    "b": 1.34
+   },
+   {
+    "k": "Kocam",
+    "a": 2.26,
+    "b": 2.72
+   },
+   {
+    "k": "41.",
+    "a": 3.08,
+    "b": 3.62
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "ZELAL",
+  "sure": 4.26,
+  "stt": "Evinde kilitli bir oda vardı. İçinden ninni gelirdi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Evinde",
+    "a": 0.08,
+    "b": 0.62
+   },
+   {
+    "k": "kilitli",
+    "a": 0.82,
+    "b": 1.26
+   },
+   {
+    "k": "bir",
+    "a": 1.3,
+    "b": 1.4
+   },
+   {
+    "k": "oda",
+    "a": 1.5,
+    "b": 1.72
+   },
+   {
+    "k": "vardı.",
+    "a": 1.78,
+    "b": 2.26
+   },
+   {
+    "k": "İçinden",
+    "a": 2.96,
+    "b": 3.52
+   },
+   {
+    "k": "ninni",
+    "a": 3.58,
+    "b": 3.88
+   },
+   {
+    "k": "gelirdi.",
+    "a": 3.939,
+    "b": 4.46
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "ZELAL",
+  "sure": 2.94,
+  "stt": "Benden önceki gelin de 16 yaşındaymış.",
+  "benzerlik": 0.886,
+  "kelimeler": [
+   {
+    "k": "Benden",
+    "a": 0.06,
+    "b": 0.44
+   },
+   {
+    "k": "önceki",
+    "a": 0.48,
+    "b": 0.88
+   },
+   {
+    "k": "gelin",
+    "a": 0.96,
+    "b": 1.28
+   },
+   {
+    "k": "de",
+    "a": 1.34,
+    "b": 1.5
+   },
+   {
+    "k": "16",
+    "a": 1.9,
+    "b": 2.34
+   },
+   {
+    "k": "yaşındaymış.",
+    "a": 2.4,
+    "b": 3.3
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "ZELAL",
+  "sure": 2.78,
+  "stt": "Üç ay önce hayalim öğretmen olmaktı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Üç",
+    "a": 0.08,
+    "b": 0.22
+   },
+   {
+    "k": "ay",
+    "a": 0.28,
+    "b": 0.38
+   },
+   {
+    "k": "önce",
+    "a": 0.46,
+    "b": 0.84
+   },
+   {
+    "k": "hayalim",
+    "a": 1.24,
+    "b": 1.76
+   },
+   {
+    "k": "öğretmen",
+    "a": 1.88,
+    "b": 2.38
+   },
+   {
+    "k": "olmaktı.",
+    "a": 2.44,
+    "b": 2.98
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "OGRETMEN",
+  "sure": 2.32,
+  "stt": "Zelal, yatılı okulu kazandın!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Zelal,",
+    "a": 0.14,
+    "b": 0.6
+   },
+   {
+    "k": "yatılı",
+    "a": 0.86,
+    "b": 1.18
+   },
+   {
+    "k": "okulu",
+    "a": 1.22,
+    "b": 1.48
+   },
+   {
+    "k": "kazandın!",
+    "a": 1.54,
+    "b": 2.18
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "ZELAL",
+  "sure": 1.5,
+  "stt": "Gerçekten mi öğretmenim?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gerçekten",
+    "a": 0.06,
+    "b": 0.66
+   },
+   {
+    "k": "mi",
+    "a": 0.7,
+    "b": 0.76
+   },
+   {
+    "k": "öğretmenim?",
+    "a": 0.82,
+    "b": 1.48
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "OGRETMEN",
+  "sure": 2.36,
+  "stt": "Babam bu kâğıdı imzalasın yeter.",
+  "benzerlik": 0.968,
+  "kelimeler": [
+   {
+    "k": "Babam",
+    "a": 0.08,
+    "b": 0.38
+   },
+   {
+    "k": "bu",
+    "a": 0.42,
+    "b": 0.5
+   },
+   {
+    "k": "kâğıdı",
+    "a": 0.56,
+    "b": 0.9
+   },
+   {
+    "k": "imzalasın",
+    "a": 0.94,
+    "b": 1.68
+   },
+   {
+    "k": "yeter.",
+    "a": 1.92,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L08": {
+  "kim": "ZELAL",
+  "sure": 1.98,
+  "stt": "O kağıt benim bütün dünyamdı.",
+  "benzerlik": 0.964,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.06,
+    "b": 0.12
+   },
+   {
+    "k": "kağıt",
+    "a": 0.2,
+    "b": 0.56
+   },
+   {
+    "k": "benim",
+    "a": 0.68,
+    "b": 0.98
+   },
+   {
+    "k": "bütün",
+    "a": 1.04,
+    "b": 1.4
+   },
+   {
+    "k": "dünyamdı.",
+    "a": 1.46,
+    "b": 2.12
+   }
+  ],
+  "kaynak": "L08_0.mp3"
+ },
+ "L09": {
+  "kim": "ZELAL",
+  "sure": 3.38,
+  "stt": "Eve geldiğimde kapıda siyah bir araba vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Eve",
+    "a": 0.06,
+    "b": 0.26
+   },
+   {
+    "k": "geldiğimde",
+    "a": 0.34,
+    "b": 1.16
+   },
+   {
+    "k": "kapıda",
+    "a": 1.6,
+    "b": 1.98
+   },
+   {
+    "k": "siyah",
+    "a": 2.12,
+    "b": 2.48
+   },
+   {
+    "k": "bir",
+    "a": 2.54,
+    "b": 2.66
+   },
+   {
+    "k": "araba",
+    "a": 2.7,
+    "b": 3.02
+   },
+   {
+    "k": "vardı.",
+    "a": 3.08,
+    "b": 3.54
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "ANNE",
+  "sure": 2.18,
+  "stt": "Kahveleri sen götür kızım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kahveleri",
+    "a": 0.06,
+    "b": 0.68
+   },
+   {
+    "k": "sen",
+    "a": 0.9,
+    "b": 1.14
+   },
+   {
+    "k": "götür",
+    "a": 1.18,
+    "b": 1.54
+   },
+   {
+    "k": "kızım.",
+    "a": 1.84,
+    "b": 2.14
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "ZELAL",
+  "sure": 2.04,
+  "stt": "Adam babamdan bile yaşlı görünüyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Adam",
+    "a": 0.1,
+    "b": 0.42
+   },
+   {
+    "k": "babamdan",
+    "a": 0.64,
+    "b": 1.18
+   },
+   {
+    "k": "bile",
+    "a": 1.22,
+    "b": 1.4
+   },
+   {
+    "k": "yaşlı",
+    "a": 1.44,
+    "b": 1.76
+   },
+   {
+    "k": "görünüyordu.",
+    "a": 1.82,
+    "b": 2.48
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "HUSNU",
+  "sure": 2.62,
+  "stt": "Okumuş kız laf dinlemez, Ahmet.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Okumuş",
+    "a": 0.06,
+    "b": 0.5
+   },
+   {
+    "k": "kız",
+    "a": 0.56,
+    "b": 0.8
+   },
+   {
+    "k": "laf",
+    "a": 0.86,
+    "b": 1.04
+   },
+   {
+    "k": "dinlemez,",
+    "a": 1.12,
+    "b": 1.72
+   },
+   {
+    "k": "Ahmet.",
+    "a": 2.02,
+    "b": 2.48
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L13": {
+  "kim": "BABA",
+  "sure": 2.08,
+  "stt": "Bizim kız laf dinler, ağam.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bizim",
+    "a": 0.12,
+    "b": 0.4
+   },
+   {
+    "k": "kız",
+    "a": 0.46,
+    "b": 0.74
+   },
+   {
+    "k": "laf",
+    "a": 0.8,
+    "b": 1.0
+   },
+   {
+    "k": "dinler,",
+    "a": 1.04,
+    "b": 1.44
+   },
+   {
+    "k": "ağam.",
+    "a": 1.74,
+    "b": 2.06
+   }
+  ],
+  "kaynak": "L13_0.mp3"
+ },
+ "L14": {
+  "kim": "BABA",
+  "sure": 2.34,
+  "stt": "Seni Hüsnü Ağa'ya söz verdim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Seni",
+    "a": 0.26,
+    "b": 0.52
+   },
+   {
+    "k": "Hüsnü",
+    "a": 0.58,
+    "b": 0.9
+   },
+   {
+    "k": "Ağa'ya",
+    "a": 0.96,
+    "b": 1.46
+   },
+   {
+    "k": "söz",
+    "a": 1.58,
+    "b": 1.82
+   },
+   {
+    "k": "verdim.",
+    "a": 1.86,
+    "b": 2.2
+   }
+  ],
+  "kaynak": "L14_0.mp3"
+ },
+ "L15": {
+  "kim": "ZELAL",
+  "sure": 2.04,
+  "stt": "Baba, ben okulu kazandım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baba,",
+    "a": 0.04,
+    "b": 0.4
+   },
+   {
+    "k": "ben",
+    "a": 0.82,
+    "b": 0.98
+   },
+   {
+    "k": "okulu",
+    "a": 1.04,
+    "b": 1.32
+   },
+   {
+    "k": "kazandım.",
+    "a": 1.36,
+    "b": 2.06
+   }
+  ],
+  "kaynak": "L15_0.mp3"
+ },
+ "L16": {
+  "kim": "BABA",
+  "sure": 1.76,
+  "stt": "Kız kısmı okuyup ne olacak?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kız",
+    "a": 0.1,
+    "b": 0.3
+   },
+   {
+    "k": "kısmı",
+    "a": 0.36,
+    "b": 0.66
+   },
+   {
+    "k": "okuyup",
+    "a": 0.7,
+    "b": 1.02
+   },
+   {
+    "k": "ne",
+    "a": 1.06,
+    "b": 1.12
+   },
+   {
+    "k": "olacak?",
+    "a": 1.18,
+    "b": 1.6
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "ZELAL",
+  "sure": 1.92,
+  "stt": "Hayalim yerde dört parçaydı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hayalim",
+    "a": 0.0,
+    "b": 0.58
+   },
+   {
+    "k": "yerde",
+    "a": 0.8,
+    "b": 1.16
+   },
+   {
+    "k": "dört",
+    "a": 1.22,
+    "b": 1.44
+   },
+   {
+    "k": "parçaydı.",
+    "a": 1.52,
+    "b": 2.2
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "ANNE",
+  "sure": 2.46,
+  "stt": "[iç çeker] Sabret kızım. Biz de sabrettik.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sabret",
+    "a": 0.2,
+    "b": 0.56
+   },
+   {
+    "k": "kızım.",
+    "a": 0.62,
+    "b": 0.96
+   },
+   {
+    "k": "Biz",
+    "a": 1.5,
+    "b": 1.66
+   },
+   {
+    "k": "de",
+    "a": 1.7,
+    "b": 1.78
+   },
+   {
+    "k": "sabrettik.",
+    "a": 1.86,
+    "b": 2.5
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "BERFIN",
+  "sure": 3.3,
+  "stt": "Abla, sen gidersen ben kiminle uyurum?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.14,
+    "b": 0.58
+   },
+   {
+    "k": "sen",
+    "a": 1.08,
+    "b": 1.3
+   },
+   {
+    "k": "gidersen",
+    "a": 1.34,
+    "b": 1.92
+   },
+   {
+    "k": "ben",
+    "a": 1.96,
+    "b": 2.16
+   },
+   {
+    "k": "kiminle",
+    "a": 2.22,
+    "b": 2.7
+   },
+   {
+    "k": "uyurum?",
+    "a": 2.72,
+    "b": 3.18
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "ZELAL",
+  "sure": 2.06,
+  "stt": "Kınamı gözyaşımla yaktılar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kınamı",
+    "a": -0.04,
+    "b": 0.46
+   },
+   {
+    "k": "gözyaşımla",
+    "a": 0.86,
+    "b": 1.62
+   },
+   {
+    "k": "yaktılar.",
+    "a": 1.66,
+    "b": 2.36
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ },
+ "L21": {
+  "kim": "FADIME",
+  "sure": 2.78,
+  "stt": "Hüsnünün ilk gelini dereye düştü derler.",
+  "benzerlik": 0.987,
+  "kelimeler": [
+   {
+    "k": "Hüsnünün",
+    "a": -0.02,
+    "b": 0.56
+   },
+   {
+    "k": "ilk",
+    "a": 0.72,
+    "b": 0.92
+   },
+   {
+    "k": "gelini",
+    "a": 0.96,
+    "b": 1.34
+   },
+   {
+    "k": "dereye",
+    "a": 1.4,
+    "b": 1.74
+   },
+   {
+    "k": "düştü",
+    "a": 1.8,
+    "b": 2.12
+   },
+   {
+    "k": "derler.",
+    "a": 2.18,
+    "b": 2.74
+   }
+  ],
+  "kaynak": "L21_0.mp3"
+ },
+ "L22": {
+  "kim": "ZELAL",
+  "sure": 0.96,
+  "stt": "İlk gelini mi?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İlk",
+    "a": 0.06,
+    "b": 0.26
+   },
+   {
+    "k": "gelini",
+    "a": 0.3,
+    "b": 0.64
+   },
+   {
+    "k": "mi?",
+    "a": 0.7,
+    "b": 0.9
+   }
+  ],
+  "kaynak": "L22_1.mp3"
+ },
+ "L23": {
+  "kim": "FADIME",
+  "sure": 1.38,
+  "stt": "Cesedi hiç bulunmadı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Cesedi",
+    "a": 0.04,
+    "b": 0.58
+   },
+   {
+    "k": "hiç",
+    "a": 0.74,
+    "b": 1.06
+   },
+   {
+    "k": "bulunmadı.",
+    "a": 1.16,
+    "b": 1.96
+   }
+  ],
+  "kaynak": "L23_0.mp3"
+ },
+ "L24": {
+  "kim": "ANNE",
+  "sure": 2.2,
+  "stt": "Fadime Ana, sus! Duyan olur.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Fadime",
+    "a": 0.06,
+    "b": 0.4
+   },
+   {
+    "k": "Ana,",
+    "a": 0.44,
+    "b": 0.66
+   },
+   {
+    "k": "sus!",
+    "a": 0.92,
+    "b": 1.24
+   },
+   {
+    "k": "Duyan",
+    "a": 1.62,
+    "b": 1.88
+   },
+   {
+    "k": "olur.",
+    "a": 1.94,
+    "b": 2.28
+   }
+  ],
+  "kaynak": "L24_0.mp3"
+ },
+ "L25": {
+  "kim": "ZELAL",
+  "sure": 2.64,
+  "stt": "Düğünümde herkes oynadı, ben hariç.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Düğünümde",
+    "a": 0.02,
+    "b": 0.54
+   },
+   {
+    "k": "herkes",
+    "a": 0.66,
+    "b": 1.12
+   },
+   {
+    "k": "oynadı,",
+    "a": 1.18,
+    "b": 1.62
+   },
+   {
+    "k": "ben",
+    "a": 2.18,
+    "b": 2.38
+   },
+   {
+    "k": "hariç.",
+    "a": 2.42,
+    "b": 2.92
+   }
+  ],
+  "kaynak": "L25_0.mp3"
+ },
+ "L26": {
+  "kim": "BERFIN",
+  "sure": 2.08,
+  "stt": "Abla, çantanı unuttun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.12,
+    "b": 0.52
+   },
+   {
+    "k": "çantanı",
+    "a": 0.82,
+    "b": 1.3
+   },
+   {
+    "k": "unuttun.",
+    "a": 1.32,
+    "b": 1.96
+   }
+  ],
+  "kaynak": "L26_0.mp3"
+ },
+ "L27": {
+  "kim": "HUSNU",
+  "sure": 1.92,
+  "stt": "Gittiği yerde çanta lazım değil.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gittiği",
+    "a": 0.1,
+    "b": 0.46
+   },
+   {
+    "k": "yerde",
+    "a": 0.52,
+    "b": 0.8
+   },
+   {
+    "k": "çanta",
+    "a": 0.88,
+    "b": 1.16
+   },
+   {
+    "k": "lazım",
+    "a": 1.22,
+    "b": 1.54
+   },
+   {
+    "k": "değil.",
+    "a": 1.62,
+    "b": 1.92
+   }
+  ],
+  "kaynak": "L27_0.mp3"
+ },
+ "L28": {
+  "kim": "ZELAL",
+  "sure": 2.26,
+  "stt": "Kardeşim çantamı göğsüne bastırdı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kardeşim",
+    "a": -0.06,
+    "b": 0.54
+   },
+   {
+    "k": "çantamı",
+    "a": 0.84,
+    "b": 1.28
+   },
+   {
+    "k": "göğsüne",
+    "a": 1.32,
+    "b": 1.78
+   },
+   {
+    "k": "bastırdı.",
+    "a": 1.82,
+    "b": 2.48
+   }
+  ],
+  "kaynak": "L28_0.mp3"
+ },
+ "L29": {
+  "kim": "ZELAL",
+  "sure": 3.26,
+  "stt": "Hüsnü'nün konağı köyün en tepesindeydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hüsnü'nün",
+    "a": -0.02,
+    "b": 0.66
+   },
+   {
+    "k": "konağı",
+    "a": 0.78,
+    "b": 1.3
+   },
+   {
+    "k": "köyün",
+    "a": 1.64,
+    "b": 2.04
+   },
+   {
+    "k": "en",
+    "a": 2.26,
+    "b": 2.4
+   },
+   {
+    "k": "tepesindeydi.",
+    "a": 2.48,
+    "b": 3.46
+   }
+  ],
+  "kaynak": "L29_0.mp3"
+ },
+ "L30": {
+  "kim": "HATICE",
+  "sure": 3.82,
+  "stt": "\"Bana anne deme. Ben sana gelin derim.\"",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "\"Bana",
+    "a": 0.14,
+    "b": 0.46
+   },
+   {
+    "k": "anne",
+    "a": 0.6,
+    "b": 0.92
+   },
+   {
+    "k": "deme.",
+    "a": 1.02,
+    "b": 1.4
+   },
+   {
+    "k": "Ben",
+    "a": 2.02,
+    "b": 2.18
+   },
+   {
+    "k": "sana",
+    "a": 2.28,
+    "b": 2.58
+   },
+   {
+    "k": "gelin",
+    "a": 3.08,
+    "b": 3.4
+   },
+   {
+    "k": "derim.\"",
+    "a": 3.46,
+    "b": 3.76
+   }
+  ],
+  "kaynak": "L30_0.mp3"
+ },
+ "L31": {
+  "kim": "HATICE",
+  "sure": 2.24,
+  "stt": "Bu evde iki kural var. Gelin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.1,
+    "b": 0.2
+   },
+   {
+    "k": "evde",
+    "a": 0.3,
+    "b": 0.58
+   },
+   {
+    "k": "iki",
+    "a": 0.7,
+    "b": 0.88
+   },
+   {
+    "k": "kural",
+    "a": 0.94,
+    "b": 1.24
+   },
+   {
+    "k": "var.",
+    "a": 1.3,
+    "b": 1.56
+   },
+   {
+    "k": "Gelin.",
+    "a": 1.88,
+    "b": 2.18
+   }
+  ],
+  "kaynak": "L31_0.mp3"
+ },
+ "L32": {
+  "kim": "HATICE",
+  "sure": 4.6,
+  "stt": "Gece odandan çıkmazsın. Kilitli odaya yaklaşmazsın.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gece",
+    "a": 0.16,
+    "b": 0.5
+   },
+   {
+    "k": "odandan",
+    "a": 0.64,
+    "b": 1.2
+   },
+   {
+    "k": "çıkmazsın.",
+    "a": 1.32,
+    "b": 2.04
+   },
+   {
+    "k": "Kilitli",
+    "a": 2.66,
+    "b": 3.12
+   },
+   {
+    "k": "odaya",
+    "a": 3.18,
+    "b": 3.54
+   },
+   {
+    "k": "yaklaşmazsın.",
+    "a": 3.62,
+    "b": 4.52
+   }
+  ],
+  "kaynak": "L32_0.mp3"
+ },
+ "L33": {
+  "kim": "ZELAL",
+  "sure": 2.6,
+  "stt": "Koridorun sonunda kilitli bir kapı vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Koridorun",
+    "a": 0.06,
+    "b": 0.56
+   },
+   {
+    "k": "sonunda",
+    "a": 0.64,
+    "b": 1.1
+   },
+   {
+    "k": "kilitli",
+    "a": 1.3,
+    "b": 1.68
+   },
+   {
+    "k": "bir",
+    "a": 1.72,
+    "b": 1.8
+   },
+   {
+    "k": "kapı",
+    "a": 1.88,
+    "b": 2.1
+   },
+   {
+    "k": "vardı.",
+    "a": 2.16,
+    "b": 2.56
+   }
+  ],
+  "kaynak": "L33_0.mp3"
+ },
+ "L34": {
+  "kim": "ZELAL",
+  "sure": 1.08,
+  "stt": "O-o da kimin?",
+  "benzerlik": 0.957,
+  "kelimeler": [
+   {
+    "k": "O-o",
+    "a": 0.1,
+    "b": 0.44
+   },
+   {
+    "k": "da",
+    "a": 0.5,
+    "b": 0.6
+   },
+   {
+    "k": "kimin?",
+    "a": 0.68,
+    "b": 1.06
+   }
+  ],
+  "kaynak": "L34_0.mp3"
+ },
+ "L35": {
+  "kim": "HATICE",
+  "sure": 1.0,
+  "stt": "Hiç kimsenin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hiç",
+    "a": 0.04,
+    "b": 0.22
+   },
+   {
+    "k": "kimsenin.",
+    "a": 0.28,
+    "b": 0.86
+   }
+  ],
+  "kaynak": "L35_0.mp3"
+ },
+ "L36": {
+  "kim": "HUSNU",
+  "sure": 2.78,
+  "stt": "Bu evde okul lafı bir daha geçmeyecek.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.18,
+    "b": 0.28
+   },
+   {
+    "k": "evde",
+    "a": 0.38,
+    "b": 0.7
+   },
+   {
+    "k": "okul",
+    "a": 0.86,
+    "b": 1.18
+   },
+   {
+    "k": "lafı",
+    "a": 1.22,
+    "b": 1.46
+   },
+   {
+    "k": "bir",
+    "a": 1.56,
+    "b": 1.66
+   },
+   {
+    "k": "daha",
+    "a": 1.72,
+    "b": 1.92
+   },
+   {
+    "k": "geçmeyecek.",
+    "a": 1.98,
+    "b": 2.66
+   }
+  ],
+  "kaynak": "L36_0.mp3"
+ },
+ "L37": {
+  "kim": "ZELAL",
+  "sure": 2.28,
+  "stt": "O gün kimse bana adımla seslenmedi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.14
+   },
+   {
+    "k": "gün",
+    "a": 0.2,
+    "b": 0.44
+   },
+   {
+    "k": "kimse",
+    "a": 0.66,
+    "b": 1.02
+   },
+   {
+    "k": "bana",
+    "a": 1.06,
+    "b": 1.28
+   },
+   {
+    "k": "adımla",
+    "a": 1.34,
+    "b": 1.7
+   },
+   {
+    "k": "seslenmedi.",
+    "a": 1.76,
+    "b": 2.54
+   }
+  ],
+  "kaynak": "L37_0.mp3"
+ },
+ "L38": {
+  "kim": "ZELAL",
+  "sure": 2.3,
+  "stt": "Odamda eski bir çeyiz sandığı vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Odamda",
+    "a": 0.02,
+    "b": 0.52
+   },
+   {
+    "k": "eski",
+    "a": 0.84,
+    "b": 1.14
+   },
+   {
+    "k": "bir",
+    "a": 1.16,
+    "b": 1.26
+   },
+   {
+    "k": "çeyiz",
+    "a": 1.32,
+    "b": 1.6
+   },
+   {
+    "k": "sandığı",
+    "a": 1.64,
+    "b": 2.04
+   },
+   {
+    "k": "vardı.",
+    "a": 2.1,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L38_0.mp3"
+ },
+ "L39": {
+  "kim": "ZELAL",
+  "sure": 2.78,
+  "stt": "Gece yarısı biri ninni söylemeye başladı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gece",
+    "a": 0.06,
+    "b": 0.32
+   },
+   {
+    "k": "yarısı",
+    "a": 0.36,
+    "b": 0.8
+   },
+   {
+    "k": "biri",
+    "a": 1.02,
+    "b": 1.24
+   },
+   {
+    "k": "ninni",
+    "a": 1.3,
+    "b": 1.62
+   },
+   {
+    "k": "söylemeye",
+    "a": 1.66,
+    "b": 2.18
+   },
+   {
+    "k": "başladı.",
+    "a": 2.22,
+    "b": 2.78
+   }
+  ],
+  "kaynak": "L39_0.mp3"
+ },
+ "L40": {
+  "kim": "ZELAL",
+  "sure": 1.72,
+  "stt": "Ses kilitli odadan geliyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ses",
+    "a": 0.12,
+    "b": 0.36
+   },
+   {
+    "k": "kilitli",
+    "a": 0.46,
+    "b": 0.86
+   },
+   {
+    "k": "odadan",
+    "a": 0.94,
+    "b": 1.36
+   },
+   {
+    "k": "geliyordu.",
+    "a": 1.42,
+    "b": 2.06
+   }
+  ],
+  "kaynak": "L40_0.mp3"
+ },
+ "L41": {
+  "kim": "ZELAL",
+  "sure": 1.06,
+  "stt": "Kim var orada?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kim",
+    "a": 0.04,
+    "b": 0.28
+   },
+   {
+    "k": "var",
+    "a": 0.34,
+    "b": 0.5
+   },
+   {
+    "k": "orada?",
+    "a": 0.56,
+    "b": 0.94
+   }
+  ],
+  "kaynak": "L41_0.mp3"
+ },
+ "L43": {
+  "kim": "ZELAL",
+  "sure": 1.32,
+  "stt": "Koşarak odama döndüm.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Koşarak",
+    "a": 0.06,
+    "b": 0.52
+   },
+   {
+    "k": "odama",
+    "a": 0.56,
+    "b": 0.86
+   },
+   {
+    "k": "döndüm.",
+    "a": 0.9,
+    "b": 1.28
+   }
+  ],
+  "kaynak": "L43_0.mp3"
+ },
+ "L44": {
+  "kim": "ZELAL",
+  "sure": 2.04,
+  "stt": "Sandığın kapağı açılmıştı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sandığın",
+    "a": 0.16,
+    "b": 0.7
+   },
+   {
+    "k": "kapağı",
+    "a": 0.78,
+    "b": 1.16
+   },
+   {
+    "k": "açılmıştı.",
+    "a": 1.22,
+    "b": 2.04
+   }
+  ],
+  "kaynak": "L44_0.mp3"
+ },
+ "L45": {
+  "kim": "ZELAL",
+  "sure": 4.8,
+  "stt": "İçinde bir duvak vardı. Üstünde bir isim: Gülizar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İçinde",
+    "a": 0.02,
+    "b": 0.48
+   },
+   {
+    "k": "bir",
+    "a": 0.54,
+    "b": 0.7
+   },
+   {
+    "k": "duvak",
+    "a": 0.82,
+    "b": 1.18
+   },
+   {
+    "k": "vardı.",
+    "a": 1.28,
+    "b": 1.74
+   },
+   {
+    "k": "Üstünde",
+    "a": 2.42,
+    "b": 2.9
+   },
+   {
+    "k": "bir",
+    "a": 2.92,
+    "b": 3.04
+   },
+   {
+    "k": "isim:",
+    "a": 3.12,
+    "b": 3.52
+   },
+   {
+    "k": "Gülizar.",
+    "a": 4.18,
+    "b": 4.82
+   }
+  ],
+  "kaynak": "L45_0.mp3"
+ },
+ "L46": {
+  "kim": "ZELAL",
+  "sure": 2.4,
+  "stt": "Kaç. Beni dere almadı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kaç.",
+    "a": 0.08,
+    "b": 0.44
+   },
+   {
+    "k": "Beni",
+    "a": 1.24,
+    "b": 1.48
+   },
+   {
+    "k": "dere",
+    "a": 1.52,
+    "b": 1.78
+   },
+   {
+    "k": "almadı.",
+    "a": 1.86,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L46_1.mp3"
+ },
+ "L47": {
+  "kim": "HATICE",
+  "sure": 2.08,
+  "stt": "O sandığı kim açtı, gelin?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.14
+   },
+   {
+    "k": "sandığı",
+    "a": 0.24,
+    "b": 0.68
+   },
+   {
+    "k": "kim",
+    "a": 0.78,
+    "b": 0.94
+   },
+   {
+    "k": "açtı,",
+    "a": 1.02,
+    "b": 1.44
+   },
+   {
+    "k": "gelin?",
+    "a": 1.66,
+    "b": 1.96
+   }
+  ],
+  "kaynak": "L47_0.mp3"
+ },
+ "L48": {
+  "kim": "HATICE",
+  "sure": 2.78,
+  "stt": "Gülizar da çok meraklıydı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gülizar",
+    "a": 0.1,
+    "b": 0.66
+   },
+   {
+    "k": "da",
+    "a": 0.72,
+    "b": 0.92
+   },
+   {
+    "k": "çok",
+    "a": 1.48,
+    "b": 1.74
+   },
+   {
+    "k": "meraklıydı.",
+    "a": 1.84,
+    "b": 2.6
+   }
+  ],
+  "kaynak": "L48_0.mp3"
+ }
+}

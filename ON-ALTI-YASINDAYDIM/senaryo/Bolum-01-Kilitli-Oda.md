@@ -121,7 +121,7 @@ Hüsnü Ağa'nın konağında kilitli bir oda vardır ve geceleri içinden ninni
 | 32 | Hatice yaklaşır | **HATİCE:** "Gece odandan çıkmazsın. / Kilitli odaya yaklaşmazsın." | |
 | 33 | Koridor: sonunda asma kilitli kapı | *ZELAL (iç ses): "Koridorun sonunda / kilitli bir kapı vardı."* | |
 | 34 | Zelal sorar | **ZELAL:** "O oda kimin?" | |
-| 35 | Hatice soğukça | **HATİCE:** "Kimsenin." | Tık |
+| 35 | Hatice soğukça | **HATİCE:** "Hiç kimsenin." | Tık |
 | 36 | Yer sofrası: Hüsnü yer, Zelal ayakta | **HÜSNÜ:** "Bu evde okul lafı / bir daha geçmeyecek." | |
 | 37 | Zelal küçük odasında tek başına | *ZELAL (iç ses): "O gün kimse bana / adımla seslenmedi."* | |
 

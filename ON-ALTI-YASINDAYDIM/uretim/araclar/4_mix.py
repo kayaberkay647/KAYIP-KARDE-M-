@@ -104,7 +104,7 @@ BAGIR = P.BAGIR if P else {"L23": 2.0, "L45": 2.5, "L51": 2.5, "L31": 1.0, "L16"
 ANI = P.ANI if P else {f"L{i:02d}" for i in range(29, 35)}
 for r in Z["replikler"]:
     yol = os.path.join(Y.DIYALOG, r["id"] + ".wav")
-    isle = r.get("isle") or ("kapi" if r["kim"] == "ANNE" else None)
+    isle = r.get("isle")
     if isle == "kapi":  # kapının ardından, boğuk
         x = oku(yol, filtre="highpass=f=180,lowpass=f=1100,volume=1.0")
         x = yankı(x, 0.7, 0.85, 0.35, 3)

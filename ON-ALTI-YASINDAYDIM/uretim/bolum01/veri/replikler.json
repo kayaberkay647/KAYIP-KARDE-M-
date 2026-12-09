@@ -1,0 +1,438 @@
+{
+ "sesler": {
+  "ZELAL": {
+   "id": "fX2E2RN5ErvSbyB10f04",
+   "ad": "Ladin",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HUSNU": {
+   "id": "LCHGt3rsPMP50Vs28amI",
+   "ad": "Mehmet Derindağ",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BABA": {
+   "id": "mF7tIc9VLrznhGooGjaT",
+   "ad": "Seyfullah",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ANNE": {
+   "id": "EaGhLW8G52a4yYz9ESds",
+   "ad": "Saadet",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HATICE": {
+   "id": "bqaNYmxFgK1TN7CL95PZ",
+   "ad": "Tomris",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BERFIN": {
+   "id": "NNn9dv8zq2kUo7d3JSGG",
+   "ad": "Derya (çocuk)",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.05
+  },
+  "OGRETMEN": {
+   "id": "4XsbOSxQHw4NUVaEeo2o",
+   "ad": "Elif (sakin)",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "FADIME": {
+   "id": "Hvrobr8BhLPfiaSv2cHi",
+   "ad": "Gamze",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "On altı yaşındaydım. / Kocam kırk bir.",
+   "tts": "[quiet, slow, heavy, haunting] On altı yaşındaydım... Kocam, kırk bir."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Evinde kilitli bir oda vardı. / İçinden ninni gelirdi.",
+   "tts": "[hushed, eerie, slow] Evinde kilitli bir oda vardı. İçinden ninni gelirdi."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Benden önceki gelin de / on altı yaşındaymış.",
+   "tts": "[whispering, afraid, slow] Benden önceki gelin de... on altı yaşındaymış."
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Üç ay önce, hayalim / öğretmen olmaktı.",
+   "tts": "[warm, wistful, nostalgic] Üç ay önce, hayalim öğretmen olmaktı."
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "OGRETMEN",
+   "tur": "konusma",
+   "altyazi": "Zelal, yatılı okulu / kazandın!",
+   "tts": "[excited, proud, warm] Zelal, yatılı okulu kazandın!"
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Gerçekten mi / öğretmenim?",
+   "tts": "[overjoyed, breathless, disbelieving] Gerçekten mi öğretmenim?"
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "OGRETMEN",
+   "tur": "konusma",
+   "altyazi": "Baban bu kâğıdı / imzalasın, yeter.",
+   "tts": "[warm, smiling] Baban bu kâğıdı imzalasın, yeter."
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O kâğıt benim / bütün dünyamdı.",
+   "tts": "[hopeful, emotional] O kâğıt benim bütün dünyamdı."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Eve geldiğimde kapıda / siyah bir araba vardı.",
+   "tts": "[uneasy, slowing down] Eve geldiğimde kapıda siyah bir araba vardı."
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Kahveleri sen götür, / kızım.",
+   "tts": "[quiet, nervous] Kahveleri sen götür, kızım."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Adam babamdan bile / yaşlı görünüyordu.",
+   "tts": "[uneasy, quiet] Adam babamdan bile yaşlı görünüyordu."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Okumuş kız / laf dinlemez, Ahmet.",
+   "tts": "[cold, slow, dismissive] Okumuş kız laf dinlemez, Ahmet."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Bizim kız laf dinler, / Ağam.",
+   "tts": "[submissive, eager to please] Bizim kız laf dinler, Ağam."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Seni Hüsnü Ağa'ya / söz verdim.",
+   "tts": "[firm, flat, final] Seni Hüsnü Ağa'ya söz verdim."
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Baba, ben okulu / kazandım!",
+   "tts": "[pleading, desperate, near tears] Baba, ben okulu kazandım!"
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Kız kısmı okuyup / ne olacak?",
+   "tts": "[angry, harsh] Kız kısmı okuyup ne olacak?"
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Hayalim yerde / dört parçaydı.",
+   "tts": "[broken, quiet] Hayalim yerde dört parçaydı."
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Sabret kızım. / Biz de sabrettik.",
+   "tts": "[crying quietly, resigned] Sabret kızım. Biz de sabrettik."
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Abla, sen gidersen / ben kiminle uyurum?",
+   "tts": "[sad, sobbing, childlike] Abla, sen gidersen ben kiminle uyurum?"
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Kınamı gözyaşımla / yaktılar.",
+   "tts": "[sad, slow] Kınamı gözyaşımla yaktılar."
+  },
+  {
+   "id": "L21",
+   "cekim": 21,
+   "kim": "FADIME",
+   "tur": "konusma",
+   "altyazi": "Hüsnü'nün ilk gelini / dereye düştü derler.",
+   "tts": "[whispering, secretive, elderly] Hüsnü'nün ilk gelini dereye düştü derler."
+  },
+  {
+   "id": "L22",
+   "cekim": 22,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "İlk gelini mi?",
+   "tts": "[whispering, startled] İlk gelini mi?"
+  },
+  {
+   "id": "L23",
+   "cekim": 23,
+   "kim": "FADIME",
+   "tur": "konusma",
+   "altyazi": "Cesedi hiç / bulunmadı.",
+   "tts": "[whispering, ominous, elderly] Cesedi hiç bulunmadı."
+  },
+  {
+   "id": "L24",
+   "cekim": 24,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Fadime Ana, sus! / Duyan olur.",
+   "tts": "[hushed, scared, scolding] Fadime Ana, sus! Duyan olur."
+  },
+  {
+   "id": "L25",
+   "cekim": 25,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Düğünümde herkes oynadı. / Ben hariç.",
+   "tts": "[bitter, sad] Düğünümde herkes oynadı. Ben hariç."
+  },
+  {
+   "id": "L26",
+   "cekim": 26,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Abla, çantanı / unuttun!",
+   "tts": "[shouting, running, childlike] Abla, çantanı unuttun!"
+  },
+  {
+   "id": "L27",
+   "cekim": 27,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Gittiği yerde çanta / lazım değil.",
+   "tts": "[cold, dismissive] Gittiği yerde çanta lazım değil."
+  },
+  {
+   "id": "L28",
+   "cekim": 28,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Kardeşim çantamı / göğsüne bastırdı.",
+   "tts": "[heartbroken, quiet] Kardeşim çantamı göğsüne bastırdı."
+  },
+  {
+   "id": "L29",
+   "cekim": 29,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Hüsnü'nün konağı / köyün en tepesindeydi.",
+   "tts": "[uneasy, slow] Hüsnü'nün konağı köyün en tepesindeydi."
+  },
+  {
+   "id": "L30",
+   "cekim": 30,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Bana anne deme. / Ben sana gelin derim.",
+   "tts": "[cold, stern, slow] Bana anne deme. Ben sana, gelin derim."
+  },
+  {
+   "id": "L31",
+   "cekim": 31,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Bu evde iki kural var, / gelin.",
+   "tts": "[cold, stern] Bu evde iki kural var, gelin."
+  },
+  {
+   "id": "L32",
+   "cekim": 32,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Gece odandan çıkmazsın. / Kilitli odaya yaklaşmazsın.",
+   "tts": "[cold, menacing, slow] Gece odandan çıkmazsın. Kilitli odaya yaklaşmazsın."
+  },
+  {
+   "id": "L33",
+   "cekim": 33,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Koridorun sonunda / kilitli bir kapı vardı.",
+   "tts": "[hushed, uneasy] Koridorun sonunda kilitli bir kapı vardı."
+  },
+  {
+   "id": "L34",
+   "cekim": 34,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "O oda kimin?",
+   "tts": "[timid, curious] O oda kimin?"
+  },
+  {
+   "id": "L35",
+   "cekim": 35,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Hiç kimsenin.",
+   "tts": "[cold, curt] Hiç kimsenin."
+  },
+  {
+   "id": "L36",
+   "cekim": 36,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Bu evde okul lafı / bir daha geçmeyecek.",
+   "tts": "[cold, threatening, calm] Bu evde okul lafı bir daha geçmeyecek."
+  },
+  {
+   "id": "L37",
+   "cekim": 37,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O gün kimse bana / adımla seslenmedi.",
+   "tts": "[lonely, sad, quiet] O gün kimse bana adımla seslenmedi."
+  },
+  {
+   "id": "L38",
+   "cekim": 38,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Odamda eski bir / çeyiz sandığı vardı.",
+   "tts": "[quiet, uneasy] Odamda eski bir çeyiz sandığı vardı."
+  },
+  {
+   "id": "L39",
+   "cekim": 39,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Gece yarısı biri / ninni söylemeye başladı.",
+   "tts": "[whispering, afraid] Gece yarısı biri ninni söylemeye başladı."
+  },
+  {
+   "id": "L40",
+   "cekim": 40,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Ses kilitli odadan / geliyordu.",
+   "tts": "[whispering, tense] Ses kilitli odadan geliyordu."
+  },
+  {
+   "id": "L41",
+   "cekim": 41,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Kim var / orada?",
+   "tts": "[whispering, terrified, trembling] Kim var orada?"
+  },
+  {
+   "id": "L43",
+   "cekim": 43,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Koşarak odama / döndüm.",
+   "tts": "[breathless, panicked] Koşarak odama döndüm."
+  },
+  {
+   "id": "L44",
+   "cekim": 44,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Sandığın kapağı / açılmıştı.",
+   "tts": "[whispering, terrified] Sandığın kapağı açılmıştı."
+  },
+  {
+   "id": "L45",
+   "cekim": 45,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "İçinde bir duvak vardı. / Üstünde bir isim: Gülizar.",
+   "tts": "[whispering, shocked, slow] İçinde bir duvak vardı. Üstünde bir isim... Gülizar."
+  },
+  {
+   "id": "L46",
+   "cekim": 46,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Kaç. / Beni dere almadı.",
+   "tts": "[whispering, reading slowly, terrified] Kaç... Beni dere almadı."
+  },
+  {
+   "id": "L47",
+   "cekim": 47,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "O sandığı / kim açtı, gelin?",
+   "tts": "[cold, quiet, menacing] O sandığı kim açtı, gelin?"
+  },
+  {
+   "id": "L48",
+   "cekim": 48,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Gülizar da / çok meraklıydı.",
+   "tts": "[cold, slow, sinister] Gülizar da... çok meraklıydı."
+  }
+ ]
+}
