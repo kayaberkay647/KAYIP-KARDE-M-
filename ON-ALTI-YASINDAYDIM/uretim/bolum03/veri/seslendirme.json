@@ -1,0 +1,1516 @@
+{
+ "L01": {
+  "kim": "ZELAL",
+  "sure": 4.02,
+  "stt": "Kilitli odada ilk gece boş beşikten bir bebek ağladı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kilitli",
+    "a": -0.02,
+    "b": 0.38
+   },
+   {
+    "k": "odada",
+    "a": 0.44,
+    "b": 0.76
+   },
+   {
+    "k": "ilk",
+    "a": 0.86,
+    "b": 1.04
+   },
+   {
+    "k": "gece",
+    "a": 1.1,
+    "b": 1.44
+   },
+   {
+    "k": "boş",
+    "a": 2.1,
+    "b": 2.32
+   },
+   {
+    "k": "beşikten",
+    "a": 2.36,
+    "b": 2.9
+   },
+   {
+    "k": "bir",
+    "a": 2.92,
+    "b": 3.04
+   },
+   {
+    "k": "bebek",
+    "a": 3.08,
+    "b": 3.38
+   },
+   {
+    "k": "ağladı.",
+    "a": 3.46,
+    "b": 3.9
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "GULIZAR",
+  "sure": 2.44,
+  "stt": "Ağlama kızım. Annen burada.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ağlama",
+    "a": 0.06,
+    "b": 0.48
+   },
+   {
+    "k": "kızım.",
+    "a": 0.54,
+    "b": 0.92
+   },
+   {
+    "k": "Annen",
+    "a": 1.46,
+    "b": 1.8
+   },
+   {
+    "k": "burada.",
+    "a": 1.86,
+    "b": 2.2
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "ZELAL",
+  "sure": 3.14,
+  "stt": "Gülizar on yıldır boş bir beşiği sallıyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gülizar",
+    "a": -0.08,
+    "b": 0.4
+   },
+   {
+    "k": "on",
+    "a": 0.58,
+    "b": 0.74
+   },
+   {
+    "k": "yıldır",
+    "a": 0.82,
+    "b": 1.14
+   },
+   {
+    "k": "boş",
+    "a": 1.28,
+    "b": 1.52
+   },
+   {
+    "k": "bir",
+    "a": 1.56,
+    "b": 1.66
+   },
+   {
+    "k": "beşiği",
+    "a": 1.74,
+    "b": 2.16
+   },
+   {
+    "k": "sallıyordu.",
+    "a": 2.22,
+    "b": 3.02
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "ZELAL",
+  "sure": 2.72,
+  "stt": "Hatice Hanım, ne olur aç şu kapıyı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hatice",
+    "a": 0.0,
+    "b": 0.38
+   },
+   {
+    "k": "Hanım,",
+    "a": 0.42,
+    "b": 0.68
+   },
+   {
+    "k": "ne",
+    "a": 1.04,
+    "b": 1.12
+   },
+   {
+    "k": "olur",
+    "a": 1.22,
+    "b": 1.52
+   },
+   {
+    "k": "aç",
+    "a": 1.7,
+    "b": 1.88
+   },
+   {
+    "k": "şu",
+    "a": 1.92,
+    "b": 2.0
+   },
+   {
+    "k": "kapıyı.",
+    "a": 2.06,
+    "b": 2.52
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "HATICE",
+  "sure": 2.9,
+  "stt": "Ağa izin vermeden bu kapı açılmaz. Gelin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ağa",
+    "a": 0.06,
+    "b": 0.26
+   },
+   {
+    "k": "izin",
+    "a": 0.34,
+    "b": 0.58
+   },
+   {
+    "k": "vermeden",
+    "a": 0.62,
+    "b": 1.12
+   },
+   {
+    "k": "bu",
+    "a": 1.16,
+    "b": 1.24
+   },
+   {
+    "k": "kapı",
+    "a": 1.28,
+    "b": 1.5
+   },
+   {
+    "k": "açılmaz.",
+    "a": 1.56,
+    "b": 2.12
+   },
+   {
+    "k": "Gelin.",
+    "a": 2.44,
+    "b": 2.72
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "HATICE",
+  "sure": 2.1,
+  "stt": "Yemeğini ye kızım, üşütme.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yemeğini",
+    "a": 0.04,
+    "b": 0.5
+   },
+   {
+    "k": "ye",
+    "a": 0.54,
+    "b": 0.64
+   },
+   {
+    "k": "kızım,",
+    "a": 0.7,
+    "b": 1.0
+   },
+   {
+    "k": "üşütme.",
+    "a": 1.42,
+    "b": 1.96
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "ZELAL",
+  "sure": 2.12,
+  "stt": "Gülizar'a yine \"kızım\" dedi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gülizar'a",
+    "a": 0.0,
+    "b": 0.52
+   },
+   {
+    "k": "yine",
+    "a": 0.56,
+    "b": 0.82
+   },
+   {
+    "k": "\"kızım\"",
+    "a": 1.08,
+    "b": 1.48
+   },
+   {
+    "k": "dedi.",
+    "a": 1.6,
+    "b": 1.9
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L08": {
+  "kim": "ZELAL",
+  "sure": 2.94,
+  "stt": "O gün Gülizar ilk kez yüzünü bana döndü.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.06,
+    "b": 0.12
+   },
+   {
+    "k": "gün",
+    "a": 0.2,
+    "b": 0.42
+   },
+   {
+    "k": "Gülizar",
+    "a": 0.62,
+    "b": 1.06
+   },
+   {
+    "k": "ilk",
+    "a": 1.26,
+    "b": 1.44
+   },
+   {
+    "k": "kez",
+    "a": 1.5,
+    "b": 1.7
+   },
+   {
+    "k": "yüzünü",
+    "a": 1.74,
+    "b": 2.06
+   },
+   {
+    "k": "bana",
+    "a": 2.1,
+    "b": 2.32
+   },
+   {
+    "k": "döndü.",
+    "a": 2.38,
+    "b": 2.82
+   }
+  ],
+  "kaynak": "L08_0.mp3"
+ },
+ "L09": {
+  "kim": "GULIZAR",
+  "sure": 2.9,
+  "stt": "Ben de 16 yaşında bu eve gelin geldim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ben",
+    "a": 0.04,
+    "b": 0.24
+   },
+   {
+    "k": "de",
+    "a": 0.28,
+    "b": 0.4
+   },
+   {
+    "k": "16",
+    "a": 0.44,
+    "b": 0.84
+   },
+   {
+    "k": "yaşında",
+    "a": 0.9,
+    "b": 1.32
+   },
+   {
+    "k": "bu",
+    "a": 1.38,
+    "b": 1.48
+   },
+   {
+    "k": "eve",
+    "a": 1.54,
+    "b": 1.7
+   },
+   {
+    "k": "gelin",
+    "a": 1.78,
+    "b": 2.04
+   },
+   {
+    "k": "geldim.",
+    "a": 2.1,
+    "b": 2.6
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "GULIZAR",
+  "sure": 2.26,
+  "stt": "Bir yıl sonra bir kızım oldu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bir",
+    "a": 0.04,
+    "b": 0.22
+   },
+   {
+    "k": "yıl",
+    "a": 0.26,
+    "b": 0.4
+   },
+   {
+    "k": "sonra",
+    "a": 0.46,
+    "b": 0.88
+   },
+   {
+    "k": "bir",
+    "a": 1.24,
+    "b": 1.34
+   },
+   {
+    "k": "kızım",
+    "a": 1.4,
+    "b": 1.66
+   },
+   {
+    "k": "oldu.",
+    "a": 1.76,
+    "b": 2.04
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "GULIZAR",
+  "sure": 2.94,
+  "stt": "Kundağına kendi elimle bir hilal işledim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kundağına",
+    "a": 0.08,
+    "b": 0.66
+   },
+   {
+    "k": "kendi",
+    "a": 0.94,
+    "b": 1.24
+   },
+   {
+    "k": "elimle",
+    "a": 1.3,
+    "b": 1.62
+   },
+   {
+    "k": "bir",
+    "a": 1.66,
+    "b": 1.78
+   },
+   {
+    "k": "hilal",
+    "a": 1.84,
+    "b": 2.1
+   },
+   {
+    "k": "işledim.",
+    "a": 2.16,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "GULIZAR",
+  "sure": 3.68,
+  "stt": "Hatice onu kucağımdan aldı. \"Öldü.\" dediler.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hatice",
+    "a": 0.02,
+    "b": 0.42
+   },
+   {
+    "k": "onu",
+    "a": 0.46,
+    "b": 0.64
+   },
+   {
+    "k": "kucağımdan",
+    "a": 0.68,
+    "b": 1.26
+   },
+   {
+    "k": "aldı.",
+    "a": 1.36,
+    "b": 1.64
+   },
+   {
+    "k": "\"Öldü.\"",
+    "a": 2.2,
+    "b": 2.64
+   },
+   {
+    "k": "dediler.",
+    "a": 2.92,
+    "b": 3.5
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L13": {
+  "kim": "GULIZAR",
+  "sure": 4.02,
+  "stt": "Ama ben onun ağladığını duydum kapıdan uzaklaşırken.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.18,
+    "b": 0.36
+   },
+   {
+    "k": "ben",
+    "a": 0.42,
+    "b": 0.64
+   },
+   {
+    "k": "onun",
+    "a": 0.7,
+    "b": 0.92
+   },
+   {
+    "k": "ağladığını",
+    "a": 1.0,
+    "b": 1.54
+   },
+   {
+    "k": "duydum",
+    "a": 1.58,
+    "b": 2.06
+   },
+   {
+    "k": "kapıdan",
+    "a": 2.6,
+    "b": 2.96
+   },
+   {
+    "k": "uzaklaşırken.",
+    "a": 3.0,
+    "b": 3.88
+   }
+  ],
+  "kaynak": "L13_0.mp3"
+ },
+ "L14": {
+  "kim": "ZELAL",
+  "sure": 3.24,
+  "stt": "O günden beri Gülizar günleri duvara çiziyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.06,
+    "b": 0.12
+   },
+   {
+    "k": "günden",
+    "a": 0.18,
+    "b": 0.56
+   },
+   {
+    "k": "beri",
+    "a": 0.6,
+    "b": 0.88
+   },
+   {
+    "k": "Gülizar",
+    "a": 1.16,
+    "b": 1.58
+   },
+   {
+    "k": "günleri",
+    "a": 1.64,
+    "b": 2.0
+   },
+   {
+    "k": "duvara",
+    "a": 2.06,
+    "b": 2.38
+   },
+   {
+    "k": "çiziyordu.",
+    "a": 2.46,
+    "b": 3.04
+   }
+  ],
+  "kaynak": "L14_0.mp3"
+ },
+ "L15": {
+  "kim": "BERFIN",
+  "sure": 2.32,
+  "stt": "Abla! Neredesin abla?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla!",
+    "a": 0.1,
+    "b": 0.46
+   },
+   {
+    "k": "Neredesin",
+    "a": 1.08,
+    "b": 1.62
+   },
+   {
+    "k": "abla?",
+    "a": 1.66,
+    "b": 2.0
+   }
+  ],
+  "kaynak": "L15_0.mp3"
+ },
+ "L16": {
+  "kim": "FADIME",
+  "sure": 2.52,
+  "stt": "Berfin, ne işin var burada kızım?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Berfin,",
+    "a": 0.12,
+    "b": 0.64
+   },
+   {
+    "k": "ne",
+    "a": 1.1,
+    "b": 1.2
+   },
+   {
+    "k": "işin",
+    "a": 1.24,
+    "b": 1.5
+   },
+   {
+    "k": "var",
+    "a": 1.54,
+    "b": 1.68
+   },
+   {
+    "k": "burada",
+    "a": 1.74,
+    "b": 1.98
+   },
+   {
+    "k": "kızım?",
+    "a": 2.04,
+    "b": 2.34
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "BERFIN",
+  "sure": 2.5,
+  "stt": "Ablam üç gündür dereye gelmiyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ablam",
+    "a": 0.14,
+    "b": 0.48
+   },
+   {
+    "k": "üç",
+    "a": 0.64,
+    "b": 0.8
+   },
+   {
+    "k": "gündür",
+    "a": 0.86,
+    "b": 1.22
+   },
+   {
+    "k": "dereye",
+    "a": 1.28,
+    "b": 1.62
+   },
+   {
+    "k": "gelmiyor.",
+    "a": 1.68,
+    "b": 2.24
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "HUSNU",
+  "sure": 2.76,
+  "stt": "Gelin baba evine gitti, Fadime Ana.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gelin",
+    "a": 0.28,
+    "b": 0.58
+   },
+   {
+    "k": "baba",
+    "a": 0.66,
+    "b": 0.88
+   },
+   {
+    "k": "evine",
+    "a": 0.92,
+    "b": 1.22
+   },
+   {
+    "k": "gitti,",
+    "a": 1.26,
+    "b": 1.56
+   },
+   {
+    "k": "Fadime",
+    "a": 1.98,
+    "b": 2.26
+   },
+   {
+    "k": "Ana.",
+    "a": 2.32,
+    "b": 2.52
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "FADIME",
+  "sure": 2.64,
+  "stt": "Gitmedi. Gitseydi ben görürdüm.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gitmedi.",
+    "a": 0.04,
+    "b": 0.64
+   },
+   {
+    "k": "Gitseydi",
+    "a": 1.12,
+    "b": 1.62
+   },
+   {
+    "k": "ben",
+    "a": 1.66,
+    "b": 1.86
+   },
+   {
+    "k": "görürdüm.",
+    "a": 1.9,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "ZELAL",
+  "sure": 3.12,
+  "stt": "O gün Fadime Ana konağı gözüne kestirdi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.12
+   },
+   {
+    "k": "gün",
+    "a": 0.2,
+    "b": 0.4
+   },
+   {
+    "k": "Fadime",
+    "a": 0.7,
+    "b": 1.04
+   },
+   {
+    "k": "Ana",
+    "a": 1.1,
+    "b": 1.34
+   },
+   {
+    "k": "konağı",
+    "a": 1.54,
+    "b": 1.86
+   },
+   {
+    "k": "gözüne",
+    "a": 1.92,
+    "b": 2.28
+   },
+   {
+    "k": "kestirdi.",
+    "a": 2.32,
+    "b": 2.96
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ },
+ "L21": {
+  "kim": "ZELAL",
+  "sure": 3.06,
+  "stt": "O gece Gülizar'a Berfin'in kâğıdını gösterdim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.06,
+    "b": 0.12
+   },
+   {
+    "k": "gece",
+    "a": 0.2,
+    "b": 0.54
+   },
+   {
+    "k": "Gülizar'a",
+    "a": 0.82,
+    "b": 1.28
+   },
+   {
+    "k": "Berfin'in",
+    "a": 1.36,
+    "b": 1.8
+   },
+   {
+    "k": "kâğıdını",
+    "a": 1.88,
+    "b": 2.26
+   },
+   {
+    "k": "gösterdim.",
+    "a": 2.32,
+    "b": 2.98
+   }
+  ],
+  "kaynak": "L21_0.mp3"
+ },
+ "L22": {
+  "kim": "GULIZAR",
+  "sure": 1.78,
+  "stt": "Bu kalbi kim çizdi?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.04,
+    "b": 0.12
+   },
+   {
+    "k": "kalbi",
+    "a": 0.2,
+    "b": 0.58
+   },
+   {
+    "k": "kim",
+    "a": 0.66,
+    "b": 0.84
+   },
+   {
+    "k": "çizdi?",
+    "a": 0.92,
+    "b": 1.42
+   }
+  ],
+  "kaynak": "L22_0.mp3"
+ },
+ "L23": {
+  "kim": "ZELAL",
+  "sure": 2.56,
+  "stt": "Kardeşim Berfin, dokuz yaşında.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kardeşim",
+    "a": 0.04,
+    "b": 0.66
+   },
+   {
+    "k": "Berfin,",
+    "a": 0.72,
+    "b": 1.14
+   },
+   {
+    "k": "dokuz",
+    "a": 1.56,
+    "b": 1.86
+   },
+   {
+    "k": "yaşında.",
+    "a": 1.92,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L23_0.mp3"
+ },
+ "L24": {
+  "kim": "GULIZAR",
+  "sure": 3.34,
+  "stt": "Dokuz. Kızım da dokuz yaşında olurdu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dokuz.",
+    "a": 0.04,
+    "b": 0.66
+   },
+   {
+    "k": "Kızım",
+    "a": 1.3,
+    "b": 1.6
+   },
+   {
+    "k": "da",
+    "a": 1.64,
+    "b": 1.74
+   },
+   {
+    "k": "dokuz",
+    "a": 1.78,
+    "b": 2.08
+   },
+   {
+    "k": "yaşında",
+    "a": 2.12,
+    "b": 2.5
+   },
+   {
+    "k": "olurdu.",
+    "a": 2.56,
+    "b": 3.02
+   }
+  ],
+  "kaynak": "L24_0.mp3"
+ },
+ "L25": {
+  "kim": "ZELAL",
+  "sure": 3.86,
+  "stt": "Annem Berfin'i bir kış sabahı kapımızın önünde bulmuştu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Annem",
+    "a": 0.1,
+    "b": 0.48
+   },
+   {
+    "k": "Berfin'i",
+    "a": 0.68,
+    "b": 1.16
+   },
+   {
+    "k": "bir",
+    "a": 1.18,
+    "b": 1.3
+   },
+   {
+    "k": "kış",
+    "a": 1.44,
+    "b": 1.64
+   },
+   {
+    "k": "sabahı",
+    "a": 1.7,
+    "b": 2.06
+   },
+   {
+    "k": "kapımızın",
+    "a": 2.16,
+    "b": 2.68
+   },
+   {
+    "k": "önünde",
+    "a": 2.72,
+    "b": 3.08
+   },
+   {
+    "k": "bulmuştu.",
+    "a": 3.14,
+    "b": 3.72
+   }
+  ],
+  "kaynak": "L25_0.mp3"
+ },
+ "L26": {
+  "kim": "ZELAL",
+  "sure": 2.8,
+  "stt": "Hilal işlemeli bir kundağa sarılıydı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hilal",
+    "a": -0.02,
+    "b": 0.38
+   },
+   {
+    "k": "işlemeli",
+    "a": 0.54,
+    "b": 1.1
+   },
+   {
+    "k": "bir",
+    "a": 1.12,
+    "b": 1.26
+   },
+   {
+    "k": "kundağa",
+    "a": 1.36,
+    "b": 1.78
+   },
+   {
+    "k": "sarılıydı.",
+    "a": 1.86,
+    "b": 2.56
+   }
+  ],
+  "kaynak": "L26_0.mp3"
+ },
+ "L27": {
+  "kim": "GULIZAR",
+  "sure": 2.68,
+  "stt": "Kızım yaşıyor. Senin evinde.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kızım",
+    "a": 0.08,
+    "b": 0.42
+   },
+   {
+    "k": "yaşıyor.",
+    "a": 0.5,
+    "b": 1.06
+   },
+   {
+    "k": "Senin",
+    "a": 1.56,
+    "b": 1.84
+   },
+   {
+    "k": "evinde.",
+    "a": 1.88,
+    "b": 2.38
+   }
+  ],
+  "kaynak": "L27_0.mp3"
+ },
+ "L28": {
+  "kim": "ZELAL",
+  "sure": 3.16,
+  "stt": "Tam o an kapının ardında bir gölge kıpırdadı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Tam",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "o",
+    "a": 0.4,
+    "b": 0.46
+   },
+   {
+    "k": "an",
+    "a": 0.58,
+    "b": 0.78
+   },
+   {
+    "k": "kapının",
+    "a": 0.94,
+    "b": 1.32
+   },
+   {
+    "k": "ardında",
+    "a": 1.4,
+    "b": 1.78
+   },
+   {
+    "k": "bir",
+    "a": 1.8,
+    "b": 1.92
+   },
+   {
+    "k": "gölge",
+    "a": 2.0,
+    "b": 2.34
+   },
+   {
+    "k": "kıpırdadı.",
+    "a": 2.4,
+    "b": 2.98
+   }
+  ],
+  "kaynak": "L28_0.mp3"
+ },
+ "L30": {
+  "kim": "HUSNU",
+  "sure": 2.82,
+  "stt": "Demek kızın yaşıyor Gülizar.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Demek",
+    "a": 0.12,
+    "b": 0.52
+   },
+   {
+    "k": "kızın",
+    "a": 0.6,
+    "b": 0.96
+   },
+   {
+    "k": "yaşıyor",
+    "a": 1.02,
+    "b": 1.72
+   },
+   {
+    "k": "Gülizar.",
+    "a": 2.04,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L30_0.mp3"
+ },
+ "L31": {
+  "kim": "HUSNU",
+  "sure": 2.16,
+  "stt": "Hem de gelinimin baba evinde.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hem",
+    "a": 0.12,
+    "b": 0.3
+   },
+   {
+    "k": "de",
+    "a": 0.38,
+    "b": 0.5
+   },
+   {
+    "k": "gelinimin",
+    "a": 0.6,
+    "b": 1.14
+   },
+   {
+    "k": "baba",
+    "a": 1.2,
+    "b": 1.46
+   },
+   {
+    "k": "evinde.",
+    "a": 1.52,
+    "b": 1.98
+   }
+  ],
+  "kaynak": "L31_0.mp3"
+ },
+ "L32": {
+  "kim": "ZELAL",
+  "sure": 1.9,
+  "stt": "Hüsnü her şeyi duymuştu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hüsnü",
+    "a": -0.06,
+    "b": 0.34
+   },
+   {
+    "k": "her",
+    "a": 0.42,
+    "b": 0.62
+   },
+   {
+    "k": "şeyi",
+    "a": 0.7,
+    "b": 0.96
+   },
+   {
+    "k": "duymuştu.",
+    "a": 1.02,
+    "b": 1.72
+   }
+  ],
+  "kaynak": "L32_0.mp3"
+ },
+ "L33": {
+  "kim": "HUSNU",
+  "sure": 3.06,
+  "stt": "Yarın sabah onu buraya getireceğim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yarın",
+    "a": 0.12,
+    "b": 0.44
+   },
+   {
+    "k": "sabah",
+    "a": 0.56,
+    "b": 0.88
+   },
+   {
+    "k": "onu",
+    "a": 1.44,
+    "b": 1.64
+   },
+   {
+    "k": "buraya",
+    "a": 1.74,
+    "b": 2.08
+   },
+   {
+    "k": "getireceğim.",
+    "a": 2.14,
+    "b": 2.84
+   }
+  ],
+  "kaynak": "L33_0.mp3"
+ },
+ "L34": {
+  "kim": "ZELAL",
+  "sure": 2.68,
+  "stt": "Dokunma ona! Berfin daha çocuk!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dokunma",
+    "a": 0.04,
+    "b": 0.54
+   },
+   {
+    "k": "ona!",
+    "a": 0.6,
+    "b": 0.84
+   },
+   {
+    "k": "Berfin",
+    "a": 1.26,
+    "b": 1.66
+   },
+   {
+    "k": "daha",
+    "a": 1.7,
+    "b": 1.9
+   },
+   {
+    "k": "çocuk!",
+    "a": 2.0,
+    "b": 2.48
+   }
+  ],
+  "kaynak": "L34_0.mp3"
+ },
+ "L35": {
+  "kim": "ZELAL",
+  "sure": 1.88,
+  "stt": "Ayak sesleri uzaklaştı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ayak",
+    "a": 0.0,
+    "b": 0.28
+   },
+   {
+    "k": "sesleri",
+    "a": 0.36,
+    "b": 0.8
+   },
+   {
+    "k": "uzaklaştı.",
+    "a": 0.86,
+    "b": 1.74
+   }
+  ],
+  "kaynak": "L35_0.mp3"
+ },
+ "L36": {
+  "kim": "ZELAL",
+  "sure": 3.02,
+  "stt": "Bir yolu olmalı Gülizar. Bir çıkış.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bir",
+    "a": 0.04,
+    "b": 0.2
+   },
+   {
+    "k": "yolu",
+    "a": 0.28,
+    "b": 0.52
+   },
+   {
+    "k": "olmalı",
+    "a": 0.6,
+    "b": 0.98
+   },
+   {
+    "k": "Gülizar.",
+    "a": 1.14,
+    "b": 1.64
+   },
+   {
+    "k": "Bir",
+    "a": 2.1,
+    "b": 2.22
+   },
+   {
+    "k": "çıkış.",
+    "a": 2.32,
+    "b": 2.8
+   }
+  ],
+  "kaynak": "L36_0.mp3"
+ },
+ "L37": {
+  "kim": "GULIZAR",
+  "sure": 2.36,
+  "stt": "On yıldır o kapıyı izliyorum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "On",
+    "a": 0.1,
+    "b": 0.28
+   },
+   {
+    "k": "yıldır",
+    "a": 0.34,
+    "b": 0.74
+   },
+   {
+    "k": "o",
+    "a": 0.86,
+    "b": 0.9
+   },
+   {
+    "k": "kapıyı",
+    "a": 0.98,
+    "b": 1.38
+   },
+   {
+    "k": "izliyorum.",
+    "a": 1.42,
+    "b": 2.08
+   }
+  ],
+  "kaynak": "L37_0.mp3"
+ },
+ "L38": {
+  "kim": "GULIZAR",
+  "sure": 2.66,
+  "stt": "O kapı yalnızca Hatice'ye açılır.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.06,
+    "b": 0.1
+   },
+   {
+    "k": "kapı",
+    "a": 0.18,
+    "b": 0.48
+   },
+   {
+    "k": "yalnızca",
+    "a": 0.74,
+    "b": 1.26
+   },
+   {
+    "k": "Hatice'ye",
+    "a": 1.3,
+    "b": 1.8
+   },
+   {
+    "k": "açılır.",
+    "a": 1.86,
+    "b": 2.34
+   }
+  ],
+  "kaynak": "L38_0.mp3"
+ },
+ "L39": {
+  "kim": "GULIZAR",
+  "sure": 2.9,
+  "stt": "Hatice de bir zamanlar bu evin geliniydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hatice",
+    "a": 0.06,
+    "b": 0.46
+   },
+   {
+    "k": "de",
+    "a": 0.52,
+    "b": 0.6
+   },
+   {
+    "k": "bir",
+    "a": 0.66,
+    "b": 0.78
+   },
+   {
+    "k": "zamanlar",
+    "a": 0.82,
+    "b": 1.36
+   },
+   {
+    "k": "bu",
+    "a": 1.46,
+    "b": 1.56
+   },
+   {
+    "k": "evin",
+    "a": 1.62,
+    "b": 1.84
+   },
+   {
+    "k": "geliniydi.",
+    "a": 1.92,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L39_0.mp3"
+ },
+ "L40": {
+  "kim": "ZELAL",
+  "sure": 3.82,
+  "stt": "Hatice de bir zamanlar 16 yaşındaymış.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hatice",
+    "a": 0.0,
+    "b": 0.52
+   },
+   {
+    "k": "de",
+    "a": 0.56,
+    "b": 0.68
+   },
+   {
+    "k": "bir",
+    "a": 0.9,
+    "b": 1.02
+   },
+   {
+    "k": "zamanlar",
+    "a": 1.08,
+    "b": 1.76
+   },
+   {
+    "k": "16",
+    "a": 2.18,
+    "b": 2.62
+   },
+   {
+    "k": "yaşındaymış.",
+    "a": 2.66,
+    "b": 3.64
+   }
+  ],
+  "kaynak": "L40_0.mp3"
+ },
+ "L41": {
+  "kim": "GULIZAR",
+  "sure": 2.28,
+  "stt": "Kızımı bu odada büyütmeyecekler.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kızımı",
+    "a": 0.08,
+    "b": 0.46
+   },
+   {
+    "k": "bu",
+    "a": 0.52,
+    "b": 0.62
+   },
+   {
+    "k": "odada",
+    "a": 0.66,
+    "b": 0.98
+   },
+   {
+    "k": "büyütmeyecekler.",
+    "a": 1.02,
+    "b": 2.0
+   }
+  ],
+  "kaynak": "L41_0.mp3"
+ },
+ "L42": {
+  "kim": "GULIZAR",
+  "sure": 2.82,
+  "stt": "Beşik artık boş kalmayacak.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Beşik",
+    "a": 0.04,
+    "b": 0.56
+   },
+   {
+    "k": "artık",
+    "a": 1.12,
+    "b": 1.5
+   },
+   {
+    "k": "boş",
+    "a": 1.54,
+    "b": 1.78
+   },
+   {
+    "k": "kalmayacak.",
+    "a": 1.86,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L42_0.mp3"
+ }
+}

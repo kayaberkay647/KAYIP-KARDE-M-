@@ -1,0 +1,379 @@
+{
+ "sesler": {
+  "ZELAL": {
+   "id": "fX2E2RN5ErvSbyB10f04",
+   "ad": "Ladin",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HUSNU": {
+   "id": "LCHGt3rsPMP50Vs28amI",
+   "ad": "Mehmet Derindağ",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HATICE": {
+   "id": "bqaNYmxFgK1TN7CL95PZ",
+   "ad": "Tomris",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BERFIN": {
+   "id": "NNn9dv8zq2kUo7d3JSGG",
+   "ad": "Derya (çocuk)",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 1.05
+  },
+  "FADIME": {
+   "id": "Hvrobr8BhLPfiaSv2cHi",
+   "ad": "Gamze",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "GULIZAR": {
+   "id": "uKVeTbj0O6ca7CnOrZXx",
+   "ad": "Zeynep (derin)",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Kilitli odada ilk gece, / boş beşikten bir bebek ağladı.",
+   "tts": "[quiet, shaken] Kilitli odada ilk gece... boş beşikten bir bebek ağladı."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Ağlama kızım... / annen burada.",
+   "tts": "[soft whisper, tender] Ağlama kızım... annen burada."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Gülizar on yıldır / boş bir beşiği sallıyordu.",
+   "tts": "[quiet, horrified] Gülizar on yıldır boş bir beşiği sallıyordu."
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Hatice Hanım, ne olur, / aç şu kapıyı!",
+   "tts": "[desperate, pleading, close to tears] Hatice Hanım, ne olur, aç şu kapıyı!"
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Ağa izin vermeden / bu kapı açılmaz, gelin.",
+   "tts": "[cold, flat] Ağa izin vermeden bu kapı açılmaz, gelin."
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Yemeğini ye, kızım. / Üşütme.",
+   "tts": "[softer, quiet, almost tender] Yemeğini ye, kızım. Üşütme."
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Gülizar'a yine / 'kızım' dedi.",
+   "tts": "[quiet, bitter] Gülizar'a yine 'kızım' dedi."
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O gün Gülizar ilk kez / yüzünü bana döndü.",
+   "tts": "[hushed] O gün Gülizar ilk kez yüzünü bana döndü."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Ben de on altı yaşında / bu eve gelin geldim.",
+   "tts": "[tired, quiet, sad] Ben de on altı yaşında bu eve gelin geldim."
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Bir yıl sonra / bir kızım oldu.",
+   "tts": "[quiet, sad, a small smile] Bir yıl sonra bir kızım oldu."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Kundağına kendi elimle / bir hilal işledim.",
+   "tts": "[tender, quiet] Kundağına kendi elimle bir hilal işledim."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Hatice onu kucağımdan aldı. / 'Öldü' dediler.",
+   "tts": "[voice breaking, holding back tears] Hatice onu kucağımdan aldı. 'Öldü' dediler."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Ama ben onun ağladığını duydum. / Kapıdan uzaklaşırken.",
+   "tts": "[crying quietly, haunted] Ama ben onun ağladığını duydum. Kapıdan uzaklaşırken."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O günden beri Gülizar / günleri duvara çiziyordu.",
+   "tts": "[quiet, heavy] O günden beri Gülizar günleri duvara çiziyordu."
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Abla! / Neredesin abla?",
+   "tts": "[calling out, worried] Abla! Neredesin abla?"
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "FADIME",
+   "tur": "konusma",
+   "altyazi": "Berfin? Ne işin var / burada kızım?",
+   "tts": "[surprised, warm] Berfin? Ne işin var burada kızım?"
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Ablam üç gündür / dereye gelmiyor.",
+   "tts": "[near tears] Ablam üç gündür dereye gelmiyor."
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Gelin baba evine gitti, / Fadime Ana.",
+   "tts": "[calm, cold, polite] Gelin baba evine gitti, Fadime Ana."
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "FADIME",
+   "tur": "konusma",
+   "altyazi": "Gitmedi. / Gitseydi ben görürdüm.",
+   "tts": "[whispering, firm] Gitmedi. Gitseydi ben görürdüm."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O gün Fadime Ana / konağı gözüne kestirdi.",
+   "tts": "[quiet] O gün Fadime Ana konağı gözüne kestirdi."
+  },
+  {
+   "id": "L21",
+   "cekim": 21,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O gece Gülizar'a / Berfin'in kâğıdını gösterdim.",
+   "tts": "[hushed] O gece Gülizar'a Berfin'in kâğıdını gösterdim."
+  },
+  {
+   "id": "L22",
+   "cekim": 22,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Bu kalbi / kim çizdi?",
+   "tts": "[curious, soft] Bu kalbi kim çizdi?"
+  },
+  {
+   "id": "L23",
+   "cekim": 23,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Kardeşim Berfin. / Dokuz yaşında.",
+   "tts": "[warm, a small smile] Kardeşim Berfin. Dokuz yaşında."
+  },
+  {
+   "id": "L24",
+   "cekim": 24,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Dokuz... / Kızım da dokuz yaşında olurdu.",
+   "tts": "[whispering, stunned] Dokuz... Kızım da dokuz yaşında olurdu."
+  },
+  {
+   "id": "L25",
+   "cekim": 25,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Annem Berfin'i bir kış sabahı / kapımızın önünde bulmuştu.",
+   "tts": "[slow, realizing, shaken] Annem Berfin'i bir kış sabahı kapımızın önünde bulmuştu."
+  },
+  {
+   "id": "L26",
+   "cekim": 26,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Hilal işlemeli / bir kundağa sarılıydı.",
+   "tts": "[slow, hushed] Hilal işlemeli bir kundağa sarılıydı."
+  },
+  {
+   "id": "L27",
+   "cekim": 27,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Kızım yaşıyor... / senin evinde!",
+   "tts": "[overwhelmed, crying, desperate] Kızım yaşıyor... senin evinde!"
+  },
+  {
+   "id": "L28",
+   "cekim": 28,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Tam o an kapının ardında / bir gölge kıpırdadı.",
+   "tts": "[hushed, tense] Tam o an kapının ardında bir gölge kıpırdadı."
+  },
+  {
+   "id": "L30",
+   "cekim": 30,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Demek kızın yaşıyor, / Gülizar.",
+   "tts": "[slow, calm, menacing] Demek kızın yaşıyor, Gülizar.",
+   "isle": "kapi"
+  },
+  {
+   "id": "L31",
+   "cekim": 31,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Hem de gelinimin / baba evinde.",
+   "tts": "[cold, amused] Hem de gelinimin baba evinde.",
+   "isle": "kapi"
+  },
+  {
+   "id": "L32",
+   "cekim": 32,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Hüsnü her şeyi / duymuştu.",
+   "tts": "[terrified, whispering] Hüsnü her şeyi duymuştu."
+  },
+  {
+   "id": "L33",
+   "cekim": 33,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Yarın sabah / onu buraya getireceğim.",
+   "tts": "[cold, slow] Yarın sabah onu buraya getireceğim.",
+   "isle": "kapi"
+  },
+  {
+   "id": "L34",
+   "cekim": 34,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Dokunma ona! / Berfin daha çocuk!",
+   "tts": "[screaming, desperate] Dokunma ona! Berfin daha çocuk!"
+  },
+  {
+   "id": "L35",
+   "cekim": 35,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Ayak sesleri / uzaklaştı.",
+   "tts": "[quiet, shaken] Ayak sesleri uzaklaştı."
+  },
+  {
+   "id": "L36",
+   "cekim": 36,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Bir yolu olmalı, Gülizar. / Bir çıkış...",
+   "tts": "[urgent, trembling] Bir yolu olmalı, Gülizar. Bir çıkış..."
+  },
+  {
+   "id": "L37",
+   "cekim": 37,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "On yıldır / o kapıyı izliyorum.",
+   "tts": "[tired, flat] On yıldır o kapıyı izliyorum."
+  },
+  {
+   "id": "L38",
+   "cekim": 38,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "O kapı yalnızca / Hatice'ye açılır.",
+   "tts": "[quiet, bitter] O kapı yalnızca Hatice'ye açılır."
+  },
+  {
+   "id": "L39",
+   "cekim": 39,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Hatice de bir zamanlar / bu evin geliniydi.",
+   "tts": "[whispering] Hatice de bir zamanlar bu evin geliniydi."
+  },
+  {
+   "id": "L40",
+   "cekim": 40,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Hatice de bir zamanlar / on altı yaşındaymış.",
+   "tts": "[stunned, slow] Hatice de bir zamanlar on altı yaşındaymış."
+  },
+  {
+   "id": "L41",
+   "cekim": 41,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Kızımı bu odada / büyütmeyecekler.",
+   "tts": "[quiet, determined] Kızımı bu odada büyütmeyecekler."
+  },
+  {
+   "id": "L42",
+   "cekim": 42,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Beşik... / artık boş kalmayacak.",
+   "tts": "[whispering, slow] Beşik... artık boş kalmayacak."
+  }
+ ]
+}

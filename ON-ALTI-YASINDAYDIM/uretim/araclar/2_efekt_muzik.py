@@ -15,7 +15,16 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # kapi_gicirti (Kapıcı Dairesi) · ayak_toprak, tespih, cocuk_kosu, kargalar, ruzgar_dag, soba (Kış Gelince)
 EFEKT = {
     # ad: (ElevenLabs açıklaması, süre sn, döngü mü)
+    # --- 4. bölüm ---
+    "siva_dokulur":   ("Old dry lime plaster crumbling and falling off a stone wall in small chunks and dust onto a wooden floor, scratching with a metal spoon, close, silent room at night", 2.5, False),
+    "kasik_dusme":    ("A small metal spoon dropping onto an old wooden floor, a sharp clink and a short rattle, then silence, close, quiet room", 1.2, False),
+    "kese":           ("A small leather pouch full of old coins being handed over, heavy metallic coin jingle, close, quiet village doorway", 1.5, False),
+    "buz_catlama":    ("Thick river ice cracking loudly and breaking at night, a deep groaning crack and a splash of freezing water, far away in a silent snowy valley, eerie", 3.0, False),
+    "ciglik_uzak":    ("A single woman's scream far away across a snowy valley at night, echoing and fading, distant, terrifying, wind", 3.0, False),
     # --- 2. bölüm ---
+    "bebek_aglama":   ("A newborn baby crying softly in the dark, thin weak wail from inside an old wooden cradle in a small silent stone room at night, slight room echo, eerie, no music", 3.0, False),
+    "ninni_oda":      ("A young woman softly humming a slow sad wordless lullaby very close in a small silent stone room at night, breathy, intimate, tired, no words, no music", 12, True),
+    "kapi_yumruk":    ("A young girl pounding desperately with her fists on a heavy old locked wooden door from the inside, several loud hard thuds, the door rattling on its hinges, close", 2.5, False),
     "dusus":          ("A young girl stumbling backwards and falling onto an old wooden floor with a soft thud and a sharp frightened gasp, an oil lamp rattling, close, quiet corridor at night", 1.4, False),
     "anahtar_halka":  ("A ring of heavy old iron keys jingling softly at a woman's waist as she walks slowly away down a stone corridor, metallic clinks, quiet, night", 2.0, False),
     "tepsi":          ("A round copper tray with small plates and a spoon being set down gently on a stone floor, soft metallic clink, quiet", 1.2, False),
@@ -47,6 +56,17 @@ EFEKT = {
 MUZIK = {
     # ad: (istem, süre ms)
     # --- 2. bölüm ---
+    "b4_acilis": ("Sudden shocking horror sting, dry plaster crumbling, then a cold low drone and a faint distant frozen wind, a dark secret revealed on an old stone wall, terrifying, no vocals, cinematic", 16000),
+    "b4_sabah":  ("Tense uneasy morning score in a cold stone mansion, ticking plucked strings and a low pulse, a desperate escape attempt, rising nervous tension, no vocals, cinematic", 36000),
+    "b4_sir":    ("Heartbreaking slow kemenche and soft piano, an old woman confessing a secret she kept for ten years, snow falling, grief and tenderness, quiet, no percussion, no vocals, cinematic", 42000),
+    "b4_babaevi":("Cold sad Anatolian kaval melody over a low drone, a poor village house doorway, a father selling his little daughter, quiet and heavy, slowly darkening, no percussion, no vocals, cinematic", 28000),
+    "b4_aksam":  ("Slow suspense score at sunset, soft ticking strings and a faint hopeful motif that turns to dread, waiting for a locked door to open, then a sudden dark hit, no vocals, cinematic", 40000),
+    "b4_dere":   ("Dark pulsing horror score, deep low heartbeat drum, cold high strings and howling wind, a woman dragged to a frozen river at night, two lanterns in the snow, rising dread, no vocals, cinematic", 50000),
+    "b3_acilis": ("Sudden shocking horror sting, then a thin distant crying of a baby fading into a cold low drone, a slow creaking rhythm like a rocking cradle, an old locked stone room at night, terrifying, no vocals, cinematic", 18000),
+    "b3_hikaye": ("Heartbreaking slow kemenche lament over a soft low string pad, a young mother telling how her newborn daughter was taken from her arms, deep grief, restrained, quiet, no percussion, no vocals, cinematic", 40000),
+    "b3_disari": ("Uneasy Anatolian kaval melody in a cold mountain village morning, a little girl searching for her missing sister, sparse plucked strings, quiet suspicion, slowly darkening, no percussion, no vocals, cinematic", 30000),
+    "b3_hilal":  ("Tender candlelit music box melody that slowly turns into rising strings and a deep swell, a shocking emotional revelation in the dark, goosebumps, no percussion, no vocals, cinematic", 32000),
+    "b3_kapi":   ("Dark pulsing horror score, a slow heavy heartbeat pulse, low cello drones and cold high strings, a predator listening behind a locked door, rising dread, sudden loud swell at the end, no vocals, cinematic", 48000),
     "b2_acilis": ("Sudden shocking horror sting, then a low cold drone with a faint distorted female lullaby humming far away, slow heavy heartbeat, an old stone mansion corridor at night, terrifying, no vocals, cinematic", 18000),
     "b2_sabah":  ("Uneasy sparse morning score in a cold stone mansion, a few slow hesitant piano notes over a thin string pad, a sad kemenche note, secrets in the house, restrained tension, no percussion, no vocals, cinematic", 26000),
     "b2_dere":   ("Melancholic Anatolian kaval flute melody by a cold mountain stream in early spring, soft strings, slowly turning dark and uneasy as a terrible secret is whispered, low drone at the end, no percussion, no vocals, cinematic", 32000),
