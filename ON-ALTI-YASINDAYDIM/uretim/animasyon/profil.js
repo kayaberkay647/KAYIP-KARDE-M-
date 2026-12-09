@@ -94,6 +94,26 @@ function profilB() {
   return k;
 }
 
+// ---------- ana: başrol Zelal, ortada, tam boy ----------
+function profilZelal() {
+  const k = createCanvas(S, S), c = k.getContext('2d');
+  // koyu, sıcak arka plan: arkasında gaz lambası halesi, hafif taş doku
+  c.fillStyle = '#140c0e'; c.fillRect(0, 0, S, S);
+  const r = tohum(21);
+  for (let y = 0; y < S; y += 64) for (let x = (y / 64) % 2 ? -50 : 0; x < S; x += 110) { c.strokeStyle = rgba('#000', 0.35); c.lineWidth = 3; c.stroke(yuvarlakDik(x + r() * 10, y, 100, 56, 14)); }
+  c.fillStyle = radyalGrad(c, 540, 470, 40, 560, [[0, 'rgba(255,170,90,0.55)'], [0.45, 'rgba(150,50,40,0.28)'], [1, 'rgba(20,8,10,0)']]);
+  c.fillRect(0, 0, S, S);
+  // zemin
+  c.fillStyle = dogrusalGrad(c, 0, 960, 0, S, [[0, 'rgba(60,36,24,0)'], [1, 'rgba(60,36,24,0.7)']]); c.fillRect(0, 960, S, 120);
+  // Zelal: ortada, baştan ayağa
+  A.kisi(c, sahte, 'ZELAL_GELIN', 540, 985, 0.93, { ifade: { korku: 0.45, kas: -0.5 }, bakis: [0, 0], kolL: [-14, -120], kolR: [-14, -120] });
+  // yüzüne vuran sıcak ışık + kenarlarda karanlık (yuvarlakta göz ortada kalsın)
+  C.isik(c, 540, 330, 340, '#ffc080', 0.16, 'screen');
+  c.fillStyle = radyalGrad(c, 540, 540, 380, 600, [[0, 'rgba(6,4,8,0)'], [1, 'rgba(6,4,8,0.75)']]); c.fillRect(0, 0, S, S);
+  return k;
+}
+
+kaydet(profilZelal(), '16-yasindaydim_profil');
 kaydet(profilA(), '16-yasindaydim_profil_A');
 kaydet(profilB(), '16-yasindaydim_profil_B');
 console.log('yazıldı:', OUT);
