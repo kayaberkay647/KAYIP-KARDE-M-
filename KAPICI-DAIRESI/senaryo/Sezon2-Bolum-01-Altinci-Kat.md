@@ -62,9 +62,9 @@ Altı ay sonra bir numarayı yeni bir yönetici satın alır: **Neriman Hanım.*
 
 | # | Görüntü ve kamera | Replik | Ses / geçiş |
 |---|---|---|---|
-| 1 | Asansör paneli (insert): 0–5 düğmeleri, en üstte 6; 6 kendiliğinden yanar | *DEFNE (iç ses): "Güvercin Apartmanı / beş katlı."* | Siyahtan açılış, uğultu |
-| 2 | Kat göstergesi (insert): 4… 5… 6 | *DEFNE (iç ses): "Ama yeni asansör / altıncı kata çıkıyor."* | Ding |
-| 3 | Hol, gece: asansör kapısı açılır, kabin boş; içinde bir siyah çöp torbası | *DEFNE (iç ses): "Ve her sabah içinde / bir çöp torbası oluyor."* | **Beyaz flaş** |
+| 1 | Gece, bomboş kabin: floresan cızırdayarak yanıp söner; yerde tek başına bir çöp torbası, bir an seğirir | *DEFNE (iç ses): "Gece yarısı / asansör kendi kendine çalışır."* | Siyahtan açılış, floresan cızırtısı, kalp atışı |
+| 2 | Panel (insert): düğmeler tek tek kendiliğinden yanar, sonra 6; gösterge bozulur, "6" bir an "11" olur | *DEFNE (iç ses): "Kimse binmez. / Ama hep altıncı kata çıkar."* | Tık tık tık, korku vuruşu, bozuk ding |
+| 3 | Karanlık altıncı kat: 11 numaranın aralığından turuncu ışık; torba kendi kendine sürüklenip aralığa çekilir, aralıkta iki göz parlar, kapı çarpar | *DEFNE (iç ses): "Ve altıncı katta / biri çöpleri içeri alır."* | Sürükleme, kapı çarpması, **beyaz flaş** |
 
 ### SAHNE 1 — YENİ YÖNETİCİ
 

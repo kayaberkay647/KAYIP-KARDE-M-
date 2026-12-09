@@ -49,24 +49,24 @@
    "cekim": 1,
    "kim": "DEFNE",
    "tur": "ic",
-   "altyazi": "Güvercin Apartmanı / beş katlı.",
-   "tts": "[quiet, night, uneasy] Güvercin Apartmanı beş katlı."
+   "altyazi": "Gece yarısı / asansör kendi kendine çalışır.",
+   "tts": "[whispering, slow, ominous] Gece yarısı asansör kendi kendine çalışır."
   },
   {
    "id": "L02",
    "cekim": 2,
    "kim": "DEFNE",
    "tur": "ic",
-   "altyazi": "Ama yeni asansör / altıncı kata çıkıyor.",
-   "tts": "[low, slow, unsettling] Ama yeni asansör altıncı kata çıkıyor."
+   "altyazi": "Kimse binmez. / Ama hep altıncı kata çıkar.",
+   "tts": "[whispering, afraid, slow] Kimse binmez. Ama hep altıncı kata çıkar."
   },
   {
    "id": "L03",
    "cekim": 3,
    "kim": "DEFNE",
    "tur": "ic",
-   "altyazi": "Ve her sabah içinde / bir çöp torbası oluyor.",
-   "tts": "[hushed, ominous] Ve her sabah içinde bir çöp torbası oluyor."
+   "altyazi": "Ve altıncı katta / biri çöpleri içeri alır.",
+   "tts": "[whispering, terrified, slow] Ve altıncı katta biri çöpleri içeri alır."
   },
   {
    "id": "L04",

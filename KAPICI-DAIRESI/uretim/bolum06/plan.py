@@ -12,9 +12,9 @@ SESLER_EK = {"NERIMAN": {"id": "Xen0soH4tcGo78ododZU", "ad": "Zuhal", "stability
 # no: (plan süre, giriş geçişi, replik başlangıç ofseti [None=varsayılan 0.12], replik sonrası ek süre)
 PLAN = {
  # SOĞUK AÇILIŞ — asansör, altıncı kat
- 1: (3.0, "acilis", 0.10, 0), 2: (2.8, "kesme", 0.3, 0.2), 3: (3.0, "kesme", 0.6, 0.3),
+ 1: (3.6, "acilis", 0.10, 0.6), 2: (3.6, "kesme", 0.5, 0.5), 3: (4.8, "kesme", 0.5, 1.6),
  # SAHNE 1 — yeni yönetici
- 4: (3.0, "siyah", 0.5, 0), 5: (2.8, "kesme", 0.5, 0), 6: (2.6, "kesme", None, 0), 7: (2.6, "kesme", None, 0),
+ 4: (3.0, "flas", 0.5, 0), 5: (2.8, "kesme", 0.5, 0), 6: (2.6, "kesme", None, 0), 7: (2.6, "kesme", None, 0),
  8: (2.4, "kesme", 0.3, 0), 9: (2.8, "kesme", 0.3, 0.2), 10: (2.6, "kesme", None, 0), 11: (2.4, "kesme", None, 0.1),
  12: (3.0, "kesme", 0.3, 0.4),
  # SAHNE 2 — yeni kurallar, Necdet'in telefonu
@@ -37,7 +37,7 @@ PLAN = {
 
 # ---- seslendirme ----
 TTS_ETIKET = {
- "L01": "quiet, night, uneasy", "L02": "low, slow, unsettling", "L03": "hushed, ominous",
+ "L01": "whispering, slow, ominous", "L02": "whispering, afraid, slow", "L03": "whispering, terrified, slow",
  "L04": "calm, reflective", "L05": "bright, cheerful, proud, announcing", "L06": "polite, smiling, charming",
  "L07": "cheerful, relieved, elderly", "L08": "excited, curious, childlike", "L09": "low, uneasy",
  "L10": "sweet, smiling, dismissive", "L11": "puzzled, polite", "L12": "cold, quiet, smile fading",
@@ -72,7 +72,10 @@ SON_TIK = round(0.7 + _sure("L54") + 0.4, 2)
 
 # (ad, çekim, çekim içi ofset sn, kazanç dB)
 EFEKT = [
- ("tik", 1, 0.9, -12), ("ding", 2, 1.9, -10), ("asansor_kapi", 3, 0.0, -12), ("flas", 4, 0.0, -10),
+ ("basinc", 1, 0.0, -16), ("tik", 1, 0.15, -12), ("korku_vurus", 1, 2.6, -20),
+ ("tik", 2, 0.25, -15), ("tik", 2, 0.45, -15), ("tik", 2, 0.65, -14), ("tik", 2, 0.85, -14), ("tik", 2, 1.05, -13),
+ ("tik", 2, 1.4, -9), ("korku_vurus", 2, 1.4, -13), ("ding", 2, 2.5, -9), ("yukselen", 2, 1.6, -16),
+ ("asansor_kapi", 3, 0.0, -13), ("surukleme", 3, 1.0, -7), ("kapi_kapan", 3, 3.45, -4), ("korku_vurus", 3, 3.45, -8), ("flas", 4, 0.0, -10),
  ("alkis", 5, 0.1, -14), ("korku_vurus", 9, 0.2, -21), ("korku_vurus", 12, 0.6, -19),
  ("kagit", 13, 0.4, -14), ("telefon_zil", 18, 0.2, -12), ("hat_kesilme", 21, 2.2, -10), ("korku_vurus", 21, 2.25, -18),
  ("ding", 24, 0.0, -10), ("asansor_kapi", 24, 0.1, -12), ("tik", 26, 0.6, -10), ("asansor_kapan", 27, 0.9, -11),
@@ -86,16 +89,16 @@ EFEKT = [
 ]
 # Ortam yatağı: (ad, ilk çekim, son çekim, kazanç dB)
 ORTAM = [
- ("asansor", 1, 3, -20), ("sehir_gun", 4, 12, -30), ("apartman_gece", 13, 17, -24), ("apartman_gece", 18, 21, -22),
+ ("floresan", 1, 2, -17), ("asansor", 1, 2, -22), ("kalp_atisi", 1, 3, -15), ("kazan", 3, 3, -24), ("sehir_gun", 4, 12, -30), ("apartman_gece", 13, 17, -24), ("apartman_gece", 18, 21, -22),
  ("saat_gece", 18, 18, -22), ("asansor", 22, 23, -22), ("apartman_gece", 24, 30, -24), ("asansor", 28, 28, -16),
  ("kalp_atisi", 29, 30, -18), ("sehir_gun", 31, 38, -32),
  ("saat_gece", 39, 40, -20), ("apartman_gece", 41, 41, -24), ("floresan", 42, 44, -22), ("asansor", 44, 44, -15),
  ("bodrum", 45, 54, -24), ("kazan", 50, 54, -22), ("kalp_atisi", 48, 53, -17),
 ]
-ORTAM_FADE = {"asansor": (0.3, 0.2)}
+ORTAM_FADE = {"asansor": (0.3, 0.2), "floresan": (0.1, 0.2)}
 # Müzik: (ad, ilk çekim, son çekim, kazanç dB, müzik içi başlangıç sn)
 MUZIK = [
- ("k14_altinci", 1, 3, -20, 0.0), ("k13_asansor", 5, 11, -22, 0.0), ("k8_defter", 13, 21, -22, 6.0),
+ ("k14_altinci", 1, 3, -17, 0.0), ("k13_asansor", 5, 11, -22, 0.0), ("k8_defter", 13, 21, -22, 6.0),
  ("k2_gece", 22, 30, -20, 10.0), ("k8_defter", 31, 38, -21, 22.0), ("k14_altinci", 39, 54, -18, 12.0),
  ("k9_kazan", 50, 54, -21, 40.0), ("k6_son", "son", "son", -14, 0.0),
 ]
@@ -110,7 +113,7 @@ OZEL = {"kapi_kapan": (0.0, None, -0.4)}
 
 def ortam_ayar(ortam, bul):
     for o in ortam:
-        if o["ad"] == "kazan":  # kapı aralanınca kükreme ile gelir, son tıkla kesilir
+        if o["ad"] == "kazan" and o["a"] >= bul[50]["a"] - 0.01:  # kapı aralanınca kükreme ile gelir, son tıkla kesilir
             o["b"] = bul[54]["a"] + SON_TIK + 0.05
 
 

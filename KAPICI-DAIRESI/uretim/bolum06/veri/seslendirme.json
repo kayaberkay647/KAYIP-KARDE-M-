@@ -1,76 +1,91 @@
 {
  "L01": {
   "kim": "DEFNE",
-  "sure": 1.68,
-  "stt": "Güvercin Apartmanı beş katlı.",
+  "sure": 3.02,
+  "stt": "Gece yarısı asansör kendi kendine çalışır.",
   "benzerlik": 1.0,
   "kelimeler": [
    {
-    "k": "Güvercin",
-    "a": -0.02,
-    "b": 0.46
+    "k": "Gece",
+    "a": 0.06,
+    "b": 0.34
    },
    {
-    "k": "Apartmanı",
-    "a": 0.5,
-    "b": 1.1
+    "k": "yarısı",
+    "a": 0.38,
+    "b": 0.86
    },
    {
-    "k": "beş",
-    "a": 1.28,
-    "b": 1.48
+    "k": "asansör",
+    "a": 1.06,
+    "b": 1.6
    },
    {
-    "k": "katlı.",
-    "a": 1.56,
-    "b": 1.92
+    "k": "kendi",
+    "a": 1.7,
+    "b": 1.98
+   },
+   {
+    "k": "kendine",
+    "a": 2.04,
+    "b": 2.46
+   },
+   {
+    "k": "çalışır.",
+    "a": 2.52,
+    "b": 3.12
    }
   ],
   "kaynak": "L01_0.mp3"
  },
  "L02": {
   "kim": "DEFNE",
-  "sure": 3.28,
-  "stt": "Ama yeni asansör altıncı kata çıkıyor.",
+  "sure": 3.92,
+  "stt": "Kimse binmez ama hep altıncı kata çıkar.",
   "benzerlik": 1.0,
   "kelimeler": [
    {
-    "k": "Ama",
-    "a": 0.08,
-    "b": 0.38
+    "k": "Kimse",
+    "a": 0.06,
+    "b": 0.48
    },
    {
-    "k": "yeni",
-    "a": 0.76,
-    "b": 1.0
+    "k": "binmez",
+    "a": 0.52,
+    "b": 1.14
    },
    {
-    "k": "asansör",
-    "a": 1.04,
-    "b": 1.74
+    "k": "ama",
+    "a": 1.84,
+    "b": 2.1
    },
    {
-    "k": "altıncı",
-    "a": 2.04,
+    "k": "hep",
+    "a": 2.18,
     "b": 2.48
    },
    {
-    "k": "kata",
-    "a": 2.52,
-    "b": 2.76
+    "k": "altıncı",
+    "a": 2.58,
+    "b": 3.02
    },
    {
-    "k": "çıkıyor.",
-    "a": 2.82,
-    "b": 3.3
+    "k": "kata",
+    "a": 3.06,
+    "b": 3.28
+   },
+   {
+    "k": "çıkar.",
+    "a": 3.34,
+    "b": 3.8
    }
   ],
   "kaynak": "L02_0.mp3"
  },
  "L03": {
   "kim": "DEFNE",
-  "sure": 3.06,
-  "stt": "Ve her sabah içinde bir çöp torbası oluyor.",
+  "sure": 3.52,
+  "stt": "Ve altıncı katta biri çöpleri içeri alır.",
   "benzerlik": 1.0,
   "kelimeler": [
    {
@@ -79,39 +94,34 @@
     "b": 0.16
    },
    {
-    "k": "her",
-    "a": 0.3,
-    "b": 0.46
+    "k": "altıncı",
+    "a": 0.4,
+    "b": 0.94
    },
    {
-    "k": "sabah",
-    "a": 0.56,
-    "b": 0.96
+    "k": "katta",
+    "a": 1.02,
+    "b": 1.38
    },
    {
-    "k": "içinde",
-    "a": 1.26,
-    "b": 1.68
+    "k": "biri",
+    "a": 1.46,
+    "b": 1.76
    },
    {
-    "k": "bir",
-    "a": 1.7,
-    "b": 1.84
+    "k": "çöpleri",
+    "a": 2.0,
+    "b": 2.48
    },
    {
-    "k": "çöp",
-    "a": 1.9,
-    "b": 2.14
+    "k": "içeri",
+    "a": 2.56,
+    "b": 2.88
    },
    {
-    "k": "torbası",
-    "a": 2.18,
-    "b": 2.62
-   },
-   {
-    "k": "oluyor.",
-    "a": 2.7,
-    "b": 3.08
+    "k": "alır.",
+    "a": 2.96,
+    "b": 3.38
    }
   ],
   "kaynak": "L03_0.mp3"
