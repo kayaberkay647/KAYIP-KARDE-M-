@@ -15,6 +15,12 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # kapi_gicirti (Kapıcı Dairesi) · ayak_toprak, tespih, cocuk_kosu, kargalar, ruzgar_dag, soba (Kış Gelince)
 EFEKT = {
     # ad: (ElevenLabs açıklaması, süre sn, döngü mü)
+    # --- 5. bölüm ---
+    "su_sicrama":     ("A heavy body breaking through thin river ice and plunging into freezing water, a loud crack, a big splash and gurgling, then silence, outdoors at night", 2.5, False),
+    "kalabalik_gece": ("A crowd of village men and women hurrying down a snowy hillside at night with lanterns, urgent murmuring voices, crunching snow footsteps, wind, no music, no clear words", 12, True),
+    "damla":          ("Slow single water drops dripping onto snow and an old wooden doorstep at night, quiet, close, eerie, faint wind, no music", 4.0, False),
+    "anahtar_su":     ("A heavy ring of old iron keys thrown into a cold river, a jingle in the air and a deep plop into the water, outdoors, morning, quiet", 1.8, False),
+    "okul_bahce":     ("Village schoolyard in spring morning, children laughing and playing far away, a hand bell ringing, birds, calm, no music", 12, True),
     # --- 4. bölüm ---
     "siva_dokulur":   ("Old dry lime plaster crumbling and falling off a stone wall in small chunks and dust onto a wooden floor, scratching with a metal spoon, close, silent room at night", 2.5, False),
     "kasik_dusme":    ("A small metal spoon dropping onto an old wooden floor, a sharp clink and a short rattle, then silence, close, quiet room", 1.2, False),
@@ -56,6 +62,12 @@ EFEKT = {
 MUZIK = {
     # ad: (istem, süre ms)
     # --- 2. bölüm ---
+    "b5_acilis": ("Sudden shocking horror sting, cracking ice and a deep cold boom, then a low freezing drone and howling wind, a frozen river at night, terrifying, no vocals, cinematic", 16000),
+    "b5_kacis":  ("Fast tense pulsing escape score, racing heartbeat drum, urgent strings, a girl running out of a mansion at night, then a warm swell when she meets her little sister, no vocals, cinematic", 34000),
+    "b5_dere":   ("Big dark tense confrontation score on a frozen river at night, low drums, rising strings, a whole village with lanterns facing a cruel man, a mother recognizing her lost daughter, a huge breaking climax and then sudden silence, no vocals, cinematic", 62000),
+    "b5_sabah":  ("Tender heartbreaking reunion score at dawn, soft kemenche and piano, a mother holding her lost daughter after nine years, two mothers holding hands, tears and warmth, no percussion, no vocals, cinematic", 44000),
+    "b5_okul":   ("Hopeful gentle Anatolian folk melody on baglama and soft strings, a spring morning, a sixteen year old girl going back to school with her little sister, light and warm, no vocals, cinematic", 32000),
+    "b5_son":    ("Dark minimal horror ending score, a cold low drone, slow single piano notes, faint dripping water and wind, wet footprints in the snow at night, unsettling hook, no vocals, cinematic", 20000),
     "b4_acilis": ("Sudden shocking horror sting, dry plaster crumbling, then a cold low drone and a faint distant frozen wind, a dark secret revealed on an old stone wall, terrifying, no vocals, cinematic", 16000),
     "b4_sabah":  ("Tense uneasy morning score in a cold stone mansion, ticking plucked strings and a low pulse, a desperate escape attempt, rising nervous tension, no vocals, cinematic", 36000),
     "b4_sir":    ("Heartbreaking slow kemenche and soft piano, an old woman confessing a secret she kept for ten years, snow falling, grief and tenderness, quiet, no percussion, no vocals, cinematic", 42000),
