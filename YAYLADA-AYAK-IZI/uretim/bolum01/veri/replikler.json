@@ -1,0 +1,346 @@
+{
+ "sesler": {
+  "ELA": {
+   "id": "fX2E2RN5ErvSbyB10f04",
+   "ad": "Ladin",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "EMIR": {
+   "id": "NNn9dv8zq2kUo7d3JSGG",
+   "ad": "Derya (çocuk)",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BABA": {
+   "id": "EIuJfd0NUv7GNv06zwJi",
+   "ad": "Atakan",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ANNE": {
+   "id": "aEJD8mYP0nuof1XHShVY",
+   "ad": "Gözde Arıkan",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "YUSUF": {
+   "id": "MuOq11XzQTthwLhmGZ2V",
+   "ad": "Nihat (Karadeniz)",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "RADYO": {
+   "id": "0DihkedLJYKoWg7H1u4d",
+   "ad": "Ergun Kalbak",
+   "stability": 0.6,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Üç gündür her sabah / kapımızın önünde ayak izleri var.",
+   "tts": "[slow, haunted, afraid, clear voice] Üç gündür her sabah kapımızın önünde ayak izleri var."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Hepsi eve doğru geliyor. / Hiçbiri geri dönmüyor.",
+   "tts": "[hushed, chilling, slow, clear voice] Hepsi eve doğru geliyor... Hiçbiri geri dönmüyor."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Çünkü gelen... / hâlâ içeride.",
+   "tts": "[whispering, terrified, slow, clear voice] Çünkü gelen... hâlâ içeride."
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Dedem öleli kırk gün olmuştu. / Babam yayla evini satacaktı.",
+   "tts": "[sad, quiet, reflective] Dedem öleli kırk gün olmuştu. Babam yayla evini satacaktı."
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Murat, hava bozuyor. / Kar gelecek.",
+   "tts": "[worried, uneasy] Murat, hava bozuyor. Kar gelecek."
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Bir gece kalıp / dönüyoruz, Sevgi.",
+   "tts": "[cheerful, confident, dismissive, warm] Bir gece kalıp dönüyoruz, Sevgi."
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "Baba, o dede / kim?",
+   "tts": "[curious, innocent, childlike] Baba, o dede kim?"
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "YUSUF",
+   "tur": "konusma",
+   "altyazi": "Kar başlamadan inin. / Bu yaylaya kışın misafir gelir.",
+   "tts": "[grave, slow, warning, old villager] Kar başlamadan inin. Bu yaylaya kışın misafir gelir."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Ne misafiri, / Yusuf Dayı?",
+   "tts": "[laughing, amused, skeptical] Ne misafiri, Yusuf Dayı?"
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "YUSUF",
+   "tur": "konusma",
+   "altyazi": "İzi eve gelir... / geri dönmez.",
+   "tts": "[low, ominous, slow] İzi eve gelir... geri dönmez."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "YUSUF",
+   "tur": "konusma",
+   "altyazi": "Her gece sayının. / Bir kişi fazlaysanız... çok geç.",
+   "tts": "[whispering, grave, intense, slow] Her gece sayının. Bir kişi fazlaysanız... çok geç."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Babam güldü. / Ben gülemedim.",
+   "tts": "[uneasy, quiet] Babam güldü. Ben gülemedim."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "O gece / tipi başladı.",
+   "tts": "[tense, quiet] O gece tipi başladı."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "RADYO",
+   "tur": "konusma",
+   "altyazi": "Yayla yolları yoğun kar nedeniyle / ulaşıma kapanmıştır.",
+   "tts": "[formal radio news announcer, neutral] Yayla yolları yoğun kar nedeniyle ulaşıma kapanmıştır.",
+   "isle": "telefon"
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Telefon da çekmiyor, / Murat.",
+   "tts": "[anxious, worried] Telefon da çekmiyor, Murat."
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Bir, iki, üç, dört. / Tamamız.",
+   "tts": "[soft, uneasy, counting slowly, then relieved] Bir, iki, üç, dört. Tamamız."
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "Abla, ağaçların orada / biri duruyor.",
+   "tts": "[whispering, innocent, slightly scared, childlike] Abla, ağaçların orada biri duruyor."
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Baktım. / Bir an... biri vardı.",
+   "tts": "[whispering, frightened, slow] Baktım. Bir an... biri vardı."
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Sabah çitin önünde / ayak izleri vardı.",
+   "tts": "[uneasy, quiet] Sabah çitin önünde ayak izleri vardı."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "ELA",
+   "tur": "konusma",
+   "altyazi": "Baba... bunlar / çıplak ayak izi.",
+   "tts": "[scared, shaky, quiet] Baba... bunlar çıplak ayak izi."
+  },
+  {
+   "id": "L21",
+   "cekim": 21,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Dayının şakasıdır. / Korkma.",
+   "tts": "[reassuring, forced calm] Dayının şakasıdır. Korkma."
+  },
+  {
+   "id": "L22",
+   "cekim": 22,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Ama Yusuf Dayı'nın bacası / o sabah tütmüyordu.",
+   "tts": "[hushed, ominous, slow] Ama Yusuf Dayı'nın bacası... o sabah tütmüyordu."
+  },
+  {
+   "id": "L23",
+   "cekim": 23,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "İkinci gece evin etrafında / adımlar duydum.",
+   "tts": "[whispering, tense] İkinci gece evin etrafında adımlar duydum."
+  },
+  {
+   "id": "L25",
+   "cekim": 25,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Biri dışarıdan / cama nefes veriyordu.",
+   "tts": "[whispering, terrified, slow, clear] Biri dışarıdan... cama nefes veriyordu."
+  },
+  {
+   "id": "L26",
+   "cekim": 26,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "Abla... / o beni çağırıyor.",
+   "tts": "[whispering, asleep, dreamy, eerie, childlike] Abla... o beni çağırıyor."
+  },
+  {
+   "id": "L27",
+   "cekim": 27,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "İzler evin etrafını dolanmış, / kapıda bitiyordu.",
+   "tts": "[hushed, uneasy, slow] İzler evin etrafını dolanmış, kapıda bitiyordu."
+  },
+  {
+   "id": "L28",
+   "cekim": 28,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "İz var... / ama gelen yok.",
+   "tts": "[shaken, quiet, confused] İz var... ama gelen yok."
+  },
+  {
+   "id": "L29",
+   "cekim": 29,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "Anne, gece biri / ayağımı tuttu.",
+   "tts": "[scared, innocent, childlike] Anne, gece biri ayağımı tuttu."
+  },
+  {
+   "id": "L30",
+   "cekim": 30,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Rüya görmüşsün, / kuzum.",
+   "tts": "[tender, soothing, forced calm] Rüya görmüşsün, kuzum."
+  },
+  {
+   "id": "L31",
+   "cekim": 31,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Geri dönen iz yoktu. / Yani o... içerideydi.",
+   "tts": "[whispering, horrified, slow] Geri dönen iz yoktu. Yani o... içerideydi."
+  },
+  {
+   "id": "L32",
+   "cekim": 32,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Bir... iki... üç... dört. / Hadi uyuyun.",
+   "tts": "[soft, slow, counting, tired, gentle] Bir... iki... üç... dört. Hadi uyuyun."
+  },
+  {
+   "id": "L33",
+   "cekim": 33,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Gece bir damla sesiyle / uyandım.",
+   "tts": "[whispering, uneasy] Gece bir damla sesiyle uyandım."
+  },
+  {
+   "id": "L34",
+   "cekim": 34,
+   "kim": "ELA",
+   "tur": "ic",
+   "altyazi": "Kapıdan yataklara kadar / ıslak ayak izleri vardı.",
+   "tts": "[whispering, terrified, slow] Kapıdan yataklara kadar ıslak ayak izleri vardı."
+  },
+  {
+   "id": "L35",
+   "cekim": 35,
+   "kim": "ELA",
+   "tur": "konusma",
+   "altyazi": "Babam... annem... / Emir...",
+   "tts": "[whispering, trembling, counting slowly] Babam... annem... Emir..."
+  },
+  {
+   "id": "L36",
+   "cekim": 36,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "Abla... / ben buradayım.",
+   "tts": "[whispering, scared, childlike] Abla... ben buradayım."
+  },
+  {
+   "id": "L37",
+   "cekim": 37,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "O zaman benim yatağımda / kim yatıyor?",
+   "tts": "[whispering, terrified, trembling, childlike] O zaman... benim yatağımda kim yatıyor?"
+  },
+  {
+   "id": "L39",
+   "cekim": 39,
+   "kim": "EMIR",
+   "tur": "konusma",
+   "altyazi": "Abla... / ayaklarım üşüyor.",
+   "tts": "[whispering, cold, eerie, slow, childlike] Abla... ayaklarım üşüyor.",
+   "isle": "yorgan"
+  }
+ ]
+}

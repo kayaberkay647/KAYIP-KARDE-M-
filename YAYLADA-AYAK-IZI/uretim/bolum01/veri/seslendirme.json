@@ -1,0 +1,1320 @@
+{
+ "L01": {
+  "kim": "ELA",
+  "sure": 3.78,
+  "stt": "Üç gündür her sabah kapımızın önünde ayak izleri var.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Üç",
+    "a": 0.08,
+    "b": 0.24
+   },
+   {
+    "k": "gündür",
+    "a": 0.32,
+    "b": 0.74
+   },
+   {
+    "k": "her",
+    "a": 1.0,
+    "b": 1.18
+   },
+   {
+    "k": "sabah",
+    "a": 1.28,
+    "b": 1.58
+   },
+   {
+    "k": "kapımızın",
+    "a": 1.66,
+    "b": 2.16
+   },
+   {
+    "k": "önünde",
+    "a": 2.22,
+    "b": 2.58
+   },
+   {
+    "k": "ayak",
+    "a": 2.64,
+    "b": 2.86
+   },
+   {
+    "k": "izleri",
+    "a": 2.94,
+    "b": 3.28
+   },
+   {
+    "k": "var.",
+    "a": 3.34,
+    "b": 3.66
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "ELA",
+  "sure": 4.4,
+  "stt": "Hepsi eve doğru geliyor. Hiçbiri geri dönmüyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hepsi",
+    "a": 0.02,
+    "b": 0.5
+   },
+   {
+    "k": "eve",
+    "a": 0.64,
+    "b": 0.84
+   },
+   {
+    "k": "doğru",
+    "a": 0.9,
+    "b": 1.2
+   },
+   {
+    "k": "geliyor.",
+    "a": 1.3,
+    "b": 1.96
+   },
+   {
+    "k": "Hiçbiri",
+    "a": 2.52,
+    "b": 3.1
+   },
+   {
+    "k": "geri",
+    "a": 3.18,
+    "b": 3.4
+   },
+   {
+    "k": "dönmüyor.",
+    "a": 3.48,
+    "b": 4.22
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "ELA",
+  "sure": 2.82,
+  "stt": "Çünkü gelen hâlâ içeride.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Çünkü",
+    "a": 0.06,
+    "b": 0.38
+   },
+   {
+    "k": "gelen",
+    "a": 0.46,
+    "b": 0.94
+   },
+   {
+    "k": "hâlâ",
+    "a": 1.5,
+    "b": 1.94
+   },
+   {
+    "k": "içeride.",
+    "a": 2.0,
+    "b": 2.56
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "ELA",
+  "sure": 4.32,
+  "stt": "Dedem öleli 40 gün olmuştu. Babam yayla evini satacaktı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dedem",
+    "a": 0.02,
+    "b": 0.32
+   },
+   {
+    "k": "öleli",
+    "a": 0.38,
+    "b": 0.7
+   },
+   {
+    "k": "40",
+    "a": 0.78,
+    "b": 0.94
+   },
+   {
+    "k": "gün",
+    "a": 1.02,
+    "b": 1.14
+   },
+   {
+    "k": "olmuştu.",
+    "a": 1.22,
+    "b": 1.76
+   },
+   {
+    "k": "Babam",
+    "a": 2.46,
+    "b": 2.78
+   },
+   {
+    "k": "yayla",
+    "a": 2.84,
+    "b": 3.18
+   },
+   {
+    "k": "evini",
+    "a": 3.2,
+    "b": 3.44
+   },
+   {
+    "k": "satacaktı.",
+    "a": 3.5,
+    "b": 4.18
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "ANNE",
+  "sure": 2.92,
+  "stt": "Murat, hava bozuyor. Kar gelecek.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Murat,",
+    "a": 0.06,
+    "b": 0.42
+   },
+   {
+    "k": "hava",
+    "a": 0.78,
+    "b": 1.02
+   },
+   {
+    "k": "bozuyor.",
+    "a": 1.06,
+    "b": 1.54
+   },
+   {
+    "k": "Kar",
+    "a": 1.96,
+    "b": 2.14
+   },
+   {
+    "k": "gelecek.",
+    "a": 2.22,
+    "b": 2.72
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "BABA",
+  "sure": 2.18,
+  "stt": "Bir gece kalıp dönüyoruz, Sevgi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bir",
+    "a": 0.1,
+    "b": 0.22
+   },
+   {
+    "k": "gece",
+    "a": 0.26,
+    "b": 0.5
+   },
+   {
+    "k": "kalıp",
+    "a": 0.56,
+    "b": 0.8
+   },
+   {
+    "k": "dönüyoruz,",
+    "a": 0.86,
+    "b": 1.36
+   },
+   {
+    "k": "Sevgi.",
+    "a": 1.58,
+    "b": 1.98
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "EMIR",
+  "sure": 1.86,
+  "stt": "Baba, o dede kim?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baba,",
+    "a": 0.08,
+    "b": 0.46
+   },
+   {
+    "k": "o",
+    "a": 0.88,
+    "b": 0.96
+   },
+   {
+    "k": "dede",
+    "a": 1.02,
+    "b": 1.28
+   },
+   {
+    "k": "kim?",
+    "a": 1.38,
+    "b": 1.66
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L08": {
+  "kim": "YUSUF",
+  "sure": 4.18,
+  "stt": "Kar başlamadan inin. Bu yaylaya kışın misafir gelir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kar",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "başlamadan",
+    "a": 0.34,
+    "b": 0.98
+   },
+   {
+    "k": "inin.",
+    "a": 1.1,
+    "b": 1.38
+   },
+   {
+    "k": "Bu",
+    "a": 1.98,
+    "b": 2.06
+   },
+   {
+    "k": "yaylaya",
+    "a": 2.12,
+    "b": 2.6
+   },
+   {
+    "k": "kışın",
+    "a": 2.72,
+    "b": 3.06
+   },
+   {
+    "k": "misafir",
+    "a": 3.1,
+    "b": 3.6
+   },
+   {
+    "k": "gelir.",
+    "a": 3.66,
+    "b": 3.999
+   }
+  ],
+  "kaynak": "L08_0.mp3"
+ },
+ "L09": {
+  "kim": "BABA",
+  "sure": 2.86,
+  "stt": "[güler] Ne misafiri Yusuf dayı?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ne",
+    "a": 0.98,
+    "b": 1.1
+   },
+   {
+    "k": "misafiri",
+    "a": 1.18,
+    "b": 1.86
+   },
+   {
+    "k": "Yusuf",
+    "a": 1.96,
+    "b": 2.26
+   },
+   {
+    "k": "dayı?",
+    "a": 2.34,
+    "b": 2.68
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "YUSUF",
+  "sure": 3.04,
+  "stt": "İzi eve gelir, geri dönmez.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İzi",
+    "a": 0.08,
+    "b": 0.34
+   },
+   {
+    "k": "eve",
+    "a": 0.46,
+    "b": 0.66
+   },
+   {
+    "k": "gelir,",
+    "a": 0.72,
+    "b": 1.14
+   },
+   {
+    "k": "geri",
+    "a": 1.94,
+    "b": 2.16
+   },
+   {
+    "k": "dönmez.",
+    "a": 2.2,
+    "b": 2.84
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "YUSUF",
+  "sure": 4.66,
+  "stt": "Her gece sayının. Bir kişi fazlaysanız çok geç.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Her",
+    "a": 0.08,
+    "b": 0.28
+   },
+   {
+    "k": "gece",
+    "a": 0.36,
+    "b": 0.66
+   },
+   {
+    "k": "sayının.",
+    "a": 0.72,
+    "b": 1.3
+   },
+   {
+    "k": "Bir",
+    "a": 1.92,
+    "b": 2.06
+   },
+   {
+    "k": "kişi",
+    "a": 2.14,
+    "b": 2.4
+   },
+   {
+    "k": "fazlaysanız",
+    "a": 2.44,
+    "b": 3.32
+   },
+   {
+    "k": "çok",
+    "a": 3.88,
+    "b": 4.08
+   },
+   {
+    "k": "geç.",
+    "a": 4.16,
+    "b": 4.48
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "ELA",
+  "sure": 2.46,
+  "stt": "Babam güldü, ben gülemedim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Babam",
+    "a": 0.04,
+    "b": 0.4
+   },
+   {
+    "k": "güldü,",
+    "a": 0.48,
+    "b": 0.86
+   },
+   {
+    "k": "ben",
+    "a": 1.58,
+    "b": 1.76
+   },
+   {
+    "k": "gülemedim.",
+    "a": 1.82,
+    "b": 2.34
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L13": {
+  "kim": "ELA",
+  "sure": 1.8,
+  "stt": "O gece tipi başladı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.02,
+    "b": 0.08
+   },
+   {
+    "k": "gece",
+    "a": 0.14,
+    "b": 0.5
+   },
+   {
+    "k": "tipi",
+    "a": 0.7,
+    "b": 0.94
+   },
+   {
+    "k": "başladı.",
+    "a": 0.98,
+    "b": 1.62
+   }
+  ],
+  "kaynak": "L13_0.mp3"
+ },
+ "L14": {
+  "kim": "RADYO",
+  "sure": 3.68,
+  "stt": "Yayla yolları yoğun kar nedeniyle ulaşıma kapanmıştır.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yayla",
+    "a": 0.12,
+    "b": 0.4
+   },
+   {
+    "k": "yolları",
+    "a": 0.44,
+    "b": 0.94
+   },
+   {
+    "k": "yoğun",
+    "a": 1.14,
+    "b": 1.4
+   },
+   {
+    "k": "kar",
+    "a": 1.48,
+    "b": 1.64
+   },
+   {
+    "k": "nedeniyle",
+    "a": 1.72,
+    "b": 2.26
+   },
+   {
+    "k": "ulaşıma",
+    "a": 2.36,
+    "b": 2.76
+   },
+   {
+    "k": "kapanmıştır.",
+    "a": 2.8,
+    "b": 3.52
+   }
+  ],
+  "kaynak": "L14_0.mp3"
+ },
+ "L15": {
+  "kim": "ANNE",
+  "sure": 2.12,
+  "stt": "Telefon da çekmiyor. Murat!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Telefon",
+    "a": 0.0,
+    "b": 0.4
+   },
+   {
+    "k": "da",
+    "a": 0.42,
+    "b": 0.52
+   },
+   {
+    "k": "çekmiyor.",
+    "a": 0.58,
+    "b": 1.1
+   },
+   {
+    "k": "Murat!",
+    "a": 1.4,
+    "b": 1.82
+   }
+  ],
+  "kaynak": "L15_0.mp3"
+ },
+ "L16": {
+  "kim": "ANNE",
+  "sure": 4.2,
+  "stt": "Bir, iki, üç, dört. Tamamız.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bir,",
+    "a": 0.02,
+    "b": 0.44
+   },
+   {
+    "k": "iki,",
+    "a": 0.92,
+    "b": 1.32
+   },
+   {
+    "k": "üç,",
+    "a": 1.8,
+    "b": 2.18
+   },
+   {
+    "k": "dört.",
+    "a": 2.54,
+    "b": 2.88
+   },
+   {
+    "k": "Tamamız.",
+    "a": 3.48,
+    "b": 4.02
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "EMIR",
+  "sure": 2.84,
+  "stt": "Abla, ağaçların orada biri duruyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.08,
+    "b": 0.46
+   },
+   {
+    "k": "ağaçların",
+    "a": 0.98,
+    "b": 1.54
+   },
+   {
+    "k": "orada",
+    "a": 1.58,
+    "b": 1.86
+   },
+   {
+    "k": "biri",
+    "a": 1.9,
+    "b": 2.1
+   },
+   {
+    "k": "duruyor.",
+    "a": 2.16,
+    "b": 2.62
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "ELA",
+  "sure": 3.32,
+  "stt": "Baktım, bir an biri vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baktım,",
+    "a": 0.06,
+    "b": 0.6
+   },
+   {
+    "k": "bir",
+    "a": 1.3,
+    "b": 1.42
+   },
+   {
+    "k": "an",
+    "a": 1.48,
+    "b": 1.68
+   },
+   {
+    "k": "biri",
+    "a": 2.2,
+    "b": 2.44
+   },
+   {
+    "k": "vardı.",
+    "a": 2.48,
+    "b": 3.04
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "ELA",
+  "sure": 2.82,
+  "stt": "Sabah çitin önünde ayak izleri vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sabah",
+    "a": 0.16,
+    "b": 0.5
+   },
+   {
+    "k": "çitin",
+    "a": 0.78,
+    "b": 1.08
+   },
+   {
+    "k": "önünde",
+    "a": 1.14,
+    "b": 1.52
+   },
+   {
+    "k": "ayak",
+    "a": 1.58,
+    "b": 1.8
+   },
+   {
+    "k": "izleri",
+    "a": 1.86,
+    "b": 2.18
+   },
+   {
+    "k": "vardı.",
+    "a": 2.24,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "ELA",
+  "sure": 2.84,
+  "stt": "Baba, bunlar çıplak ayak izi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Baba,",
+    "a": 0.04,
+    "b": 0.38
+   },
+   {
+    "k": "bunlar",
+    "a": 1.0,
+    "b": 1.38
+   },
+   {
+    "k": "çıplak",
+    "a": 1.64,
+    "b": 1.98
+   },
+   {
+    "k": "ayak",
+    "a": 2.04,
+    "b": 2.26
+   },
+   {
+    "k": "izi.",
+    "a": 2.3,
+    "b": 2.6
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ },
+ "L21": {
+  "kim": "BABA",
+  "sure": 2.1,
+  "stt": "Dayının şakasıdır. Korkma.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Dayının",
+    "a": 0.1,
+    "b": 0.46
+   },
+   {
+    "k": "şakasıdır.",
+    "a": 0.52,
+    "b": 1.12
+   },
+   {
+    "k": "Korkma.",
+    "a": 1.5,
+    "b": 1.9
+   }
+  ],
+  "kaynak": "L21_0.mp3"
+ },
+ "L22": {
+  "kim": "ELA",
+  "sure": 3.9,
+  "stt": "Ama Yusuf dayının bacası o sabah tütmüyordu.",
+  "benzerlik": 0.989,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.04,
+    "b": 0.32
+   },
+   {
+    "k": "Yusuf",
+    "a": 0.38,
+    "b": 0.72
+   },
+   {
+    "k": "dayının",
+    "a": 0.8,
+    "b": 1.18
+   },
+   {
+    "k": "bacası",
+    "a": 1.24,
+    "b": 1.82
+   },
+   {
+    "k": "o",
+    "a": 2.42,
+    "b": 2.48
+   },
+   {
+    "k": "sabah",
+    "a": 2.56,
+    "b": 2.88
+   },
+   {
+    "k": "tütmüyordu.",
+    "a": 2.98,
+    "b": 3.72
+   }
+  ],
+  "kaynak": "L22_0.mp3"
+ },
+ "L23": {
+  "kim": "ELA",
+  "sure": 3.0,
+  "stt": "İkinci gece evin etrafında adımlar duydum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İkinci",
+    "a": 0.04,
+    "b": 0.46
+   },
+   {
+    "k": "gece",
+    "a": 0.52,
+    "b": 0.84
+   },
+   {
+    "k": "evin",
+    "a": 1.06,
+    "b": 1.28
+   },
+   {
+    "k": "etrafında",
+    "a": 1.32,
+    "b": 1.94
+   },
+   {
+    "k": "adımlar",
+    "a": 1.98,
+    "b": 2.46
+   },
+   {
+    "k": "duydum.",
+    "a": 2.54,
+    "b": 2.94
+   }
+  ],
+  "kaynak": "L23_0.mp3"
+ },
+ "L25": {
+  "kim": "ELA",
+  "sure": 3.28,
+  "stt": "Biri dışarıdan cama nefes veriyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Biri",
+    "a": 0.04,
+    "b": 0.3
+   },
+   {
+    "k": "dışarıdan",
+    "a": 0.34,
+    "b": 1.12
+   },
+   {
+    "k": "cama",
+    "a": 1.66,
+    "b": 1.92
+   },
+   {
+    "k": "nefes",
+    "a": 1.98,
+    "b": 2.38
+   },
+   {
+    "k": "veriyordu.",
+    "a": 2.42,
+    "b": 3.12
+   }
+  ],
+  "kaynak": "L25_0.mp3"
+ },
+ "L26": {
+  "kim": "EMIR",
+  "sure": 2.5,
+  "stt": "Abla, o beni çağırıyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.08,
+    "b": 0.5
+   },
+   {
+    "k": "o",
+    "a": 1.16,
+    "b": 1.24
+   },
+   {
+    "k": "beni",
+    "a": 1.3,
+    "b": 1.56
+   },
+   {
+    "k": "çağırıyor.",
+    "a": 1.62,
+    "b": 2.36
+   }
+  ],
+  "kaynak": "L26_0.mp3"
+ },
+ "L27": {
+  "kim": "ELA",
+  "sure": 3.8,
+  "stt": "İzler evin etrafını dolanmış, kapıda bitiyordu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İzler",
+    "a": 0.04,
+    "b": 0.48
+   },
+   {
+    "k": "evin",
+    "a": 0.64,
+    "b": 0.84
+   },
+   {
+    "k": "etrafını",
+    "a": 0.9,
+    "b": 1.48
+   },
+   {
+    "k": "dolanmış,",
+    "a": 1.5,
+    "b": 2.16
+   },
+   {
+    "k": "kapıda",
+    "a": 2.64,
+    "b": 2.98
+   },
+   {
+    "k": "bitiyordu.",
+    "a": 3.02,
+    "b": 3.7
+   }
+  ],
+  "kaynak": "L27_0.mp3"
+ },
+ "L28": {
+  "kim": "BABA",
+  "sure": 2.52,
+  "stt": "İz var ama gelen yok.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İz",
+    "a": 0.08,
+    "b": 0.26
+   },
+   {
+    "k": "var",
+    "a": 0.3,
+    "b": 0.58
+   },
+   {
+    "k": "ama",
+    "a": 1.22,
+    "b": 1.44
+   },
+   {
+    "k": "gelen",
+    "a": 1.62,
+    "b": 1.96
+   },
+   {
+    "k": "yok.",
+    "a": 2.0,
+    "b": 2.32
+   }
+  ],
+  "kaynak": "L28_0.mp3"
+ },
+ "L29": {
+  "kim": "EMIR",
+  "sure": 2.72,
+  "stt": "Anne, gece biri ayağımı tuttu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Anne,",
+    "a": 0.08,
+    "b": 0.46
+   },
+   {
+    "k": "gece",
+    "a": 1.02,
+    "b": 1.28
+   },
+   {
+    "k": "biri",
+    "a": 1.32,
+    "b": 1.54
+   },
+   {
+    "k": "ayağımı",
+    "a": 1.58,
+    "b": 1.98
+   },
+   {
+    "k": "tuttu.",
+    "a": 2.06,
+    "b": 2.48
+   }
+  ],
+  "kaynak": "L29_0.mp3"
+ },
+ "L30": {
+  "kim": "ANNE",
+  "sure": 2.2,
+  "stt": "Rüya görmüşsün kuzum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Rüya",
+    "a": 0.02,
+    "b": 0.32
+   },
+   {
+    "k": "görmüşsün",
+    "a": 0.38,
+    "b": 1.14
+   },
+   {
+    "k": "kuzum.",
+    "a": 1.54,
+    "b": 2.04
+   }
+  ],
+  "kaynak": "L30_0.mp3"
+ },
+ "L31": {
+  "kim": "ELA",
+  "sure": 4.5,
+  "stt": "Geri dönen iz yoktu. Yani o içerideydi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Geri",
+    "a": 0.08,
+    "b": 0.32
+   },
+   {
+    "k": "dönen",
+    "a": 0.36,
+    "b": 0.74
+   },
+   {
+    "k": "iz",
+    "a": 0.9,
+    "b": 1.12
+   },
+   {
+    "k": "yoktu.",
+    "a": 1.18,
+    "b": 1.76
+   },
+   {
+    "k": "Yani",
+    "a": 2.42,
+    "b": 2.76
+   },
+   {
+    "k": "o",
+    "a": 2.86,
+    "b": 2.98
+   },
+   {
+    "k": "içerideydi.",
+    "a": 3.44,
+    "b": 4.32
+   }
+  ],
+  "kaynak": "L31_0.mp3"
+ },
+ "L32": {
+  "kim": "ANNE",
+  "sure": 5.22,
+  "stt": "Bir, iki, üç, dört. Hadi uyuyun.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bir,",
+    "a": 0.12,
+    "b": 0.56
+   },
+   {
+    "k": "iki,",
+    "a": 1.28,
+    "b": 1.7
+   },
+   {
+    "k": "üç,",
+    "a": 2.4,
+    "b": 2.74
+   },
+   {
+    "k": "dört.",
+    "a": 3.38,
+    "b": 3.78
+   },
+   {
+    "k": "Hadi",
+    "a": 4.44,
+    "b": 4.66
+   },
+   {
+    "k": "uyuyun.",
+    "a": 4.7,
+    "b": 5.08
+   }
+  ],
+  "kaynak": "L32_0.mp3"
+ },
+ "L33": {
+  "kim": "ELA",
+  "sure": 2.4,
+  "stt": "Gece bir damla sesiyle uyandım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gece",
+    "a": 0.06,
+    "b": 0.38
+   },
+   {
+    "k": "bir",
+    "a": 0.58,
+    "b": 0.76
+   },
+   {
+    "k": "damla",
+    "a": 0.82,
+    "b": 1.16
+   },
+   {
+    "k": "sesiyle",
+    "a": 1.22,
+    "b": 1.7
+   },
+   {
+    "k": "uyandım.",
+    "a": 1.74,
+    "b": 2.3
+   }
+  ],
+  "kaynak": "L33_0.mp3"
+ },
+ "L34": {
+  "kim": "ELA",
+  "sure": 3.62,
+  "stt": "Kapıdan yataklara kadar ıslak ayak izleri vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapıdan",
+    "a": 0.06,
+    "b": 0.62
+   },
+   {
+    "k": "yataklara",
+    "a": 0.7,
+    "b": 1.3
+   },
+   {
+    "k": "kadar",
+    "a": 1.34,
+    "b": 1.68
+   },
+   {
+    "k": "ıslak",
+    "a": 1.8,
+    "b": 2.18
+   },
+   {
+    "k": "ayak",
+    "a": 2.24,
+    "b": 2.48
+   },
+   {
+    "k": "izleri",
+    "a": 2.52,
+    "b": 2.86
+   },
+   {
+    "k": "vardı.",
+    "a": 2.92,
+    "b": 3.38
+   }
+  ],
+  "kaynak": "L34_0.mp3"
+ },
+ "L35": {
+  "kim": "ELA",
+  "sure": 3.38,
+  "stt": "Babam, annem, Emir.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Babam,",
+    "a": 0.04,
+    "b": 0.48
+   },
+   {
+    "k": "annem,",
+    "a": 1.2,
+    "b": 1.74
+   },
+   {
+    "k": "Emir.",
+    "a": 2.54,
+    "b": 3.02
+   }
+  ],
+  "kaynak": "L35_0.mp3"
+ },
+ "L36": {
+  "kim": "EMIR",
+  "sure": 2.18,
+  "stt": "Abla, ben buradayım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.1,
+    "b": 0.48
+   },
+   {
+    "k": "ben",
+    "a": 1.16,
+    "b": 1.36
+   },
+   {
+    "k": "buradayım.",
+    "a": 1.42,
+    "b": 2.06
+   }
+  ],
+  "kaynak": "L36_0.mp3"
+ },
+ "L37": {
+  "kim": "EMIR",
+  "sure": 3.1,
+  "stt": "O zaman benim yatağımda kim yatıyor?",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": -0.02,
+    "b": 0.06
+   },
+   {
+    "k": "zaman",
+    "a": 0.12,
+    "b": 0.58
+   },
+   {
+    "k": "benim",
+    "a": 1.22,
+    "b": 1.5
+   },
+   {
+    "k": "yatağımda",
+    "a": 1.56,
+    "b": 2.06
+   },
+   {
+    "k": "kim",
+    "a": 2.16,
+    "b": 2.34
+   },
+   {
+    "k": "yatıyor?",
+    "a": 2.4,
+    "b": 2.88
+   }
+  ],
+  "kaynak": "L37_0.mp3"
+ },
+ "L39": {
+  "kim": "EMIR",
+  "sure": 2.58,
+  "stt": "Abla, ayaklarım üşüyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.08,
+    "b": 0.48
+   },
+   {
+    "k": "ayaklarım",
+    "a": 1.18,
+    "b": 1.78
+   },
+   {
+    "k": "üşüyor.",
+    "a": 1.84,
+    "b": 2.32
+   }
+  ],
+  "kaynak": "L39_0.mp3"
+ }
+}
