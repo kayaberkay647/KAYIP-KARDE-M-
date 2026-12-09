@@ -1,0 +1,333 @@
+{
+ "sesler": {
+  "DEFNE": {
+   "id": "uKVeTbj0O6ca7CnOrZXx",
+   "ad": "Zeynep",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ANNE": {
+   "id": "ywzrmJ3AgYiLqAeZAGrq",
+   "ad": "Yasemin",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BABA": {
+   "id": "QAABwpMjK3YR9pYW5FDO",
+   "ad": "Recep",
+   "stability": 0.5,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "EGE": {
+   "id": "6GYyziau4Hk8qdg7od5c",
+   "ad": "Betül (çocuk)",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "TEYZE": {
+   "id": "bqaNYmxFgK1TN7CL95PZ",
+   "ad": "Tomris",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Annemi bugün / toprağa verdik.",
+   "tts": "[slow, grieving, numb, clear voice] Annemi bugün toprağa verdik."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Gece üçü on yedi geçe / telefonum çaldı.",
+   "tts": "[quiet, tense, clear voice] Gece üçü on yedi geçe, telefonum çaldı."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Arayan / annemdi.",
+   "tts": "[hushed, chilling, slow, clear voice] Arayan... annemdi."
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Anne...?",
+   "tts": "[whispering, trembling, terrified] Anne...?"
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Defne... / Sakın kapıyı açma.",
+   "tts": "[whispering, urgent, desperate] Defne... Sakın kapıyı açma.",
+   "isle": "telefon"
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Annem kaza geçirdi, dediler. / Arabası dereye uçmuş.",
+   "tts": "[sad, quiet, grieving] Annem kaza geçirdi, dediler. Arabası dereye uçmuş."
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Telefonu / hiç bulunamadı.",
+   "tts": "[quiet, suspicious, slow] Telefonu hiç bulunamadı."
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Babam bir kez bile / ağlamadı.",
+   "tts": "[bitter, quiet, suspicious] Babam bir kez bile ağlamadı."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "EGE",
+   "tur": "konusma",
+   "altyazi": "Abla, annem neden / toprağın altında uyuyor?",
+   "tts": "[sad, innocent, confused, childlike] Abla, annem neden toprağın altında uyuyor?"
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Annem artık / melek oldu, Ege.",
+   "tts": "[crying softly, tender] Annem artık melek oldu, Ege."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Akşam ev / taziyeye gelenlerle doldu.",
+   "tts": "[tired, sad, quiet] Akşam ev taziyeye gelenlerle doldu."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "TEYZE",
+   "tur": "konusma",
+   "altyazi": "Kızım, sana bir şey diyeceğim. / Korkma.",
+   "tts": "[whispering, secretive, elderly, slow] Kızım, sana bir şey diyeceğim. Korkma."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "TEYZE",
+   "tur": "konusma",
+   "altyazi": "Kırk gün dolmadan / ölü seni ararsa...",
+   "tts": "[whispering, ominous, slow] Kırk gün dolmadan ölü seni ararsa..."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "TEYZE",
+   "tur": "konusma",
+   "altyazi": "...sakın açma. / Açarsan seni de yanına çağırır.",
+   "tts": "[whispering, frightened, intense] Sakın açma. Açarsan, seni de yanına çağırır."
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Nurten! / Çocuğu korkutma.",
+   "tts": "[stern, cold, sharp] Nurten! Çocuğu korkutma."
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "TEYZE",
+   "tur": "konusma",
+   "altyazi": "Annen ölmeden önceki gece / beni aradı.",
+   "tts": "[whispering, secretive, scared] Annen ölmeden önceki gece beni aradı."
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "TEYZE",
+   "tur": "konusma",
+   "altyazi": "'Bu evde biri var, Nurten' / dedi.",
+   "tts": "[whispering, terrified, slow] Bu evde biri var, Nurten... dedi."
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Gece yarısı babam / 'hava alacağım' deyip çıktı.",
+   "tts": "[uneasy, quiet, suspicious] Gece yarısı babam, hava alacağım deyip çıktı."
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "EGE",
+   "tur": "konusma",
+   "altyazi": "Abla, annem dün gece / bana ninni söyledi.",
+   "tts": "[innocent, sleepy, calm, childlike] Abla, annem dün gece bana ninni söyledi."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Rüya görmüşsün, / bir tanem.",
+   "tts": "[tender, gentle, uneasy] Rüya görmüşsün, bir tanem."
+  },
+  {
+   "id": "L21",
+   "cekim": 21,
+   "kim": "EGE",
+   "tur": "konusma",
+   "altyazi": "Hayır. / Pencereden söyledi.",
+   "tts": "[whispering, serious, childlike] Hayır. Pencereden söyledi."
+  },
+  {
+   "id": "L23",
+   "cekim": 23,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Annemin son mesajını / açtım.",
+   "tts": "[sad, quiet] Annemin son mesajını açtım."
+  },
+  {
+   "id": "L24",
+   "cekim": 24,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Kaza günü yazmıştı. / Hiç konuşamadık.",
+   "tts": "[regretful, near tears] Kaza günü yazmıştı. Hiç konuşamadık."
+  },
+  {
+   "id": "L25",
+   "cekim": 25,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Sonra ekranda / 'yazıyor' çıktı.",
+   "tts": "[hushed, frightened, slow] Sonra ekranda, yazıyor... çıktı."
+  },
+  {
+   "id": "L28",
+   "cekim": 28,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Anne...? / Sen misin?",
+   "tts": "[whispering, trembling, terrified] Anne...? Sen misin?"
+  },
+  {
+   "id": "L29",
+   "cekim": 29,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Defne, kızım... / beni dinle.",
+   "tts": "[whispering, urgent, loving] Defne, kızım... beni dinle.",
+   "isle": "telefon"
+  },
+  {
+   "id": "L30",
+   "cekim": 30,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Ben kaza / geçirmedim.",
+   "tts": "[whispering, slow, grave] Ben kaza geçirmedim.",
+   "isle": "telefon"
+  },
+  {
+   "id": "L31",
+   "cekim": 31,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Ne demek bu, anne? / Neredesin?",
+   "tts": "[crying, desperate, panicked] Ne demek bu, anne? Neredesin?"
+  },
+  {
+   "id": "L32",
+   "cekim": 32,
+   "kim": "ANNE",
+   "tur": "konusma",
+   "altyazi": "Sakın kapıyı açma. / Geliyor.",
+   "tts": "[whispering, afraid, urgent] Sakın kapıyı açma... Geliyor.",
+   "isle": "telefon"
+  },
+  {
+   "id": "L34",
+   "cekim": 34,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Babam / eve döndü.",
+   "tts": "[hushed, tense] Babam eve döndü."
+  },
+  {
+   "id": "L35",
+   "cekim": 35,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Ayakkabılarında / taze toprak vardı.",
+   "tts": "[hushed, horrified, slow] Ayakkabılarında taze toprak vardı."
+  },
+  {
+   "id": "L36",
+   "cekim": 36,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Uyumadın mı, / Defne?",
+   "tts": "[calm, cold, slow, quiet] Uyumadın mı, Defne?"
+  },
+  {
+   "id": "L37",
+   "cekim": 37,
+   "kim": "DEFNE",
+   "tur": "konusma",
+   "altyazi": "Su içecektim, / baba.",
+   "tts": "[nervous, shaky, lying] Su içecektim, baba."
+  },
+  {
+   "id": "L38",
+   "cekim": 38,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Odama dönüp / annemi geri aradım.",
+   "tts": "[hushed, tense] Odama dönüp annemi geri aradım."
+  },
+  {
+   "id": "L40",
+   "cekim": 40,
+   "kim": "DEFNE",
+   "tur": "ic",
+   "altyazi": "Annemin kaybolan telefonu / babamın cebinde çalıyordu.",
+   "tts": "[whispering, horrified, slow] Annemin kaybolan telefonu... babamın cebinde çalıyordu."
+  },
+  {
+   "id": "L41",
+   "cekim": 41,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Kimi arıyorsun, / Defne?",
+   "tts": "[quiet, menacing, slow] Kimi arıyorsun, Defne?"
+  }
+ ]
+}
