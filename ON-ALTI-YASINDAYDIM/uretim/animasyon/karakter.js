@@ -13,6 +13,36 @@ const TIP = {
 // ---------- karakterler ----------
 const TEN = { acik: '#f6d5bd', bugday: '#eac3a2', esmer: '#d9a982', yasli: '#e8c4a8' };
 const K = {
+  // ===== 16 YAŞINDAYDIM =====
+  ZELAL:  { tip: 'kadin', ten: '#f1d0b5', goz: '#3a2418', kas: '#1c1418', sac: { stil: 'orgu', renk: '#1d1517', parlak: '#4a3c44', toka: '#c4162a' }, kiz: true,
+            ust: { tur: 'ceket', renk: '#2c3a5e', ic: '#f4f1ea' }, alt: { tur: 'etek', renk: '#6a6c74' }, ayakkabi: '#2a2224', yanak: 0.34, olcek: 0.94 },
+  ZELAL_KINA: { tip: 'kadin', ten: '#f1d0b5', goz: '#3a2418', kas: '#1c1418', sac: { stil: 'basortu', renk: '#c0182c', kenar: '#e8c25a', desen: '#f2d27a' }, kiz: true,
+            ust: { tur: 'elbise', renk: '#4a1f5e', isleme: '#e8c25a' }, alt: { tur: 'etek', renk: '#4a1f5e', cicek: '#e8c25a' }, ayakkabi: '#2a1424', kusak: '#e0b84a', yanak: 0.3, olcek: 0.94 },
+  ZELAL_GELIN: { tip: 'kadin', ten: '#f1d0b5', goz: '#3a2418', kas: '#1c1418', sac: { stil: 'basortu', renk: '#c0182c', kenar: '#e8c25a', desen: '#f2d27a' }, kiz: true,
+            ust: { tur: 'elbise', renk: '#b3182a', isleme: '#e8c25a' }, alt: { tur: 'etek', renk: '#b3182a' }, ayakkabi: '#5a1018', kusak: '#e0b84a', yanak: 0.26, olcek: 0.94 },
+  ZELAL_GECE: { tip: 'kadin', ten: '#f1d0b5', goz: '#3a2418', kas: '#1c1418', sac: { stil: 'uzun', renk: '#1d1517', parlak: '#4a3c44' }, kiz: true,
+            ust: { tur: 'elbise', renk: '#ece6da' }, alt: { tur: 'etek', renk: '#ece6da' }, ayakkabi: '#e8c4a6', yanak: 0.2, olcek: 0.94 },
+  HUSNU:  { tip: 'erkek', ten: '#dfb08b', goz: '#24180f', kas: '#151012', sac: { stil: 'kisa_yetiskin', renk: '#1a1414', parlak: '#4a4448' },
+            ust: { tur: 'ceket', renk: '#2a2a31', ic: '#e9e4da' }, alt: { tur: 'pantolon', renk: '#25252b' }, ayakkabi: '#141012', biyik: '#151012', biyikKalin: true,
+            gobek: 30, yanak: 0.04, kirisik: 0.5, olcek: 1.06 },
+  BABA:   { tip: 'erkek', ten: '#d9a982', goz: '#3a2a20', kas: '#7c766f', sac: { stil: 'kasket', renk: '#7c766f', sapka: '#4a4038' },
+            ust: { tur: 'yelek', renk: '#6a4a32', ic: '#d9d2c2' }, alt: { tur: 'pantolon', renk: '#3d3a3a' }, ayakkabi: '#2a201c', biyik: '#8a847c', yanak: 0.08, kirisik: 0.65 },
+  ANNE:   { tip: 'kadin', ten: '#eac3a2', goz: '#3a2a20', kas: '#3a2a22', sac: { stil: 'basortu', renk: '#f2eee6', kenar: '#d8cfbf' }, kiz: true,
+            ust: { tur: 'hirka', renk: '#6a4a7c', ic: '#e8ddd0' }, alt: { tur: 'etek', renk: '#7a3a48', cicek: '#e8b4b8' }, ayakkabi: '#2a201c', yanak: 0.18, kirisik: 0.45 },
+  BERFIN: { tip: 'cocuk', ten: '#f2cfb4', goz: '#3a2418', kas: '#1d1517', sac: { stil: 'orgu', renk: '#1d1517', parlak: '#4a3c44', toka: '#d8263a' }, kiz: true,
+            ust: { tur: 'kazak', renk: '#e07a3a' }, alt: { tur: 'etek', renk: '#5a4a7a' }, ayakkabi: '#7a3b3b', yanak: 0.6 },
+  BERFIN_GECE: { tip: 'cocuk', ten: '#f2cfb4', goz: '#3a2418', kas: '#1d1517', sac: { stil: 'orgu', renk: '#1d1517', parlak: '#4a3c44', toka: '#d8263a' }, kiz: true,
+            ust: { tur: 'pijama', renk: '#f0c9d6' }, alt: { tur: 'pantolon', renk: '#f0c9d6', desen: 'nokta' }, ayakkabi: '#e0a0b4', yanak: 0.55 },
+  HATICE: { tip: 'yasli', ten: '#dcb79c', goz: '#2a1e18', kas: '#5a5458', sac: { stil: 'tulbent', renk: '#1c1a1e', kenar: '#3a3640', tel: '#b9b3ab' }, kiz: true,
+            ust: { tur: 'yelek', renk: '#1f1d22', ic: '#38343c' }, alt: { tur: 'etek', renk: '#18161a' }, ayakkabi: '#141214', yanak: 0, kirisik: 1, olcek: 1.05 },
+  OGRETMEN: { tip: 'kadin', ten: '#f3d6c0', goz: '#5b3a24', kas: '#4a3022', sac: { stil: 'atkuyrugu', renk: '#5b3b29', parlak: '#86593d' }, kiz: true,
+            ust: { tur: 'ceket', renk: '#6b7a4a', ic: '#f2ede2' }, alt: { tur: 'etek', renk: '#4a4a52' }, ayakkabi: '#4a3328', yanak: 0.3 },
+  FADIME: { tip: 'yasli', ten: '#e8c4a8', goz: '#4a3a30', kas: '#b9b2aa', sac: { stil: 'tulbent', renk: '#f3eee4', kenar: '#d8cfbf', tel: '#c9c3bb' }, kiz: true,
+            ust: { tur: 'yelek', renk: '#3e5a4a', ic: '#efe8dc' }, alt: { tur: 'etek', renk: '#5a2f3a', cicek: '#e8b4b8' }, ayakkabi: '#3a2c26', yanak: 0.28, kirisik: 1 },
+  KOYLU_K1: { tip: 'kadin', ten: '#e6bb98', goz: '#3a2a20', kas: '#3a2a22', sac: { stil: 'basortu', renk: '#3f7a5a', kenar: '#2e5a42', desen: '#f2e6a0' }, kiz: true,
+            ust: { tur: 'hirka', renk: '#a8743a', ic: '#efe4d2' }, alt: { tur: 'etek', renk: '#3a4a6a', cicek: '#f2c0a0' }, ayakkabi: '#2a201c', yanak: 0.3, kirisik: 0.2 },
+  KOYLU_K2: { tip: 'kadin', ten: '#f0c8a8', goz: '#3a2a20', kas: '#3a2a22', sac: { stil: 'basortu', renk: '#d8a83a', kenar: '#a8802a', desen: '#c0392b' }, kiz: true,
+            ust: { tur: 'hirka', renk: '#8a2f4a', ic: '#efe4d2' }, alt: { tur: 'etek', renk: '#2f5a4a', cicek: '#f2e0a0' }, ayakkabi: '#2a201c', yanak: 0.35 },
   // ===== KAPICI DAİRESİ =====
   DEFNE:  { tip: 'kadin', ten: '#f3d2bb', goz: '#3b2a22', kas: '#1f1a22', sac: { stil: 'kakul', renk: '#211c26', parlak: '#4c465c' }, kiz: true,
             gozluk: { renk: '#4a3328', tur: 'yuvarlak' },
@@ -447,7 +477,24 @@ function ustGiysi(ctx, k, b, o, arka) {
     ctx.fillStyle = '#f6e9a8'; for (const [sx, sy] of [[-52, ry - 50], [48, ry - 20], [-40, ry + 60]]) { ctx.beginPath(); ctx.arc(sx, sy, 4, 0, 7); ctx.fill(); }
   }
   if (k.onluk) onluk(ctx, k, b, o, arka);
+  if (k.kusak) { // altın kuşak
+    const kw = b.belW + (k.gobek || 0) + 4;
+    sekil(ctx, C.yuvarlakDik(-kw, b.belY - 10, kw * 2, 26, 8), k.kusak, { lw: lw * 0.7, golge: (c) => { c.fillStyle = rgba('#ffffff', 0.3); c.fillRect(-kw, b.belY - 8, kw * 2, 6); } });
+    if (!arka) sekil(ctx, elips(0, b.belY + 3, 24, 19), acik(k.kusak, 0.15), { lw: lw * 0.7, golge: (c) => { c.fillStyle = koyu(k.kusak, 0.3); c.beginPath(); c.arc(0, b.belY + 3, 7, 0, 7); c.fill(); } });
+  }
   if (arka) return;
+  if (u.tur === 'elbise') { // yuvarlak yaka + altın işleme
+    const yy = b.boyunY + 4;
+    sekil(ctx, egri([[-b.boyunW * 1.2, yy], [0, yy + 34], [b.boyunW * 1.2, yy], [0, yy + 14]]), koyu(u.renk, 0.18), { lw: lw * 0.7 });
+    if (u.isleme) {
+      ctx.save(); ctx.fillStyle = u.isleme;
+      for (let i = 0; i <= 12; i++) { const f = i / 12, x = lerp6(-b.boyunW * 1.4, b.boyunW * 1.4, f), y = yy + 22 + Math.sin(f * Math.PI) * 62; ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fill(); }
+      for (const tr of [-1, 1]) for (let i = 0; i < 4; i++) { ctx.beginPath(); ctx.ellipse(tr * (26 + i * 13), b.omuzY + 150 + i * 32, 7, 13, tr * 0.6, 0, 7); ctx.fill(); }
+      ctx.restore();
+      cizgi(ctx, [[0, b.omuzY + 120], [0, b.belY - 16]], 4, u.isleme);
+    }
+    return;
+  }
   if (u.tur === 'mont' || u.tur === 'ceket' || u.tur === 'hirka' || u.tur === 'yelek') {
     // iç giysi V alanı + yakalar
     const v = egri([[-b.boyunW * 0.75, b.boyunY + 6], [b.boyunW * 0.75, b.boyunY + 6], [0, b.omuzY + (u.tur === 'mont' ? 70 : 150)]]);

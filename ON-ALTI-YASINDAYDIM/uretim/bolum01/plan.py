@@ -95,7 +95,7 @@ EFEKT = [
  ("kargalar", 29, 0.1, -18), ("kurt", 29, 0.9, -12), ("tespih", 31, 0.0, -13), ("korku_vurus", 32, 1.8, -20),
  ("asma_kilit", 33, 1.4, -20), ("korku_vurus", 35, 0.6, -17), ("korku_vurus", 36, 1.4, -23),
  ("ayak_koridor", 40, 0.0, -13), ("kapi_vurma", 42, 0.15, -5), ("asma_kilit", 42, 1.9, -6), ("korku_vurus", 42, 1.9, -10),
- ("kosu_tahta", 43, 0.0, -11), ("kapi_kapan", 43, 1.7, -10), ("sandik", 44, 0.1, -10), ("yukselen", 45, 1.4, -19),
+ ("kosu_tahta", 43, 0.0, -11), ("kapi_kapan", 43, 1.2, -10), ("sandik", 44, 0.1, -10), ("yukselen", 45, 1.4, -19),
  ("kagit", 46, 0.1, -15), ("korku_vurus", 46, 1.9, -12), ("kapi_gicirti", 47, 0.0, -10),
  ("lamba_ufle", 48, UFLE, -4), ("korku_vurus", 48, UFLE + 0.08, -10),
 ]

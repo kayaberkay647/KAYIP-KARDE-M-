@@ -32,7 +32,7 @@ function mum(ctx, pts, f, renk, lw, seed) {
 function tara(ctx, poly, f, renk, aralik, seed, a = 0.7) { // aşağıdan yukarı taranarak dolan
   if (f <= 0) return;
   const xs = poly.map((q) => q[0]), ys = poly.map((q) => q[1]);
-  const x0 = Math.min(...xs) - 200, x1 = Math.max(...xs) + 200, y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys), x0 = Math.min(...xs) - 200 - (y1 - y0) * 0.5, x1 = Math.max(...xs) + 200;
   ctx.save(); ctx.clip(C.cokgen(poly)); ctx.beginPath(); ctx.rect(x0, y1 - (y1 - y0) * f - 4, x1 - x0, (y1 - y0) * f + 8); ctx.clip();
   const r = tohum(seed); ctx.strokeStyle = renk; ctx.globalAlpha = a; ctx.lineCap = 'round';
   for (let x = x0; x < x1; x += aralik) { ctx.lineWidth = aralik * (0.9 + r() * 0.5); ctx.beginPath(); ctx.moveTo(x + r() * 4, y1 + 10); ctx.lineTo(x + (y1 - y0) * 0.5 + r() * 6, y0 - 10); ctx.stroke(); }

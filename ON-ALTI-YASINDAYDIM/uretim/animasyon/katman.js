@@ -28,7 +28,7 @@ function altyazi(ctx, kart, tur, kim, t) {
 }
 
 // ---------- filigran: al levha "16 YAŞINDAYDIM" ----------
-// Merdiven otomatiği gibi "tık" diye titreyerek yanar, ~17 sn durur, söner; bir solda bir sağda.
+// Gaz lambası gibi titreyerek belirir, ~17 sn durur, söner; bir solda bir sağda.
 let LEVHA_W = 340; const LEVHA_H = 72;
 let _levha = null;
 function levha() {
