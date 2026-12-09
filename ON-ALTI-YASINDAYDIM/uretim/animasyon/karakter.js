@@ -22,6 +22,9 @@ const K = {
             ust: { tur: 'elbise', renk: '#b3182a', isleme: '#e8c25a' }, alt: { tur: 'etek', renk: '#b3182a' }, ayakkabi: '#5a1018', kusak: '#e0b84a', yanak: 0.26, olcek: 0.94 },
   ZELAL_GECE: { tip: 'kadin', ten: '#f1d0b5', goz: '#3a2418', kas: '#1c1418', sac: { stil: 'uzun', renk: '#1d1517', parlak: '#4a3c44' }, kiz: true,
             ust: { tur: 'elbise', renk: '#ece6da' }, alt: { tur: 'etek', renk: '#ece6da' }, ayakkabi: '#e8c4a6', yanak: 0.2, olcek: 0.94 },
+  // Gülizar: kilitli odadaki ilk gelin — eski, sararmış beyaz gecelik; beline inen siyah saç; hep sırtı dönük görünür
+  GULIZAR: { tip: 'kadin', ten: '#e2cfc4', goz: '#2a1a14', kas: '#1c1418', sac: { stil: 'uzun', renk: '#120e10', parlak: '#2a2428', boy: 1.95 }, kiz: true,
+            ust: { tur: 'elbise', renk: '#d8d0bf' }, alt: { tur: 'etek', renk: '#d2c9b6' }, ayakkabi: '#dcc4b4', yanak: 0, olcek: 0.96 },
   HUSNU:  { tip: 'erkek', ten: '#dfb08b', goz: '#24180f', kas: '#151012', sac: { stil: 'kisa_yetiskin', renk: '#1a1414', parlak: '#4a4448' },
             ust: { tur: 'ceket', renk: '#2a2a31', ic: '#e9e4da' }, alt: { tur: 'pantolon', renk: '#25252b' }, ayakkabi: '#141012', biyik: '#151012', biyikKalin: true,
             gobek: 30, yanak: 0.04, kirisik: 0.5, olcek: 1.06 },
@@ -285,7 +288,7 @@ function sacArkadan(ctx, k, b, o) { // arka görünüşte kafayı örten saç
     sekil(ctx, elips(0, y0 - h * 0.05, w * 0.42, h * 0.4), s.renk, { kontur: false });
     return;
   }
-  const alt = s.stil === 'uzun' ? 1.25 : (s.stil === 'atkuyrugu' ? 0.35 : s.stil === 'kakul' ? 0.46 : s.stil === 'bigudi' ? 0.25 : s.stil === 'topuz' ? 0.3 : 0.42);
+  const alt = s.stil === 'uzun' ? (s.boy || 1.25) : (s.stil === 'atkuyrugu' ? 0.35 : s.stil === 'kakul' ? 0.46 : s.stil === 'bigudi' ? 0.25 : s.stil === 'topuz' ? 0.3 : 0.42);
   sekil(ctx, egri([[-w * 0.54, y0 + h * 0.1], [-w * 0.52, y0 - h * 0.32], [0, y0 - h * 0.56], [w * 0.52, y0 - h * 0.32], [w * 0.54, y0 + h * 0.1], [w * 0.4, y0 + h * alt], [0, y0 + h * (alt + 0.05)], [-w * 0.4, y0 + h * alt]]),
     s.stil === 'kasket' ? '#8b847c' : s.renk, { lw, golge: (c) => { c.strokeStyle = rgba(s.parlak || '#ffffff', 0.5); c.lineWidth = 6; c.stroke(egri([[-w * 0.25, y0 - h * 0.4], [0, y0 - h * 0.48], [w * 0.25, y0 - h * 0.4]], false)); } });
   if (s.stil === 'atkuyrugu') {

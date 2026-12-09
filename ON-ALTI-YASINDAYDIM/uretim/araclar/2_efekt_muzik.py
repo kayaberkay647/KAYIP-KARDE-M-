@@ -15,6 +15,15 @@ KOK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # kapi_gicirti (Kapıcı Dairesi) · ayak_toprak, tespih, cocuk_kosu, kargalar, ruzgar_dag, soba (Kış Gelince)
 EFEKT = {
     # ad: (ElevenLabs açıklaması, süre sn, döngü mü)
+    # --- 2. bölüm ---
+    "dusus":          ("A young girl stumbling backwards and falling onto an old wooden floor with a soft thud and a sharp frightened gasp, an oil lamp rattling, close, quiet corridor at night", 1.4, False),
+    "anahtar_halka":  ("A ring of heavy old iron keys jingling softly at a woman's waist as she walks slowly away down a stone corridor, metallic clinks, quiet, night", 2.0, False),
+    "tepsi":          ("A round copper tray with small plates and a spoon being set down gently on a stone floor, soft metallic clink, quiet", 1.2, False),
+    "tokmak":         ("Village women beating wet laundry with a wooden paddle on a flat stone by a mountain stream, rhythmic wet slapping thuds, water splashing", 3.0, False),
+    "kilit_acilir":   ("An old iron key turning stiffly inside a rusty padlock, a heavy mechanical click and the shackle springing open, close, silent stone corridor", 1.6, False),
+    "kilit_kapanir":  ("A heavy rusty iron padlock snapping shut with a loud hard metallic click on an old wooden door, then silence, close", 1.2, False),
+    "dere":           ("A cold mountain stream in early spring flowing fast over stones, melting snow, gentle rushing water, a few distant birds, no music, no voices", 12, True),
+    "besik":          ("An old wooden baby cradle rocking slowly by itself on a wooden floor, slow rhythmic creaking back and forth, eerie, silent dark room, no baby, no music", 8, True),
     "asma_kilit":     ("An old rusty iron padlock rattling and knocking against a metal hasp on an old wooden door, shaken from the other side, creepy, close, silent stone corridor at night", 1.8, False),
     "kopek":          ("A single village dog barking a few times in the distance at dusk, mountain village, echo, no music", 2.5, False),
     "fincan":         ("A small porcelain Turkish coffee cup and saucer falling from a tray and shattering on a stone floor, close, quiet room", 1.6, False),
@@ -37,6 +46,12 @@ EFEKT = {
 
 MUZIK = {
     # ad: (istem, süre ms)
+    # --- 2. bölüm ---
+    "b2_acilis": ("Sudden shocking horror sting, then a low cold drone with a faint distorted female lullaby humming far away, slow heavy heartbeat, an old stone mansion corridor at night, terrifying, no vocals, cinematic", 18000),
+    "b2_sabah":  ("Uneasy sparse morning score in a cold stone mansion, a few slow hesitant piano notes over a thin string pad, a sad kemenche note, secrets in the house, restrained tension, no percussion, no vocals, cinematic", 26000),
+    "b2_dere":   ("Melancholic Anatolian kaval flute melody by a cold mountain stream in early spring, soft strings, slowly turning dark and uneasy as a terrible secret is whispered, low drone at the end, no percussion, no vocals, cinematic", 32000),
+    "b2_berfin": ("Tender heartbreaking kemenche and soft piano melody, a little sister bringing hope to her older sister, warm and sad, emotional, slow, no percussion, no vocals, cinematic", 30000),
+    "b2_oda":    ("Dark pulsing horror score, deep low heartbeat-like pulses that slowly quicken, cold high strings, a distorted music box lullaby motif, rising dread toward a terrifying reveal in a locked room, sudden loud swell, no vocals, cinematic", 55000),
     "m1_acilis": ("Dark minimal horror drone, low cello and a cold high string note, a faint detuned music box lullaby motif far away, an old stone mansion at night, slow, creeping dread, no percussion, no vocals, cinematic", 20000),
     "m2_okul":   ("Hopeful gentle Anatolian folk melody on baglama saz and kaval flute with soft strings, a sixteen year old girl dreaming of becoming a teacher in a mountain village in spring, warm and innocent, slow, no vocals, cinematic", 30000),
     "m3_baba":   ("Sad slow kemenche and duduk melody over a low string pad, a father deciding his daughter's fate in a village house at dusk, heavy, mournful, restrained, no percussion, no vocals, cinematic", 50000),

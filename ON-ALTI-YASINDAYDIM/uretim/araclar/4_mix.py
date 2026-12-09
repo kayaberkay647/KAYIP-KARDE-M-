@@ -101,6 +101,7 @@ def yankı(x, oda=0.5, kuru=1.0, islak=0.28, seed=1):
 # ---------------- diyalog ----------------
 dia = np.zeros(N)
 BAGIR = P.BAGIR if P else {"L23": 2.0, "L45": 2.5, "L51": 2.5, "L31": 1.0, "L16": 0.5, "L09": 0.5}
+KURU = getattr(P, "KURU", set()) if P else set()  # yankısı azaltılacak replikler (anlaşılırlık)
 ANI = P.ANI if P else {f"L{i:02d}" for i in range(29, 35)}
 for r in Z["replikler"]:
     yol = os.path.join(Y.DIYALOG, r["id"] + ".wav")
@@ -121,6 +122,10 @@ for r in Z["replikler"]:
         x = oku(yol, filtre="highpass=f=380,lowpass=f=3200,acrusher=bits=10:mix=0.25,equalizer=f=1400:t=q:w=1:g=4")
         x = yankı(x, 0.3, 1.0, 0.08, 19)
         hedef = -20.5 + BAGIR.get(r["id"], 0)
+    elif isle == "hayalet":  # kapının ardından / karanlıktan gelen ses: anlaşılır ama soğuk, yankılı
+        x = oku(yol, filtre="highpass=f=150,lowpass=f=7500,equalizer=f=2500:t=q:w=1:g=3")
+        x = yankı(x, 1.1, 0.9, 0.32 if r["id"] not in KURU else 0.18, 11)
+        hedef = -21.0 + BAGIR.get(r["id"], 0)
     elif isle == "fisilti":  # bedensiz fısıltı: geniş, soğuk yankı
         x = oku(yol, filtre="highpass=f=260")
         x = yankı(x, 1.6, 0.75, 0.55, 11)

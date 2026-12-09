@@ -22,6 +22,8 @@ ADAY = {
     "BERFIN": [("6GYyziau4Hk8qdg7od5c", "BetulTuna"), ("NNn9dv8zq2kUo7d3JSGG", "DeryaCocuk")],
     "OGRETMEN": [("aEJD8mYP0nuof1XHShVY", "GozdeArikan"), ("4XsbOSxQHw4NUVaEeo2o", "ElifCalm")],
     "FADIME": [("Hvrobr8BhLPfiaSv2cHi", "Gamze"), ("bqaNYmxFgK1TN7CL95PZ", "Tomris")],
+    "GULIZAR": [("uKVeTbj0O6ca7CnOrZXx", "ZeynepElegant"), ("FDs1ZX5J4e4f2c2erxtW", "Fili"), ("5RqXmIU9ikjifeWoXHMG", "Ayca"),
+                ("ywzrmJ3AgYiLqAeZAGrq", "Yasemin"), ("aEJD8mYP0nuof1XHShVY", "GozdeArikan")],
 }
 METIN = {
     "ZELAL": "[quiet, sad] On altı yaşındaydım. Kocam kırk bir. [pause] [hopeful] Baba, ben okulu kazandım! [whispering, afraid] Kim var orada?",
@@ -32,6 +34,7 @@ METIN = {
     "BERFIN": "[sad, childlike] Abla, sen gidersen ben kiminle uyurum? [shouting] Abla, çantanı unuttun!",
     "OGRETMEN": "[excited, warm] Zelal, yatılı okulu kazandın! [smiling] Baban bu kâğıdı imzalasın, yeter.",
     "FADIME": "[whispering, secretive] Hüsnü'nün ilk gelini dereye düştü derler. [pause] Cesedi hiç bulunmadı.",
+    "GULIZAR": "[whispering, haunting, slow] Zelal... sonunda geldin. [pause] [whispering, weary] Kapıyı kapat, Zelal. Ağa geliyor.",
 }
 
 
