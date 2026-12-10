@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK Plastik Stok Mobil</title>
+<style>
+/* VOICE: sade, hızlı dükkân aracı
+   IDEA: tezgâh üstündeki stok defteri, cepte
+   PICTURE: ürün kartları listesi, en üstte arama
+   COLOUR/TYPE: marka mavisi #0e5a8a, beyaz; Inter
+   LAYOUT: tek sütun, alt sabit butonlar */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#0f1419);--card:light-dark(#fff,#182029);--ink:light-dark(#141a21,#e8edf2);--mut:light-dark(#5b6673,#98a4b1);--line:light-dark(#e1e6ec,#26303b);--brand:#0e5a8a;--brandsoft:light-dark(#e6f0f7,#14324a);--red:light-dark(#b42318,#ff8a80);--redsoft:light-dark(#fdecea,#3a1c1a);--amb:light-dark(#8a5a00,#ffcf66);--ambsoft:light-dark(#fff4d6,#3a2f12);--grn:light-dark(#146c2e,#6fdc8c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;padding-bottom:90px}
+header{background:var(--brand);color:#fff;padding:14px 16px 16px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;gap:10px}
+.top h1{font-size:19px;margin:0;flex:1}
+.dot{width:10px;height:10px;border-radius:50%;background:#7ee29a}.dot.off{background:#f6b24c}
+.search{margin-top:12px;display:flex;gap:8px}
+input,select{font:inherit;font-size:16px;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+header input{border:0}
+input:focus,select:focus,button:focus-visible{outline:3px solid #6fb3e6;outline-offset:1px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 0}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:38px}
+.chip.on{background:var(--brand);color:#fff;border-color:var(--brand)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}
+.stat{background:var(--card);border-radius:12px;padding:10px 12px;border:1px solid var(--line)}
+.stat b{display:block;font-size:18px;white-space:nowrap}.stat span{font-size:12.5px;color:var(--mut)}
+.list{padding:0 12px;display:grid;gap:10px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:6px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.name{font-weight:650;font-size:16.5px;flex:1}
+.meta{font-size:13px;color:var(--mut)}
+.qty{font-size:20px;font-weight:700;white-space:nowrap}.qty small{font-size:13px;font-weight:500;color:var(--mut)}
+.badge{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.b-red{background:var(--redsoft);color:var(--red)}.b-amb{background:var(--ambsoft);color:var(--amb)}
+.prices{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.prices b{color:var(--ink);white-space:nowrap}
+.acts{display:flex;gap:8px;margin-top:4px}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;min-height:44px;font-weight:600;flex:1}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.in{color:var(--grn)}.btn.out{color:var(--red)}
+.fab{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:10px;z-index:6}
+.fab .btn{box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.note{margin:12px;padding:10px 12px;border-radius:10px;background:var(--ambsoft);color:var(--amb);font-size:14px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:10}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.panel h2{margin:0 0 12px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid .full{grid-column:1/-1}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.hist{font-size:13.5px;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
+.hist div{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
+.err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0 0}
+.hbtn{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;min-height:36px}
+.steps{margin:0;padding-left:20px;display:grid;gap:6px}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+.tbl td,.tbl th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.tbl td.n{text-align:right;white-space:nowrap}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;background:var(--brand);width:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);margin-top:10px}.chk input{width:22px;min-height:22px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#141a21;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20}
+.toast.show{opacity:1}
+@media(min-width:700px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}.panel{max-width:560px;margin:0 auto;border-radius:18px}.sheet{align-items:center}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>HAK Plastik Stok</h1><button class="hbtn" id="installBtn">Yedek</button><span class="dot off" id="dot" title="Bağlantı"></span></div>
+  <div class="search"><input id="q" type="search" placeholder="Ürün adı, kodu veya barkod ara…" autocomplete="off"></div>
+</header>
+<div id="note" class="note" hidden></div>
+<div class="chips" id="chips"></div>
+<div class="stats" id="stats"></div>
+<div class="list" id="list"><div class="empty">Yükleniyor…</div></div>
+<div class="fab"><button class="btn" id="xlBtn">Excel'den aktar</button><button class="btn pri" id="addBtn">+ Yeni ürün</button></div>
+<input type="file" id="xlFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl = (n) => n == null || n === '' || isNaN(n) ? '—' : '₺' + Number(n).toLocaleString('tr-TR', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const num = (v) => { if (v === '' || v == null) return null; const n = Number(String(v).replace(/\./g, '').replace(',', '.')); return isNaN(n) ? null : n; };
+const qtyF = (n) => Number(n || 0).toLocaleString('tr-TR', {maximumFractionDigits: 3});
+const norm = (s) => String(s ?? '').toLocaleLowerCase('tr-TR').replace(/[ışğüöç]/g, (c) => ({ı:'i',ş:'s',ğ:'g',ü:'u',ö:'o',ç:'c'}[c]));
+const fmtDate = (iso) => new Date(iso).toLocaleString('tr-TR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+
+let pendingRestore = null;
+let db = null, coll = null, products = [], filter = 'hepsi', me = '';
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); };
+const note = (t) => { const n = $('#note'); n.hidden = !t; n.textContent = t || ''; };
+
+const SAMPLES = [
+  ['LGN-30','Leğen Yuvarlak 30 cm','Adet','Mutfak',28,55,45,120,30],
+  ['KVA-10','Kova 10 Lt','Adet','Temizlik',35,69,57,64,20],
+  ['SKS-30','Saksı 30 cm','Adet','Bahçe',22,45,37,18,40],
+  ['SND-ANT','Bahçe Sandalyesi Antrasit','Adet','Mobilya',190,369,289,54,10],
+  ['BDN-5','Bidon 5 Lt','Adet','Depolama',30,59,48,7,15],
+  ['SKB-5','Saklama Kabı Set 5\'li','Set','Mutfak',65,129,105,42,15],
+];
+
+function render() {
+  const q = norm($('#q').value.trim());
+  const cats = [...new Set(products.map((p) => p.kategori).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'tr'));
+  $('#chips').innerHTML = ['hepsi', 'kritik', ...cats].map((c) => `<button class="chip ${filter === c ? 'on' : ''}" data-c="${esc(c)}">${c === 'hepsi' ? 'Tümü' : c === 'kritik' ? 'Kritik stok' : esc(c)}</button>`).join('');
+  const crit = (p) => (p.stok ?? 0) <= (p.kritik ?? 0);
+  const value = products.reduce((s, p) => s + Math.max(0, p.stok || 0) * (p.perakende || 0), 0);
+  $('#stats').innerHTML = `<div class="stat"><b>${products.length}</b><span>Ürün</span></div><div class="stat"><b>${products.filter(crit).length}</b><span>Kritik stok</span></div><div class="stat"><b>${value >= 1e6 ? '₺' + (value / 1e6).toLocaleString('tr-TR', {maximumFractionDigits: 1}) + ' Mn' : tl(value).replace(/,00$/, '')}</b><span>Stok değeri</span></div>`;
+  let rows = products.filter((p) => filter === 'hepsi' || (filter === 'kritik' ? crit(p) : p.kategori === filter));
+  if (q) rows = rows.filter((p) => norm(`${p.ad} ${p.kod} ${p.barkod || ''} ${p.kategori || ''}`).includes(q));
+  rows.sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  if (!products.length) {
+    $('#list').innerHTML = `<div class="empty">Henüz ürün yok.<br><br><button class="btn pri" id="addFirst">İlk ürünü ekle</button><br><br><button class="btn" id="xlFirst">Excel'den aktar</button><br><br><button class="btn" id="sample">Örnek ürünlerle dene</button></div>`;
+    return;
+  }
+  if (!rows.length) { $('#list').innerHTML = '<div class="empty">Aramaya uyan ürün yok.</div>'; return; }
+  $('#list').innerHTML = rows.map((p) => {
+    const margin = p.alis && p.perakende ? ((p.perakende - p.alis) / p.alis) * 100 : null;
+    const loss = p.alis && p.perakende && p.perakende < p.alis;
+    return `<div class="item">
+      <div class="row"><span class="name">${esc(p.ad)}</span><span class="qty">${qtyF(p.stok)} <small>${esc(p.birim || 'Adet')}</small></span></div>
+      <div class="row"><span class="meta">${esc(p.kod)}${p.kategori ? ' · ' + esc(p.kategori) : ''}${p.raf ? ' · Raf ' + esc(p.raf) : ''}</span>
+        ${crit(p) ? `<span class="badge ${p.stok <= 0 ? 'b-red' : 'b-amb'}">⚠ ${p.stok <= 0 ? 'Stok bitti' : 'Kritik'}</span>` : ''}
+        ${loss ? '<span class="badge b-red">⚠ Alıştan ucuz</span>' : ''}</div>
+      <div class="prices"><span>Perakende <b>${tl(p.perakende)}</b></span><span>Toptan <b>${tl(p.toptan)}</b></span><span>Alış <b>${tl(p.alis)}</b>${margin != null ? ' · %' + margin.toLocaleString('tr-TR', {maximumFractionDigits: 1}) : ''}</span></div>
+      <div class="acts"><button class="btn in" data-act="in" data-id="${esc(p.id)}">+ Giriş</button><button class="btn out" data-act="out" data-id="${esc(p.id)}">− Çıkış</button><button class="btn" data-act="edit" data-id="${esc(p.id)}">Düzenle</button></div>
+    </div>`;
+  }).join('');
+}
+
+function open(html) { $('#panel').innerHTML = html; $('#sheet').classList.add('open'); }
+function close() { $('#sheet').classList.remove('open'); }
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.dataset.close != null) close(); });
+
+function editForm(p) {
+  const v = p || {};
+  const f = (k, label, type = 'text', extra = '') => `<label ${extra}>${label}<input name="${k}" type="${type}" ${type === 'num' ? 'inputmode="decimal"' : ''} value="${esc(v[k] ?? '')}"></label>`.replace('type="num"', 'type="text"');
+  open(`<h2>${p ? 'Ürünü düzenle' : 'Yeni ürün'}</h2><form id="pf"><div class="grid">
+    ${f('ad', 'Ürün adı *', 'text', 'class="full"')}${f('kod', 'Ürün kodu *')}${f('barkod', 'Barkod')}
+    ${f('kategori', 'Kategori')}${f('birim', 'Birim (Adet, Paket…)')}
+    ${f('alis', 'Alış fiyatı', 'num')}${f('perakende', 'Perakende fiyat', 'num')}${f('toptan', 'Toptan fiyat', 'num')}${p ? '' : f('stok', 'Başlangıç stoğu', 'num')}
+    ${f('kritik', 'Kritik stok seviyesi', 'num')}${f('raf', 'Raf')}
+  </div><p class="err" id="ferr"></p>
+  <div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Kaydet</button></div>
+  ${p ? '<div class="acts"><button type="button" class="btn out" id="del">Ürünü sil</button></div>' + histHtml(p) : ''}</form>`);
+  $('#pf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target));
+    if (!d.ad.trim() || !d.kod.trim()) return ($('#ferr').textContent = 'Ürün adı ve kodu zorunlu.');
+    if (products.some((x) => x.kod.toLowerCase() === d.kod.trim().toLowerCase() && x.id !== v.id)) return ($('#ferr').textContent = 'Bu kod başka bir üründe var.');
+    const rec = { ...v, ad: d.ad.trim(), kod: d.kod.trim(), barkod: d.barkod.trim(), kategori: d.kategori.trim(), birim: d.birim.trim() || 'Adet', raf: d.raf.trim(),
+      alis: num(d.alis), perakende: num(d.perakende), toptan: num(d.toptan), kritik: num(d.kritik) ?? 0, guncelleme: new Date().toISOString() };
+    if (!p) { rec.stok = num(d.stok) ?? 0; rec.gecmis = rec.stok ? [{t: rec.guncelleme, m: rec.stok, n: 'Başlangıç stoğu', k: me}] : []; }
+    const pc = p && (p.perakende !== rec.perakende || p.toptan !== rec.toptan || p.alis !== rec.alis);
+    if (pc) rec.gecmis = [{t: rec.guncelleme, m: 0, n: `Fiyat: perakende ${tl(rec.perakende)}, toptan ${tl(rec.toptan)}`, k: me}, ...(p.gecmis || [])].slice(0, 30);
+    const id = v.id || 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    delete rec.id;
+    if (await save(id, rec)) { close(); toast('Kaydedildi'); }
+  });
+  if (p) $('#del').addEventListener('click', async () => {
+    if ($('#del').dataset.sure) { try { await coll.doc(p.id).delete(); close(); toast('Ürün silindi'); } catch (err) { $('#ferr').textContent = 'Silinemedi: ' + err.message; } }
+    else { $('#del').dataset.sure = 1; $('#del').textContent = 'Emin misiniz? Silmek için tekrar dokunun'; }
+  });
+}
+
+function histHtml(p) {
+  const h = p.gecmis || [];
+  return `<div class="hist"><b>Son işlemler</b>${h.length ? h.map((x) => `<div><span>${esc(fmtDate(x.t))} · ${esc(x.n || '')}${x.k ? ' · ' + esc(x.k) : ''}</span><b>${x.m ? (x.m > 0 ? '+' : '') + qtyF(x.m) : ''}</b></div>`).join('') : '<div class="meta">Henüz işlem yok.</div>'}</div>`;
+}
+
+function moveForm(p, dir) {
+  open(`<h2>${dir > 0 ? 'Stok girişi' : 'Stok çıkışı / satış'}</h2><p class="meta">${esc(p.ad)} · Şu an ${qtyF(p.stok)} ${esc(p.birim || 'Adet')}</p>
+  <form id="mf"><div class="grid"><label>Miktar *<input name="m" inputmode="decimal" autofocus></label>
+  <label>Açıklama<select name="n">${(dir > 0 ? ['Alış / gelen mal', 'İade', 'Sayım düzeltme'] : ['Satış', 'Fire', 'Sayım düzeltme']).map((o) => `<option>${o}</option>`).join('')}</select></label></div>
+  <p class="err" id="merr"></p><div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Kaydet</button></div>${histHtml(p)}</form>`);
+  setTimeout(() => $('#mf [name=m]').focus(), 50);
+  $('#mf').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const m = num(new FormData(e.target).get('m'));
+    if (!m || m <= 0) return ($('#merr').textContent = 'Geçerli bir miktar girin.');
+    const cur = products.find((x) => x.id === p.id) || p;
+    const t = new Date().toISOString(), delta = dir * m;
+    const rec = { ...cur, stok: Math.round(((cur.stok || 0) + delta) * 1000) / 1000, guncelleme: t,
+      gecmis: [{t, m: delta, n: new FormData(e.target).get('n'), k: me}, ...(cur.gecmis || [])].slice(0, 30) };
+    delete rec.id;
+    if (await save(p.id, rec)) { close(); toast(`${dir > 0 ? 'Giriş' : 'Çıkış'} kaydedildi: ${qtyF(m)} ${cur.birim || 'Adet'}`); }
+  });
+}
+
+async function save(id, rec) {
+  if (!coll) { toast('Kayıt için bağlantı yok'); return false; }
+  try { await coll.doc(id).set(rec); return true; }
+  catch (err) { toast('Kaydedilemedi: ' + err.message); return false; }
+}
+
+document.addEventListener('click', async (e) => {
+  const c = e.target.closest('[data-c]'); if (c) { filter = c.dataset.c; render(); return; }
+  const a = e.target.closest('[data-act]');
+  if (a) { const p = products.find((x) => x.id === a.dataset.id); if (!p) return; a.dataset.act === 'edit' ? editForm(p) : moveForm(p, a.dataset.act === 'in' ? 1 : -1); return; }
+  if (e.target.id === 'addFirst') editForm(null);
+  if (e.target.id === 'xlFirst') $('#xlBtn').click();
+  if (e.target.id === 'sample') {
+    e.target.disabled = true; const t = new Date().toISOString();
+    for (const [kod, ad, birim, kategori, alis, perakende, toptan, stok, kritik] of SAMPLES)
+      await save('ornek-' + kod.toLowerCase(), {kod, ad, birim, kategori, alis, perakende, toptan, stok, kritik, barkod: '', raf: '', guncelleme: t, gecmis: [{t, m: stok, n: 'Başlangıç stoğu', k: me}]});
+    toast('Örnek ürünler eklendi');
+  }
+});
+$('#addBtn').addEventListener('click', () => editForm(null));
+
+
+// ---- Excel'den içe aktarma ----
+const FIELDS = {
+  kod: ['kod', 'kodu', 'urunkodu', 'urunkod', 'stokkodu', 'stokkod', 'malzemekodu'],
+  ad: ['ad', 'adi', 'urunadi', 'urun', 'stokadi', 'malzemeadi', 'isim', 'aciklama', 'urunismi'],
+  barkod: ['barkod', 'barkodu', 'barcode'],
+  kategori: ['kategori', 'grup', 'grubu', 'stokgrubu', 'urungrubu'],
+  birim: ['birim', 'birimi'],
+  alis: ['alis', 'alisfiyati', 'alisfiyat', 'maliyet', 'alisfiyatitl'],
+  perakende: ['perakende', 'perakendefiyat', 'perakendefiyati', 'satisfiyati', 'satisfiyat', 'fiyat', 'fiyati'],
+  toptan: ['toptan', 'toptanfiyat', 'toptanfiyati'],
+  stok: ['stok', 'miktar', 'stokmiktari', 'mevcut', 'adet', 'bakiye', 'kalan'],
+  kritik: ['kritik', 'kritikstok', 'kritikseviye', 'minstok', 'minimumstok', 'asgaristok'],
+  raf: ['raf', 'rafno', 'reyon', 'yer', 'konum'],
+};
+const NUMS = ['alis', 'perakende', 'toptan', 'stok', 'kritik'];
+const hkey = (h) => norm(h).replace(/[^a-z0-9]/g, '');
+function cellNum(v) {
+  if (typeof v === 'number') return v;
+  let s = String(v ?? '').replace(/[₺\s]|TL/gi, '');
+  if (!s) return null;
+  if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.');
+  else if ((s.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(s)) s = s.replace(/\./g, '');
+  const n = Number(s);
+  return isNaN(n) ? null : n;
+}
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'xlsx.full.min.js'; s.onload = res; s.onerror = () => rej(new Error('Excel okuyucu yüklenemedi')); document.head.appendChild(s); });
+}
+$('#xlBtn').addEventListener('click', () => open(`<h2>Excel'den ürün aktar</h2>
+  <p class="meta">İlk satırda sütun başlıkları olsun. Tanınan başlıklar:</p>
+  <p style="font-size:14px"><b>Kod</b>, <b>Ürün adı</b>, Barkod, Kategori, Birim, <b>Alış</b>, <b>Perakende</b>, <b>Toptan</b>, <b>Stok</b> (veya Miktar), Kritik stok, Raf</p>
+  <p class="meta">Aynı kodlu ürün varsa güncellenir, yoksa yeni eklenir. Boş hücreler mevcut bilgiyi silmez. ETA'dan aldığınız Excel listesini de kullanabilirsiniz.</p>
+  <div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="pick">Excel dosyası seç</button></div>`));
+document.addEventListener('click', (e) => { if (e.target.id === 'pick') { $('#xlFile').value = ''; $('#xlFile').click(); } });
+$('#xlFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  open('<h2>Dosya okunuyor…</h2><div class="bar"><i style="width:30%"></i></div>');
+  try {
+    await loadXlsx();
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
+    const ws = wb.Sheets[wb.SheetNames[0]];
+    const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
+    // Başlık satırını bul: ilk 10 satırda en çok tanınan başlığı içeren satır
+    let hi = 0, best = 0;
+    raw.slice(0, 10).forEach((r, i) => { const c = r.filter((h) => Object.values(FIELDS).some((a) => a.includes(hkey(h)))).length; if (c > best) { best = c; hi = i; } });
+    const map = {};
+    (raw[hi] || []).forEach((h, i) => { const k = hkey(h); for (const [f, al] of Object.entries(FIELDS)) if (!(f in map) && al.includes(k)) map[f] = i; });
+    if (!('ad' in map) && !('kod' in map)) throw new Error('"Ürün adı" veya "Kod" sütunu bulunamadı. İlk satıra başlıkları yazın.');
+    const byKod = new Map(products.map((p) => [String(p.kod).toLowerCase(), p]));
+    const byAd = new Map(products.map((p) => [norm(p.ad), p]));
+    const plan = [], errs = []; let seq = products.length;
+    raw.slice(hi + 1).forEach((r, i) => {
+      if (!r.some((c) => String(c).trim() !== '')) return;
+      const d = {};
+      for (const [f, ci] of Object.entries(map)) { const v = r[ci]; d[f] = NUMS.includes(f) ? cellNum(v) : String(v ?? '').trim(); }
+      if (!d.ad && !d.kod) return errs.push(`Satır ${hi + i + 2}: ad ve kod boş`);
+      const ex = (d.kod && byKod.get(d.kod.toLowerCase())) || (!d.kod && d.ad && byAd.get(norm(d.ad))) || null;
+      if (!ex && !d.ad) return errs.push(`Satır ${hi + i + 2}: yeni ürün için ad gerekli (${d.kod})`);
+      if (!d.kod) d.kod = ex ? ex.kod : 'U-' + String(++seq).padStart(4, '0');
+      plan.push({ d, ex });
+      byKod.set(d.kod.toLowerCase(), ex || { kod: d.kod });
+    });
+    const yeni = plan.filter((x) => !x.ex).length, gunc = plan.length - yeni;
+    const found = Object.keys(map).map((f) => ({kod:'Kod',ad:'Ad',barkod:'Barkod',kategori:'Kategori',birim:'Birim',alis:'Alış',perakende:'Perakende',toptan:'Toptan',stok:'Stok',kritik:'Kritik',raf:'Raf'}[f])).join(', ');
+    open(`<h2>Önizleme</h2><p><b>${plan.length}</b> ürün okundu: <b>${yeni}</b> yeni, <b>${gunc}</b> güncellenecek.${errs.length ? ` <span style="color:var(--red)">${errs.length} satır atlandı.</span>` : ''}</p>
+      <p class="meta">Bulunan sütunlar: ${esc(found)}</p>
+      <table class="tbl"><tr><th>Ürün</th><th>Stok</th><th>Perakende</th></tr>${plan.slice(0, 6).map(({ d, ex }) => `<tr><td>${esc(d.ad || ex?.ad)}<br><span class="meta">${esc(d.kod)} · ${ex ? 'güncelle' : 'yeni'}</span></td><td class="n">${d.stok == null ? '—' : qtyF(d.stok)}</td><td class="n">${tl(d.perakende)}</td></tr>`).join('')}</table>
+      ${plan.length > 6 ? `<p class="meta">…ve ${plan.length - 6} ürün daha</p>` : ''}
+      ${errs.length ? `<details><summary class="meta">Atlanan satırlar</summary><p class="meta">${errs.slice(0, 30).map(esc).join('<br>')}</p></details>` : ''}
+      ${'stok' in map ? '<label class="chk"><input type="checkbox" id="stokYaz" checked> Mevcut ürünlerin stoğunu Excel\'deki miktarla değiştir</label>' : ''}
+      <p class="err" id="ierr"></p><div class="bar" id="ibar" hidden><i></i></div>
+      <div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="doImport" ${plan.length ? '' : 'disabled'}>İçe aktar</button></div>`);
+    $('#doImport').addEventListener('click', async () => {
+      const btn = $('#doImport'); btn.disabled = true; $('#ibar').hidden = false;
+      const stokYaz = $('#stokYaz')?.checked ?? false, t = new Date().toISOString();
+      let ok = 0, fail = 0;
+      for (let i = 0; i < plan.length; i += 8) {
+        await Promise.all(plan.slice(i, i + 8).map(async ({ d, ex }) => {
+          const cur = ex?.id ? (products.find((p) => p.id === ex.id) || ex) : null;
+          const rec = cur ? { ...cur } : { stok: 0, kritik: 0, birim: 'Adet', gecmis: [] };
+          delete rec.id;
+          for (const f of Object.keys(FIELDS)) if (f !== 'stok' && d[f] != null && d[f] !== '') rec[f] = d[f];
+          const hist = [];
+          if (d.stok != null && (!cur || stokYaz) && d.stok !== (rec.stok || 0)) { hist.push({ t, m: Math.round((d.stok - (rec.stok || 0)) * 1000) / 1000, n: "Excel'den aktarıldı", k: me }); rec.stok = d.stok; }
+          rec.gecmis = [...hist, ...(rec.gecmis || [])].slice(0, 30); rec.guncelleme = t;
+          const id = cur?.id || 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+          try { await coll.doc(id).set(rec); ok++; } catch { fail++; }
+        }));
+        $('#ibar i').style.width = Math.round(((i + 8) / plan.length) * 100) + '%';
+      }
+      if (fail) { $('#ierr').textContent = `${ok} ürün aktarıldı, ${fail} ürün kaydedilemedi. Tekrar deneyebilirsiniz.`; btn.disabled = false; }
+      else { close(); toast(`${ok} ürün aktarıldı`); }
+    });
+  } catch (err) {
+    open(`<h2>Dosya okunamadı</h2><p class="err">${esc(err.message)}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+  }
+});
+$('#q').addEventListener('input', render);
+
+// ---- Telefonda kalıcı depolama (internet gerekmez) ----
+const KEY = 'hak-stok-urunler-v1';
+let store = {};
+try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { store = {}; }
+const emit = () => { products = Object.entries(store).map(([id, d]) => ({ id, ...d })); render(); };
+const persist = () => { localStorage.setItem(KEY, JSON.stringify(store)); emit(); };
+coll = {
+  doc: (id) => ({
+    set: async (rec) => { const old = store[id]; store[id] = JSON.parse(JSON.stringify(rec)); try { persist(); } catch (e) { if (old) store[id] = old; else delete store[id]; throw new Error('Telefon hafızası dolu olabilir'); } },
+    delete: async () => { delete store[id]; persist(); },
+  }),
+};
+$('#dot').classList.remove('off');
+emit();
+
+// Geri tuşu: açık pencereyi kapatır
+window.hakBack = () => { if ($('#sheet').classList.contains('open')) { close(); return true; } return false; };
+
+// ---- Yedek ve Excel'e aktarma ----
+const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`; };
+const b64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+function saveFile(name, mime, bytes) {
+  if (window.Android?.saveFile) { const r = Android.saveFile(name, mime, b64(bytes)); toast(r); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: mime })); a.download = name; a.click();
+}
+$('#installBtn').addEventListener('click', () => open(`<h2>Yedek ve dışa aktarma</h2>
+  <p class="meta">Veriler bu telefonda saklanır. Telefon değişirse ya da uygulama silinirse kaybolmasın diye ara sıra yedek alın.</p>
+  <div class="acts"><button class="btn pri" id="bkSave">Yedek al</button><button class="btn" id="bkLoad">Yedekten geri yükle</button></div>
+  <div class="acts"><button class="btn" id="xlOut">Ürün listesini Excel olarak kaydet</button></div>
+  <p class="meta">Dosyalar telefonun <b>İndirilenler (Download)</b> klasörüne kaydedilir.</p><p class="err" id="bkErr"></p>
+  <input type="file" id="bkFile" accept=".json,application/json,*/*" hidden>
+  <div class="acts"><button class="btn" data-close>Kapat</button></div>`));
+document.addEventListener('click', async (e) => {
+  if (e.target.id === 'bkSave') saveFile(`hak-stok-yedek_${stamp()}.json`, 'application/json', new TextEncoder().encode(JSON.stringify({ uygulama: 'HAK Stok', surum: 1, tarih: new Date().toISOString(), urunler: store })));
+  if (e.target.id === 'bkLoad') $('#bkFile').click();
+  if (e.target.id === 'bkApply' && pendingRestore) { store = pendingRestore; pendingRestore = null; persist(); close(); toast('Yedek geri yüklendi'); }
+  if (e.target.id === 'xlOut') {
+    await loadXlsx();
+    const rows = products.slice().sort((a, b) => a.ad.localeCompare(b.ad, 'tr')).map((p) => ({ 'Kod': p.kod, 'Ürün adı': p.ad, 'Barkod': p.barkod || '', 'Kategori': p.kategori || '', 'Birim': p.birim || 'Adet', 'Alış': p.alis ?? '', 'Perakende': p.perakende ?? '', 'Toptan': p.toptan ?? '', 'Stok': p.stok ?? 0, 'Kritik stok': p.kritik ?? 0, 'Raf': p.raf || '' }));
+    const wb = XLSX.utils.book_new(); const ws = XLSX.utils.json_to_sheet(rows); ws['!cols'] = [{wch: 12}, {wch: 32}, {wch: 15}, {wch: 14}, {wch: 8}, {wch: 10}, {wch: 10}, {wch: 10}, {wch: 8}, {wch: 10}, {wch: 8}];
+    XLSX.utils.book_append_sheet(wb, ws, 'Ürünler');
+    saveFile(`hak-stok-urunler_${stamp()}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' })));
+  }
+});
+document.addEventListener('change', async (e) => {
+  if (e.target.id !== 'bkFile' || !e.target.files[0]) return;
+  try {
+    const data = JSON.parse(await e.target.files[0].text());
+    if (!data || typeof data.urunler !== 'object') throw new Error('Bu dosya HAK Stok yedeği değil.');
+    const n = Object.keys(data.urunler).length;
+    pendingRestore = data.urunler;
+    const btn = $('#bkLoad'); btn.id = 'bkApply'; btn.className = 'btn out'; btn.textContent = `Evet, ${n} ürünü geri yükle (mevcut liste silinir)`;
+  } catch (err) { $('#bkErr').textContent = err.message; }
+});
+}
+</script>
+</body>
+</html>
