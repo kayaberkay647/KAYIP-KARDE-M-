@@ -57,6 +57,19 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .hist{font-size:13.5px;border-top:1px solid var(--line);margin-top:12px;padding-top:8px}
 .hist div{display:flex;justify-content:space-between;gap:8px;padding:4px 0}
 .err{color:var(--red);font-size:14px;min-height:1em;margin:8px 0 0}
+.scanbtn{flex:none;width:48px;min-height:44px;border:0;border-radius:10px;background:#fff;color:var(--brand);display:grid;place-items:center}
+.scan{position:fixed;inset:0;background:#000;z-index:30;display:none}
+.scan.open{display:block}
+.scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan .frame{position:absolute;left:8%;right:8%;top:32%;height:22%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.scan .frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:#ff5252;box-shadow:0 0 8px #ff5252}
+.scan .msg{position:absolute;left:0;right:0;top:calc(32% - 56px);text-align:center;color:#fff;font-size:16px;padding:0 20px}
+.scan .bar2{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.scan .bar2 .btn{background:rgba(255,255,255,.92);color:#141a21;border:0}
+.pick{display:grid;gap:6px;margin-top:8px;max-height:45vh;overflow:auto}
+.pick button{text-align:left;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 12px;font:inherit}
+.big{font-size:30px;font-weight:700}
+.imp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:8px;display:grid;gap:6px}
 .hbtn{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font-size:13.5px;min-height:36px}
 .steps{margin:0;padding-left:20px;display:grid;gap:6px}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
@@ -72,8 +85,8 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 </head>
 <body>
 <header>
-  <div class="top"><h1>HAK Plastik Stok</h1><button class="hbtn" id="installBtn">Yedek</button><span class="dot off" id="dot" title="Bağlantı"></span></div>
-  <div class="search"><input id="q" type="search" placeholder="Ürün adı, kodu veya barkod ara…" autocomplete="off"></div>
+  <div class="top"><h1>HAK Plastik Stok</h1><button class="hbtn" id="installBtn">Menü</button><span class="dot off" id="dot" title="Bağlantı"></span></div>
+  <div class="search"><input id="q" type="search" placeholder="Ürün adı, kodu veya barkod ara…" autocomplete="off"><button class="scanbtn" id="scanBtn" aria-label="Barkod tara"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M14 8v8M17 8v8"/></svg></button></div>
 </header>
 <div id="note" class="note" hidden></div>
 <div class="chips" id="chips"></div>
@@ -82,6 +95,8 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 <div class="fab"><button class="btn" id="xlBtn">Excel'den aktar</button><button class="btn pri" id="addBtn">+ Yeni ürün</button></div>
 <input type="file" id="xlFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
 
+<div class="scan" id="scan"><video id="video" playsinline muted></video><div class="msg" id="scanMsg">Barkodu çerçevenin içine getirin</div><div class="frame"></div>
+  <div class="bar2"><button class="btn" id="torchBtn" hidden>Fener</button><button class="btn" id="scanClose">Kapat</button></div></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast"></div>
 
@@ -124,6 +139,7 @@ function render() {
     return;
   }
   if (!rows.length) { $('#list').innerHTML = '<div class="empty">Aramaya uyan ürün yok.</div>'; return; }
+  const more = rows.length - 200; rows = rows.slice(0, 200);
   $('#list').innerHTML = rows.map((p) => {
     const margin = p.alis && p.perakende ? ((p.perakende - p.alis) / p.alis) * 100 : null;
     const loss = p.alis && p.perakende && p.perakende < p.alis;
@@ -135,18 +151,18 @@ function render() {
       <div class="prices"><span>Perakende <b>${tl(p.perakende)}</b></span><span>Toptan <b>${tl(p.toptan)}</b></span><span>Alış <b>${tl(p.alis)}</b>${margin != null ? ' · %' + margin.toLocaleString('tr-TR', {maximumFractionDigits: 1}) : ''}</span></div>
       <div class="acts"><button class="btn in" data-act="in" data-id="${esc(p.id)}">+ Giriş</button><button class="btn out" data-act="out" data-id="${esc(p.id)}">− Çıkış</button><button class="btn" data-act="edit" data-id="${esc(p.id)}">Düzenle</button></div>
     </div>`;
-  }).join('');
+  }).join('') + (more > 0 ? `<div class="empty">${more} ürün daha var. Aramaya ürün adı, kodu yazın ya da barkod tarayın.</div>` : '');
 }
 
 function open(html) { $('#panel').innerHTML = html; $('#sheet').classList.add('open'); }
 function close() { $('#sheet').classList.remove('open'); }
 $('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.dataset.close != null) close(); });
 
-function editForm(p) {
-  const v = p || {};
+function editForm(p, preset) {
+  const v = p || preset || {};
   const f = (k, label, type = 'text', extra = '') => `<label ${extra}>${label}<input name="${k}" type="${type}" ${type === 'num' ? 'inputmode="decimal"' : ''} value="${esc(v[k] ?? '')}"></label>`.replace('type="num"', 'type="text"');
   open(`<h2>${p ? 'Ürünü düzenle' : 'Yeni ürün'}</h2><form id="pf"><div class="grid">
-    ${f('ad', 'Ürün adı *', 'text', 'class="full"')}${f('kod', 'Ürün kodu *')}${f('barkod', 'Barkod')}
+    ${f('ad', 'Ürün adı *', 'text', 'class="full"')}${f('kod', 'Ürün kodu *')}<label>Barkod<span style="display:flex;gap:6px"><input name="barkod" value="${esc(v.barkod ?? '')}"><button type="button" class="btn" id="fScan" style="flex:none;padding:0 12px">Tara</button></span></label>
     ${f('kategori', 'Kategori')}${f('birim', 'Birim (Adet, Paket…)')}
     ${f('alis', 'Alış fiyatı', 'num')}${f('perakende', 'Perakende fiyat', 'num')}${f('toptan', 'Toptan fiyat', 'num')}${p ? '' : f('stok', 'Başlangıç stoğu', 'num')}
     ${f('kritik', 'Kritik stok seviyesi', 'num')}${f('raf', 'Raf')}
@@ -167,6 +183,7 @@ function editForm(p) {
     delete rec.id;
     if (await save(id, rec)) { close(); toast('Kaydedildi'); }
   });
+  $('#fScan').addEventListener('click', () => startScan((code) => { $('#pf [name=barkod]').value = code; }, true));
   if (p) $('#del').addEventListener('click', async () => {
     if ($('#del').dataset.sure) { try { await coll.doc(p.id).delete(); close(); toast('Ürün silindi'); } catch (err) { $('#ferr').textContent = 'Silinemedi: ' + err.message; } }
     else { $('#del').dataset.sure = 1; $('#del').textContent = 'Emin misiniz? Silmek için tekrar dokunun'; }
@@ -256,6 +273,7 @@ $('#xlBtn').addEventListener('click', () => open(`<h2>Excel'den ürün aktar</h2
 document.addEventListener('click', (e) => { if (e.target.id === 'pick') { $('#xlFile').value = ''; $('#xlFile').click(); } });
 $('#xlFile').addEventListener('change', async (e) => {
   const file = e.target.files[0]; if (!file) return;
+  const fileName = file.name || 'Excel dosyası';
   open('<h2>Dosya okunuyor…</h2><div class="bar"><i style="width:30%"></i></div>');
   try {
     await loadXlsx();
@@ -295,7 +313,9 @@ $('#xlFile').addEventListener('change', async (e) => {
     $('#doImport').addEventListener('click', async () => {
       const btn = $('#doImport'); btn.disabled = true; $('#ibar').hidden = false;
       const stokYaz = $('#stokYaz')?.checked ?? false, t = new Date().toISOString();
-      let ok = 0, fail = 0;
+      const impId = 'a' + Date.now().toString(36), yeniIds = [];
+      let ok = 0, fail = 0, guncel = 0;
+      const backup = JSON.stringify(store); bulk = true;
       for (let i = 0; i < plan.length; i += 8) {
         await Promise.all(plan.slice(i, i + 8).map(async ({ d, ex }) => {
           const cur = ex?.id ? (products.find((p) => p.id === ex.id) || ex) : null;
@@ -306,12 +326,16 @@ $('#xlFile').addEventListener('change', async (e) => {
           if (d.stok != null && (!cur || stokYaz) && d.stok !== (rec.stok || 0)) { hist.push({ t, m: Math.round((d.stok - (rec.stok || 0)) * 1000) / 1000, n: "Excel'den aktarıldı", k: me }); rec.stok = d.stok; }
           rec.gecmis = [...hist, ...(rec.gecmis || [])].slice(0, 30); rec.guncelleme = t;
           const id = cur?.id || 'u' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+          if (!cur) { rec.aktarim = impId; yeniIds.push(id); } else guncel++;
           try { await coll.doc(id).set(rec); ok++; } catch { fail++; }
         }));
         $('#ibar i').style.width = Math.round(((i + 8) / plan.length) * 100) + '%';
       }
-      if (fail) { $('#ierr').textContent = `${ok} ürün aktarıldı, ${fail} ürün kaydedilemedi. Tekrar deneyebilirsiniz.`; btn.disabled = false; }
-      else { close(); toast(`${ok} ürün aktarıldı`); }
+      bulk = false;
+      try { persist(); } catch { store = JSON.parse(backup); bulk = false; emit(); fail = plan.length; ok = 0; }
+      if (fail) { $('#ierr').textContent = `Aktarılamadı: telefon hafızası dolu olabilir. Hiçbir değişiklik yapılmadı.`; btn.disabled = false; return; }
+      imports.unshift({ id: impId, dosya: fileName, tarih: t, yeni: yeniIds, guncel }); saveImports();
+      close(); toast(`${ok} ürün aktarıldı`);
     });
   } catch (err) {
     open(`<h2>Dosya okunamadı</h2><p class="err">${esc(err.message)}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
@@ -324,7 +348,12 @@ const KEY = 'hak-stok-urunler-v1';
 let store = {};
 try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch { store = {}; }
 const emit = () => { products = Object.entries(store).map(([id, d]) => ({ id, ...d })); render(); };
-const persist = () => { localStorage.setItem(KEY, JSON.stringify(store)); emit(); };
+let bulk = false;
+const persist = () => { if (bulk) return; localStorage.setItem(KEY, JSON.stringify(store)); emit(); };
+const IKEY = 'hak-stok-aktarimlar-v1';
+let imports = [];
+try { imports = JSON.parse(localStorage.getItem(IKEY) || '[]') || []; } catch { imports = []; }
+const saveImports = () => { try { localStorage.setItem(IKEY, JSON.stringify(imports)); } catch {} };
 coll = {
   doc: (id) => ({
     set: async (rec) => { const old = store[id]; store[id] = JSON.parse(JSON.stringify(rec)); try { persist(); } catch (e) { if (old) store[id] = old; else delete store[id]; throw new Error('Telefon hafızası dolu olabilir'); } },
@@ -335,7 +364,117 @@ $('#dot').classList.remove('off');
 emit();
 
 // Geri tuşu: açık pencereyi kapatır
-window.hakBack = () => { if ($('#sheet').classList.contains('open')) { close(); return true; } return false; };
+window.hakBack = () => { if ($('#scan').classList.contains('open')) { stopScan(); return true; } if ($('#sheet').classList.contains('open')) { close(); return true; } return false; };
+
+// ---- Excel aktarımlarını silme ----
+function importsHtml() {
+  imports = imports.filter((im) => im.yeni.some((id) => store[id]?.aktarim === im.id));
+  if (!imports.length) return '<p class="meta">Silinebilecek Excel aktarımı yok.</p>';
+  return imports.map((im) => { const n = im.yeni.filter((id) => store[id]?.aktarim === im.id).length;
+    return `<div class="imp"><div><b>${esc(im.dosya)}</b><br><span class="meta">${esc(fmtDate(im.tarih))} · ${n} ürün eklendi${im.guncel ? ', ' + im.guncel + ' ürün güncellendi' : ''}</span></div>
+      <button class="btn out" data-delimp="${esc(im.id)}">Bu listeyle eklenen ${n} ürünü sil</button></div>`; }).join('') +
+    '<p class="meta">Not: Listeden önce zaten kayıtlı olan ürünler silinmez.</p>';
+}
+document.addEventListener('click', (e) => {
+  const d = e.target.closest('[data-delimp]');
+  if (d) {
+    if (!d.dataset.sure) { d.dataset.sure = 1; d.textContent = 'Emin misiniz? Silmek için tekrar dokunun'; return; }
+    const im = imports.find((x) => x.id === d.dataset.delimp); if (!im) return;
+    let n = 0; for (const id of im.yeni) if (store[id]?.aktarim === im.id) { delete store[id]; n++; }
+    imports = imports.filter((x) => x !== im); saveImports(); persist(); close(); toast(`${n} ürün silindi`);
+  }
+  if (e.target.id === 'delAll') {
+    const b = e.target;
+    if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = `Emin misiniz? ${products.length} ürün silinecek. Tekrar dokunun`; return; }
+    store = {}; imports = []; saveImports(); persist(); close(); toast('Tüm ürünler silindi');
+  }
+});
+
+// ---- Barkod tarama (kamera) ----
+let scanStream = null, scanTimer = null, scanCb = null, detector = null, zx = null;
+const findByCode = (c) => products.find((p) => String(p.barkod || '').split(/[,;\s]+/).includes(c)) || products.find((p) => String(p.kod).toLowerCase() === c.toLowerCase());
+function loadZxing() {
+  if (window.ZXing) return Promise.resolve();
+  return new Promise((res, rej) => { const s = document.createElement('script'); s.src = 'zxing.min.js'; s.onload = res; s.onerror = () => rej(new Error('Barkod okuyucu yüklenemedi')); document.head.appendChild(s); });
+}
+async function startScan(cb, keepSheet) {
+  scanCb = cb; if (!keepSheet) close();
+  $('#scanMsg').textContent = 'Kamera açılıyor…'; $('#scan').classList.add('open');
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Bu cihazda kamera kullanılamıyor.');
+    scanStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const v = $('#video'); v.srcObject = scanStream; await v.play();
+    const track = scanStream.getVideoTracks()[0];
+    $('#torchBtn').hidden = !(track.getCapabilities?.().torch);
+    if ('BarcodeDetector' in window) { try { detector = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'] }); } catch { detector = null; } }
+    if (!detector) {
+      await loadZxing();
+      const hints = new Map(); const F = ZXing.BarcodeFormat;
+      hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF, F.QR_CODE]);
+      hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      zx = new ZXing.MultiFormatReader(); zx.setHints(hints);
+    }
+    $('#scanMsg').textContent = 'Barkodu çerçevenin içine getirin';
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d', { willReadFrequently: true });
+    const tick = async () => {
+      if (!scanStream) return;
+      try {
+        let code = null;
+        if (v.videoWidth) {
+          if (detector) { const r = await detector.detect(v); code = r[0]?.rawValue || null; }
+          else {
+            const w = v.videoWidth, h = v.videoHeight, cw = Math.round(w * 0.9), ch = Math.round(h * 0.5);
+            canvas.width = cw; canvas.height = ch; ctx.drawImage(v, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cw, ch);
+            try { code = zx.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(canvas)))).getText(); } catch { code = null; }
+          }
+        }
+        if (code) { code = String(code).trim(); try { navigator.vibrate?.(80); } catch {} const f = scanCb; stopScan(); f && f(code); return; }
+      } catch {}
+      scanTimer = setTimeout(tick, 120);
+    };
+    tick();
+  } catch (err) {
+    $('#scanMsg').textContent = (err.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Telefon ayarlarından HAK Stok için kamera iznini açın.' : err.message || 'Kamera açılamadı.');
+  }
+}
+function stopScan() {
+  clearTimeout(scanTimer); scanTimer = null;
+  if (scanStream) { scanStream.getTracks().forEach((t) => t.stop()); scanStream = null; }
+  $('#video').srcObject = null; $('#scan').classList.remove('open');
+}
+let torchOn = false;
+$('#torchBtn').addEventListener('click', async () => { try { torchOn = !torchOn; await scanStream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: torchOn }] }); } catch {} });
+$('#scanClose').addEventListener('click', stopScan);
+$('#scanBtn').addEventListener('click', () => startScan(onScanned));
+
+function onScanned(code) {
+  const p = findByCode(code);
+  if (p) return productSheet(p);
+  open(`<h2>Barkod kayıtlı değil</h2><p><b style="font-size:20px">${esc(code)}</b></p>
+    <div class="acts"><button class="btn pri" id="newWithCode">Yeni ürün olarak ekle</button></div>
+    <p class="meta" style="margin-top:14px">Ya da bu barkodu listedeki bir ürüne atayın:</p>
+    <input id="assignQ" placeholder="Ürün adı veya kodu yazın…" autocomplete="off"><div class="pick" id="assignList"></div>
+    <div class="acts"><button class="btn" data-close>Vazgeç</button></div>`);
+  $('#newWithCode').addEventListener('click', () => editForm(null, { barkod: code }));
+  const list = () => { const q = norm($('#assignQ').value.trim()); const rows = (q ? products.filter((p) => norm(p.ad + ' ' + p.kod).includes(q)) : products).slice(0, 30);
+    $('#assignList').innerHTML = rows.map((p) => `<button data-assign="${esc(p.id)}"><b>${esc(p.ad)}</b><br><span class="meta">${esc(p.kod)}${p.barkod ? ' · mevcut barkod: ' + esc(p.barkod) : ''}</span></button>`).join(''); };
+  $('#assignQ').addEventListener('input', list); list();
+  $('#assignList').addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-assign]'); if (!b) return;
+    const cur = products.find((x) => x.id === b.dataset.assign); if (!cur) return;
+    const rec = { ...cur, barkod: code, guncelleme: new Date().toISOString() }; delete rec.id;
+    if (await save(cur.id, rec)) { toast('Barkod ürüne atandı'); productSheet({ ...rec, id: cur.id }); }
+  });
+}
+function productSheet(p) {
+  const crit = (p.stok ?? 0) <= (p.kritik ?? 0);
+  open(`<h2>${esc(p.ad)}</h2><p class="meta">${esc(p.kod)}${p.barkod ? ' · ' + esc(p.barkod) : ''}${p.raf ? ' · Raf ' + esc(p.raf) : ''}</p>
+    <div class="row"><span class="big">${qtyF(p.stok)}</span><span class="meta">${esc(p.birim || 'Adet')}</span>${crit ? `<span class="badge ${p.stok <= 0 ? 'b-red' : 'b-amb'}">⚠ ${p.stok <= 0 ? 'Stok bitti' : 'Kritik'}</span>` : ''}</div>
+    <div class="prices" style="font-size:16px;margin-top:8px"><span>Perakende <b>${tl(p.perakende)}</b></span><span>Toptan <b>${tl(p.toptan)}</b></span><span>Alış <b>${tl(p.alis)}</b></span></div>
+    <div class="acts"><button class="btn in" data-act="in" data-id="${esc(p.id)}">+ Giriş</button><button class="btn out" data-act="out" data-id="${esc(p.id)}">− Çıkış</button><button class="btn" data-act="edit" data-id="${esc(p.id)}">Düzenle</button></div>
+    <div class="acts"><button class="btn pri" id="scanAgain">Başka barkod tara</button></div>`);
+  $('#scanAgain').addEventListener('click', () => startScan(onScanned));
+}
 
 // ---- Yedek ve Excel'e aktarma ----
 const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`; };
@@ -344,10 +483,13 @@ function saveFile(name, mime, bytes) {
   if (window.Android?.saveFile) { const r = Android.saveFile(name, mime, b64(bytes)); toast(r); return; }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: mime })); a.download = name; a.click();
 }
-$('#installBtn').addEventListener('click', () => open(`<h2>Yedek ve dışa aktarma</h2>
+$('#installBtn').addEventListener('click', () => open(`<h2>Menü</h2>
   <p class="meta">Veriler bu telefonda saklanır. Telefon değişirse ya da uygulama silinirse kaybolmasın diye ara sıra yedek alın.</p>
   <div class="acts"><button class="btn pri" id="bkSave">Yedek al</button><button class="btn" id="bkLoad">Yedekten geri yükle</button></div>
   <div class="acts"><button class="btn" id="xlOut">Ürün listesini Excel olarak kaydet</button></div>
+  <h3 style="margin:18px 0 4px">Excel aktarımları</h3>${importsHtml()}
+  <h3 style="margin:18px 0 4px">Tüm ürünler</h3><p class="meta">Listedeki bütün ürünleri siler (${products.length} ürün).</p>
+  <div class="acts"><button class="btn out" id="delAll" ${products.length ? '' : 'disabled'}>Tüm ürünleri sil</button></div>
   <p class="meta">Dosyalar telefonun <b>İndirilenler (Download)</b> klasörüne kaydedilir.</p><p class="err" id="bkErr"></p>
   <input type="file" id="bkFile" accept=".json,application/json,*/*" hidden>
   <div class="acts"><button class="btn" data-close>Kapat</button></div>`));

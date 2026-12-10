@@ -13,7 +13,8 @@ Veriler telefonun kendisinde saklanır.
 - Perakende / toptan / alış fiyatı ve kâr yüzdesi
 - Stok giriş / çıkış, son 30 işlem
 - Kritik stok ve "alıştan ucuz" uyarıları
-- Excel'den ürün aktarma, ürün listesini Excel olarak kaydetme
+- Kamerayla barkod tarama (ürünü bulma, yeni ürüne ya da mevcut ürüne barkod atama)
+- Excel'den ürün aktarma, aktarılan listeyi silme, ürün listesini Excel olarak kaydetme
 - Yedek alma ve yedekten geri yükleme (İndirilenler klasörüne)
 
 ## Güncelleme (geliştirici için)
