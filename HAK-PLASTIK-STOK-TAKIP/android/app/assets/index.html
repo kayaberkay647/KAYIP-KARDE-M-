@@ -274,6 +274,12 @@ document.addEventListener('click', (e) => { if (e.target.id === 'pick') { $('#xl
 $('#xlFile').addEventListener('change', async (e) => {
   const file = e.target.files[0]; if (!file) return;
   const fileName = file.name || 'Excel dosyası';
+  const extOk = /\.(xlsx|xlsm|xls|csv|ods)$/i.test(fileName), hasExt = /\.[a-z0-9]{2,5}$/i.test(fileName);
+  const mimeOk = /spreadsheet|excel|csv|opendocument\.spreadsheet/i.test(file.type || '');
+  if (!extOk && (hasExt || !mimeOk)) {
+    open(`<h2>Bu dosya Excel değil</h2><p>Seçilen dosya: <b>${esc(fileName)}</b></p><p class="meta">Lütfen ürün listesinin olduğu Excel dosyasını (.xlsx, .xls veya .csv) seçin. Uygulama dosyası (.apk) ya da başka dosyalar seçilemez.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    return;
+  }
   open('<h2>Dosya okunuyor…</h2><div class="bar"><i style="width:30%"></i></div>');
   try {
     await loadXlsx();
@@ -294,6 +300,7 @@ $('#xlFile').addEventListener('change', async (e) => {
       const d = {};
       for (const [f, ci] of Object.entries(map)) { const v = r[ci]; d[f] = NUMS.includes(f) ? cellNum(v) : String(v ?? '').trim(); }
       if (!d.ad && !d.kod) return errs.push(`Satır ${hi + i + 2}: ad ve kod boş`);
+      if (/\$\{|<\/?[a-z]/i.test(`${d.ad} ${d.kod}`)) return errs.push(`Satır ${hi + i + 2}: geçersiz içerik`);
       const ex = (d.kod && byKod.get(d.kod.toLowerCase())) || (!d.kod && d.ad && byAd.get(norm(d.ad))) || null;
       if (!ex && !d.ad) return errs.push(`Satır ${hi + i + 2}: yeni ürün için ad gerekli (${d.kod})`);
       if (!d.kod) d.kod = ex ? ex.kod : 'U-' + String(++seq).padStart(4, '0');
