@@ -251,6 +251,23 @@ const FIELDS = {
   raf: ['raf', 'rafno', 'reyon', 'yer', 'konum'],
 };
 const NUMS = ['alis', 'perakende', 'toptan', 'stok', 'kritik'];
+function guessField(k) {
+  if (!k) return null;
+  for (const [f, al] of Object.entries(FIELDS)) if (al.includes(k)) return f;
+  if (/barkod|barcode|ean/.test(k)) return 'barkod';
+  if (/kod|code|sku/.test(k)) return 'kod';
+  if (/perakende/.test(k)) return 'perakende';
+  if (/toptan/.test(k)) return 'toptan';
+  if (/alis|maliyet/.test(k)) return 'alis';
+  if (/kritik|minimum|asgari/.test(k)) return 'kritik';
+  if (/fiyat|price/.test(k)) return 'perakende';
+  if (/miktar|bakiye|mevcut|kalan|stok|adet|qty/.test(k) && !/adi|ismi|isim|tanim|aciklama|grup|kategori|birim/.test(k)) return 'stok';
+  if (/kategori|grup|cinsi|turu/.test(k)) return 'kategori';
+  if (/birim|unit/.test(k)) return 'birim';
+  if (/raf|reyon|konum|lokasyon/.test(k)) return 'raf';
+  if (/adi$|ad$|ismi|isim|tanim|aciklama|urun|malzeme|name|mal$/.test(k)) return 'ad';
+  return null;
+}
 const hkey = (h) => norm(h).replace(/[^a-z0-9]/g, '');
 function cellNum(v) {
   if (typeof v === 'number') return v;
@@ -291,38 +308,60 @@ $('#xlFile').addEventListener('change', async (e) => {
     if (!sheetName) throw new Error('Dosyada dolu hücre bulunamadı.');
     const ws = wb.Sheets[sheetName];
     const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
-    // Başlık satırını bul: ilk 10 satırda en çok tanınan başlığı içeren satır
-    let hi = 0, best = 0;
-    raw.slice(0, 10).forEach((r, i) => { const c = r.filter((h) => Object.values(FIELDS).some((a) => a.includes(hkey(h)))).length; if (c > best) { best = c; hi = i; } });
-    const map = {};
-    (raw[hi] || []).forEach((h, i) => { const k = hkey(h); for (const [f, al] of Object.entries(FIELDS)) if (!(f in map) && al.includes(k)) map[f] = i; });
-    if (!('ad' in map) && !('kod' in map)) throw new Error('"Ürün adı" veya "Kod" sütunu bulunamadı. İlk satıra başlıkları yazın.');
-    const byKod = new Map(products.map((p) => [String(p.kod).toLowerCase(), p]));
-    const byAd = new Map(products.map((p) => [norm(p.ad), p]));
-    const plan = [], errs = []; let seq = products.length;
-    raw.slice(hi + 1).forEach((r, i) => {
-      if (!r.some((c) => String(c).trim() !== '')) return;
-      const d = {};
-      for (const [f, ci] of Object.entries(map)) { const v = r[ci]; d[f] = NUMS.includes(f) ? cellNum(v) : String(v ?? '').trim(); }
-      if (!d.ad && !d.kod) return errs.push(`Satır ${hi + i + 2}: ad ve kod boş`);
-      if (/\$\{|<\/?[a-z]/i.test(`${d.ad} ${d.kod}`)) return errs.push(`Satır ${hi + i + 2}: geçersiz içerik`);
-      const ex = (d.kod && byKod.get(d.kod.toLowerCase())) || (!d.kod && d.ad && byAd.get(norm(d.ad))) || null;
-      if (!ex && !d.ad) return errs.push(`Satır ${hi + i + 2}: yeni ürün için ad gerekli (${d.kod})`);
-      if (!d.kod) d.kod = ex ? ex.kod : 'U-' + String(++seq).padStart(4, '0');
-      plan.push({ d, ex });
-      byKod.set(d.kod.toLowerCase(), ex || { kod: d.kod });
-    });
-    const yeni = plan.filter((x) => !x.ex).length, gunc = plan.length - yeni;
-    const found = Object.keys(map).map((f) => ({kod:'Kod',ad:'Ad',barkod:'Barkod',kategori:'Kategori',birim:'Birim',alis:'Alış',perakende:'Perakende',toptan:'Toptan',stok:'Stok',kritik:'Kritik',raf:'Raf'}[f])).join(', ');
-    open(`<h2>Önizleme</h2><p><b>${plan.length}</b> ürün okundu: <b>${yeni}</b> yeni, <b>${gunc}</b> güncellenecek.${errs.length ? ` <span style="color:var(--red)">${errs.length} satır atlandı.</span>` : ''}</p>
-      <p class="meta">Bulunan sütunlar: ${esc(found)}</p>
-      <table class="tbl"><tr><th>Ürün</th><th>Stok</th><th>Perakende</th></tr>${plan.slice(0, 6).map(({ d, ex }) => `<tr><td>${esc(d.ad || ex?.ad)}<br><span class="meta">${esc(d.kod)} · ${ex ? 'güncelle' : 'yeni'}</span></td><td class="n">${d.stok == null ? '—' : qtyF(d.stok)}</td><td class="n">${tl(d.perakende)}</td></tr>`).join('')}</table>
-      ${plan.length > 6 ? `<p class="meta">…ve ${plan.length - 6} ürün daha</p>` : ''}
-      ${errs.length ? `<details><summary class="meta">Atlanan satırlar</summary><p class="meta">${errs.slice(0, 30).map(esc).join('<br>')}</p></details>` : ''}
-      ${'stok' in map ? '<label class="chk"><input type="checkbox" id="stokYaz" checked> Mevcut ürünlerin stoğunu Excel\'deki miktarla değiştir</label>' : ''}
-      <p class="err" id="ierr"></p><div class="bar" id="ibar" hidden><i></i></div>
-      <div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="doImport" ${plan.length ? '' : 'disabled'}>İçe aktar</button></div>`);
-    $('#doImport').addEventListener('click', async () => {
+    // Başlık satırını bul: ilk 15 satırda en çok tanınan başlığı içeren satır
+    let hi = 0, best = -1;
+    raw.slice(0, 15).forEach((r, i) => { const c = r.filter((h) => typeof h === 'string' && guessField(hkey(h))).length; if (c > best) { best = c; hi = i; } });
+    const headers = raw[hi] || [];
+    const width = Math.max(headers.length, ...raw.slice(hi, hi + 50).map((r) => r.length));
+    let map = {}, plan = [], errs = [], mapOpen = false;
+    headers.forEach((h, i) => { const f = h === '' || h == null ? null : guessField(hkey(h)); if (f && !(f in map)) map[f] = i; });
+    const colName = (i) => { let s = '', n = i; do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0); return s; };
+    const sample = (i) => { for (const r of raw.slice(hi + 1, hi + 20)) { const v = String(r[i] ?? '').trim(); if (v) return v.slice(0, 18); } return ''; };
+    const colOpts = Array.from({ length: width }, (_, i) => ({ i, t: `${colName(i)}: ${String(headers[i] ?? '').trim().slice(0, 24) || '(başlıksız)'}${sample(i) ? ' – ör. ' + sample(i) : ''}` }));
+    const LABELS = { ad: 'Ürün adı', kod: 'Kod', barkod: 'Barkod', kategori: 'Kategori', birim: 'Birim', alis: 'Alış fiyatı', perakende: 'Perakende fiyat', toptan: 'Toptan fiyat', stok: 'Stok / miktar', kritik: 'Kritik stok', raf: 'Raf' };
+    const buildPlan = () => {
+      const byKod = new Map(products.map((p) => [String(p.kod).toLowerCase(), p]));
+      const byAd = new Map(products.map((p) => [norm(p.ad), p]));
+      plan = []; errs = []; let seq = products.length;
+      raw.slice(hi + 1).forEach((r, i) => {
+        if (!r.some((c) => String(c).trim() !== '')) return;
+        const d = {};
+        for (const [f, ci] of Object.entries(map)) { const v = r[ci]; d[f] = NUMS.includes(f) ? cellNum(v) : String(v ?? '').trim(); }
+        d.ad = d.ad || ''; d.kod = d.kod || '';
+        if (!d.ad && !d.kod) return errs.push(`Satır ${hi + i + 2}: ad ve kod boş`);
+        if (/\$\{|<\/?[a-z]/i.test(`${d.ad} ${d.kod}`)) return errs.push(`Satır ${hi + i + 2}: geçersiz içerik`);
+        const ex = (d.kod && byKod.get(d.kod.toLowerCase())) || (!d.kod && d.ad && byAd.get(norm(d.ad))) || null;
+        if (!ex && !d.ad) return errs.push(`Satır ${hi + i + 2}: yeni ürün için ad gerekli (${d.kod})`);
+        if (!d.kod) d.kod = ex ? ex.kod : 'U-' + String(++seq).padStart(4, '0');
+        plan.push({ d, ex });
+        byKod.set(d.kod.toLowerCase(), ex || { kod: d.kod });
+      });
+    };
+    const showPreview = () => {
+      buildPlan();
+      const yeni = plan.filter((x) => !x.ex).length, gunc = plan.length - yeni;
+      const noName = !('ad' in map);
+      const sel = (f) => `<label>${LABELS[f]}<select data-map="${f}"><option value="">— yok —</option>${colOpts.map((o) => `<option value="${o.i}" ${map[f] === o.i ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select></label>`;
+      open(`<h2>Önizleme</h2>
+        ${noName ? '<p class="err" style="font-size:15px">Ürün adlarının olduğu sütun bulunamadı. Aşağıdaki <b>Ürün adı</b> kutusundan doğru sütunu seçin.</p>' : ''}
+        <p><b>${plan.length}</b> ürün okundu: <b>${yeni}</b> yeni, <b>${gunc}</b> güncellenecek.${errs.length ? ` <span style="color:var(--red)">${errs.length} satır atlandı.</span>` : ''}</p>
+        <details ${noName || mapOpen ? 'open' : ''} id="mapBox"><summary style="font-weight:600;padding:6px 0">Sütunları kontrol et / değiştir</summary>
+          <p class="meta">Excel'deki hangi sütunun ne olduğunu seçin. Örnek değerler yanında yazıyor.</p>
+          <div class="grid">${Object.keys(LABELS).map(sel).join('')}</div></details>
+        <table class="tbl"><tr><th>Ürün</th><th>Stok</th><th>Perakende</th></tr>${plan.slice(0, 6).map(({ d, ex }) => `<tr><td>${esc(d.ad || ex?.ad)}<br><span class="meta">${esc(d.kod)} · ${ex ? 'güncelle' : 'yeni'}</span></td><td class="n">${d.stok == null ? '—' : qtyF(d.stok)}</td><td class="n">${tl(d.perakende)}</td></tr>`).join('')}</table>
+        ${plan.length > 6 ? `<p class="meta">…ve ${plan.length - 6} ürün daha</p>` : ''}
+        ${errs.length ? `<details><summary class="meta">Atlanan satırlar</summary><p class="meta">${errs.slice(0, 30).map(esc).join('<br>')}</p></details>` : ''}
+        ${'stok' in map ? '<label class="chk"><input type="checkbox" id="stokYaz" checked> Mevcut ürünlerin stoğunu Excel\'deki miktarla değiştir</label>' : ''}
+        <p class="err" id="ierr"></p><div class="bar" id="ibar" hidden><i></i></div>
+        <div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="doImport" ${plan.length ? '' : 'disabled'}>İçe aktar</button></div>`);
+      $('#panel').querySelectorAll('[data-map]').forEach((s) => s.addEventListener('change', () => {
+        map = {}; mapOpen = true;
+        $('#panel').querySelectorAll('[data-map]').forEach((x) => { if (x.value !== '') map[x.dataset.map] = Number(x.value); });
+        showPreview();
+      }));
+      $('#doImport').addEventListener('click', runImport);
+    };
+    const runImport = async () => {
       const btn = $('#doImport'); btn.disabled = true; $('#ibar').hidden = false;
       const stokYaz = $('#stokYaz')?.checked ?? false, t = new Date().toISOString();
       const impId = 'a' + Date.now().toString(36), yeniIds = [];
@@ -348,7 +387,8 @@ $('#xlFile').addEventListener('change', async (e) => {
       if (fail) { $('#ierr').textContent = `Aktarılamadı: telefon hafızası dolu olabilir. Hiçbir değişiklik yapılmadı.`; btn.disabled = false; return; }
       imports.unshift({ id: impId, dosya: fileName, tarih: t, yeni: yeniIds, guncel }); saveImports();
       close(); toast(`${ok} ürün aktarıldı`);
-    });
+    };
+    showPreview();
   } catch (err) {
     open(`<h2>Dosya okunamadı</h2><p class="err">${esc(err.message)}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
   }
