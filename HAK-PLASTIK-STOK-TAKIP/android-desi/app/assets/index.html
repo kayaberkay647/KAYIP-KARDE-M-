@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAK Desi</title>
+<style>
+/* VOICE: sade, tezgâhta tek elle kullanılan hesap aracı
+   IDEA: kargo etiketi / ölçü kartı
+   PICTURE: büyük desi sonucu kartı, altında ölçü girişleri
+   COLOUR/TYPE: HAK mavisi #0e5a8a, turuncu vurgu #e8742a; sistem yazı tipi
+   LAYOUT: tek sütun; form, sonuç, kayıtlı ürünler */
+:root{color-scheme:light dark;--bg:light-dark(#f2f4f7,#0f1419);--card:light-dark(#fff,#182029);--ink:light-dark(#141a21,#e8edf2);--mut:light-dark(#5b6673,#98a4b1);--line:light-dark(#e1e6ec,#26303b);--brand:#0e5a8a;--acc:#e8742a;--red:light-dark(#b42318,#ff8a80)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip;padding-bottom:30px}
+header{background:var(--brand);color:#fff;padding:14px 16px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:19px;flex:1}
+.hbtn{border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;border-radius:999px;padding:7px 12px;font:inherit;font-size:14px;min-height:36px}
+main{padding:12px;display:grid;gap:12px;max-width:640px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g2{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.full{grid-column:1/-1}
+label{font-size:13px;color:var(--mut);display:grid;gap:4px}
+input{font:inherit;font-size:17px;width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);min-height:48px}
+input.num{text-align:center;font-weight:600;font-size:20px}
+input:focus,button:focus-visible{outline:3px solid #6fb3e6;outline-offset:1px}
+.row{display:flex;gap:8px;align-items:end}
+button{font:inherit;cursor:pointer}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:10px 14px;min-height:48px;font-weight:600;flex:1}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.sm{flex:none;min-height:48px;padding:0 14px}
+.res{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;text-align:center}
+.res div{border-radius:12px;padding:10px 6px;background:var(--bg)}
+.res .main{background:var(--brand);color:#fff}
+.res b{display:block;font-size:30px;line-height:1.1;white-space:nowrap}
+.res .main b{font-size:40px}
+.res span{font-size:12.5px;opacity:.85}
+.hint{font-size:13.5px;color:var(--mut);margin:10px 0 0;min-height:1.2em}
+.hint.warn{color:var(--acc);font-weight:600}
+.acts{display:flex;gap:8px;margin-top:12px}
+h2{font-size:17px;margin:0 0 10px;display:flex;align-items:center;gap:8px}
+h2 small{font-weight:400;color:var(--mut);font-size:14px}
+.list{display:grid;gap:8px}
+.item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;background:var(--card);text-align:left;color:var(--ink);width:100%}
+.item .n{font-weight:650}.item .m{font-size:13px;color:var(--mut)}
+.item .d{grid-row:1/3;grid-column:2;text-align:right;font-size:22px;font-weight:700;white-space:nowrap}.item .d small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
+.empty{text-align:center;color:var(--mut);padding:18px 8px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:10}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-height:90vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.panel h3{margin:0 0 10px}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%);background:#141a21;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:40}
+.toast.show{opacity:1}
+.scan{position:fixed;inset:0;background:#000;z-index:30;display:none}.scan.open{display:block}
+.scan video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scan .frame{position:absolute;left:8%;right:8%;top:32%;height:22%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.scan .msg{position:absolute;left:0;right:0;top:calc(32% - 56px);text-align:center;color:#fff;padding:0 20px}
+.scan .bar2{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex}
+.scan .bar2 .btn{background:rgba(255,255,255,.92);color:#141a21;border:0}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header><h1>HAK Desi</h1><button class="hbtn" id="menuBtn">Menü</button></header>
+<main>
+  <section class="card">
+    <form id="f" autocomplete="off">
+      <div class="g2">
+        <label>Ürün kodu<span class="row"><input name="kod" id="kod" placeholder="ör. KVA-10"><button type="button" class="btn sm" id="scanBtn" aria-label="Barkod tara">Tara</button></span></label>
+        <label>Ürün adı<input name="ad" id="ad" placeholder="ör. Kova 10 Lt"></label>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <label>En (cm)<input class="num" name="en" inputmode="decimal" placeholder="0"></label>
+        <label>Boy (cm)<input class="num" name="boy" inputmode="decimal" placeholder="0"></label>
+        <label>Yükseklik (cm)<input class="num" name="yuk" inputmode="decimal" placeholder="0"></label>
+        <label>Ağırlık (kg)<input class="num" name="kg" inputmode="decimal" placeholder="0"></label>
+        <label>Koli içi adet<input class="num" name="adet" inputmode="numeric" placeholder="1"></label>
+        <label>Not<input name="not" placeholder="isteğe bağlı"></label>
+      </div>
+    </form>
+    <div class="res" style="margin-top:14px">
+      <div class="main"><span>Ücrete esas</span><b id="rEsas">0</b></div>
+      <div><span>Desi</span><b id="rDesi">0</b></div>
+      <div><span>Adet başına</span><b id="rAdet">—</b></div>
+    </div>
+    <p class="hint" id="hint">Ölçüleri girin; desi anında hesaplanır.</p>
+    <div class="acts"><button class="btn" id="clearBtn">Temizle</button><button class="btn pri" id="saveBtn">Kaydet</button></div>
+  </section>
+
+  <section class="card">
+    <h2>Kayıtlı ürünler <small id="count"></small></h2>
+    <input id="q" type="search" placeholder="Kod veya ürün adıyla ara…" style="margin-bottom:10px">
+    <div class="list" id="list"></div>
+  </section>
+</main>
+
+<div class="scan" id="scan"><video id="video" playsinline muted></video><div class="msg" id="scanMsg"></div><div class="frame"></div><div class="bar2"><button class="btn" id="scanClose">Kapat</button></div></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v) => { const s = String(v ?? '').trim().replace(/\s/g, ''); if (!s) return null; const n = Number(s.includes(',') ? s.replace(/\./g, '').replace(',', '.') : s); return isFinite(n) ? n : null; };
+const fmt = (n, d = 2) => n == null ? '—' : Number(n).toLocaleString('tr-TR', { maximumFractionDigits: d });
+const norm = (s) => String(s ?? '').toLocaleLowerCase('tr-TR').replace(/[ışğüöç]/g, (c) => ({ı:'i',ş:'s',ğ:'g',ü:'u',ö:'o',ç:'c'}[c]));
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); };
+const open = (h) => { $('#panel').innerHTML = h; $('#sheet').classList.add('open'); };
+const close = () => $('#sheet').classList.remove('open');
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.dataset.close != null) close(); });
+
+// ---- Kayıt (telefonda) ----
+const KEY = 'hak-desi-urunler-v1', SKEY = 'hak-desi-ayar-v1';
+let items = [], settings = { bolen: 3000 }, editId = null;
+try { items = JSON.parse(localStorage.getItem(KEY) || '[]') || []; } catch { items = []; }
+try { settings = { ...settings, ...JSON.parse(localStorage.getItem(SKEY) || '{}') }; } catch {}
+const persist = () => { localStorage.setItem(KEY, JSON.stringify(items)); renderList(); };
+
+// ---- Hesap ----
+function calc(v) {
+  const en = num(v.en), boy = num(v.boy), yuk = num(v.yuk), kg = num(v.kg), adet = num(v.adet);
+  if (!(en > 0 && boy > 0 && yuk > 0)) return null;
+  const desi = Math.round((en * boy * yuk / settings.bolen) * 100) / 100;
+  const esas = Math.max(desi, kg > 0 ? kg : 0);
+  return { desi, esas, yuvarlak: Math.ceil(esas), agirDaha: kg > desi, adetBasi: adet > 1 ? Math.round((desi / adet) * 100) / 100 : null };
+}
+const formVals = () => Object.fromEntries(new FormData($('#f')));
+function update() {
+  const r = calc(formVals());
+  $('#rDesi').textContent = r ? fmt(r.desi) : '0';
+  $('#rEsas').textContent = r ? fmt(r.esas) : '0';
+  $('#rAdet').textContent = r && r.adetBasi != null ? fmt(r.adetBasi) : '—';
+  const h = $('#hint'); h.classList.toggle('warn', !!r?.agirDaha);
+  h.textContent = !r ? `Ölçüleri girin; desi anında hesaplanır (bölen ${settings.bolen}).`
+    : r.agirDaha ? `Ağırlık desiden büyük: kargo ${fmt(r.esas)} kg üzerinden ücretlendirir (yuvarlanmış ${r.yuvarlak}).`
+    : `${fmt(num(formVals().en))} × ${fmt(num(formVals().boy))} × ${fmt(num(formVals().yuk))} ÷ ${settings.bolen} = ${fmt(r.desi)} desi · yuvarlanmış ${r.yuvarlak}`;
+}
+$('#f').addEventListener('input', update);
+$('#f').addEventListener('submit', (e) => { e.preventDefault(); save(); });
+
+function save() {
+  const v = formVals(), r = calc(v);
+  if (!v.kod.trim() && !v.ad.trim()) return toast('Ürün kodu veya adı yazın');
+  if (!r) return toast('En, boy ve yükseklik girin');
+  const rec = { id: editId || 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kod: v.kod.trim(), ad: v.ad.trim(),
+    en: num(v.en), boy: num(v.boy), yuk: num(v.yuk), kg: num(v.kg), adet: num(v.adet), not: v.not.trim(), tarih: new Date().toISOString() };
+  const dup = items.find((x) => rec.kod && x.kod.toLowerCase() === rec.kod.toLowerCase() && x.id !== rec.id);
+  if (dup && !editId) { rec.id = dup.id; }
+  const i = items.findIndex((x) => x.id === rec.id);
+  if (i >= 0) items[i] = rec; else items.unshift(rec);
+  try { persist(); } catch { return toast('Kaydedilemedi: telefon hafızası dolu olabilir'); }
+  toast(i >= 0 ? 'Güncellendi' : 'Kaydedildi'); clearForm();
+}
+function clearForm() { $('#f').reset(); editId = null; $('#saveBtn').textContent = 'Kaydet'; update(); $('#kod').focus(); }
+$('#saveBtn').addEventListener('click', save);
+$('#clearBtn').addEventListener('click', clearForm);
+
+// ---- Liste ----
+function renderList() {
+  const q = norm($('#q').value.trim());
+  const rows = items.filter((x) => !q || norm(x.kod + ' ' + x.ad).includes(q));
+  $('#count').textContent = items.length ? `(${items.length})` : '';
+  $('#list').innerHTML = !items.length ? '<div class="empty">Henüz kayıtlı ürün yok. Ölçüleri girip "Kaydet"e basın.</div>'
+    : !rows.length ? '<div class="empty">Aramaya uyan ürün yok.</div>'
+    : rows.slice(0, 300).map((x) => { const r = calc(x) || {};
+      return `<button class="item" data-id="${esc(x.id)}"><span class="n">${esc(x.ad || x.kod)}</span><span class="d">${fmt(r.esas)}<small>desi</small></span>
+        <span class="m">${x.kod && x.ad ? esc(x.kod) + ' · ' : ''}${fmt(x.en, 1)}×${fmt(x.boy, 1)}×${fmt(x.yuk, 1)} cm${x.kg ? ' · ' + fmt(x.kg) + ' kg' : ''}${x.adet > 1 ? ' · ' + fmt(x.adet, 0) + ' adet' : ''}</span></button>`; }).join('');
+}
+$('#q').addEventListener('input', renderList);
+$('#list').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-id]'); if (!b) return;
+  const x = items.find((i) => i.id === b.dataset.id); if (!x) return;
+  const r = calc(x);
+  open(`<h3>${esc(x.ad || x.kod)}</h3><p class="hint" style="margin-top:0">${esc(x.kod)}${x.not ? ' · ' + esc(x.not) : ''}</p>
+    <div class="res"><div class="main"><span>Ücrete esas</span><b>${fmt(r.esas)}</b></div><div><span>Desi</span><b>${fmt(r.desi)}</b></div><div><span>Yuvarlanmış</span><b>${r.yuvarlak}</b></div></div>
+    <p class="hint">${fmt(x.en, 1)} × ${fmt(x.boy, 1)} × ${fmt(x.yuk, 1)} cm${x.kg ? ' · ' + fmt(x.kg) + ' kg' : ''}${r.adetBasi != null ? ' · adet başına ' + fmt(r.adetBasi) + ' desi' : ''}</p>
+    <div class="acts"><button class="btn" id="delOne">Sil</button><button class="btn pri" id="editOne">Düzenle</button></div>
+    <div class="acts"><button class="btn" data-close>Kapat</button></div>`);
+  $('#editOne').addEventListener('click', () => {
+    const f = $('#f'); for (const k of ['kod', 'ad', 'en', 'boy', 'yuk', 'kg', 'adet', 'not']) f[k].value = x[k] == null ? '' : String(x[k]).replace('.', ',');
+    editId = x.id; $('#saveBtn').textContent = 'Güncelle'; close(); update(); window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+  $('#delOne').addEventListener('click', (ev) => {
+    if (!ev.target.dataset.sure) { ev.target.dataset.sure = 1; ev.target.textContent = 'Emin misiniz?'; return; }
+    items = items.filter((i) => i.id !== x.id); persist(); close(); toast('Silindi');
+  });
+});
+
+// ---- Menü: bölen, Excel, silme ----
+const stamp = () => { const d = new Date(), p = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}_${p(d.getHours())}-${p(d.getMinutes())}`; };
+const b64 = (bytes) => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+function saveFile(name, mime, bytes) {
+  if (window.Android?.saveFile) { toast(Android.saveFile(name, mime, b64(bytes))); return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([bytes], { type: mime })); a.download = name; a.click();
+}
+const loadScript = (src, g) => window[g] ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Yüklenemedi')); document.head.appendChild(s); });
+$('#menuBtn').addEventListener('click', () => open(`<h3>Menü</h3>
+  <label>Desi böleni<input id="bolen" class="num" inputmode="numeric" value="${settings.bolen}"></label>
+  <p class="hint" style="margin-top:6px">Türkiye'de yurt içi kargoda genelde 3000 kullanılır. Kargo firmanız farklı söylüyorsa değiştirin.</p>
+  <div class="acts"><button class="btn pri" id="xlOut" ${items.length ? '' : 'disabled'}>Listeyi Excel olarak kaydet</button></div>
+  <p class="hint">Dosya telefonun İndirilenler (Download) klasörüne kaydedilir.</p>
+  <div class="acts"><button class="btn" id="delAll" style="color:var(--red)" ${items.length ? '' : 'disabled'}>Tüm kayıtları sil</button></div>
+  <div class="acts"><button class="btn" data-close>Kapat</button></div>`));
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'bolen') return;
+  const n = num(e.target.value);
+  if (!(n > 0)) { e.target.value = settings.bolen; return toast('Geçerli bir sayı girin'); }
+  settings.bolen = n; try { localStorage.setItem(SKEY, JSON.stringify(settings)); } catch {}
+  update(); renderList(); toast('Desi böleni: ' + n);
+});
+document.addEventListener('click', async (e) => {
+  if (e.target.id === 'delAll') {
+    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = `Emin misiniz? ${items.length} kayıt silinecek`; return; }
+    items = []; persist(); close(); toast('Tüm kayıtlar silindi');
+  }
+  if (e.target.id === 'xlOut') {
+    try { await loadScript('xlsx.full.min.js', 'XLSX'); } catch { return toast('Excel oluşturulamadı'); }
+    const rows = items.map((x) => { const r = calc(x) || {}; return { 'Kod': x.kod, 'Ürün adı': x.ad, 'En (cm)': x.en, 'Boy (cm)': x.boy, 'Yükseklik (cm)': x.yuk,
+      'Ağırlık (kg)': x.kg ?? '', 'Koli içi adet': x.adet ?? '', 'Desi': r.desi, 'Ücrete esas (desi/kg)': r.esas, 'Yuvarlanmış desi': r.yuvarlak, 'Adet başına desi': r.adetBasi ?? '', 'Not': x.not }; });
+    const ws = XLSX.utils.json_to_sheet(rows); ws['!cols'] = [12, 30, 9, 9, 12, 11, 11, 9, 14, 12, 12, 24].map((w) => ({ wch: w }));
+    const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Desi');
+    XLSX.utils.sheet_add_aoa(ws, [[`Desi böleni: ${settings.bolen}`]], { origin: { r: rows.length + 2, c: 0 } });
+    saveFile(`hak-desi_${stamp()}.xlsx`, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', new Uint8Array(XLSX.write(wb, { type: 'array', bookType: 'xlsx' })));
+  }
+});
+
+// ---- Barkod ile kod okutma ----
+let stream = null, timer = null;
+async function startScan() {
+  $('#scanMsg').textContent = 'Kamera açılıyor…'; $('#scan').classList.add('open');
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Bu cihazda kamera kullanılamıyor.');
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } });
+    const v = $('#video'); v.srcObject = stream; await v.play();
+    let det = null, zx = null;
+    if ('BarcodeDetector' in window) { try { det = new BarcodeDetector(); } catch {} }
+    if (!det) { await loadScript('zxing.min.js', 'ZXing'); const h = new Map(); h.set(ZXing.DecodeHintType.TRY_HARDER, true); zx = new ZXing.MultiFormatReader(); zx.setHints(h); }
+    $('#scanMsg').textContent = 'Barkodu çerçevenin içine getirin';
+    const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
+    const tick = async () => {
+      if (!stream) return;
+      let code = null;
+      try {
+        if (v.videoWidth) {
+          if (det) code = (await det.detect(v))[0]?.rawValue || null;
+          else { const w = v.videoWidth, h = v.videoHeight, cw = Math.round(w * .9), ch = Math.round(h * .5); c.width = cw; c.height = ch; ctx.drawImage(v, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cw, ch);
+            try { code = zx.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)))).getText(); } catch {} }
+        }
+      } catch {}
+      if (code) { try { navigator.vibrate?.(80); } catch {} stopScan(); onCode(String(code).trim()); return; }
+      timer = setTimeout(tick, 120);
+    };
+    tick();
+  } catch (err) { $('#scanMsg').textContent = err.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Telefon ayarlarından HAK Desi için kamera iznini açın.' : (err.message || 'Kamera açılamadı.'); }
+}
+function stopScan() { clearTimeout(timer); if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } $('#video').srcObject = null; $('#scan').classList.remove('open'); }
+function onCode(code) {
+  const x = items.find((i) => i.kod.toLowerCase() === code.toLowerCase());
+  if (x) { $('#q').value = code; renderList(); $('#list [data-id]')?.click(); return; }
+  $('#kod').value = code; $('#ad').focus(); toast('Kod yazıldı: ' + code);
+}
+$('#scanBtn').addEventListener('click', startScan);
+$('#scanClose').addEventListener('click', stopScan);
+window.hakBack = () => { if ($('#scan').classList.contains('open')) { stopScan(); return true; } if ($('#sheet').classList.contains('open')) { close(); return true; } return false; };
+
+update(); renderList();
+}
+</script>
+</body>
+</html>
