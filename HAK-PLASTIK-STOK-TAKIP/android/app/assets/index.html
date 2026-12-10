@@ -283,8 +283,13 @@ $('#xlFile').addEventListener('change', async (e) => {
   open('<h2>Dosya okunuyor…</h2><div class="bar"><i style="width:30%"></i></div>');
   try {
     await loadXlsx();
-    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array' });
-    const ws = wb.Sheets[wb.SheetNames[0]];
+    await new Promise((r) => setTimeout(r, 50));
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellFormula: false, cellHTML: false, cellStyles: false });
+    // Dosyanın bildirdiği alanı değil, gerçekten dolu hücreleri esas al (tüm sütunu biçimlenmiş dosyalar 1 milyon satır bildirir)
+    const fixRange = (sh) => { let mr = -1, mc = -1; for (const k in sh) { if (k[0] === '!') continue; const a = XLSX.utils.decode_cell(k); if (a.r > mr) mr = a.r; if (a.c > mc) mc = a.c; } if (mr < 0) return false; sh['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: mr, c: mc } }); return true; };
+    const sheetName = wb.SheetNames.find((n) => fixRange(wb.Sheets[n]));
+    if (!sheetName) throw new Error('Dosyada dolu hücre bulunamadı.');
+    const ws = wb.Sheets[sheetName];
     const raw = XLSX.utils.sheet_to_json(ws, { header: 1, defval: '', raw: true });
     // Başlık satırını bul: ilk 10 satırda en çok tanınan başlığı içeren satır
     let hi = 0, best = 0;
