@@ -1,0 +1,228 @@
+{
+ "sesler": {
+  "ZELAL": {
+   "id": "fX2E2RN5ErvSbyB10f04",
+   "ad": "Ladin",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HUSNU": {
+   "id": "LCHGt3rsPMP50Vs28amI",
+   "ad": "Mehmet Derindağ",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HATICE": {
+   "id": "bqaNYmxFgK1TN7CL95PZ",
+   "ad": "Tomris",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BERFIN": {
+   "id": "NNn9dv8zq2kUo7d3JSGG",
+   "ad": "Derya (çocuk)",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 1.05
+  },
+  "FADIME": {
+   "id": "Hvrobr8BhLPfiaSv2cHi",
+   "ad": "Gamze",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "GULIZAR": {
+   "id": "uKVeTbj0O6ca7CnOrZXx",
+   "ad": "Zeynep (derin)",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ANNE": {
+   "id": "EaGhLW8G52a4yYz9ESds",
+   "ad": "Saadet",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BABA": {
+   "id": "mF7tIc9VLrznhGooGjaT",
+   "ad": "Seyfullah",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "SIRIN": {
+   "id": "aEJD8mYP0nuof1XHShVY",
+   "ad": "Gözde Arıkan",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 0.97
+  },
+  "JANDARMA": {
+   "id": "EIuJfd0NUv7GNv06zwJi",
+   "ad": "Atakan",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Hava deliğindeki kadın / Şirin'di.",
+   "tts": "[whispers] Hava deliğindeki kadın... Şirin'di."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "On beş yıl önce / buz beni de yuttu.",
+   "tts": "[whispers] On beş yıl önce buz beni de yuttu."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Ama herkes / öldün sanıyor!",
+   "tts": "[shocked] Ama herkes öldün sanıyor!"
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Dere beni / değirmene taşıdı.",
+   "tts": "[tired] Dere beni değirmene taşıdı."
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Tespihi kapımıza / sen mi astın?",
+   "tts": "[suspicious] Tespihi kapımıza sen mi astın?"
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Sizi uyarmak için. / O yaşıyor.",
+   "tts": "[grim] Sizi uyarmak için. O yaşıyor."
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Beşiğin altındaki / tahtayı kaldır.",
+   "tts": "[urgent] Beşiğin altındaki tahtayı kaldır."
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Beşiğin altında / bir geçit vardı.",
+   "tts": "[quiet] Beşiğin altında bir geçit vardı."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Şirin de bir zamanlar / buradan kaçmıştı.",
+   "tts": "[quiet] Şirin de bir zamanlar buradan kaçmıştı."
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Kızı değirmene / götürdü.",
+   "tts": "[urgent] Kızı değirmene götürdü."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Şirin? / Sen yaşıyor musun?",
+   "tts": "[stunned] Şirin? Sen yaşıyor musun?"
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Ağlamanın sırası değil. / Kız tehlikede.",
+   "tts": "[firm] Ağlamanın sırası değil. Kız tehlikede."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Değirmen... / Oğlum orada saklanırdı.",
+   "tts": "[trembling] Değirmen... Oğlum orada saklanırdı."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "FADIME",
+   "tur": "konusma",
+   "altyazi": "Muhtar jandarmayı / çağırdı.",
+   "tts": "[firm] Muhtar jandarmayı çağırdı."
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Değirmenin penceresinde / bir fener yanıyordu.",
+   "tts": "[tense] Değirmenin penceresinde bir fener yanıyordu."
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Annen gelecek. / Sonra hep birlikte gideceğiz.",
+   "tts": "[calm] Annen gelecek. Sonra hep birlikte gideceğiz."
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Sen benim / babam değilsin!",
+   "tts": "[shouting] Sen benim babam değilsin!"
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Hoş geldin, / Gülizar.",
+   "tts": "[cold] Hoş geldin, Gülizar."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Sonra / fener söndü.",
+   "tts": "[whispers] Sonra... fener söndü."
+  }
+ ]
+}

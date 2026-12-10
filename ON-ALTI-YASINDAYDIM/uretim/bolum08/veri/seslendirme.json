@@ -1,0 +1,653 @@
+{
+ "L01": {
+  "kim": "ZELAL",
+  "sure": 2.46,
+  "stt": "Karanlıkta Berfin'in sesini takip ettim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Karanlıkta",
+    "a": 0.06,
+    "b": 0.68
+   },
+   {
+    "k": "Berfin'in",
+    "a": 0.74,
+    "b": 1.2
+   },
+   {
+    "k": "sesini",
+    "a": 1.26,
+    "b": 1.6
+   },
+   {
+    "k": "takip",
+    "a": 1.66,
+    "b": 2.0
+   },
+   {
+    "k": "ettim.",
+    "a": 2.04,
+    "b": 2.42
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "BERFIN",
+  "sure": 2.6,
+  "stt": "Aaa! Abla, buradayım.",
+  "benzerlik": 0.875,
+  "kelimeler": [
+   {
+    "k": "Aaa!",
+    "a": 0.06,
+    "b": 0.44
+   },
+   {
+    "k": "Abla,",
+    "a": 1.0,
+    "b": 1.38
+   },
+   {
+    "k": "buradayım.",
+    "a": 1.8,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "HUSNU",
+  "sure": 2.6,
+  "stt": "Yaklaşma! O benim evimin kızı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yaklaşma!",
+    "a": 0.08,
+    "b": 0.68
+   },
+   {
+    "k": "O",
+    "a": 1.16,
+    "b": 1.22
+   },
+   {
+    "k": "benim",
+    "a": 1.34,
+    "b": 1.58
+   },
+   {
+    "k": "evimin",
+    "a": 1.64,
+    "b": 1.92
+   },
+   {
+    "k": "kızı.",
+    "a": 2.0,
+    "b": 2.3
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "ZELAL",
+  "sure": 2.22,
+  "stt": "Hiçbir kız kimsenin malı değil.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hiçbir",
+    "a": 0.04,
+    "b": 0.4
+   },
+   {
+    "k": "kız",
+    "a": 0.48,
+    "b": 0.74
+   },
+   {
+    "k": "kimsenin",
+    "a": 0.86,
+    "b": 1.36
+   },
+   {
+    "k": "malı",
+    "a": 1.42,
+    "b": 1.64
+   },
+   {
+    "k": "değil.",
+    "a": 1.7,
+    "b": 2.06
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "GULIZAR",
+  "sure": 2.88,
+  "stt": "On yıl kilitledin beni. Bitti Hüsnü.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "On",
+    "a": 0.1,
+    "b": 0.26
+   },
+   {
+    "k": "yıl",
+    "a": 0.32,
+    "b": 0.46
+   },
+   {
+    "k": "kilitledin",
+    "a": 0.54,
+    "b": 1.08
+   },
+   {
+    "k": "beni.",
+    "a": 1.14,
+    "b": 1.38
+   },
+   {
+    "k": "Bitti",
+    "a": 1.7,
+    "b": 2.06
+   },
+   {
+    "k": "Hüsnü.",
+    "a": 2.3,
+    "b": 2.7
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "SIRIN",
+  "sure": 1.92,
+  "stt": "Beni de unuttun mu? Ah!",
+  "benzerlik": 0.93,
+  "kelimeler": [
+   {
+    "k": "Beni",
+    "a": 0.1,
+    "b": 0.3
+   },
+   {
+    "k": "de",
+    "a": 0.32,
+    "b": 0.42
+   },
+   {
+    "k": "unuttun",
+    "a": 0.46,
+    "b": 0.92
+   },
+   {
+    "k": "mu?",
+    "a": 0.98,
+    "b": 1.12
+   },
+   {
+    "k": "Ah!",
+    "a": 1.38,
+    "b": 1.62
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "HUSNU",
+  "sure": 2.28,
+  "stt": "Şirin, sen öldün.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Şirin,",
+    "a": 0.14,
+    "b": 0.48
+   },
+   {
+    "k": "sen",
+    "a": 1.28,
+    "b": 1.54
+   },
+   {
+    "k": "öldün.",
+    "a": 1.62,
+    "b": 2.02
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L08": {
+  "kim": "HATICE",
+  "sure": 2.08,
+  "stt": "Yeter oğlum. Bırak o çocuğu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Yeter",
+    "a": 0.1,
+    "b": 0.42
+   },
+   {
+    "k": "oğlum.",
+    "a": 0.48,
+    "b": 0.74
+   },
+   {
+    "k": "Bırak",
+    "a": 1.14,
+    "b": 1.36
+   },
+   {
+    "k": "o",
+    "a": 1.4,
+    "b": 1.46
+   },
+   {
+    "k": "çocuğu.",
+    "a": 1.52,
+    "b": 1.9
+   }
+  ],
+  "kaynak": "L08_0.mp3"
+ },
+ "L09": {
+  "kim": "ZELAL",
+  "sure": 2.56,
+  "stt": "Annesinin sesiyle eli gevşedi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Annesinin",
+    "a": 0.08,
+    "b": 0.68
+   },
+   {
+    "k": "sesiyle",
+    "a": 0.76,
+    "b": 1.34
+   },
+   {
+    "k": "eli",
+    "a": 1.62,
+    "b": 1.8
+   },
+   {
+    "k": "gevşedi.",
+    "a": 1.86,
+    "b": 2.42
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "JANDARMA",
+  "sure": 1.64,
+  "stt": "Jandarma! Kıpırdama!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Jandarma!",
+    "a": 0.06,
+    "b": 0.58
+   },
+   {
+    "k": "Kıpırdama!",
+    "a": 0.9,
+    "b": 1.46
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "ZELAL",
+  "sure": 2.88,
+  "stt": "Bu kez buz değil, adalet onu tuttu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Bu",
+    "a": 0.04,
+    "b": 0.1
+   },
+   {
+    "k": "kez",
+    "a": 0.16,
+    "b": 0.38
+   },
+   {
+    "k": "buz",
+    "a": 0.44,
+    "b": 0.66
+   },
+   {
+    "k": "değil,",
+    "a": 0.72,
+    "b": 1.06
+   },
+   {
+    "k": "adalet",
+    "a": 1.6,
+    "b": 2.06
+   },
+   {
+    "k": "onu",
+    "a": 2.1,
+    "b": 2.26
+   },
+   {
+    "k": "tuttu.",
+    "a": 2.32,
+    "b": 2.7
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "HATICE",
+  "sure": 4.56,
+  "stt": "[ağlar] Ben de 16 yaşındaydım. Kimse beni korumadı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ben",
+    "a": 0.96,
+    "b": 1.16
+   },
+   {
+    "k": "de",
+    "a": 1.22,
+    "b": 1.28
+   },
+   {
+    "k": "16",
+    "a": 1.36,
+    "b": 1.8
+   },
+   {
+    "k": "yaşındaydım.",
+    "a": 1.84,
+    "b": 2.56
+   },
+   {
+    "k": "Kimse",
+    "a": 3.12,
+    "b": 3.5
+   },
+   {
+    "k": "beni",
+    "a": 3.54,
+    "b": 3.76
+   },
+   {
+    "k": "korumadı.",
+    "a": 3.8,
+    "b": 4.42
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L13": {
+  "kim": "ZELAL",
+  "sure": 2.94,
+  "stt": "O odanın kilidini dört gelin birlikte kırdık.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.08,
+    "b": 0.12
+   },
+   {
+    "k": "odanın",
+    "a": 0.2,
+    "b": 0.54
+   },
+   {
+    "k": "kilidini",
+    "a": 0.6,
+    "b": 1.08
+   },
+   {
+    "k": "dört",
+    "a": 1.22,
+    "b": 1.46
+   },
+   {
+    "k": "gelin",
+    "a": 1.52,
+    "b": 1.78
+   },
+   {
+    "k": "birlikte",
+    "a": 1.84,
+    "b": 2.26
+   },
+   {
+    "k": "kırdık.",
+    "a": 2.34,
+    "b": 2.74
+   }
+  ],
+  "kaynak": "L13_0.mp3"
+ },
+ "L15": {
+  "kim": "ZELAL",
+  "sure": 2.52,
+  "stt": "10 yıl sonra o okula geri döndüm.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "10",
+    "a": 0.1,
+    "b": 0.26
+   },
+   {
+    "k": "yıl",
+    "a": 0.3,
+    "b": 0.42
+   },
+   {
+    "k": "sonra",
+    "a": 0.52,
+    "b": 0.98
+   },
+   {
+    "k": "o",
+    "a": 1.26,
+    "b": 1.32
+   },
+   {
+    "k": "okula",
+    "a": 1.4,
+    "b": 1.7
+   },
+   {
+    "k": "geri",
+    "a": 1.76,
+    "b": 1.96
+   },
+   {
+    "k": "döndüm.",
+    "a": 2.0,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L15_0.mp3"
+ },
+ "L16": {
+  "kim": "ZELAL",
+  "sure": 2.6,
+  "stt": "Günaydın kızlar. Defterlerinizi açın.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Günaydın",
+    "a": 0.02,
+    "b": 0.46
+   },
+   {
+    "k": "kızlar.",
+    "a": 0.5,
+    "b": 1.0
+   },
+   {
+    "k": "Defterlerinizi",
+    "a": 1.36,
+    "b": 2.1
+   },
+   {
+    "k": "açın.",
+    "a": 2.18,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "ZELAL",
+  "sure": 2.56,
+  "stt": "Berfin doktor olmak için şehre gitti.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Berfin",
+    "a": 0.04,
+    "b": 0.48
+   },
+   {
+    "k": "doktor",
+    "a": 0.58,
+    "b": 0.94
+   },
+   {
+    "k": "olmak",
+    "a": 1.0,
+    "b": 1.28
+   },
+   {
+    "k": "için",
+    "a": 1.32,
+    "b": 1.6
+   },
+   {
+    "k": "şehre",
+    "a": 1.68,
+    "b": 2.0
+   },
+   {
+    "k": "gitti.",
+    "a": 2.04,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "ZELAL",
+  "sure": 2.62,
+  "stt": "[güler] Annelerimiz hâlâ aynı sofrada.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Annelerimiz",
+    "a": 0.4,
+    "b": 1.1
+   },
+   {
+    "k": "hâlâ",
+    "a": 1.16,
+    "b": 1.54
+   },
+   {
+    "k": "aynı",
+    "a": 1.64,
+    "b": 1.86
+   },
+   {
+    "k": "sofrada.",
+    "a": 1.94,
+    "b": 2.46
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "ZELAL",
+  "sure": 2.26,
+  "stt": "Konak şimdi kızların kütüphanesi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Konak",
+    "a": 0.06,
+    "b": 0.36
+   },
+   {
+    "k": "şimdi",
+    "a": 0.44,
+    "b": 0.74
+   },
+   {
+    "k": "kızların",
+    "a": 0.82,
+    "b": 1.24
+   },
+   {
+    "k": "kütüphanesi.",
+    "a": 1.28,
+    "b": 2.08
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "ZELAL",
+  "sure": 3.88,
+  "stt": "On altı yaşındaydım ama hikâyem orada bitmedi.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "On",
+    "a": 0.06,
+    "b": 0.16
+   },
+   {
+    "k": "altı",
+    "a": 0.24,
+    "b": 0.46
+   },
+   {
+    "k": "yaşındaydım",
+    "a": 0.5,
+    "b": 1.24
+   },
+   {
+    "k": "ama",
+    "a": 2.0,
+    "b": 2.24
+   },
+   {
+    "k": "hikâyem",
+    "a": 2.44,
+    "b": 2.94
+   },
+   {
+    "k": "orada",
+    "a": 2.98,
+    "b": 3.2
+   },
+   {
+    "k": "bitmedi.",
+    "a": 3.24,
+    "b": 3.74
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ }
+}

@@ -1,0 +1,214 @@
+{
+ "sesler": {
+  "ZELAL": {
+   "id": "fX2E2RN5ErvSbyB10f04",
+   "ad": "Ladin",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HUSNU": {
+   "id": "LCHGt3rsPMP50Vs28amI",
+   "ad": "Mehmet Derindağ",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HATICE": {
+   "id": "bqaNYmxFgK1TN7CL95PZ",
+   "ad": "Tomris",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BERFIN": {
+   "id": "NNn9dv8zq2kUo7d3JSGG",
+   "ad": "Derya (çocuk)",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 1.05
+  },
+  "FADIME": {
+   "id": "Hvrobr8BhLPfiaSv2cHi",
+   "ad": "Gamze",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "GULIZAR": {
+   "id": "uKVeTbj0O6ca7CnOrZXx",
+   "ad": "Zeynep (derin)",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ANNE": {
+   "id": "EaGhLW8G52a4yYz9ESds",
+   "ad": "Saadet",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BABA": {
+   "id": "mF7tIc9VLrznhGooGjaT",
+   "ad": "Seyfullah",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "SIRIN": {
+   "id": "aEJD8mYP0nuof1XHShVY",
+   "ad": "Gözde Arıkan",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 0.97
+  },
+  "JANDARMA": {
+   "id": "EIuJfd0NUv7GNv06zwJi",
+   "ad": "Atakan",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O gece Berfin'in / yatağı boştu.",
+   "tts": "[whispers] O gece Berfin'in yatağı... boştu."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Pencereden içeri / ıslak izler girmişti.",
+   "tts": "[quiet] Pencereden içeri ıslak izler girmişti."
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Hilal! / Kızım!",
+   "tts": "[screams] Hilal! Kızım!"
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "İzler konağa / gidiyor.",
+   "tts": "[grim] İzler konağa gidiyor."
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Konak boştu. / Kapısı açıktı!",
+   "tts": "[scared] Konak boştu. Kapısı açıktı!"
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "Hüsnü ölmedi. / Ben biliyordum.",
+   "tts": "[cold] Hüsnü ölmedi. Ben biliyordum."
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "İzler bizi / konağa götürdü.",
+   "tts": "[tense] İzler bizi konağa götürdü."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Ardına kadar açık kapı / kapanmıştı.",
+   "tts": "[whispers] Ardına kadar açık kapı kapanmıştı."
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "BABA",
+   "tur": "konusma",
+   "altyazi": "Burada bekleyin. / Köyü çağırırım.",
+   "tts": "[firm] Burada bekleyin. Köyü çağırırım."
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Ama ben / bekleyemedim.",
+   "tts": "[quiet] Ama ben bekleyemedim."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Duvarda yeni / bir isim vardı.",
+   "tts": "[shaken] Duvarda yeni bir isim vardı."
+  },
+  {
+   "id": "L14",
+   "cekim": 14,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Abla... / burası çok soğuk.",
+   "tts": "[weak] Abla... burası çok soğuk.",
+   "isle": "kapi"
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Kim var orada? / Aç kapıyı!",
+   "tts": "[panicked] Kim var orada? Aç kapıyı!"
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Kapının altında / iki gölge vardı.",
+   "tts": "[whispers] Kapının altında iki gölge vardı."
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Gün saymaya başla, / gelin.",
+   "tts": "[menacing] Gün saymaya başla, gelin.",
+   "isle": "kapi"
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Sonra hava deliğinden / biri bana baktı.",
+   "tts": "[shaken] Sonra hava deliğinden biri bana baktı."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Sus. / Onu ben kurtaracağım.",
+   "tts": "[whispers] Sus... Onu ben kurtaracağım."
+  }
+ ]
+}

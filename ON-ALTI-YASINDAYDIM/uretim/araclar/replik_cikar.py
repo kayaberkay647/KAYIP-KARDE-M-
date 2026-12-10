@@ -10,7 +10,7 @@ import yol as Y
 md = open(sys.argv[1], encoding="utf-8").read()
 P = Y.plan()
 sesler = dict(P.SESLER)  # karakter sesleri bolumNN/plan.py içinde
-KIM = {"ZELAL": "ZELAL", "BABA": "BABA", "ANNE": "ANNE", "HÜSNÜ": "HUSNU", "HATİCE": "HATICE", "BERFİN": "BERFIN", "ÖĞRETMEN": "OGRETMEN", "FADİME": "FADIME", "GÜLİZAR": "GULIZAR"}
+KIM = {"ZELAL": "ZELAL", "BABA": "BABA", "ANNE": "ANNE", "HÜSNÜ": "HUSNU", "HATİCE": "HATICE", "BERFİN": "BERFIN", "ÖĞRETMEN": "OGRETMEN", "FADİME": "FADIME", "GÜLİZAR": "GULIZAR", "ŞİRİN": "SIRIN", "JANDARMA": "JANDARMA"}
 out = []
 for satir in md.splitlines():
     m = re.match(r"\|\s*(\d+)\s*\|[^|]*\|\s*(.*?)\s*\|", satir)
@@ -29,7 +29,7 @@ for satir in md.splitlines():
     rid = f"L{no:02d}"
     tts_metin = P.TTS_METIN.get(rid, metin.replace(" / ", " "))
     d = dict(id=rid, cekim=no, kim=kim, tur="ic" if rep.startswith("*") and not rep.startswith("**") else "konusma",
-             altyazi=metin, tts=f"[{P.TTS_ETIKET[rid]}] {tts_metin}")
+             altyazi=metin, tts=(f"[{P.TTS_ETIKET[rid]}] {tts_metin}" if P.TTS_ETIKET.get(rid) else tts_metin))
     if "kapının ardından" in nasil:  # kapının ardından duyulan ses: boğuk (4_mix.py)
         d["isle"] = "kapi"
     if rid in P.ISLE:

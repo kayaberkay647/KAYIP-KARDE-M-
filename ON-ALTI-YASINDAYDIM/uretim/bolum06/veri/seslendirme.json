@@ -1,0 +1,520 @@
+{
+ "L01": {
+  "kim": "ZELAL",
+  "sure": 2.82,
+  "stt": "O gece Berfin'in yatağı boştu.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "O",
+    "a": 0.06,
+    "b": 0.14
+   },
+   {
+    "k": "gece",
+    "a": 0.2,
+    "b": 0.5
+   },
+   {
+    "k": "Berfin'in",
+    "a": 0.58,
+    "b": 1.12
+   },
+   {
+    "k": "yatağı",
+    "a": 1.2,
+    "b": 1.68
+   },
+   {
+    "k": "boştu.",
+    "a": 2.14,
+    "b": 2.64
+   }
+  ],
+  "kaynak": "L01_0.mp3"
+ },
+ "L02": {
+  "kim": "ZELAL",
+  "sure": 2.82,
+  "stt": "Pencereden içeri ıslak izler girmişti.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Pencereden",
+    "a": 0.04,
+    "b": 0.68
+   },
+   {
+    "k": "içeri",
+    "a": 0.72,
+    "b": 1.1
+   },
+   {
+    "k": "ıslak",
+    "a": 1.24,
+    "b": 1.6
+   },
+   {
+    "k": "izler",
+    "a": 1.64,
+    "b": 2.0
+   },
+   {
+    "k": "girmişti.",
+    "a": 2.08,
+    "b": 2.74
+   }
+  ],
+  "kaynak": "L02_0.mp3"
+ },
+ "L03": {
+  "kim": "GULIZAR",
+  "sure": 2.56,
+  "stt": "Aaa! Hilal! Kızım!",
+  "benzerlik": 0.846,
+  "kelimeler": [
+   {
+    "k": "Aaa!",
+    "a": 0.1,
+    "b": 0.46
+   },
+   {
+    "k": "Hilal!",
+    "a": 0.98,
+    "b": 1.42
+   },
+   {
+    "k": "Kızım!",
+    "a": 1.82,
+    "b": 2.26
+   }
+  ],
+  "kaynak": "L03_0.mp3"
+ },
+ "L04": {
+  "kim": "BABA",
+  "sure": 1.8,
+  "stt": "İzler konağa gidiyor.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İzler",
+    "a": 0.08,
+    "b": 0.46
+   },
+   {
+    "k": "konağa",
+    "a": 0.68,
+    "b": 1.04
+   },
+   {
+    "k": "gidiyor.",
+    "a": 1.08,
+    "b": 1.54
+   }
+  ],
+  "kaynak": "L04_0.mp3"
+ },
+ "L05": {
+  "kim": "ZELAL",
+  "sure": 2.6,
+  "stt": "Konak boştu. Kapısı açıktı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Konak",
+    "a": 0.04,
+    "b": 0.4
+   },
+   {
+    "k": "boştu.",
+    "a": 0.46,
+    "b": 0.94
+   },
+   {
+    "k": "Kapısı",
+    "a": 1.44,
+    "b": 1.78
+   },
+   {
+    "k": "açıktı.",
+    "a": 1.82,
+    "b": 2.4
+   }
+  ],
+  "kaynak": "L05_0.mp3"
+ },
+ "L06": {
+  "kim": "GULIZAR",
+  "sure": 2.54,
+  "stt": "Hüsnü ölmedi. Ben biliyordum.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Hüsnü",
+    "a": 0.02,
+    "b": 0.38
+   },
+   {
+    "k": "ölmedi.",
+    "a": 0.46,
+    "b": 0.92
+   },
+   {
+    "k": "Ben",
+    "a": 1.52,
+    "b": 1.7
+   },
+   {
+    "k": "biliyordum.",
+    "a": 1.74,
+    "b": 2.3
+   }
+  ],
+  "kaynak": "L06_0.mp3"
+ },
+ "L07": {
+  "kim": "ZELAL",
+  "sure": 1.96,
+  "stt": "İzler bizi konağa götürdü.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "İzler",
+    "a": 0.08,
+    "b": 0.44
+   },
+   {
+    "k": "bizi",
+    "a": 0.5,
+    "b": 0.72
+   },
+   {
+    "k": "konağa",
+    "a": 0.78,
+    "b": 1.12
+   },
+   {
+    "k": "götürdü.",
+    "a": 1.18,
+    "b": 1.66
+   }
+  ],
+  "kaynak": "L07_0.mp3"
+ },
+ "L09": {
+  "kim": "ZELAL",
+  "sure": 2.4,
+  "stt": "Ardına kadar açık kapı kapanmıştı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ardına",
+    "a": 0.1,
+    "b": 0.5
+   },
+   {
+    "k": "kadar",
+    "a": 0.54,
+    "b": 0.82
+   },
+   {
+    "k": "açık",
+    "a": 0.92,
+    "b": 1.18
+   },
+   {
+    "k": "kapı",
+    "a": 1.22,
+    "b": 1.42
+   },
+   {
+    "k": "kapanmıştı.",
+    "a": 1.48,
+    "b": 2.24
+   }
+  ],
+  "kaynak": "L09_0.mp3"
+ },
+ "L10": {
+  "kim": "BABA",
+  "sure": 2.16,
+  "stt": "Burada bekleyin. Köyü çağırırım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Burada",
+    "a": 0.1,
+    "b": 0.38
+   },
+   {
+    "k": "bekleyin.",
+    "a": 0.42,
+    "b": 0.88
+   },
+   {
+    "k": "Köyü",
+    "a": 1.26,
+    "b": 1.48
+   },
+   {
+    "k": "çağırırım.",
+    "a": 1.54,
+    "b": 2.02
+   }
+  ],
+  "kaynak": "L10_0.mp3"
+ },
+ "L11": {
+  "kim": "ZELAL",
+  "sure": 1.76,
+  "stt": "Ama ben bekleyemedim.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Ama",
+    "a": 0.08,
+    "b": 0.3
+   },
+   {
+    "k": "ben",
+    "a": 0.34,
+    "b": 0.6
+   },
+   {
+    "k": "bekleyemedim.",
+    "a": 0.76,
+    "b": 1.56
+   }
+  ],
+  "kaynak": "L11_0.mp3"
+ },
+ "L12": {
+  "kim": "ZELAL",
+  "sure": 2.16,
+  "stt": "Duvarda yeni bir isim vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Duvarda",
+    "a": 0.04,
+    "b": 0.54
+   },
+   {
+    "k": "yeni",
+    "a": 0.8,
+    "b": 1.0
+   },
+   {
+    "k": "bir",
+    "a": 1.04,
+    "b": 1.14
+   },
+   {
+    "k": "isim",
+    "a": 1.2,
+    "b": 1.48
+   },
+   {
+    "k": "vardı.",
+    "a": 1.54,
+    "b": 1.94
+   }
+  ],
+  "kaynak": "L12_0.mp3"
+ },
+ "L14": {
+  "kim": "BERFIN",
+  "sure": 2.78,
+  "stt": "Abla, burası çok soğuk.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Abla,",
+    "a": 0.14,
+    "b": 0.54
+   },
+   {
+    "k": "burası",
+    "a": 1.3,
+    "b": 1.7
+   },
+   {
+    "k": "çok",
+    "a": 1.76,
+    "b": 1.98
+   },
+   {
+    "k": "soğuk.",
+    "a": 2.1,
+    "b": 2.54
+   }
+  ],
+  "kaynak": "L14_0.mp3"
+ },
+ "L16": {
+  "kim": "ZELAL",
+  "sure": 2.1,
+  "stt": "Kim var orada? Aç kapıyı!",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kim",
+    "a": 0.06,
+    "b": 0.24
+   },
+   {
+    "k": "var",
+    "a": 0.28,
+    "b": 0.42
+   },
+   {
+    "k": "orada?",
+    "a": 0.48,
+    "b": 0.76
+   },
+   {
+    "k": "Aç",
+    "a": 1.24,
+    "b": 1.4
+   },
+   {
+    "k": "kapıyı!",
+    "a": 1.46,
+    "b": 1.86
+   }
+  ],
+  "kaynak": "L16_0.mp3"
+ },
+ "L17": {
+  "kim": "ZELAL",
+  "sure": 2.6,
+  "stt": "Kapının altında iki gölge vardı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Kapının",
+    "a": 0.06,
+    "b": 0.48
+   },
+   {
+    "k": "altında",
+    "a": 0.54,
+    "b": 1.1
+   },
+   {
+    "k": "iki",
+    "a": 1.3,
+    "b": 1.5
+   },
+   {
+    "k": "gölge",
+    "a": 1.58,
+    "b": 1.96
+   },
+   {
+    "k": "vardı.",
+    "a": 2.0,
+    "b": 2.44
+   }
+  ],
+  "kaynak": "L17_0.mp3"
+ },
+ "L18": {
+  "kim": "HUSNU",
+  "sure": 2.5,
+  "stt": "Gün saymaya başla. Gelin.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Gün",
+    "a": 0.12,
+    "b": 0.34
+   },
+   {
+    "k": "saymaya",
+    "a": 0.46,
+    "b": 0.94
+   },
+   {
+    "k": "başla.",
+    "a": 0.98,
+    "b": 1.48
+   },
+   {
+    "k": "Gelin.",
+    "a": 1.96,
+    "b": 2.34
+   }
+  ],
+  "kaynak": "L18_0.mp3"
+ },
+ "L19": {
+  "kim": "ZELAL",
+  "sure": 2.74,
+  "stt": "Sonra hava deliğinden biri bana baktı.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sonra",
+    "a": 0.08,
+    "b": 0.52
+   },
+   {
+    "k": "hava",
+    "a": 0.78,
+    "b": 1.02
+   },
+   {
+    "k": "deliğinden",
+    "a": 1.06,
+    "b": 1.6
+   },
+   {
+    "k": "biri",
+    "a": 1.64,
+    "b": 1.84
+   },
+   {
+    "k": "bana",
+    "a": 1.88,
+    "b": 2.1
+   },
+   {
+    "k": "baktı.",
+    "a": 2.14,
+    "b": 2.56
+   }
+  ],
+  "kaynak": "L19_0.mp3"
+ },
+ "L20": {
+  "kim": "SIRIN",
+  "sure": 2.24,
+  "stt": "Sus. Onu ben kurtaracağım.",
+  "benzerlik": 1.0,
+  "kelimeler": [
+   {
+    "k": "Sus.",
+    "a": 0.1,
+    "b": 0.52
+   },
+   {
+    "k": "Onu",
+    "a": 1.04,
+    "b": 1.22
+   },
+   {
+    "k": "ben",
+    "a": 1.26,
+    "b": 1.44
+   },
+   {
+    "k": "kurtaracağım.",
+    "a": 1.52,
+    "b": 2.24
+   }
+  ],
+  "kaynak": "L20_0.mp3"
+ }
+}

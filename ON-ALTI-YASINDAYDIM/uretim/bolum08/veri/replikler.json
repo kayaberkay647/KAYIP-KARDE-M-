@@ -1,0 +1,228 @@
+{
+ "sesler": {
+  "ZELAL": {
+   "id": "fX2E2RN5ErvSbyB10f04",
+   "ad": "Ladin",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HUSNU": {
+   "id": "LCHGt3rsPMP50Vs28amI",
+   "ad": "Mehmet Derindağ",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "HATICE": {
+   "id": "bqaNYmxFgK1TN7CL95PZ",
+   "ad": "Tomris",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BERFIN": {
+   "id": "NNn9dv8zq2kUo7d3JSGG",
+   "ad": "Derya (çocuk)",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 1.05
+  },
+  "FADIME": {
+   "id": "Hvrobr8BhLPfiaSv2cHi",
+   "ad": "Gamze",
+   "stability": 0.4,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "GULIZAR": {
+   "id": "uKVeTbj0O6ca7CnOrZXx",
+   "ad": "Zeynep (derin)",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "ANNE": {
+   "id": "EaGhLW8G52a4yYz9ESds",
+   "ad": "Saadet",
+   "stability": 0.38,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "BABA": {
+   "id": "mF7tIc9VLrznhGooGjaT",
+   "ad": "Seyfullah",
+   "stability": 0.42,
+   "similarity": 0.8,
+   "perde": 1.0
+  },
+  "SIRIN": {
+   "id": "aEJD8mYP0nuof1XHShVY",
+   "ad": "Gözde Arıkan",
+   "stability": 0.36,
+   "similarity": 0.8,
+   "perde": 0.97
+  },
+  "JANDARMA": {
+   "id": "EIuJfd0NUv7GNv06zwJi",
+   "ad": "Atakan",
+   "stability": 0.45,
+   "similarity": 0.8,
+   "perde": 1.0
+  }
+ },
+ "replikler": [
+  {
+   "id": "L01",
+   "cekim": 1,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Karanlıkta Berfin'in / sesini takip ettim.",
+   "tts": "[whispers] Karanlıkta Berfin'in sesini takip ettim."
+  },
+  {
+   "id": "L02",
+   "cekim": 2,
+   "kim": "BERFIN",
+   "tur": "konusma",
+   "altyazi": "Abla! / Buradayım!",
+   "tts": "[screams] Abla! Buradayım!"
+  },
+  {
+   "id": "L03",
+   "cekim": 3,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Yaklaşma! / O benim evimin kızı!",
+   "tts": "[shouting] Yaklaşma! O benim evimin kızı!"
+  },
+  {
+   "id": "L04",
+   "cekim": 4,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Hiçbir kız / kimsenin malı değil!",
+   "tts": "[defiant] Hiçbir kız kimsenin malı değil!"
+  },
+  {
+   "id": "L05",
+   "cekim": 5,
+   "kim": "GULIZAR",
+   "tur": "konusma",
+   "altyazi": "On yıl kilitledin beni. / Bitti, Hüsnü.",
+   "tts": "[firm] On yıl kilitledin beni. Bitti, Hüsnü."
+  },
+  {
+   "id": "L06",
+   "cekim": 6,
+   "kim": "SIRIN",
+   "tur": "konusma",
+   "altyazi": "Beni de unuttun mu, / ağa?",
+   "tts": "[cold] Beni de unuttun mu, ağa?"
+  },
+  {
+   "id": "L07",
+   "cekim": 7,
+   "kim": "HUSNU",
+   "tur": "konusma",
+   "altyazi": "Şirin? / Sen öldün!",
+   "tts": "[terrified] Şirin? Sen öldün!"
+  },
+  {
+   "id": "L08",
+   "cekim": 8,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Yeter oğlum. / Bırak o çocuğu.",
+   "tts": "[firm, sad] Yeter oğlum. Bırak o çocuğu."
+  },
+  {
+   "id": "L09",
+   "cekim": 9,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Annesinin sesiyle / eli gevşedi.",
+   "tts": "[quiet] Annesinin sesiyle eli gevşedi."
+  },
+  {
+   "id": "L10",
+   "cekim": 10,
+   "kim": "JANDARMA",
+   "tur": "konusma",
+   "altyazi": "Jandarma! / Kıpırdama!",
+   "tts": "[shouting] Jandarma! Kıpırdama!"
+  },
+  {
+   "id": "L11",
+   "cekim": 11,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Bu kez buz değil, / adalet onu tuttu.",
+   "tts": "[quiet] Bu kez buz değil, adalet onu tuttu."
+  },
+  {
+   "id": "L12",
+   "cekim": 12,
+   "kim": "HATICE",
+   "tur": "konusma",
+   "altyazi": "Ben de on altı yaşındaydım. / Kimse beni korumadı.",
+   "tts": "[crying] Ben de on altı yaşındaydım... Kimse beni korumadı."
+  },
+  {
+   "id": "L13",
+   "cekim": 13,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "O odanın kilidini / dört gelin birlikte kırdık.",
+   "tts": "[proud] O odanın kilidini dört gelin birlikte kırdık."
+  },
+  {
+   "id": "L15",
+   "cekim": 15,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "On yıl sonra / o okula geri döndüm.",
+   "tts": "[warm] On yıl sonra o okula geri döndüm."
+  },
+  {
+   "id": "L16",
+   "cekim": 16,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "Günaydın kızlar. / Defterlerinizi açın.",
+   "tts": "[warm] Günaydın kızlar. Defterlerinizi açın."
+  },
+  {
+   "id": "L17",
+   "cekim": 17,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Berfin doktor olmak için / şehre gitti.",
+   "tts": "[warm] Berfin doktor olmak için şehre gitti."
+  },
+  {
+   "id": "L18",
+   "cekim": 18,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Annelerimiz hâlâ / aynı sofrada.",
+   "tts": "[smiling] Annelerimiz hâlâ aynı sofrada."
+  },
+  {
+   "id": "L19",
+   "cekim": 19,
+   "kim": "ZELAL",
+   "tur": "ic",
+   "altyazi": "Konak şimdi / kızların kütüphanesi.",
+   "tts": "[warm] Konak şimdi kızların kütüphanesi."
+  },
+  {
+   "id": "L20",
+   "cekim": 20,
+   "kim": "ZELAL",
+   "tur": "konusma",
+   "altyazi": "On altı yaşındaydım. / Ama hikâyem orada bitmedi.",
+   "tts": "[calm, proud] On altı yaşındaydım... Ama hikâyem orada bitmedi."
+  }
+ ]
+}
