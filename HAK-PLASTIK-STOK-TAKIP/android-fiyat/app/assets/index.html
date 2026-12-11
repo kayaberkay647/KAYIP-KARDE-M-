@@ -237,7 +237,7 @@ function writeLocal(list, info) {
   const m = { toplam: list.length, guncelleme: new Date().toISOString(), dosya: info?.dosya ?? meta?.dosya ?? '' };
   try { localStorage.setItem(KEY, JSON.stringify(list.map(clean))); localStorage.setItem(MKEY, JSON.stringify(m)); }
   catch { throw new Error('Telefon hafızası dolu olabilir'); }
-  meta = m; showMeta();
+  meta = m; showMeta(); lanPublish(list);
 }
 async function saveAll(list, info) { writeLocal(list, info); }
 async function saveOne() { writeLocal(items); }
@@ -291,7 +291,7 @@ const adminMenu = () => open(`<h3>Yönetici</h3>
   <div class="acts"><button class="btn pri" id="pickXl">Excel'den ürün yükle</button><button class="btn" id="newP">Ürün ekle</button></div>
   <div class="lock">🔒 Excel'deki alış ve toptan fiyatlar uygulamaya alınmaz; çalışanlar sadece perakende fiyatı ve stoğu görür.</div>
   <h3 style="margin-top:18px">Çalışanların telefonlarını güncelle</h3>
-  <p class="meta">Önce güncel Excel'i buraya yükleyin, sonra <b>Çalışanlara gönder</b> ile listeyi mağazanın WhatsApp grubuna gönderin. Çalışanlar dosyaya dokunup <b>HAK Fiyat Gör</b>'ü seçince listeleri güncellenir. Dosyada sadece ürün adı, kod, barkod, perakende fiyat ve stok vardır.</p>
+  <p class="meta">📶 Mağaza Wi-Fi'ındaki telefonlar, uygulama açıkken yeni listeyi bu telefondan <b>kendiliğinden</b> alır (yaklaşık 15 saniye içinde). Wi-Fi dışındaki telefonlar için: önce güncel Excel'i buraya yükleyin, sonra <b>Çalışanlara gönder</b> ile listeyi mağazanın WhatsApp grubuna gönderin. Çalışanlar dosyaya dokunup <b>HAK Fiyat Gör</b>'ü seçince listeleri güncellenir. Dosyada sadece ürün adı, kod, barkod, perakende fiyat ve stok vardır.</p>
   <div class="acts"><button class="btn pri" id="sendPkg" ${items.length ? '' : 'disabled'}>📤 Çalışanlara gönder</button></div>
   <div class="acts"><button class="btn" id="chPin">Şifreyi değiştir</button><button class="btn" id="lockBtn">Kilitle (çıkış)</button></div>
   <div class="acts"><button class="btn dan" id="clearAll" ${items.length ? '' : 'disabled'}>Tüm listeyi sil</button></div>
@@ -400,7 +400,7 @@ $('#xlFile').addEventListener('change', async (e) => {
           const m = new Map(list.map((x) => [key(x), x]));
           for (const it of plan) { const ex = m.get(key(it)); if (ex) Object.assign(ex, { ...it, f: it.f ?? ex.f, k: it.k || ex.k, b: it.b || ex.b }); else { list.push(it); m.set(key(it), it); } }
         }
-        try { await saveAll(list, { dosya: fileName }); items = list; index(); renderList(); open(`<h3>✓ ${list.length} ürün yüklendi</h3><p class="meta">Çalışanların telefonları da güncellensin mi? Listeyi WhatsApp grubuna gönderin; çalışanlar dosyaya dokununca güncellenir.</p><div class="acts"><button class="btn" data-close>Sonra</button><button class="btn pri" id="sendPkg">📤 Çalışanlara gönder</button></div>`); }
+        try { await saveAll(list, { dosya: fileName }); items = list; index(); renderList(); open(`<h3>✓ ${list.length} ürün yüklendi</h3><p class="meta">Mağaza Wi-Fi'ında uygulaması açık telefonlar yeni listeyi kendiliğinden alır. Wi-Fi'da olmayanlar için listeyi WhatsApp grubuna gönderebilirsiniz.</p><div class="acts"><button class="btn" data-close>Sonra</button><button class="btn pri" id="sendPkg">📤 Çalışanlara gönder</button></div>`); }
         catch (err) { ev.target.disabled = false; $('#ierr').textContent = err.code === 'quota_exceeded' ? 'Depolama sınırı doldu.' : 'Yüklenemedi: ' + (err.message || err.code) + '. Tekrar deneyin.'; }
       });
     };
@@ -410,10 +410,16 @@ $('#xlFile').addEventListener('change', async (e) => {
 
 // ---- Çalışanlara liste gönderme / alma ----
 const PTIP = 'hak-fiyat-liste';
+const paketText = (tarih, list = items) => JSON.stringify({ tip: PTIP, surum: 1, tarih, dosya: meta?.dosya || '', urunler: list.map(clean) });
+// Mağaza Wi-Fi'ı: bu telefondaki listeyi aynı ağdaki diğer HAK Fiyat Gör telefonlarına sunar (boş liste paylaşılmaz)
+function lanPublish(list = items) {
+  try { if (window.Android?.lanPublish && list.length && meta?.guncelleme && Android.lanTarih() !== meta.guncelleme) Android.lanPublish(meta.guncelleme, paketText(meta.guncelleme, list)); } catch {}
+}
+window.hakLanCheck = () => { try { const t = window.Android?.lanPending?.(); if (t) applyPaket(t, false, true); } catch {} };
 function sendPaket() {
   if (!items.length) return toast('Listede ürün yok');
   const tarih = meta?.guncelleme || new Date().toISOString();
-  const txt = JSON.stringify({ tip: PTIP, surum: 1, tarih, dosya: meta?.dosya || '', urunler: items.map(clean) });
+  const txt = paketText(tarih);
   const d = new Date(tarih), p2 = (n) => String(n).padStart(2, '0');
   const name = `HAK-Fiyat-Listesi_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}_${p2(d.getHours())}-${p2(d.getMinutes())}.json`;
   if (window.Android?.shareFile) {
@@ -425,13 +431,15 @@ function sendPaket() {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
 }
-function applyPaket(txt, force) {
+function applyPaket(txt, force, silent) {
   let pk;
   try { pk = JSON.parse(txt); } catch { pk = null; }
   if (!pk || pk.tip !== PTIP || !Array.isArray(pk.urunler)) {
+    if (silent) return false;
     open(`<h3>Bu dosya liste dosyası değil</h3><p class="meta">Yöneticinin <b>Çalışanlara gönder</b> ile gönderdiği <b>HAK-Fiyat-Listesi…json</b> dosyasını seçin. Excel dosyası sadece Yönetici bölümünden yüklenir.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
     return false;
   }
+  if (silent && meta?.guncelleme && !(pk.tarih > meta.guncelleme)) return false;
   if (!force && meta?.guncelleme && pk.tarih && pk.tarih < meta.guncelleme) {
     window._eskiPaket = txt;
     open(`<h3>Bu liste daha eski</h3><p class="meta">Dosyadaki liste ${esc(fmtDate(pk.tarih))} tarihli; telefondaki liste ${esc(fmtDate(meta.guncelleme))} tarihli. Daha yeni bir dosya gönderilmiş olabilir.</p><div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="eskiYukle">Yine de yükle</button></div>`);
@@ -442,7 +450,12 @@ function applyPaket(txt, force) {
     const list = pk.urunler.filter((x) => x && x.a).map(clean);
     const m = { toplam: list.length, guncelleme: pk.tarih || new Date().toISOString(), dosya: pk.dosya || '', paket: 1 };
     localStorage.setItem(KEY, JSON.stringify(list)); localStorage.setItem(MKEY, JSON.stringify(m));
-    items = list; meta = m; index(); showMeta(); current = null; showProduct(null); $('#q').value = ''; renderList();
+    const cur = current; items = list; meta = m; index(); showMeta(); lanPublish(list);
+    if (silent) {
+      const again = cur && (find(cur.b) || find(cur.k)); current = null; showProduct(again || null); if (!again) renderList();
+      toast(`Liste güncellendi: ${list.length} ürün`); return true;
+    }
+    current = null; showProduct(null); $('#q').value = ''; renderList();
     open(`<h3>✓ Liste güncellendi</h3><p><b>${list.length}</b> ürün · ${esc(fmtDate(m.guncelleme))}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
     return true;
   } catch { open(`<h3>Liste kaydedilemedi</h3><p class="meta">Telefon hafızası dolu olabilir.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`); return false; }
@@ -450,7 +463,8 @@ function applyPaket(txt, force) {
 window.hakPaketCheck = () => { try { const t = window.Android?.pendingPaket?.(); if (t) applyPaket(t); } catch {} };
 $('#updBtn').addEventListener('click', () => open(`<h3>Listeyi güncelle</h3>
   <p class="meta">Telefondaki liste: <b>${items.length}</b> ürün · ${esc(fmtDate(meta?.guncelleme))}</p>
-  <p>Yönetici WhatsApp'tan <b>HAK-Fiyat-Listesi</b> dosyası gönderdiğinde dosyaya dokunun ve <b>HAK Fiyat Gör</b>'ü seçin. Liste kendiliğinden güncellenir.</p>
+  ${window.Android?.lanPeers ? `<div class="lock">📶 Mağaza Wi-Fi'ında uygulaması açık <b>${Android.lanPeers()}</b> telefon görünüyor. Aynı Wi-Fi'daki telefonlar en yeni listeyi birbirinden kendiliğinden alır.</div>` : ''}
+  <p>Wi-Fi dışındaysanız: yönetici WhatsApp'tan <b>HAK-Fiyat-Listesi</b> dosyası gönderdiğinde dosyaya dokunun ve <b>HAK Fiyat Gör</b>'ü seçin. Liste kendiliğinden güncellenir.</p>
   <p class="meta">Dosyayı daha önce indirdiyseniz buradan da seçebilirsiniz.</p>
   <div class="acts"><button class="btn" data-close>Kapat</button><button class="btn pri" id="pickPkg">Liste dosyasını seç</button></div>`));
 document.addEventListener('click', (e) => { if (e.target.id === 'pickPkg') { $('#pkgFile').value = ''; $('#pkgFile').click(); } });
@@ -471,7 +485,7 @@ if (HZ && HZ.urunler && HZ.urunler.length && (!meta || (meta.hazir && meta.hazir
 }
 index(); showMeta();
 if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yüklenmedi.<br>Yöneticinin WhatsApp\'tan gönderdiği liste dosyasına dokunun ya da <b>Güncelle</b> düğmesine basın.</div>';
-hakPaketCheck();
+hakPaketCheck(); lanPublish();
 }
 </script>
 </body>

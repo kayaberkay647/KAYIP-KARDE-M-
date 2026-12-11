@@ -39,6 +39,8 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> fileCallback;
     private volatile String pendingPaket;
     private boolean pageLoaded;
+    private LanSync lan;
+    private volatile String lanPending;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -110,6 +112,22 @@ public class MainActivity extends Activity {
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
         handleIntent(getIntent());
+        lan = new LanSync(this, text -> runOnUiThread(() -> {
+            lanPending = text;
+            if (pageLoaded) web.evaluateJavascript("window.hakLanCheck && hakLanCheck()", null);
+        }));
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (lan != null) lan.start();
+    }
+
+    @Override
+    protected void onPause() {
+        if (lan != null) lan.stop();
+        super.onPause();
     }
 
     @Override
@@ -182,6 +200,22 @@ public class MainActivity extends Activity {
 
     /** Sayfanın dosya kaydetmesi için köprü: dosyayı İndirilenler klasörüne yazar. */
     private class Bridge {
+        @JavascriptInterface
+        public String lanTarih() { return lan == null ? "" : lan.tarih(); }
+
+        @JavascriptInterface
+        public void lanPublish(String tarih, String text) { if (lan != null) lan.publish(tarih, text); }
+
+        @JavascriptInterface
+        public String lanPending() {
+            String t = lanPending;
+            lanPending = null;
+            return t;
+        }
+
+        @JavascriptInterface
+        public int lanPeers() { return lan == null ? 0 : lan.peerCount(); }
+
         @JavascriptInterface
         public String pendingPaket() {
             String t = pendingPaket;
