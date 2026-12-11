@@ -2,8 +2,15 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>HAK Fiyat Gör</title>
+<meta name="theme-color" content="#0e5a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HAK Fiyat">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <style>
 /* VOICE: tezgâhta müşteriye hızlı cevap veren, sade ve büyük yazılı araç
    IDEA: raf etiketi / fiyat okuyucu cihazı
@@ -14,7 +21,8 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-header{background:var(--brand);color:#fff;padding:14px 16px 18px}
+header{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
+.iosbar{background:#fff7d6;color:#3d3200;font-size:14px;padding:10px 14px;display:flex;gap:10px;align-items:center}.iosbar b{white-space:nowrap}.iosbar button{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:inherit}
 .top{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
 .top h1{font-size:20px;margin:0;flex:1;letter-spacing:-.01em}
 .top small{display:block;font-size:12.5px;font-weight:400;opacity:.8}
@@ -237,7 +245,7 @@ function writeLocal(list, info) {
   const m = { toplam: list.length, guncelleme: new Date().toISOString(), dosya: info?.dosya ?? meta?.dosya ?? '' };
   try { localStorage.setItem(KEY, JSON.stringify(list.map(clean))); localStorage.setItem(MKEY, JSON.stringify(m)); }
   catch { throw new Error('Telefon hafızası dolu olabilir'); }
-  meta = m; showMeta(); lanPublish(list);
+  meta = m; showMeta(); lanPublish(list); schedulePublish();
 }
 async function saveAll(list, info) { writeLocal(list, info); }
 async function saveOne() { writeLocal(items); }
@@ -290,8 +298,14 @@ const adminMenu = () => open(`<h3>Yönetici</h3>
   <p class="meta">Listede <b>${items.length}</b> ürün var · son güncelleme ${esc(fmtDate(meta?.guncelleme))}${meta?.dosya ? ' · ' + esc(meta.dosya) : ''}</p>
   <div class="acts"><button class="btn pri" id="pickXl">Excel'den ürün yükle</button><button class="btn" id="newP">Ürün ekle</button></div>
   <div class="lock">🔒 Excel'deki alış ve toptan fiyatlar uygulamaya alınmaz; çalışanlar sadece perakende fiyatı ve stoğu görür.</div>
-  <h3 style="margin-top:18px">Çalışanların telefonlarını güncelle</h3>
-  <p class="meta">📶 Mağaza Wi-Fi'ındaki telefonlar, uygulama açıkken yeni listeyi bu telefondan <b>kendiliğinden</b> alır (yaklaşık 15 saniye içinde). Wi-Fi dışındaki telefonlar için: önce güncel Excel'i buraya yükleyin, sonra <b>Çalışanlara gönder</b> ile listeyi mağazanın WhatsApp grubuna gönderin. Çalışanlar dosyaya dokunup <b>HAK Fiyat Gör</b>'ü seçince listeleri güncellenir. Dosyada sadece ürün adı, kod, barkod, perakende fiyat ve stok vardır.</p>
+  <h3 style="margin-top:18px">🌐 İnternetten herkese gönderme</h3>
+  ${localStorage.getItem(TKEY)
+    ? `<p class="meta">Açık ✓ Excel yüklediğinizde veya ürün değiştirdiğinizde liste kendiliğinden internete gönderilir; Android ve iPhone'lar Wi-Fi'da da mobil veride de en geç birkaç dakikada alır.</p><p class="meta" id="pubSt">${esc(pubYazi())}</p>
+       <div class="acts"><button class="btn pri" id="pubNow" ${items.length ? '' : 'disabled'}>Şimdi herkese gönder</button><button class="btn" id="tokDel">Bağlantıyı kaldır</button></div>`
+    : `<p class="meta">Henüz ayarlanmadı. Bir kere ayarlarsanız Excel yüklediğinizde liste tüm telefonlara internetten (mobil veri dahil) kendiliğinden gider.</p>
+       <div class="acts"><button class="btn pri" id="tokSet">İnternet bağlantısını ayarla</button></div>`}
+  <h3 style="margin-top:18px">Diğer yollar</h3>
+  <p class="meta">📶 Mağaza Wi-Fi'ındaki Android telefonlar yeni listeyi birbirinden de alır. İnternet yoksa: önce güncel Excel'i buraya yükleyin, sonra <b>Çalışanlara gönder</b> ile listeyi mağazanın WhatsApp grubuna gönderin. Çalışanlar dosyaya dokunup <b>HAK Fiyat Gör</b>'ü seçince listeleri güncellenir. Dosyada sadece ürün adı, kod, barkod, perakende fiyat ve stok vardır.</p>
   <div class="acts"><button class="btn pri" id="sendPkg" ${items.length ? '' : 'disabled'}>📤 Çalışanlara gönder</button></div>
   <div class="acts"><button class="btn" id="chPin">Şifreyi değiştir</button><button class="btn" id="lockBtn">Kilitle (çıkış)</button></div>
   <div class="acts"><button class="btn dan" id="clearAll" ${items.length ? '' : 'disabled'}>Tüm listeyi sil</button></div>
@@ -300,6 +314,10 @@ document.addEventListener('click', async (e) => {
   if (e.target.id === 'pickXl') { $('#xlFile').value = ''; $('#xlFile').click(); }
   if (e.target.id === 'newP') editForm(null);
   if (e.target.id === 'sendPkg') sendPaket();
+  if (e.target.id === 'tokSet') tokenForm();
+  if (e.target.id === 'tokDel') { localStorage.removeItem(TKEY); toast('İnternet bağlantısı kaldırıldı'); adminMenu(); }
+  if (e.target.id === 'pubNow') { e.target.disabled = true; publishCloud(true).then((r) => toast(r === 'zaten' ? 'İnternetteki liste zaten güncel' : '✓ Herkese gönderildi')).catch((err) => toast(pubHata(err))).finally(() => { e.target.disabled = false; }); }
+  if (e.target.id === 'bulutKontrol') { const el = $('#bulutSt'); if (el) el.textContent = '🌐 Kontrol ediliyor…'; cloudCheck().then(() => { const x = $('#bulutSt'); if (x) x.textContent = '🌐 ' + bulutYazi(); }); }
   if (e.target.id === 'lockBtn') { isOwner = false; $('#adminBtn').textContent = 'Yönetici'; close(); if (current) showProduct(current); toast('Yönetici kilitlendi'); }
   if (e.target.id === 'chPin') { localStorage.removeItem(PKEY); isOwner = false; $('#adminBtn').textContent = 'Yönetici'; close(); $('#adminBtn').click(); }
   if (e.target.id === 'clearAll') {
@@ -400,7 +418,7 @@ $('#xlFile').addEventListener('change', async (e) => {
           const m = new Map(list.map((x) => [key(x), x]));
           for (const it of plan) { const ex = m.get(key(it)); if (ex) Object.assign(ex, { ...it, f: it.f ?? ex.f, k: it.k || ex.k, b: it.b || ex.b }); else { list.push(it); m.set(key(it), it); } }
         }
-        try { await saveAll(list, { dosya: fileName }); items = list; index(); renderList(); open(`<h3>✓ ${list.length} ürün yüklendi</h3><p class="meta">Mağaza Wi-Fi'ında uygulaması açık telefonlar yeni listeyi kendiliğinden alır. Wi-Fi'da olmayanlar için listeyi WhatsApp grubuna gönderebilirsiniz.</p><div class="acts"><button class="btn" data-close>Sonra</button><button class="btn pri" id="sendPkg">📤 Çalışanlara gönder</button></div>`); }
+        try { await saveAll(list, { dosya: fileName }); items = list; index(); renderList(); open(`<h3>✓ ${list.length} ürün yüklendi</h3>${localStorage.getItem(TKEY) ? '<p id="pubSt">🌐 İnternetten herkese gönderiliyor…</p>' : '<p class="meta">İnternetten kendiliğinden gitmesi için Yönetici bölümünden <b>İnternet bağlantısını ayarla</b>. Şimdilik listeyi WhatsApp grubuna gönderebilirsiniz.</p>'}<div class="acts"><button class="btn" data-close>Sonra</button><button class="btn pri" id="sendPkg">📤 Çalışanlara gönder</button></div>`); }
         catch (err) { ev.target.disabled = false; $('#ierr').textContent = err.code === 'quota_exceeded' ? 'Depolama sınırı doldu.' : 'Yüklenemedi: ' + (err.message || err.code) + '. Tekrar deneyin.'; }
       });
     };
@@ -428,7 +446,9 @@ function sendPaket() {
     const r = Android.shareFile(name, 'application/json', btoa(bin));
     if (r) toast(r);
   } else {
-    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    const file = new File([txt], name, { type: 'application/json' });
+    if (navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file], title: 'HAK Fiyat Gör listesi' }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
   }
 }
 function applyPaket(txt, force, silent) {
@@ -463,12 +483,106 @@ function applyPaket(txt, force, silent) {
 window.hakPaketCheck = () => { try { const t = window.Android?.pendingPaket?.(); if (t) applyPaket(t); } catch {} };
 $('#updBtn').addEventListener('click', () => open(`<h3>Listeyi güncelle</h3>
   <p class="meta">Telefondaki liste: <b>${items.length}</b> ürün · ${esc(fmtDate(meta?.guncelleme))}</p>
+  <div class="lock" id="bulutSt">🌐 ${bulutYazi()}</div>
+  <div class="acts" style="margin-top:6px"><button class="btn" id="bulutKontrol">İnternetten şimdi kontrol et</button></div>
   ${window.Android?.lanPeers ? `<div class="lock">📶 Mağaza Wi-Fi'ında uygulaması açık <b>${Android.lanPeers()}</b> telefon görünüyor. Aynı Wi-Fi'daki telefonlar en yeni listeyi birbirinden kendiliğinden alır.</div>` : ''}
-  <p>Wi-Fi dışındaysanız: yönetici WhatsApp'tan <b>HAK-Fiyat-Listesi</b> dosyası gönderdiğinde dosyaya dokunun ve <b>HAK Fiyat Gör</b>'ü seçin. Liste kendiliğinden güncellenir.</p>
-  <p class="meta">Dosyayı daha önce indirdiyseniz buradan da seçebilirsiniz.</p>
+  <p class="meta">İnternet yoksa: yönetici WhatsApp'tan <b>HAK-Fiyat-Listesi</b> dosyası gönderdiğinde dosyaya dokunun ve <b>HAK Fiyat Gör</b>'ü seçin. Dosyayı buradan da seçebilirsiniz.</p>
   <div class="acts"><button class="btn" data-close>Kapat</button><button class="btn pri" id="pickPkg">Liste dosyasını seç</button></div>`));
 document.addEventListener('click', (e) => { if (e.target.id === 'pickPkg') { $('#pkgFile').value = ''; $('#pkgFile').click(); } });
 $('#pkgFile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; if (/\.(xlsx|xls|xlsm|csv|ods)$/i.test(f.name)) { applyPaket(''); return; } applyPaket(await f.text()); });
+
+// ---- İnternetten güncelleme (GitHub üzerinde; sadece perakende verisi) ----
+const BULUT = { sahip: 'kayaberkay647', depo: 'kayip-karde-m-', dal: 'ccr-1d32cf51-lg585i', klasor: 'docs/fiyat/veri' };
+const RAW = `https://raw.githubusercontent.com/${BULUT.sahip}/${BULUT.depo}/${BULUT.dal}/${BULUT.klasor}/`;
+const GHAPI = `https://api.github.com/repos/${BULUT.sahip}/${BULUT.depo}/contents/${BULUT.klasor}/`;
+const TKEY = 'hak-fiyat-github-v1', SKEY = 'hak-fiyat-bulut-durum-v1';
+let bulutSon = null, bulutHata = false;
+const saat = (d) => d ? new Date(d).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : '';
+const bulutYazi = () => bulutSon ? (bulutHata ? `İnternete ulaşılamadı (son deneme ${saat(bulutSon)}). Liste telefondakiyle devam ediyor.` : `İnternetten son kontrol ${saat(bulutSon)} ✓ Yeni liste olunca kendiliğinden gelir.`) : 'İnternetten henüz kontrol edilmedi.';
+async function cloudCheck() {
+  try {
+    const r = await fetch(RAW + 'meta.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    if (!r.ok) throw new Error(String(r.status));
+    const m = await r.json(); bulutSon = new Date(); bulutHata = false;
+    if (m && m.tarih && /^liste-[\w-]+\.json$/.test(m.dosya || '') && (!meta?.guncelleme || m.tarih > meta.guncelleme)) {
+      const l = await fetch(RAW + m.dosya, { cache: 'no-store' });
+      if (l.ok) applyPaket(await l.text(), false, true);
+    }
+  } catch { bulutSon = new Date(); bulutHata = true; }
+}
+const b64u = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+const unb64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(String(b || '').replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+async function gh(path, method = 'GET', body) {
+  const tok = localStorage.getItem(TKEY); if (!tok) throw Object.assign(new Error('anahtar yok'), { status: 0 });
+  const url = GHAPI + path + (method === 'GET' ? `?ref=${encodeURIComponent(BULUT.dal)}&t=${Date.now()}` : '');
+  const r = await fetch(url, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 404 && method === 'GET') return null;
+  if (!r.ok) throw Object.assign(new Error('GitHub ' + r.status), { status: r.status });
+  return r.status === 204 ? {} : r.json();
+}
+async function ghPut(path, text, message, sha) {
+  const body = { message, content: b64u(text), branch: BULUT.dal, ...(sha ? { sha } : {}) };
+  try { return await gh(path, 'PUT', body); }
+  catch (e) { if (e.status !== 409 && e.status !== 422) throw e; const cur = await gh(path); return gh(path, 'PUT', { ...body, ...(cur?.sha ? { sha: cur.sha } : {}) }); }
+}
+const pubHata = (e) => e?.status === 401 ? 'İnternete gönderilemedi: anahtar hatalı veya süresi dolmuş' : e?.status === 403 || e?.status === 404 ? 'İnternete gönderilemedi: anahtarın yazma izni yok' : e?.status === 0 ? 'İnternet bağlantısı ayarlanmamış' : 'İnternete gönderilemedi (internet bağlantısını kontrol edin)';
+const pubYazi = () => { try { const d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (!d) return 'Henüz gönderilmedi.'; return d.ok ? `Son gönderim: ${fmtDate(d.zaman)} ✓ (${d.toplam} ürün)` : `Son deneme başarısız: ${fmtDate(d.zaman)} – ${d.hata}`; } catch { return ''; } };
+function setPub(d) { try { localStorage.setItem(SKEY, JSON.stringify({ ...d, zaman: new Date().toISOString() })); } catch {} const el = $('#pubSt'); if (el) el.textContent = (d.ok ? '🌐 ' : '⚠️ ') + (d.ok ? (d.zaten ? 'İnternetteki liste zaten güncel ✓' : `İnternetten herkese gönderildi ✓ (${d.toplam} ürün)`) : d.hata); }
+let pubTimer = null, pubBusy = false;
+function schedulePublish() { if (!localStorage.getItem(TKEY)) return; clearTimeout(pubTimer); pubTimer = setTimeout(() => publishCloud().then((r) => { if (r === 'gonderildi') toast('✓ Liste internetten herkese gönderildi'); }).catch((e) => toast(pubHata(e))), 1500); }
+async function publishCloud() {
+  if (pubBusy) { schedulePublish(); return 'bekle'; }
+  if (!items.length || !meta?.guncelleme) return 'bos';
+  pubBusy = true; const tarih = meta.guncelleme, list = items;
+  try {
+    const old = await gh('meta.json');
+    let om = null; try { om = old ? JSON.parse(unb64(old.content)) : null; } catch { om = null; }
+    if (om?.tarih && om.tarih >= tarih) { setPub({ ok: true, zaten: true, toplam: om.toplam }); return 'zaten'; }
+    const name = 'liste-' + tarih.replace(/[^0-9A-Za-z]/g, '-') + '.json';
+    const put = await ghPut(name, paketText(tarih, list), `Fiyat listesi: ${list.length} ürün`);
+    await ghPut('meta.json', JSON.stringify({ tarih, dosya: name, toplam: list.length, sha: put.content.sha }), 'Fiyat listesi bilgisi', old?.sha);
+    if (om?.dosya && om.dosya !== name && om.sha) gh(om.dosya, 'DELETE', { message: 'Eski fiyat listesi silindi', sha: om.sha, branch: BULUT.dal }).catch(() => {});
+    setPub({ ok: true, toplam: list.length }); return 'gonderildi';
+  } catch (e) { setPub({ ok: false, hata: pubHata(e) }); throw e; }
+  finally { pubBusy = false; }
+}
+function tokenForm() {
+  open(`<h3>İnternet bağlantısını ayarla</h3>
+  <p class="meta">Bir kere yapılır. GitHub hesabınızda, sadece bu uygulamanın listesini güncelleyebilen bir anahtar oluşturup buraya yapıştıracaksınız.</p>
+  <ol class="meta" style="padding-left:20px;line-height:1.55">
+    <li>Telefonda veya bilgisayarda <b>github.com</b>'a girip hesabınızla giriş yapın.</li>
+    <li>Sağ üstte profil resminiz → <b>Settings</b> → en altta <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+    <li><b>Token name</b>: HAK Fiyat. <b>Expiration</b>: en uzun süreyi seçin.</li>
+    <li><b>Repository access</b>: <b>Only select repositories</b> → <b>kayip-karde-m-</b>'yi seçin.</li>
+    <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b>: <b>Read and write</b>.</li>
+    <li>En altta <b>Generate token</b>'a basın ve çıkan <b>github_pat_…</b> ile başlayan anahtarı kopyalayın.</li>
+  </ol>
+  <form id="tokf"><label class="f">Anahtar<input name="t" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label><p class="err" id="terr"></p>
+  <div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Kaydet ve dene</button></div></form>
+  <p class="meta">Anahtar sadece bu telefonda, yönetici şifresinin arkasında saklanır. Çalışanların telefonlarına anahtar gerekmez.</p>`);
+  $('#tokf').addEventListener('submit', async (e) => {
+    e.preventDefault(); const t = String(new FormData(e.target).get('t') || '').trim(); const btn = e.target.querySelector('.pri');
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)) { $('#terr').textContent = 'Anahtar github_pat_ ile başlamalı. Tamamını kopyaladığınızdan emin olun.'; return; }
+    btn.disabled = true; $('#terr').textContent = ''; const prev = localStorage.getItem(TKEY); localStorage.setItem(TKEY, t);
+    try {
+      await gh('meta.json');
+      const r = await publishCloud();
+      open(`<h3>✓ İnternet bağlantısı hazır</h3><p>${r === 'gonderildi' ? `Listeniz (${items.length} ürün) internetten herkese gönderildi.` : 'Bağlantı çalışıyor.'}</p><p class="meta">Bundan sonra Excel yüklediğinizde liste kendiliğinden tüm telefonlara gider.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    } catch (err) {
+      if (prev) localStorage.setItem(TKEY, prev); else localStorage.removeItem(TKEY);
+      btn.disabled = false; $('#terr').textContent = err.status === 401 ? 'Anahtar kabul edilmedi. Yeniden kopyalayıp deneyin.' : (err.status === 403 || err.status === 404) ? 'Anahtarın bu depoya yazma izni yok. Adım 4 ve 5\'i kontrol edin.' : 'Bağlanılamadı. İnternet bağlantısını kontrol edip tekrar deneyin.';
+    }
+  });
+}
+
+// ---- iPhone: ana ekrana ekleme ipucu ve çevrimdışı çalışma ----
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && location.protocol === 'https:' && !localStorage.getItem('hak-ios-ipucu')) {
+  const bar = document.createElement('div'); bar.className = 'iosbar';
+  bar.innerHTML = '<span>📲 Uygulama gibi kullanmak için Safari\'de alttaki <b>Paylaş ⬆︎</b> → <b>Ana Ekrana Ekle</b></span><button aria-label="Kapat">×</button>';
+  bar.querySelector('button').onclick = () => { bar.remove(); localStorage.setItem('hak-ios-ipucu', '1'); };
+  document.querySelector('header').after(bar);
+}
 
 // ---- Başlat ----
 try { items = (JSON.parse(localStorage.getItem(KEY) || '[]') || []).map((x) => ({ ...x })); } catch { items = []; }
@@ -484,8 +598,11 @@ if (HZ && HZ.urunler && HZ.urunler.length && (!meta || (meta.hazir && meta.hazir
   } catch {}
 }
 index(); showMeta();
-if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yüklenmedi.<br>Yöneticinin WhatsApp\'tan gönderdiği liste dosyasına dokunun ya da <b>Güncelle</b> düğmesine basın.</div>';
+if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi internetten indiriliyor…<br>İnternet yoksa yöneticinin gönderdiği liste dosyasını <b>Güncelle</b> düğmesinden açın.</div>';
 hakPaketCheck(); lanPublish();
+cloudCheck().then(() => { if (!items.length && bulutHata) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yok ve internete ulaşılamadı.<br>İnternete bağlanınca liste kendiliğinden gelir.</div>'; });
+setInterval(() => { if (!document.hidden) cloudCheck(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cloudCheck(); });
 }
 </script>
 </body>

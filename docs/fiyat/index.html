@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HAK Fiyat Gör</title>
+<meta name="theme-color" content="#0e5a8a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="HAK Fiyat">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+/* VOICE: tezgâhta müşteriye hızlı cevap veren, sade ve büyük yazılı araç
+   IDEA: raf etiketi / fiyat okuyucu cihazı
+   PICTURE: büyük barkod okut düğmesi ve okunan ürünün dev fiyat etiketi
+   COLOUR/TYPE: HAK mavisi #0e5a8a zemin, beyaz etiket, sarı fiyat vurgusu #ffd23f; Inter
+   LAYOUT: tek sütun; üstte arama + okut, altta sonuç kartı ve liste */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f6,#0d1318);--card:light-dark(#fff,#172029);--ink:light-dark(#121a22,#e9eef3);--mut:light-dark(#5a6673,#97a3b0);--line:light-dark(#dde3ea,#26313c);--brand:#0e5a8a;--brand2:#0a4269;--tag:#ffd23f;--ok:light-dark(#137333,#6fdc8c);--oksoft:light-dark(#e6f4ea,#13301d);--bad:light-dark(#b42318,#ff8a80);--badsoft:light-dark(#fdecea,#3a1c1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+header{background:var(--brand);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 18px}
+.iosbar{background:#fff7d6;color:#3d3200;font-size:14px;padding:10px 14px;display:flex;gap:10px;align-items:center}.iosbar b{white-space:nowrap}.iosbar button{margin-left:auto;border:0;background:none;font-size:20px;padding:0 4px;color:inherit}
+.top{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
+.top h1{font-size:20px;margin:0;flex:1;letter-spacing:-.01em}
+.top small{display:block;font-size:12.5px;font-weight:400;opacity:.8}
+.hbtn{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
+.searchrow{display:flex;gap:10px;max-width:720px;margin:14px auto 0}
+input,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+header input{border:0;font-size:17px}
+input:focus,select:focus,button:focus-visible,label.scan:focus-within{outline:3px solid #7cc2f2;outline-offset:1px}
+label.scan{flex:none;display:flex;align-items:center;gap:8px;background:var(--tag);color:#1d1d1d;border-radius:12px;padding:0 16px;font-weight:700;min-height:50px;cursor:pointer;white-space:nowrap}
+label.scan input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+main{max-width:720px;margin:0 auto;padding:14px 12px 40px;display:grid;gap:12px}
+.note{padding:10px 12px;border-radius:10px;background:light-dark(#fff4d6,#3a2f12);color:light-dark(#8a5a00,#ffcf66);font-size:14px}
+.result{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(10,40,70,.08)}
+.result .head{padding:16px 16px 6px}
+.result h2{margin:0;font-size:24px;line-height:1.2;text-wrap:balance}
+.result .meta{margin-top:4px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding:6px 16px 14px}
+.price b{font-size:clamp(46px,14vw,72px);line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.price span{color:var(--mut);font-size:15px}
+.stockbar{display:flex;align-items:center;gap:10px;padding:14px 16px;font-size:18px;font-weight:650}
+.stockbar.ok{background:var(--oksoft);color:var(--ok)}.stockbar.bad{background:var(--badsoft);color:var(--bad)}
+.stockbar .q{margin-left:auto;font-size:24px;white-space:nowrap}
+.meta{font-size:13.5px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.list{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;width:100%;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font:inherit;cursor:pointer}
+.row .n{font-weight:650}
+.row .p{grid-row:1/3;grid-column:2;text-align:right;font-weight:750;font-size:19px;white-space:nowrap}
+.row .p small{display:block;font-size:12.5px;font-weight:550}
+.row .p small.ok{color:var(--ok)}.row .p small.bad{color:var(--bad)}
+.empty{text-align:center;color:var(--mut);padding:26px 10px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;min-height:48px;font:inherit;font-weight:650;cursor:pointer;flex:1}
+.btn.pri{background:var(--brand);color:#fff;border-color:var(--brand)}
+.btn.dan{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.acts{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:10}
+.sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.panel h3{margin:0 0 10px;font-size:19px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+label.f{font-size:13px;color:var(--mut);display:grid;gap:4px}
+.err{color:var(--bad);font-size:14px;min-height:1em;margin:8px 0 0}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;width:0;background:var(--brand)}
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}.tbl td,.tbl th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}.tbl td.n{text-align:right;white-space:nowrap}
+.chk{display:flex;gap:10px;align-items:flex-start;margin-top:8px;font-size:15px}.chk input{width:22px;min-height:22px;margin-top:2px}
+.lock{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--mut);margin-top:6px}
+button.scan{flex:none;display:flex;align-items:center;gap:8px;background:var(--tag);color:#1d1d1d;border:0;border-radius:12px;padding:0 16px;font:inherit;font-weight:700;min-height:50px;cursor:pointer;white-space:nowrap}
+.cam{position:fixed;inset:0;background:#000;z-index:40;display:none}.cam.open{display:block}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .frame{position:absolute;left:8%;right:8%;top:32%;height:22%;border:3px solid #fff;border-radius:14px;box-shadow:0 0 0 100vmax rgba(0,0,0,.45)}
+.cam .frame::after{content:"";position:absolute;left:6%;right:6%;top:50%;height:2px;background:#ff5252;box-shadow:0 0 8px #ff5252}
+.cam .msg{position:absolute;left:0;right:0;top:calc(32% - 56px);text-align:center;color:#fff;padding:0 20px}
+.cam .bar2{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;gap:10px}
+.cam .bar2 .btn{background:rgba(255,255,255,.92);color:#141a21;border:0}
+.pin{font-size:28px;text-align:center;letter-spacing:.3em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#121a22;color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:30;max-width:90vw}
+.toast.show{opacity:1}
+@media(min-width:700px){.sheet{align-items:center}.panel{max-width:600px;margin:0 auto;border-radius:18px}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1>HAK Fiyat Gör<small id="sub">Yükleniyor…</small></h1><button class="hbtn" id="updBtn">Güncelle</button><button class="hbtn" id="adminBtn">Yönetici</button></div>
+  <div class="searchrow">
+    <input id="q" type="search" placeholder="Ürün adı, kodu veya barkod…" autocomplete="off" enterkeyhint="search">
+    <button class="scan" id="scanBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M14 8v8M17 8v8"/></svg>Okut</button>
+  </div>
+</header>
+<main>
+  <div id="note" class="note" hidden></div>
+  <div id="result"></div>
+  <div class="list" id="list"></div>
+</main>
+<div class="cam" id="camv"><video id="video" playsinline muted></video><div class="msg" id="camMsg"></div><div class="frame"></div>
+  <div class="bar2"><button class="btn" id="torchBtn" hidden>Fener</button><button class="btn" id="camClose">Kapat</button></div></div>
+<div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
+<div class="toast" id="toast"></div>
+<input type="file" id="pkgFile" accept=".json,application/json,application/octet-stream" hidden>
+<input type="file" id="xlFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const tl = (n) => n == null || n === '' || isNaN(n) ? '—' : '₺' + Number(n).toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const qf = (n) => Number(n || 0).toLocaleString('tr-TR', { maximumFractionDigits: 3 });
+const norm = (s) => String(s ?? '').toLocaleLowerCase('tr-TR').replace(/[ışğüöç]/g, (c) => ({ı:'i',ş:'s',ğ:'g',ü:'u',ö:'o',ç:'c'}[c])).replace(/\s+/g, ' ').trim();
+const toast = (t) => { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2600); };
+const note = (t) => { $('#note').hidden = !t; $('#note').textContent = t || ''; };
+const open = (h) => { $('#panel').innerHTML = h; $('#sheet').classList.add('open'); };
+const close = () => $('#sheet').classList.remove('open');
+$('#sheet').addEventListener('click', (e) => { if (e.target.id === 'sheet' || e.target.closest('[data-close]')) close(); });
+const fmtDate = (iso) => iso ? new Date(iso).toLocaleString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—';
+
+// ---- Veri: katalog parçaları (her parça en çok 1500 ürün) ----
+// Ürün: {b: barkod(lar), k: kod, a: ad, u: birim, f: perakende fiyat, s: stok}. Alış/toptan fiyat hiç saklanmaz.
+const CHUNK = 1500;
+let db = null, isOwner = false, items = [], meta = null, byCode = new Map(), current = null;
+function index() {
+  byCode = new Map();
+  for (const it of items) {
+    for (const b of String(it.b || '').split(/[,;\s]+/)) if (b) byCode.set(b, it);
+    if (it.k) byCode.set('k:' + String(it.k).toLowerCase(), it);
+    it._n = norm(`${it.a} ${it.k} ${it.b}`);
+  }
+}
+const find = (code) => { code = String(code || '').trim(); return byCode.get(code) || byCode.get('k:' + code.toLowerCase()) || (/^\d+$/.test(code) && code.length === 12 ? byCode.get('0' + code) : null) || (/^0\d{12}$/.test(code) ? byCode.get(code.slice(1)) : null) || null; };
+
+// ---- Ekran ----
+function showProduct(it) {
+  current = it;
+  if (!it) { $('#result').innerHTML = ''; return; }
+  const yok = !(Number(it.s) > 0);
+  $('#result').innerHTML = `<article class="result">
+    <div class="head"><h2>${esc(it.a)}</h2><div class="meta">${it.k ? 'Kod ' + esc(it.k) : ''}${it.k && it.b ? ' · ' : ''}${it.b ? 'Barkod ' + esc(it.b) : ''}</div></div>
+    <div class="price"><b>${tl(it.f)}</b><span>perakende fiyat</span></div>
+    <div class="stockbar ${yok ? 'bad' : 'ok'}"><span>${yok ? '✕ Stokta yok' : '✓ Stokta var'}</span><span class="q">${qf(it.s)} ${esc(it.u || 'Adet')}</span></div>
+    ${isOwner ? `<div style="padding:0 16px 14px"><div class="acts"><button class="btn" id="editCur">Düzenle</button></div></div>` : ''}
+  </article>`;
+  if (isOwner) $('#editCur').addEventListener('click', () => editForm(it));
+}
+function renderList() {
+  const q = norm($('#q').value);
+  if (!q) { $('#list').innerHTML = items.length || !meta ? '' : '<div class="empty">Ürün listesi henüz yüklenmedi.</div>'; return; }
+  const words = q.split(' ');
+  const rows = items.filter((it) => words.every((w) => it._n.includes(w)));
+  if (current && rows.length === 1 && rows[0] === current) { $('#list').innerHTML = ''; return; }
+  $('#list').innerHTML = !rows.length ? '<div class="empty">Aramaya uyan ürün yok.</div>'
+    : rows.slice(0, 60).map((it, i) => { const yok = !(Number(it.s) > 0);
+      return `<button class="row" data-i="${items.indexOf(it)}"><span class="n">${esc(it.a)}</span><span class="p">${tl(it.f)}<small class="${yok ? 'bad' : 'ok'}">${yok ? 'Stokta yok' : qf(it.s) + ' ' + esc(it.u || 'Adet')}</small></span><span class="meta">${esc(it.k || '')}${it.k && it.b ? ' · ' : ''}${esc(it.b || '')}</span></button>`; }).join('')
+      + (rows.length > 60 ? `<div class="empty">${rows.length - 60} ürün daha var; aramayı daraltın.</div>` : '');
+}
+$('#list').addEventListener('click', (e) => { const b = e.target.closest('[data-i]'); if (!b) return; showProduct(items[+b.dataset.i]); $('#list').innerHTML = ''; window.scrollTo({ top: 0, behavior: 'smooth' }); });
+$('#q').addEventListener('input', () => { current = null; $('#result').innerHTML = ''; renderList(); });
+$('#q').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const v = $('#q').value.trim(); const it = find(v);
+  if (it) { showProduct(it); $('#q').value = ''; $('#list').innerHTML = ''; }
+  else { const first = $('#list [data-i]'); if (first && $('#list').querySelectorAll('[data-i]').length === 1) first.click(); else if (/^\d{6,}$/.test(v)) notFound(v); }
+});
+function notFound(code) {
+  current = null;
+  $('#result').innerHTML = `<article class="result"><div class="head"><h2>Ürün bulunamadı</h2><div class="meta">Barkod: ${esc(code)}</div></div><div class="stockbar bad"><span>Bu barkod listede yok</span></div>${isOwner ? '<div style="padding:12px 16px"><button class="btn pri" id="addCode">Bu barkodla ürün ekle</button></div>' : ''}</article>`;
+  if (isOwner) $('#addCode').addEventListener('click', () => editForm(null, code));
+}
+
+// ---- Barkod: fotoğraftan okuma (iPhone ve Android'de kamerayı açar) ----
+const loadScript = (src, g) => window[g] ? Promise.resolve() : new Promise((res, rej) => { const s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = () => rej(new Error('Okuyucu yüklenemedi.')); document.head.appendChild(s); });
+async function decodeImage(file) {
+  const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error('Fotoğraf açılamadı')); i.src = URL.createObjectURL(file); });
+  const max = 1600, sc = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const W = Math.round(img.naturalWidth * sc), H = Math.round(img.naturalHeight * sc);
+  const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
+  const draw = (rot, crop) => { const cw = crop ? Math.round(W * crop) : W, ch = crop ? Math.round(H * crop) : H; const sx = (W - cw) / 2, sy = (H - ch) / 2;
+    if (rot) { c.width = ch; c.height = cw; ctx.save(); ctx.translate(ch, 0); ctx.rotate(Math.PI / 2); ctx.drawImage(img, sx / sc, sy / sc, cw / sc, ch / sc, 0, 0, cw, ch); ctx.restore(); }
+    else { c.width = cw; c.height = ch; ctx.drawImage(img, sx / sc, sy / sc, cw / sc, ch / sc, 0, 0, cw, ch); } };
+  if ('BarcodeDetector' in window) { try { const r = await new BarcodeDetector().detect(img); if (r[0]?.rawValue) return r[0].rawValue; } catch {} }
+  await loadScript('zxing.min.js', 'ZXing');
+  const hints = new Map(); const F = ZXing.BarcodeFormat;
+  hints.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF, F.QR_CODE]);
+  hints.set(ZXing.DecodeHintType.TRY_HARDER, true);
+  const rd = new ZXing.MultiFormatReader(); rd.setHints(hints);
+  for (const [rot, crop] of [[0, 0], [0, 0.6], [1, 0], [1, 0.6], [0, 0.35]]) {
+    draw(rot, crop);
+    try { return rd.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)))).getText(); } catch {}
+  }
+  return null;
+}
+function onCode(code) {
+  const it = find(code); $('#q').value = ''; $('#list').innerHTML = '';
+  if (it) { showProduct(it); toast('Okundu: ' + code); } else notFound(code);
+}
+let stream = null, camTimer = null, torchOn = false;
+async function startScan() {
+  $('#camMsg').textContent = 'Kamera açılıyor…'; $('#camv').classList.add('open');
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error('Bu cihazda kamera kullanılamıyor.');
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+    const v = $('#video'); v.srcObject = stream; await v.play();
+    const track = stream.getVideoTracks()[0]; $('#torchBtn').hidden = !(track.getCapabilities?.().torch);
+    let det = null, rd = null;
+    if ('BarcodeDetector' in window) { try { det = new BarcodeDetector({ formats: ['ean_13', 'ean_8', 'upc_a', 'upc_e', 'code_128', 'code_39', 'itf', 'qr_code'] }); } catch { det = null; } }
+    if (!det) {
+      await loadScript('zxing.min.js', 'ZXing');
+      const h = new Map(), F = ZXing.BarcodeFormat;
+      h.set(ZXing.DecodeHintType.POSSIBLE_FORMATS, [F.EAN_13, F.EAN_8, F.UPC_A, F.UPC_E, F.CODE_128, F.CODE_39, F.ITF, F.QR_CODE]); h.set(ZXing.DecodeHintType.TRY_HARDER, true);
+      rd = new ZXing.MultiFormatReader(); rd.setHints(h);
+    }
+    $('#camMsg').textContent = 'Barkodu çerçevenin içine getirin';
+    const c = document.createElement('canvas'), ctx = c.getContext('2d', { willReadFrequently: true });
+    const tick = async () => {
+      if (!stream) return;
+      let code = null;
+      try {
+        if (v.videoWidth) {
+          if (det) code = (await det.detect(v))[0]?.rawValue || null;
+          else { const w = v.videoWidth, hh = v.videoHeight, cw = Math.round(w * .9), ch = Math.round(hh * .5); c.width = cw; c.height = ch; ctx.drawImage(v, (w - cw) / 2, (hh - ch) / 2, cw, ch, 0, 0, cw, ch);
+            try { code = rd.decode(new ZXing.BinaryBitmap(new ZXing.HybridBinarizer(new ZXing.HTMLCanvasElementLuminanceSource(c)))).getText(); } catch {} }
+        }
+      } catch {}
+      if (code) { try { navigator.vibrate?.(80); } catch {} stopScan(); onCode(String(code).trim()); return; }
+      camTimer = setTimeout(tick, 120);
+    };
+    tick();
+  } catch (err) { $('#camMsg').textContent = err.name === 'NotAllowedError' ? 'Kamera izni verilmedi. Telefon ayarlarından HAK Fiyat Gör için kamera iznini açın.' : (err.message || 'Kamera açılamadı.'); }
+}
+function stopScan() { clearTimeout(camTimer); if (stream) { stream.getTracks().forEach((t) => t.stop()); stream = null; } $('#video').srcObject = null; $('#camv').classList.remove('open'); torchOn = false; }
+$('#scanBtn').addEventListener('click', startScan);
+$('#camClose').addEventListener('click', stopScan);
+$('#torchBtn').addEventListener('click', async () => { try { torchOn = !torchOn; await stream.getVideoTracks()[0].applyConstraints({ advanced: [{ torch: torchOn }] }); } catch {} });
+window.hakBack = () => { if ($('#camv').classList.contains('open')) { stopScan(); return true; } if ($('#sheet').classList.contains('open')) { close(); return true; } return false; };
+
+// ---- Yönetici: Excel'den yükleme, ürün düzenleme ----
+const KEY = 'hak-fiyat-urunler-v1', MKEY = 'hak-fiyat-bilgi-v1';
+const clean = (x) => ({ b: x.b || '', k: x.k || '', a: x.a, u: x.u || 'Adet', f: x.f ?? null, s: x.s ?? 0 });
+function writeLocal(list, info) {
+  const m = { toplam: list.length, guncelleme: new Date().toISOString(), dosya: info?.dosya ?? meta?.dosya ?? '' };
+  try { localStorage.setItem(KEY, JSON.stringify(list.map(clean))); localStorage.setItem(MKEY, JSON.stringify(m)); }
+  catch { throw new Error('Telefon hafızası dolu olabilir'); }
+  meta = m; showMeta(); lanPublish(list); schedulePublish();
+}
+async function saveAll(list, info) { writeLocal(list, info); }
+async function saveOne() { writeLocal(items); }
+function showMeta() { $('#sub').textContent = meta && meta.toplam ? `${meta.toplam} ürün · güncelleme ${fmtDate(meta.guncelleme)}` : 'Ürün listesi yüklenmedi'; }
+const num = (v) => { if (typeof v === 'number') return v; let s = String(v ?? '').replace(/[₺\s]|TL/gi, ''); if (!s) return null; if (s.includes(',')) s = s.replace(/\./g, '').replace(',', '.'); else if ((s.match(/\./g) || []).length > 1 || /\.\d{3}$/.test(s)) s = s.replace(/\./g, ''); const n = Number(s); return isNaN(n) ? null : n; };
+function editForm(it, code) {
+  const v = it || { b: code || '', k: '', a: '', u: 'Adet', f: null, s: 0 };
+  open(`<h3>${it ? 'Ürünü düzenle' : 'Yeni ürün'}</h3><form id="ef"><div class="grid">
+    <label class="f" style="grid-column:1/-1">Ürün adı *<input name="a" value="${esc(v.a)}" required></label>
+    <label class="f">Barkod<input name="b" value="${esc(v.b)}" inputmode="numeric"></label><label class="f">Kod<input name="k" value="${esc(v.k)}"></label>
+    <label class="f">Perakende fiyat (₺)<input name="f" inputmode="decimal" value="${v.f == null ? '' : String(v.f).replace('.', ',')}"></label><label class="f">Stok<input name="s" inputmode="decimal" value="${String(v.s ?? 0).replace('.', ',')}"></label>
+    <label class="f">Birim<input name="u" value="${esc(v.u || 'Adet')}"></label></div>
+    <p class="err" id="eerr"></p>
+    <div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Kaydet</button></div>
+    ${it ? '<div class="acts"><button type="button" class="btn dan" id="delP">Ürünü sil</button></div>' : ''}</form>`);
+  $('#ef').addEventListener('submit', async (e) => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+    if (!d.a.trim()) return ($('#eerr').textContent = 'Ürün adı gerekli.');
+    const rec = { b: d.b.trim(), k: d.k.trim(), a: d.a.trim(), u: d.u.trim() || 'Adet', f: num(d.f), s: num(d.s) ?? 0 };
+    const clash = rec.b && rec.b.split(/[,;\s]+/).map((x) => byCode.get(x)).find((x) => x && x !== it);
+    if (clash) return ($('#eerr').textContent = `Bu barkod "${clash.a}" ürününde kayıtlı.`);
+    const btn = e.target.querySelector('.pri'); btn.disabled = true;
+    try {
+      let target = it; if (target) Object.assign(target, rec); else { items.push(rec); target = rec; }
+      index(); await saveOne(target); close(); showProduct(target); toast('Kaydedildi');
+    } catch (err) { btn.disabled = false; $('#eerr').textContent = 'Kaydedilemedi: ' + (err.message || err.code); }
+  });
+  if (it) $('#delP').addEventListener('click', async (e) => {
+    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = 'Emin misiniz? Silmek için tekrar dokunun'; return; }
+    try { items = items.filter((x) => x !== it); index(); await saveAll(items); close(); showProduct(null); toast('Ürün silindi'); }
+    catch (err) { $('#eerr').textContent = 'Silinemedi: ' + (err.message || err.code); }
+  });
+}
+const PKEY = 'hak-fiyat-pin-v1';
+async function hashPin(pin) { try { const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('hak-fiyat:' + pin)); return Array.from(new Uint8Array(d)).map((x) => x.toString(16).padStart(2, '0')).join(''); } catch { let h = 5381; for (const ch of 'hak-fiyat:' + pin) h = ((h * 33) ^ ch.charCodeAt(0)) >>> 0; return 'x' + h; } }
+$('#adminBtn').addEventListener('click', async () => {
+  if (isOwner) return adminMenu();
+  const saved = localStorage.getItem(PKEY);
+  open(saved ? `<h3>Yönetici girişi</h3><form id="pinf"><label class="f">Yönetici şifresi<input class="pin" name="p" type="password" inputmode="numeric" autocomplete="off" autofocus></label><p class="err" id="perr"></p><div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Giriş</button></div></form>`
+    : `<h3>Yönetici şifresi belirleyin</h3><p class="meta">Ürün listesini yüklemek ve fiyatları değiştirmek bu şifreyle yapılır. Şifreyi çalışanlarla paylaşmayın.</p><form id="pinf"><label class="f">Yeni şifre (en az 4 rakam)<input class="pin" name="p" type="password" inputmode="numeric" autocomplete="off"></label><label class="f" style="margin-top:8px">Şifre tekrar<input class="pin" name="p2" type="password" inputmode="numeric" autocomplete="off"></label><p class="err" id="perr"></p><div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Kaydet</button></div></form>`);
+  setTimeout(() => $('#pinf [name=p]')?.focus(), 50);
+  $('#pinf').addEventListener('submit', async (e) => {
+    e.preventDefault(); const d = Object.fromEntries(new FormData(e.target));
+    if (saved) { if (await hashPin(d.p) !== saved) { $('#perr').textContent = 'Şifre yanlış.'; e.target.p.value = ''; return; } }
+    else { if (!/^\d{4,}$/.test(d.p)) return ($('#perr').textContent = 'En az 4 rakam girin.'); if (d.p !== d.p2) return ($('#perr').textContent = 'Şifreler aynı değil.'); localStorage.setItem(PKEY, await hashPin(d.p)); }
+    isOwner = true; $('#adminBtn').textContent = 'Yönetici ✓'; if (current) showProduct(current); adminMenu();
+  });
+});
+const adminMenu = () => open(`<h3>Yönetici</h3>
+  <p class="meta">Listede <b>${items.length}</b> ürün var · son güncelleme ${esc(fmtDate(meta?.guncelleme))}${meta?.dosya ? ' · ' + esc(meta.dosya) : ''}</p>
+  <div class="acts"><button class="btn pri" id="pickXl">Excel'den ürün yükle</button><button class="btn" id="newP">Ürün ekle</button></div>
+  <div class="lock">🔒 Excel'deki alış ve toptan fiyatlar uygulamaya alınmaz; çalışanlar sadece perakende fiyatı ve stoğu görür.</div>
+  <h3 style="margin-top:18px">🌐 İnternetten herkese gönderme</h3>
+  ${localStorage.getItem(TKEY)
+    ? `<p class="meta">Açık ✓ Excel yüklediğinizde veya ürün değiştirdiğinizde liste kendiliğinden internete gönderilir; Android ve iPhone'lar Wi-Fi'da da mobil veride de en geç birkaç dakikada alır.</p><p class="meta" id="pubSt">${esc(pubYazi())}</p>
+       <div class="acts"><button class="btn pri" id="pubNow" ${items.length ? '' : 'disabled'}>Şimdi herkese gönder</button><button class="btn" id="tokDel">Bağlantıyı kaldır</button></div>`
+    : `<p class="meta">Henüz ayarlanmadı. Bir kere ayarlarsanız Excel yüklediğinizde liste tüm telefonlara internetten (mobil veri dahil) kendiliğinden gider.</p>
+       <div class="acts"><button class="btn pri" id="tokSet">İnternet bağlantısını ayarla</button></div>`}
+  <h3 style="margin-top:18px">Diğer yollar</h3>
+  <p class="meta">📶 Mağaza Wi-Fi'ındaki Android telefonlar yeni listeyi birbirinden de alır. İnternet yoksa: önce güncel Excel'i buraya yükleyin, sonra <b>Çalışanlara gönder</b> ile listeyi mağazanın WhatsApp grubuna gönderin. Çalışanlar dosyaya dokunup <b>HAK Fiyat Gör</b>'ü seçince listeleri güncellenir. Dosyada sadece ürün adı, kod, barkod, perakende fiyat ve stok vardır.</p>
+  <div class="acts"><button class="btn pri" id="sendPkg" ${items.length ? '' : 'disabled'}>📤 Çalışanlara gönder</button></div>
+  <div class="acts"><button class="btn" id="chPin">Şifreyi değiştir</button><button class="btn" id="lockBtn">Kilitle (çıkış)</button></div>
+  <div class="acts"><button class="btn dan" id="clearAll" ${items.length ? '' : 'disabled'}>Tüm listeyi sil</button></div>
+  <div class="acts"><button class="btn" data-close>Kapat</button></div>`);
+document.addEventListener('click', async (e) => {
+  if (e.target.id === 'pickXl') { $('#xlFile').value = ''; $('#xlFile').click(); }
+  if (e.target.id === 'newP') editForm(null);
+  if (e.target.id === 'sendPkg') sendPaket();
+  if (e.target.id === 'tokSet') tokenForm();
+  if (e.target.id === 'tokDel') { localStorage.removeItem(TKEY); toast('İnternet bağlantısı kaldırıldı'); adminMenu(); }
+  if (e.target.id === 'pubNow') { e.target.disabled = true; publishCloud(true).then((r) => toast(r === 'zaten' ? 'İnternetteki liste zaten güncel' : '✓ Herkese gönderildi')).catch((err) => toast(pubHata(err))).finally(() => { e.target.disabled = false; }); }
+  if (e.target.id === 'bulutKontrol') { const el = $('#bulutSt'); if (el) el.textContent = '🌐 Kontrol ediliyor…'; cloudCheck().then(() => { const x = $('#bulutSt'); if (x) x.textContent = '🌐 ' + bulutYazi(); }); }
+  if (e.target.id === 'lockBtn') { isOwner = false; $('#adminBtn').textContent = 'Yönetici'; close(); if (current) showProduct(current); toast('Yönetici kilitlendi'); }
+  if (e.target.id === 'chPin') { localStorage.removeItem(PKEY); isOwner = false; $('#adminBtn').textContent = 'Yönetici'; close(); $('#adminBtn').click(); }
+  if (e.target.id === 'clearAll') {
+    if (!e.target.dataset.sure) { e.target.dataset.sure = 1; e.target.textContent = `Emin misiniz? ${items.length} ürün silinecek`; return; }
+    try { items = []; index(); await saveAll([]); close(); showProduct(null); toast('Liste silindi'); } catch (err) { toast('Silinemedi: ' + (err.message || err.code)); }
+  }
+});
+
+// Excel okuma: sütunları tanı, gerekirse yönetici seçsin
+const FIELDS = {
+  a: ['ad', 'adi', 'urunadi', 'urun', 'stokadi', 'malzemeadi', 'isim', 'aciklama', 'stokcinsi', 'cinsi', 'urunismi', 'stokismi', 'urunaciklamasi', 'malzemeaciklamasi', 'tanim', 'tanimi', 'uruntanimi'],
+  k: ['kod', 'kodu', 'urunkodu', 'urunkod', 'stokkodu', 'stokkod', 'malzemekodu'],
+  b: ['barkod', 'barkodu', 'barcode', 'ean'],
+  u: ['birim', 'birimi'],
+  f: ['perakende', 'perakendefiyat', 'perakendefiyati', 'satisfiyati', 'satisfiyat', 'fiyat', 'fiyati', 'perakendesatisfiyati'],
+  s: ['stok', 'miktar', 'stokmiktari', 'mevcut', 'adet', 'bakiye', 'kalan', 'mevcutstok'],
+};
+const LABELS = { a: 'Ürün adı *', b: 'Barkod', k: 'Kod', f: 'Perakende fiyat', s: 'Stok / miktar', u: 'Birim' };
+const hkey = (h) => norm(h).replace(/[^a-z0-9]/g, '');
+function guessScore(k) {
+  if (!k) return null;
+  if (/iskonto|kdv|vergi|tutar/.test(k)) return null;
+  for (const [f, al] of Object.entries(FIELDS)) if (al.includes(k)) return [f, 3];
+  if (/barkod|barcode|ean/.test(k)) return ['b', 2];
+  if (/depo/.test(k)) return ['s', 1];
+  if (/alis|maliyet|toptan|bayi|fabrika/.test(k)) return ['x', 2]; // bilerek alınmaz
+  if (/cins/.test(k) && !/kod/.test(k)) return ['a', 2];
+  if (/kod|code|sku/.test(k)) return ['k', 2];
+  if (/perakende|satis/.test(k)) return ['f', 2];
+  if (/fiyat|price/.test(k)) return ['f', 1];
+  if (/miktar|bakiye|mevcut|kalan|stok|adet|qty/.test(k) && !/adi|ismi|isim|tanim|aciklama|grup|kategori|birim|cins/.test(k)) return ['s', 2];
+  if (/birim|unit/.test(k)) return ['u', 2];
+  if (/adi$|ad$|ismi|isim|tanim|aciklama|urun|malzeme|name/.test(k)) return ['a', 2];
+  return null;
+}
+function guess(k) { const r = guessScore(k); return r ? r[0] : null; }
+// Her alan için en güvenilir sütun: tam ad eşleşmesi (Bakiye, Perakende Fiyat) gevşek eşleşmeden (Perakende Depo) önce gelir
+function autoMap(headers) {
+  const map = {}, sc = {};
+  headers.forEach((h, i) => { const r = h === '' || h == null ? null : guessScore(hkey(h)); if (!r || r[0] === 'x') return; if (!(r[0] in map) || r[1] > sc[r[0]]) { map[r[0]] = i; sc[r[0]] = r[1]; } });
+  return map;
+}
+$('#xlFile').addEventListener('change', async (e) => {
+  const file = e.target.files[0]; if (!file) return;
+  const fileName = file.name || 'Excel';
+  if (/\.[a-z0-9]{2,5}$/i.test(fileName) && !/\.(xlsx|xlsm|xls|csv|ods)$/i.test(fileName)) { open(`<h3>Bu dosya Excel değil</h3><p class="meta">${esc(fileName)}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`); return; }
+  open('<h3>Dosya okunuyor…</h3><div class="bar"><i style="width:30%"></i></div>');
+  try {
+    await loadScript('xlsx.full.min.js', 'XLSX');
+    await new Promise((r) => setTimeout(r, 50));
+    const wb = XLSX.read(await file.arrayBuffer(), { type: 'array', cellFormula: false, cellHTML: false, cellStyles: false });
+    const fix = (sh) => { let mr = -1, mc = -1; for (const k in sh) { if (k[0] === '!') continue; const a = XLSX.utils.decode_cell(k); if (a.r > mr) mr = a.r; if (a.c > mc) mc = a.c; } if (mr < 0) return false; sh['!ref'] = XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: mr, c: mc } }); return true; };
+    const sn = wb.SheetNames.find((n) => fix(wb.Sheets[n])); if (!sn) throw new Error('Dosyada dolu hücre yok.');
+    const raw = XLSX.utils.sheet_to_json(wb.Sheets[sn], { header: 1, defval: '', raw: true });
+    let hi = 0, best = -1;
+    raw.slice(0, 15).forEach((r, i) => { const c = r.filter((h) => typeof h === 'string' && guess(hkey(h))).length; if (c > best) { best = c; hi = i; } });
+    const headers = raw[hi] || [], width = Math.max(headers.length, ...raw.slice(hi, hi + 50).map((r) => r.length));
+    let map = {}, mapOpen = false, plan = [], skipped = 0;
+    map = autoMap(headers);
+    const ignored = headers.filter((h) => h !== '' && guess(hkey(h)) === 'x').map(String);
+    const colName = (i) => { let s = '', n = i; do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0); return s; };
+    const sample = (i) => { for (const r of raw.slice(hi + 1, hi + 20)) { const v = String(r[i] ?? '').trim(); if (v) return v.slice(0, 16); } return ''; };
+    const opts = Array.from({ length: width }, (_, i) => ({ i, t: `${colName(i)}: ${String(headers[i] ?? '').trim().slice(0, 22) || '(başlıksız)'}${sample(i) ? ' – ör. ' + sample(i) : ''}` }));
+    const build = () => {
+      plan = []; skipped = 0;
+      for (const r of raw.slice(hi + 1)) {
+        if (!r.some((c) => String(c).trim() !== '')) continue;
+        const g = (f) => (f in map ? r[map[f]] : '');
+        const it = { a: String(g('a') ?? '').trim(), k: String(g('k') ?? '').trim(), b: String(g('b') ?? '').trim().replace(/\.0$/, ''), u: String(g('u') ?? '').trim() || 'Adet', f: num(g('f')), s: num(g('s')) ?? 0 };
+        if (!it.a || /\$\{|<\/?[a-z]/i.test(it.a)) { skipped++; continue; }
+        plan.push(it);
+      }
+    };
+    const show = () => {
+      build();
+      const sel = (f) => `<label class="f">${LABELS[f]}<select data-map="${f}"><option value="">— yok —</option>${opts.map((o) => `<option value="${o.i}" ${map[f] === o.i ? 'selected' : ''}>${esc(o.t)}</option>`).join('')}</select></label>`;
+      const noName = !('a' in map), noPrice = !('f' in map);
+      open(`<h3>Önizleme</h3>
+        ${noName ? '<p class="err" style="font-size:15px">Ürün adı sütunu bulunamadı. Aşağıdan <b>Ürün adı</b> sütununu seçin.</p>' : ''}
+        ${!noName && noPrice ? '<p class="err">Perakende fiyat sütunu bulunamadı; aşağıdan seçebilirsiniz.</p>' : ''}
+        <p><b>${plan.length}</b> ürün okundu.${skipped ? ` <span style="color:var(--bad)">${skipped} satır adı boş olduğu için atlandı.</span>` : ''}</p>
+        ${ignored.length ? `<div class="lock">🔒 Alınmayan sütunlar: ${esc(ignored.join(', '))}</div>` : ''}
+        <details ${noName || noPrice || mapOpen ? 'open' : ''}><summary style="font-weight:650;padding:8px 0">Sütunları kontrol et / değiştir</summary><div class="grid">${Object.keys(LABELS).map(sel).join('')}</div>
+          <p class="meta">Alış ve toptan fiyat sütunları burada seçilemez; uygulamaya alınmaz.</p></details>
+        <table class="tbl"><tr><th>Ürün</th><th>Fiyat</th><th>Stok</th></tr>${plan.slice(0, 5).map((it) => `<tr><td>${esc(it.a)}<br><span class="meta">${esc(it.b || it.k)}</span></td><td class="n">${tl(it.f)}</td><td class="n">${qf(it.s)}</td></tr>`).join('')}</table>
+        ${plan.length > 5 ? `<p class="meta">…ve ${plan.length - 5} ürün daha</p>` : ''}
+        <label class="chk"><input type="radio" name="mode" value="replace" checked> <span><b>Listeyi tamamen değiştir</b><br><span class="meta">Mevcut liste silinir, Excel'deki liste geçerli olur (ETA'dan alınan güncel liste için).</span></span></label>
+        <label class="chk"><input type="radio" name="mode" value="merge"> <span><b>Mevcut listeye ekle / güncelle</b><br><span class="meta">Aynı barkod veya koddaki ürünlerin fiyat ve stoğu güncellenir, yeniler eklenir.</span></span></label>
+        <p class="err" id="ierr"></p><div class="bar" id="ibar" hidden><i></i></div>
+        <div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="doImp" ${plan.length ? '' : 'disabled'}>Yükle</button></div>`);
+      $('#panel').querySelectorAll('[data-map]').forEach((s) => s.addEventListener('change', () => { map = {}; mapOpen = true; $('#panel').querySelectorAll('[data-map]').forEach((x) => { if (x.value !== '') map[x.dataset.map] = +x.value; }); show(); }));
+      $('#doImp').addEventListener('click', async (ev) => {
+        ev.target.disabled = true; $('#ibar').hidden = false;
+        const mode = $('#panel input[name=mode]:checked').value;
+        let list = plan;
+        if (mode === 'merge') {
+          list = items.map((x) => ({ ...x })); const key = (x) => x.b ? 'b:' + x.b : x.k ? 'k:' + x.k.toLowerCase() : 'a:' + norm(x.a);
+          const m = new Map(list.map((x) => [key(x), x]));
+          for (const it of plan) { const ex = m.get(key(it)); if (ex) Object.assign(ex, { ...it, f: it.f ?? ex.f, k: it.k || ex.k, b: it.b || ex.b }); else { list.push(it); m.set(key(it), it); } }
+        }
+        try { await saveAll(list, { dosya: fileName }); items = list; index(); renderList(); open(`<h3>✓ ${list.length} ürün yüklendi</h3>${localStorage.getItem(TKEY) ? '<p id="pubSt">🌐 İnternetten herkese gönderiliyor…</p>' : '<p class="meta">İnternetten kendiliğinden gitmesi için Yönetici bölümünden <b>İnternet bağlantısını ayarla</b>. Şimdilik listeyi WhatsApp grubuna gönderebilirsiniz.</p>'}<div class="acts"><button class="btn" data-close>Sonra</button><button class="btn pri" id="sendPkg">📤 Çalışanlara gönder</button></div>`); }
+        catch (err) { ev.target.disabled = false; $('#ierr').textContent = err.code === 'quota_exceeded' ? 'Depolama sınırı doldu.' : 'Yüklenemedi: ' + (err.message || err.code) + '. Tekrar deneyin.'; }
+      });
+    };
+    show();
+  } catch (err) { open(`<h3>Dosya okunamadı</h3><p class="err">${esc(err.message)}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`); }
+});
+
+// ---- Çalışanlara liste gönderme / alma ----
+const PTIP = 'hak-fiyat-liste';
+const paketText = (tarih, list = items) => JSON.stringify({ tip: PTIP, surum: 1, tarih, dosya: meta?.dosya || '', urunler: list.map(clean) });
+// Mağaza Wi-Fi'ı: bu telefondaki listeyi aynı ağdaki diğer HAK Fiyat Gör telefonlarına sunar (boş liste paylaşılmaz)
+function lanPublish(list = items) {
+  try { if (window.Android?.lanPublish && list.length && meta?.guncelleme && Android.lanTarih() !== meta.guncelleme) Android.lanPublish(meta.guncelleme, paketText(meta.guncelleme, list)); } catch {}
+}
+window.hakLanCheck = () => { try { const t = window.Android?.lanPending?.(); if (t) applyPaket(t, false, true); } catch {} };
+function sendPaket() {
+  if (!items.length) return toast('Listede ürün yok');
+  const tarih = meta?.guncelleme || new Date().toISOString();
+  const txt = paketText(tarih);
+  const d = new Date(tarih), p2 = (n) => String(n).padStart(2, '0');
+  const name = `HAK-Fiyat-Listesi_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}_${p2(d.getHours())}-${p2(d.getMinutes())}.json`;
+  if (window.Android?.shareFile) {
+    const bytes = new TextEncoder().encode(txt); let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    const r = Android.shareFile(name, 'application/json', btoa(bin));
+    if (r) toast(r);
+  } else {
+    const file = new File([txt], name, { type: 'application/json' });
+    if (navigator.canShare?.({ files: [file] })) { navigator.share({ files: [file], title: 'HAK Fiyat Gör listesi' }).catch(() => {}); return; }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+function applyPaket(txt, force, silent) {
+  let pk;
+  try { pk = JSON.parse(txt); } catch { pk = null; }
+  if (!pk || pk.tip !== PTIP || !Array.isArray(pk.urunler)) {
+    if (silent) return false;
+    open(`<h3>Bu dosya liste dosyası değil</h3><p class="meta">Yöneticinin <b>Çalışanlara gönder</b> ile gönderdiği <b>HAK-Fiyat-Listesi…json</b> dosyasını seçin. Excel dosyası sadece Yönetici bölümünden yüklenir.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    return false;
+  }
+  if (silent && meta?.guncelleme && !(pk.tarih > meta.guncelleme)) return false;
+  if (!force && meta?.guncelleme && pk.tarih && pk.tarih < meta.guncelleme) {
+    window._eskiPaket = txt;
+    open(`<h3>Bu liste daha eski</h3><p class="meta">Dosyadaki liste ${esc(fmtDate(pk.tarih))} tarihli; telefondaki liste ${esc(fmtDate(meta.guncelleme))} tarihli. Daha yeni bir dosya gönderilmiş olabilir.</p><div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="eskiYukle">Yine de yükle</button></div>`);
+    $('#eskiYukle').onclick = () => applyPaket(window._eskiPaket, true);
+    return false;
+  }
+  try {
+    const list = pk.urunler.filter((x) => x && x.a).map(clean);
+    const m = { toplam: list.length, guncelleme: pk.tarih || new Date().toISOString(), dosya: pk.dosya || '', paket: 1 };
+    localStorage.setItem(KEY, JSON.stringify(list)); localStorage.setItem(MKEY, JSON.stringify(m));
+    const cur = current; items = list; meta = m; index(); showMeta(); lanPublish(list);
+    if (silent) {
+      const again = cur && (find(cur.b) || find(cur.k)); current = null; showProduct(again || null); if (!again) renderList();
+      toast(`Liste güncellendi: ${list.length} ürün`); return true;
+    }
+    current = null; showProduct(null); $('#q').value = ''; renderList();
+    open(`<h3>✓ Liste güncellendi</h3><p><b>${list.length}</b> ürün · ${esc(fmtDate(m.guncelleme))}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    return true;
+  } catch { open(`<h3>Liste kaydedilemedi</h3><p class="meta">Telefon hafızası dolu olabilir.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`); return false; }
+}
+window.hakPaketCheck = () => { try { const t = window.Android?.pendingPaket?.(); if (t) applyPaket(t); } catch {} };
+$('#updBtn').addEventListener('click', () => open(`<h3>Listeyi güncelle</h3>
+  <p class="meta">Telefondaki liste: <b>${items.length}</b> ürün · ${esc(fmtDate(meta?.guncelleme))}</p>
+  <div class="lock" id="bulutSt">🌐 ${bulutYazi()}</div>
+  <div class="acts" style="margin-top:6px"><button class="btn" id="bulutKontrol">İnternetten şimdi kontrol et</button></div>
+  ${window.Android?.lanPeers ? `<div class="lock">📶 Mağaza Wi-Fi'ında uygulaması açık <b>${Android.lanPeers()}</b> telefon görünüyor. Aynı Wi-Fi'daki telefonlar en yeni listeyi birbirinden kendiliğinden alır.</div>` : ''}
+  <p class="meta">İnternet yoksa: yönetici WhatsApp'tan <b>HAK-Fiyat-Listesi</b> dosyası gönderdiğinde dosyaya dokunun ve <b>HAK Fiyat Gör</b>'ü seçin. Dosyayı buradan da seçebilirsiniz.</p>
+  <div class="acts"><button class="btn" data-close>Kapat</button><button class="btn pri" id="pickPkg">Liste dosyasını seç</button></div>`));
+document.addEventListener('click', (e) => { if (e.target.id === 'pickPkg') { $('#pkgFile').value = ''; $('#pkgFile').click(); } });
+$('#pkgFile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; if (/\.(xlsx|xls|xlsm|csv|ods)$/i.test(f.name)) { applyPaket(''); return; } applyPaket(await f.text()); });
+
+// ---- İnternetten güncelleme (GitHub üzerinde; sadece perakende verisi) ----
+const BULUT = { sahip: 'kayaberkay647', depo: 'kayip-karde-m-', dal: 'ccr-1d32cf51-lg585i', klasor: 'docs/fiyat/veri' };
+const RAW = `https://raw.githubusercontent.com/${BULUT.sahip}/${BULUT.depo}/${BULUT.dal}/${BULUT.klasor}/`;
+const GHAPI = `https://api.github.com/repos/${BULUT.sahip}/${BULUT.depo}/contents/${BULUT.klasor}/`;
+const TKEY = 'hak-fiyat-github-v1', SKEY = 'hak-fiyat-bulut-durum-v1';
+let bulutSon = null, bulutHata = false;
+const saat = (d) => d ? new Date(d).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' }) : '';
+const bulutYazi = () => bulutSon ? (bulutHata ? `İnternete ulaşılamadı (son deneme ${saat(bulutSon)}). Liste telefondakiyle devam ediyor.` : `İnternetten son kontrol ${saat(bulutSon)} ✓ Yeni liste olunca kendiliğinden gelir.`) : 'İnternetten henüz kontrol edilmedi.';
+async function cloudCheck() {
+  try {
+    const r = await fetch(RAW + 'meta.json?t=' + Math.floor(Date.now() / 60000), { cache: 'no-store' });
+    if (!r.ok) throw new Error(String(r.status));
+    const m = await r.json(); bulutSon = new Date(); bulutHata = false;
+    if (m && m.tarih && /^liste-[\w-]+\.json$/.test(m.dosya || '') && (!meta?.guncelleme || m.tarih > meta.guncelleme)) {
+      const l = await fetch(RAW + m.dosya, { cache: 'no-store' });
+      if (l.ok) applyPaket(await l.text(), false, true);
+    }
+  } catch { bulutSon = new Date(); bulutHata = true; }
+}
+const b64u = (str) => { const bytes = new TextEncoder().encode(str); let bin = ''; for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(bin); };
+const unb64 = (b) => new TextDecoder().decode(Uint8Array.from(atob(String(b || '').replace(/\s/g, '')), (c) => c.charCodeAt(0)));
+async function gh(path, method = 'GET', body) {
+  const tok = localStorage.getItem(TKEY); if (!tok) throw Object.assign(new Error('anahtar yok'), { status: 0 });
+  const url = GHAPI + path + (method === 'GET' ? `?ref=${encodeURIComponent(BULUT.dal)}&t=${Date.now()}` : '');
+  const r = await fetch(url, { method, cache: 'no-store', headers: { Authorization: 'Bearer ' + tok, Accept: 'application/vnd.github+json', ...(body ? { 'Content-Type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  if (r.status === 404 && method === 'GET') return null;
+  if (!r.ok) throw Object.assign(new Error('GitHub ' + r.status), { status: r.status });
+  return r.status === 204 ? {} : r.json();
+}
+async function ghPut(path, text, message, sha) {
+  const body = { message, content: b64u(text), branch: BULUT.dal, ...(sha ? { sha } : {}) };
+  try { return await gh(path, 'PUT', body); }
+  catch (e) { if (e.status !== 409 && e.status !== 422) throw e; const cur = await gh(path); return gh(path, 'PUT', { ...body, ...(cur?.sha ? { sha: cur.sha } : {}) }); }
+}
+const pubHata = (e) => e?.status === 401 ? 'İnternete gönderilemedi: anahtar hatalı veya süresi dolmuş' : e?.status === 403 || e?.status === 404 ? 'İnternete gönderilemedi: anahtarın yazma izni yok' : e?.status === 0 ? 'İnternet bağlantısı ayarlanmamış' : 'İnternete gönderilemedi (internet bağlantısını kontrol edin)';
+const pubYazi = () => { try { const d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (!d) return 'Henüz gönderilmedi.'; return d.ok ? `Son gönderim: ${fmtDate(d.zaman)} ✓ (${d.toplam} ürün)` : `Son deneme başarısız: ${fmtDate(d.zaman)} – ${d.hata}`; } catch { return ''; } };
+function setPub(d) { try { localStorage.setItem(SKEY, JSON.stringify({ ...d, zaman: new Date().toISOString() })); } catch {} const el = $('#pubSt'); if (el) el.textContent = (d.ok ? '🌐 ' : '⚠️ ') + (d.ok ? (d.zaten ? 'İnternetteki liste zaten güncel ✓' : `İnternetten herkese gönderildi ✓ (${d.toplam} ürün)`) : d.hata); }
+let pubTimer = null, pubBusy = false;
+function schedulePublish() { if (!localStorage.getItem(TKEY)) return; clearTimeout(pubTimer); pubTimer = setTimeout(() => publishCloud().then((r) => { if (r === 'gonderildi') toast('✓ Liste internetten herkese gönderildi'); }).catch((e) => toast(pubHata(e))), 1500); }
+async function publishCloud() {
+  if (pubBusy) { schedulePublish(); return 'bekle'; }
+  if (!items.length || !meta?.guncelleme) return 'bos';
+  pubBusy = true; const tarih = meta.guncelleme, list = items;
+  try {
+    const old = await gh('meta.json');
+    let om = null; try { om = old ? JSON.parse(unb64(old.content)) : null; } catch { om = null; }
+    if (om?.tarih && om.tarih >= tarih) { setPub({ ok: true, zaten: true, toplam: om.toplam }); return 'zaten'; }
+    const name = 'liste-' + tarih.replace(/[^0-9A-Za-z]/g, '-') + '.json';
+    const put = await ghPut(name, paketText(tarih, list), `Fiyat listesi: ${list.length} ürün`);
+    await ghPut('meta.json', JSON.stringify({ tarih, dosya: name, toplam: list.length, sha: put.content.sha }), 'Fiyat listesi bilgisi', old?.sha);
+    if (om?.dosya && om.dosya !== name && om.sha) gh(om.dosya, 'DELETE', { message: 'Eski fiyat listesi silindi', sha: om.sha, branch: BULUT.dal }).catch(() => {});
+    setPub({ ok: true, toplam: list.length }); return 'gonderildi';
+  } catch (e) { setPub({ ok: false, hata: pubHata(e) }); throw e; }
+  finally { pubBusy = false; }
+}
+function tokenForm() {
+  open(`<h3>İnternet bağlantısını ayarla</h3>
+  <p class="meta">Bir kere yapılır. GitHub hesabınızda, sadece bu uygulamanın listesini güncelleyebilen bir anahtar oluşturup buraya yapıştıracaksınız.</p>
+  <ol class="meta" style="padding-left:20px;line-height:1.55">
+    <li>Telefonda veya bilgisayarda <b>github.com</b>'a girip hesabınızla giriş yapın.</li>
+    <li>Sağ üstte profil resminiz → <b>Settings</b> → en altta <b>Developer settings</b> → <b>Personal access tokens</b> → <b>Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+    <li><b>Token name</b>: HAK Fiyat. <b>Expiration</b>: en uzun süreyi seçin.</li>
+    <li><b>Repository access</b>: <b>Only select repositories</b> → <b>kayip-karde-m-</b>'yi seçin.</li>
+    <li><b>Permissions</b> → <b>Repository permissions</b> → <b>Contents</b>: <b>Read and write</b>.</li>
+    <li>En altta <b>Generate token</b>'a basın ve çıkan <b>github_pat_…</b> ile başlayan anahtarı kopyalayın.</li>
+  </ol>
+  <form id="tokf"><label class="f">Anahtar<input name="t" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="github_pat_…"></label><p class="err" id="terr"></p>
+  <div class="acts"><button type="button" class="btn" data-close>Vazgeç</button><button class="btn pri">Kaydet ve dene</button></div></form>
+  <p class="meta">Anahtar sadece bu telefonda, yönetici şifresinin arkasında saklanır. Çalışanların telefonlarına anahtar gerekmez.</p>`);
+  $('#tokf').addEventListener('submit', async (e) => {
+    e.preventDefault(); const t = String(new FormData(e.target).get('t') || '').trim(); const btn = e.target.querySelector('.pri');
+    if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)) { $('#terr').textContent = 'Anahtar github_pat_ ile başlamalı. Tamamını kopyaladığınızdan emin olun.'; return; }
+    btn.disabled = true; $('#terr').textContent = ''; const prev = localStorage.getItem(TKEY); localStorage.setItem(TKEY, t);
+    try {
+      await gh('meta.json');
+      const r = await publishCloud();
+      open(`<h3>✓ İnternet bağlantısı hazır</h3><p>${r === 'gonderildi' ? `Listeniz (${items.length} ürün) internetten herkese gönderildi.` : 'Bağlantı çalışıyor.'}</p><p class="meta">Bundan sonra Excel yüklediğinizde liste kendiliğinden tüm telefonlara gider.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    } catch (err) {
+      if (prev) localStorage.setItem(TKEY, prev); else localStorage.removeItem(TKEY);
+      btn.disabled = false; $('#terr').textContent = err.status === 401 ? 'Anahtar kabul edilmedi. Yeniden kopyalayıp deneyin.' : (err.status === 403 || err.status === 404) ? 'Anahtarın bu depoya yazma izni yok. Adım 4 ve 5\'i kontrol edin.' : 'Bağlanılamadı. İnternet bağlantısını kontrol edip tekrar deneyin.';
+    }
+  });
+}
+
+// ---- iPhone: ana ekrana ekleme ipucu ve çevrimdışı çalışma ----
+if (location.protocol === 'https:' && 'serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if (/iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && location.protocol === 'https:' && !localStorage.getItem('hak-ios-ipucu')) {
+  const bar = document.createElement('div'); bar.className = 'iosbar';
+  bar.innerHTML = '<span>📲 Uygulama gibi kullanmak için Safari\'de alttaki <b>Paylaş ⬆︎</b> → <b>Ana Ekrana Ekle</b></span><button aria-label="Kapat">×</button>';
+  bar.querySelector('button').onclick = () => { bar.remove(); localStorage.setItem('hak-ios-ipucu', '1'); };
+  document.querySelector('header').after(bar);
+}
+
+// ---- Başlat ----
+try { items = (JSON.parse(localStorage.getItem(KEY) || '[]') || []).map((x) => ({ ...x })); } catch { items = []; }
+try { meta = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch { meta = null; }
+// Uygulamayla gelen hazır liste: telefonda hiç liste yoksa ya da önceki hazır listeden geliyorsa yüklenir.
+// Yönetici Excel yüklediyse veya listeyi sildiyse dokunulmaz.
+const HZ = window.HAK_HAZIR;
+if (HZ && HZ.urunler && HZ.urunler.length && (!meta || (meta.hazir && meta.hazir !== HZ.id))) {
+  try {
+    items = HZ.urunler.map(clean);
+    meta = { toplam: items.length, guncelleme: HZ.tarih, dosya: HZ.dosya, hazir: HZ.id };
+    localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(MKEY, JSON.stringify(meta));
+  } catch {}
+}
+index(); showMeta();
+if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi internetten indiriliyor…<br>İnternet yoksa yöneticinin gönderdiği liste dosyasını <b>Güncelle</b> düğmesinden açın.</div>';
+hakPaketCheck(); lanPublish();
+cloudCheck().then(() => { if (!items.length && bulutHata) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yok ve internete ulaşılamadı.<br>İnternete bağlanınca liste kendiliğinden gelir.</div>'; });
+setInterval(() => { if (!document.hidden) cloudCheck(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) cloudCheck(); });
+}
+</script>
+</body>
+</html>
