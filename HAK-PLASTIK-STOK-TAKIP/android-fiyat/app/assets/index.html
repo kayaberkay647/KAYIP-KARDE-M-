@@ -96,6 +96,7 @@ button.scan{flex:none;display:flex;align-items:center;gap:8px;background:var(--t
 <div class="toast" id="toast"></div>
 <input type="file" id="xlFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
 
+<script src="urunler.js"></script>
 <script>
 {
 const $ = (s) => document.querySelector(s);
@@ -406,6 +407,16 @@ $('#xlFile').addEventListener('change', async (e) => {
 // ---- Başlat ----
 try { items = (JSON.parse(localStorage.getItem(KEY) || '[]') || []).map((x) => ({ ...x })); } catch { items = []; }
 try { meta = JSON.parse(localStorage.getItem(MKEY) || 'null'); } catch { meta = null; }
+// Uygulamayla gelen hazır liste: telefonda hiç liste yoksa ya da önceki hazır listeden geliyorsa yüklenir.
+// Yönetici Excel yüklediyse veya listeyi sildiyse dokunulmaz.
+const HZ = window.HAK_HAZIR;
+if (HZ && HZ.urunler && HZ.urunler.length && (!meta || (meta.hazir && meta.hazir !== HZ.id))) {
+  try {
+    items = HZ.urunler.map(clean);
+    meta = { toplam: items.length, guncelleme: HZ.tarih, dosya: HZ.dosya, hazir: HZ.id };
+    localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(MKEY, JSON.stringify(meta));
+  } catch {}
+}
 index(); showMeta();
 if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yüklenmedi.<br>Sağ üstteki <b>Yönetici</b> düğmesinden Excel listenizi yükleyin.</div>';
 }
