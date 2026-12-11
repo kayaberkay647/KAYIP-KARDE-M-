@@ -1,6 +1,7 @@
 package com.hakplastik.fiyat;
 
 import android.app.Activity;
+import android.content.ClipData;
 import android.content.ContentValues;
 import android.Manifest;
 import android.content.Intent;
@@ -22,7 +23,10 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 
@@ -33,6 +37,8 @@ public class MainActivity extends Activity {
     private PermissionRequest pendingCamera;
     private WebView web;
     private ValueCallback<Uri[]> fileCallback;
+    private volatile String pendingPaket;
+    private boolean pageLoaded;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -51,6 +57,12 @@ public class MainActivity extends Activity {
 
         web.addJavascriptInterface(new Bridge(), "Android");
         web.setWebViewClient(new WebViewClient() {
+            @Override
+            public void onPageFinished(WebView view, String url) {
+                pageLoaded = true;
+                notifyPaket();
+            }
+
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest req) {
                 Uri u = req.getUrl();
@@ -97,6 +109,44 @@ public class MainActivity extends Activity {
         });
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+        handleIntent(getIntent());
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        handleIntent(intent);
+    }
+
+    /** WhatsApp vb.'den açılan liste dosyasını okur; sayfa hazır olunca uygular. */
+    private void handleIntent(Intent intent) {
+        if (intent == null) return;
+        Uri uri = null;
+        if (Intent.ACTION_VIEW.equals(intent.getAction())) uri = intent.getData();
+        else if (Intent.ACTION_SEND.equals(intent.getAction())) uri = intent.getParcelableExtra(Intent.EXTRA_STREAM);
+        if (uri == null) return;
+        final Uri u = uri;
+        new Thread(() -> {
+            try (InputStream in = getContentResolver().openInputStream(u)) {
+                ByteArrayOutputStream buf = new ByteArrayOutputStream();
+                byte[] b = new byte[65536];
+                int n, total = 0;
+                while ((n = in.read(b)) > 0) {
+                    total += n;
+                    if (total > 30 * 1024 * 1024) throw new Exception("too big");
+                    buf.write(b, 0, n);
+                }
+                pendingPaket = new String(buf.toByteArray(), StandardCharsets.UTF_8);
+            } catch (Exception e) {
+                pendingPaket = "{}";
+            }
+            runOnUiThread(this::notifyPaket);
+        }).start();
+    }
+
+    private void notifyPaket() {
+        if (pageLoaded && pendingPaket != null) web.evaluateJavascript("window.hakPaketCheck && hakPaketCheck()", null);
     }
 
     @Override
@@ -132,6 +182,39 @@ public class MainActivity extends Activity {
 
     /** Sayfanın dosya kaydetmesi için köprü: dosyayı İndirilenler klasörüne yazar. */
     private class Bridge {
+        @JavascriptInterface
+        public String pendingPaket() {
+            String t = pendingPaket;
+            pendingPaket = null;
+            return t;
+        }
+
+        @JavascriptInterface
+        public String shareFile(String name, String mime, String base64) {
+            try {
+                byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+                String safe = name.replaceAll("[^A-Za-z0-9._-]", "_");
+                File d = ShareProvider.dir(MainActivity.this);
+                File[] old = d.listFiles();
+                if (old != null) for (File o : old) o.delete();
+                File f = new File(d, safe);
+                try (FileOutputStream out = new FileOutputStream(f)) {
+                    out.write(bytes);
+                }
+                Uri uri = Uri.parse("content://" + ShareProvider.AUTH + "/" + safe);
+                Intent send = new Intent(Intent.ACTION_SEND);
+                send.setType(mime);
+                send.putExtra(Intent.EXTRA_STREAM, uri);
+                send.putExtra(Intent.EXTRA_TEXT, "HAK Fiyat Gör güncel liste: dosyaya dokunup HAK Fiyat Gör ile açın.");
+                send.setClipData(ClipData.newRawUri(safe, uri));
+                send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                runOnUiThread(() -> startActivity(Intent.createChooser(send, "Listeyi gönder")));
+                return "";
+            } catch (Exception e) {
+                return "Gönderilemedi: " + e.getMessage();
+            }
+        }
+
         @JavascriptInterface
         public String saveFile(String name, String mime, String base64) {
             try {

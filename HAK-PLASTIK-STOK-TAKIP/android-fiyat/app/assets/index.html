@@ -18,7 +18,7 @@ header{background:var(--brand);color:#fff;padding:14px 16px 18px}
 .top{display:flex;align-items:center;gap:10px;max-width:720px;margin:0 auto}
 .top h1{font-size:20px;margin:0;flex:1;letter-spacing:-.01em}
 .top small{display:block;font-size:12.5px;font-weight:400;opacity:.8}
-.hbtn{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
+.hbtn{border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff;border-radius:999px;padding:8px 12px;font:inherit;font-size:14px;min-height:40px;cursor:pointer}
 .searchrow{display:flex;gap:10px;max-width:720px;margin:14px auto 0}
 input,select{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
 header input{border:0;font-size:17px}
@@ -79,7 +79,7 @@ button.scan{flex:none;display:flex;align-items:center;gap:8px;background:var(--t
 </head>
 <body>
 <header>
-  <div class="top"><h1>HAK Fiyat Gör<small id="sub">Yükleniyor…</small></h1><button class="hbtn" id="adminBtn">Yönetici</button></div>
+  <div class="top"><h1>HAK Fiyat Gör<small id="sub">Yükleniyor…</small></h1><button class="hbtn" id="updBtn">Güncelle</button><button class="hbtn" id="adminBtn">Yönetici</button></div>
   <div class="searchrow">
     <input id="q" type="search" placeholder="Ürün adı, kodu veya barkod…" autocomplete="off" enterkeyhint="search">
     <button class="scan" id="scanBtn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M14 8v8M17 8v8"/></svg>Okut</button>
@@ -94,6 +94,7 @@ button.scan{flex:none;display:flex;align-items:center;gap:8px;background:var(--t
   <div class="bar2"><button class="btn" id="torchBtn" hidden>Fener</button><button class="btn" id="camClose">Kapat</button></div></div>
 <div class="sheet" id="sheet"><div class="panel" id="panel"></div></div>
 <div class="toast" id="toast"></div>
+<input type="file" id="pkgFile" accept=".json,application/json,application/octet-stream" hidden>
 <input type="file" id="xlFile" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" hidden>
 
 <script src="urunler.js"></script>
@@ -289,13 +290,16 @@ const adminMenu = () => open(`<h3>Yönetici</h3>
   <p class="meta">Listede <b>${items.length}</b> ürün var · son güncelleme ${esc(fmtDate(meta?.guncelleme))}${meta?.dosya ? ' · ' + esc(meta.dosya) : ''}</p>
   <div class="acts"><button class="btn pri" id="pickXl">Excel'den ürün yükle</button><button class="btn" id="newP">Ürün ekle</button></div>
   <div class="lock">🔒 Excel'deki alış ve toptan fiyatlar uygulamaya alınmaz; çalışanlar sadece perakende fiyatı ve stoğu görür.</div>
-  <p class="meta" style="margin-top:14px">Liste bu telefonda saklanır. Her çalışanın telefonuna aynı Excel'i yükleyin; stok ve fiyatları güncellemek için güncel Excel'i tekrar yükleyin.</p>
+  <h3 style="margin-top:18px">Çalışanların telefonlarını güncelle</h3>
+  <p class="meta">Önce güncel Excel'i buraya yükleyin, sonra <b>Çalışanlara gönder</b> ile listeyi mağazanın WhatsApp grubuna gönderin. Çalışanlar dosyaya dokunup <b>HAK Fiyat Gör</b>'ü seçince listeleri güncellenir. Dosyada sadece ürün adı, kod, barkod, perakende fiyat ve stok vardır.</p>
+  <div class="acts"><button class="btn pri" id="sendPkg" ${items.length ? '' : 'disabled'}>📤 Çalışanlara gönder</button></div>
   <div class="acts"><button class="btn" id="chPin">Şifreyi değiştir</button><button class="btn" id="lockBtn">Kilitle (çıkış)</button></div>
   <div class="acts"><button class="btn dan" id="clearAll" ${items.length ? '' : 'disabled'}>Tüm listeyi sil</button></div>
   <div class="acts"><button class="btn" data-close>Kapat</button></div>`);
 document.addEventListener('click', async (e) => {
   if (e.target.id === 'pickXl') { $('#xlFile').value = ''; $('#xlFile').click(); }
   if (e.target.id === 'newP') editForm(null);
+  if (e.target.id === 'sendPkg') sendPaket();
   if (e.target.id === 'lockBtn') { isOwner = false; $('#adminBtn').textContent = 'Yönetici'; close(); if (current) showProduct(current); toast('Yönetici kilitlendi'); }
   if (e.target.id === 'chPin') { localStorage.removeItem(PKEY); isOwner = false; $('#adminBtn').textContent = 'Yönetici'; close(); $('#adminBtn').click(); }
   if (e.target.id === 'clearAll') {
@@ -396,13 +400,61 @@ $('#xlFile').addEventListener('change', async (e) => {
           const m = new Map(list.map((x) => [key(x), x]));
           for (const it of plan) { const ex = m.get(key(it)); if (ex) Object.assign(ex, { ...it, f: it.f ?? ex.f, k: it.k || ex.k, b: it.b || ex.b }); else { list.push(it); m.set(key(it), it); } }
         }
-        try { await saveAll(list, { dosya: fileName }); items = list; index(); close(); toast(`${list.length} ürün yüklendi`); renderList(); }
+        try { await saveAll(list, { dosya: fileName }); items = list; index(); renderList(); open(`<h3>✓ ${list.length} ürün yüklendi</h3><p class="meta">Çalışanların telefonları da güncellensin mi? Listeyi WhatsApp grubuna gönderin; çalışanlar dosyaya dokununca güncellenir.</p><div class="acts"><button class="btn" data-close>Sonra</button><button class="btn pri" id="sendPkg">📤 Çalışanlara gönder</button></div>`); }
         catch (err) { ev.target.disabled = false; $('#ierr').textContent = err.code === 'quota_exceeded' ? 'Depolama sınırı doldu.' : 'Yüklenemedi: ' + (err.message || err.code) + '. Tekrar deneyin.'; }
       });
     };
     show();
   } catch (err) { open(`<h3>Dosya okunamadı</h3><p class="err">${esc(err.message)}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`); }
 });
+
+// ---- Çalışanlara liste gönderme / alma ----
+const PTIP = 'hak-fiyat-liste';
+function sendPaket() {
+  if (!items.length) return toast('Listede ürün yok');
+  const tarih = meta?.guncelleme || new Date().toISOString();
+  const txt = JSON.stringify({ tip: PTIP, surum: 1, tarih, dosya: meta?.dosya || '', urunler: items.map(clean) });
+  const d = new Date(tarih), p2 = (n) => String(n).padStart(2, '0');
+  const name = `HAK-Fiyat-Listesi_${d.getFullYear()}-${p2(d.getMonth() + 1)}-${p2(d.getDate())}_${p2(d.getHours())}-${p2(d.getMinutes())}.json`;
+  if (window.Android?.shareFile) {
+    const bytes = new TextEncoder().encode(txt); let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    const r = Android.shareFile(name, 'application/json', btoa(bin));
+    if (r) toast(r);
+  } else {
+    const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' })); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  }
+}
+function applyPaket(txt, force) {
+  let pk;
+  try { pk = JSON.parse(txt); } catch { pk = null; }
+  if (!pk || pk.tip !== PTIP || !Array.isArray(pk.urunler)) {
+    open(`<h3>Bu dosya liste dosyası değil</h3><p class="meta">Yöneticinin <b>Çalışanlara gönder</b> ile gönderdiği <b>HAK-Fiyat-Listesi…json</b> dosyasını seçin. Excel dosyası sadece Yönetici bölümünden yüklenir.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    return false;
+  }
+  if (!force && meta?.guncelleme && pk.tarih && pk.tarih < meta.guncelleme) {
+    window._eskiPaket = txt;
+    open(`<h3>Bu liste daha eski</h3><p class="meta">Dosyadaki liste ${esc(fmtDate(pk.tarih))} tarihli; telefondaki liste ${esc(fmtDate(meta.guncelleme))} tarihli. Daha yeni bir dosya gönderilmiş olabilir.</p><div class="acts"><button class="btn" data-close>Vazgeç</button><button class="btn pri" id="eskiYukle">Yine de yükle</button></div>`);
+    $('#eskiYukle').onclick = () => applyPaket(window._eskiPaket, true);
+    return false;
+  }
+  try {
+    const list = pk.urunler.filter((x) => x && x.a).map(clean);
+    const m = { toplam: list.length, guncelleme: pk.tarih || new Date().toISOString(), dosya: pk.dosya || '', paket: 1 };
+    localStorage.setItem(KEY, JSON.stringify(list)); localStorage.setItem(MKEY, JSON.stringify(m));
+    items = list; meta = m; index(); showMeta(); current = null; showProduct(null); $('#q').value = ''; renderList();
+    open(`<h3>✓ Liste güncellendi</h3><p><b>${list.length}</b> ürün · ${esc(fmtDate(m.guncelleme))}</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`);
+    return true;
+  } catch { open(`<h3>Liste kaydedilemedi</h3><p class="meta">Telefon hafızası dolu olabilir.</p><div class="acts"><button class="btn pri" data-close>Tamam</button></div>`); return false; }
+}
+window.hakPaketCheck = () => { try { const t = window.Android?.pendingPaket?.(); if (t) applyPaket(t); } catch {} };
+$('#updBtn').addEventListener('click', () => open(`<h3>Listeyi güncelle</h3>
+  <p class="meta">Telefondaki liste: <b>${items.length}</b> ürün · ${esc(fmtDate(meta?.guncelleme))}</p>
+  <p>Yönetici WhatsApp'tan <b>HAK-Fiyat-Listesi</b> dosyası gönderdiğinde dosyaya dokunun ve <b>HAK Fiyat Gör</b>'ü seçin. Liste kendiliğinden güncellenir.</p>
+  <p class="meta">Dosyayı daha önce indirdiyseniz buradan da seçebilirsiniz.</p>
+  <div class="acts"><button class="btn" data-close>Kapat</button><button class="btn pri" id="pickPkg">Liste dosyasını seç</button></div>`));
+document.addEventListener('click', (e) => { if (e.target.id === 'pickPkg') { $('#pkgFile').value = ''; $('#pkgFile').click(); } });
+$('#pkgFile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f) return; if (/\.(xlsx|xls|xlsm|csv|ods)$/i.test(f.name)) { applyPaket(''); return; } applyPaket(await f.text()); });
 
 // ---- Başlat ----
 try { items = (JSON.parse(localStorage.getItem(KEY) || '[]') || []).map((x) => ({ ...x })); } catch { items = []; }
@@ -418,7 +470,8 @@ if (HZ && HZ.urunler && HZ.urunler.length && (!meta || (meta.hazir && meta.hazir
   } catch {}
 }
 index(); showMeta();
-if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yüklenmedi.<br>Sağ üstteki <b>Yönetici</b> düğmesinden Excel listenizi yükleyin.</div>';
+if (!items.length) $('#list').innerHTML = '<div class="empty">Ürün listesi henüz yüklenmedi.<br>Yöneticinin WhatsApp\'tan gönderdiği liste dosyasına dokunun ya da <b>Güncelle</b> düğmesine basın.</div>';
+hakPaketCheck();
 }
 </script>
 </body>
