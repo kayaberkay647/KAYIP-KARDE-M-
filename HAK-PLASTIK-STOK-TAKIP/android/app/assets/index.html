@@ -239,7 +239,7 @@ $('#addBtn').addEventListener('click', () => editForm(null));
 // ---- Excel'den içe aktarma ----
 const FIELDS = {
   kod: ['kod', 'kodu', 'urunkodu', 'urunkod', 'stokkodu', 'stokkod', 'malzemekodu'],
-  ad: ['ad', 'adi', 'urunadi', 'urun', 'stokadi', 'malzemeadi', 'isim', 'aciklama', 'urunismi'],
+  ad: ['ad', 'adi', 'urunadi', 'urun', 'stokadi', 'malzemeadi', 'isim', 'aciklama', 'urunismi', 'stokcinsi', 'cinsi'],
   barkod: ['barkod', 'barkodu', 'barcode'],
   kategori: ['kategori', 'grup', 'grubu', 'stokgrubu', 'urungrubu'],
   birim: ['birim', 'birimi'],
@@ -251,22 +251,33 @@ const FIELDS = {
   raf: ['raf', 'rafno', 'reyon', 'yer', 'konum'],
 };
 const NUMS = ['alis', 'perakende', 'toptan', 'stok', 'kritik'];
-function guessField(k) {
+function guessScore(k) {
   if (!k) return null;
-  for (const [f, al] of Object.entries(FIELDS)) if (al.includes(k)) return f;
-  if (/barkod|barcode|ean/.test(k)) return 'barkod';
-  if (/kod|code|sku/.test(k)) return 'kod';
-  if (/perakende/.test(k)) return 'perakende';
-  if (/toptan/.test(k)) return 'toptan';
-  if (/alis|maliyet/.test(k)) return 'alis';
-  if (/kritik|minimum|asgari/.test(k)) return 'kritik';
-  if (/fiyat|price/.test(k)) return 'perakende';
-  if (/miktar|bakiye|mevcut|kalan|stok|adet|qty/.test(k) && !/adi|ismi|isim|tanim|aciklama|grup|kategori|birim/.test(k)) return 'stok';
-  if (/kategori|grup|cinsi|turu/.test(k)) return 'kategori';
-  if (/birim|unit/.test(k)) return 'birim';
-  if (/raf|reyon|konum|lokasyon/.test(k)) return 'raf';
-  if (/adi$|ad$|ismi|isim|tanim|aciklama|urun|malzeme|name|mal$/.test(k)) return 'ad';
+  if (/fabrika|bayi|iskonto|kdv|vergi|tutar/.test(k)) return null;
+  for (const [f, al] of Object.entries(FIELDS)) if (al.includes(k)) return [f, 3];
+  if (/barkod|barcode|ean/.test(k)) return ['barkod', 2];
+  if (/cins/.test(k) && !/kod/.test(k)) return ['ad', 2];
+  if (/kod|code|sku/.test(k)) return ['kod', 2];
+  if (/depo/.test(k)) return ['stok', 1];
+  if (/perakende/.test(k)) return ['perakende', 2];
+  if (/toptan/.test(k)) return ['toptan', 2];
+  if (/alis|maliyet/.test(k)) return ['alis', 2];
+  if (/kritik|minimum|asgari/.test(k)) return ['kritik', 2];
+  if (/satis/.test(k)) return ['perakende', 2];
+  if (/fiyat|price/.test(k)) return ['perakende', 1];
+  if (/miktar|bakiye|mevcut|kalan|stok|adet|qty/.test(k) && !/adi|ismi|isim|tanim|aciklama|grup|kategori|birim|cins/.test(k)) return ['stok', 2];
+  if (/kategori|grup|turu/.test(k)) return ['kategori', 2];
+  if (/birim|unit/.test(k)) return ['birim', 2];
+  if (/raf|reyon|konum|lokasyon/.test(k)) return ['raf', 2];
+  if (/adi$|ad$|ismi|isim|tanim|aciklama|urun|malzeme|name|mal$/.test(k)) return ['ad', 2];
   return null;
+}
+function guessField(k) { const r = guessScore(k); return r ? r[0] : null; }
+// Her alan için en güvenilir sütun: tam ad eşleşmesi (Bakiye, Perakende Fiyat) gevşek eşleşmeden (Perakende Depo) önce gelir
+function autoMap(headers) {
+  const map = {}, sc = {};
+  headers.forEach((h, i) => { const r = h === '' || h == null ? null : guessScore(hkey(h)); if (!r || r[0] === 'x') return; if (!(r[0] in map) || r[1] > sc[r[0]]) { map[r[0]] = i; sc[r[0]] = r[1]; } });
+  return map;
 }
 const hkey = (h) => norm(h).replace(/[^a-z0-9]/g, '');
 function cellNum(v) {
@@ -314,7 +325,7 @@ $('#xlFile').addEventListener('change', async (e) => {
     const headers = raw[hi] || [];
     const width = Math.max(headers.length, ...raw.slice(hi, hi + 50).map((r) => r.length));
     let map = {}, plan = [], errs = [], mapOpen = false;
-    headers.forEach((h, i) => { const f = h === '' || h == null ? null : guessField(hkey(h)); if (f && !(f in map)) map[f] = i; });
+    map = autoMap(headers);
     const colName = (i) => { let s = '', n = i; do { s = String.fromCharCode(65 + (n % 26)) + s; n = Math.floor(n / 26) - 1; } while (n >= 0); return s; };
     const sample = (i) => { for (const r of raw.slice(hi + 1, hi + 20)) { const v = String(r[i] ?? '').trim(); if (v) return v.slice(0, 18); } return ''; };
     const colOpts = Array.from({ length: width }, (_, i) => ({ i, t: `${colName(i)}: ${String(headers[i] ?? '').trim().slice(0, 24) || '(başlıksız)'}${sample(i) ? ' – ör. ' + sample(i) : ''}` }));
