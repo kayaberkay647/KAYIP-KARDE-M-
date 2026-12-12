@@ -367,7 +367,7 @@ function bank(x, y) {   // park bankı; y = oturma yüzeyinin zemin hizası
 }
 function park(o = {}) {
   gok('#8fd0f4', '#e4f4fb', 1300);
-  bulut(-80 + T * 8, 180, 1); bulut(700 - T * 6, 330, 0.8);
+  bulut(-80 + T * 3, 180, 1); bulut(700 - T * 2, 330, 0.8);
   // uzak şehir
   q.fillStyle = '#b8cfe0'; for (const [x, w, h] of [[-300, 160, 420], [-120, 120, 520], [20, 180, 360], [230, 130, 600], [380, 200, 430], [600, 140, 540], [760, 190, 380], [970, 150, 500], [1140, 200, 420]]) { q.fillRect(x, 1250 - h, w, h + 50); }
   q.fillStyle = 'rgba(255,255,255,0.4)'; for (const [x, h] of [[-120, 520], [230, 600], [600, 540], [970, 500]]) for (let yy = 1270 - h; yy < 1200; yy += 50) for (let k = 0; k < 3; k++) q.fillRect(x + 16 + k * 34, yy, 18, 26);
@@ -385,7 +385,7 @@ function park(o = {}) {
 function koyAvlu(o = {}) {
   gok('#9ad4f4', '#fff1d8', 1250);
   q.fillStyle = '#fff6c0'; q.beginPath(); q.arc(980, 200, 80, 0, TAU); q.fill();
-  bulut(100 + T * 6, 160, 0.9);
+  bulut(100 + T * 2, 160, 0.9);
   // tepeler
   q.fillStyle = '#9cc87a'; q.beginPath(); q.moveTo(-1200, 1000); q.quadraticCurveTo(-300, 700, 300, 960); q.quadraticCurveTo(800, 760, 1500, 980); q.quadraticCurveTo(2000, 800, 2300, 1000); q.lineTo(2300, 1400); q.lineTo(-1200, 1400); q.fill();
   q.fillStyle = '#86b866'; q.beginPath(); q.moveTo(-1200, 1150); q.quadraticCurveTo(0, 950, 700, 1120); q.quadraticCurveTo(1400, 980, 2300, 1150); q.lineTo(2300, 1400); q.lineTo(-1200, 1400); q.fill();

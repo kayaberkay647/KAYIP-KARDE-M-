@@ -49,7 +49,7 @@ for i, g in enumerate(grup):
 
 CEKIM = [(0.00, 'giris'), (2.10, 'raki'), (3.80, 'sok'), (5.80, 'kola'), (8.40, 'terslik'), (9.88, 'terazi'),
          (14.40, 'dede'), (18.45, 'amca'), (21.06, 'yani'), (22.88, 'fark'), (26.30, 'tekke'), (30.86, 'kapat'),
-         (33.70, 'saklan'), (36.20, 'kedici'), (39.72, 'annekedi'), (42.86, 'duyunca'), (47.16, 'bakis'),
+         (33.70, 'gergin'), (36.20, 'kedici'), (39.72, 'annekedi'), (42.86, 'duyunca'), (47.16, 'bakis'),
          (48.70, 'safii'), (53.40, 'tercih'), (56.50, 'yonelim'), (58.95, 'abdest'), (61.50, 'abone')]
 cek = [{'ad': ad, 'a': a, 'b': (CEKIM[i + 1][0] if i + 1 < len(CEKIM) else TOPLAM)} for i, (a, ad) in enumerate(CEKIM)]
 

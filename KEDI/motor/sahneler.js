@@ -51,161 +51,96 @@ function yasak(x, y, r, g = 1) { if (g <= 0) return; q.save(); q.translate(x, y)
 function tabelaDunya(m, x, y, s = 1, renk = '#2f6e48', rot = 0) { q.save(); q.translate(x, y); q.rotate(rot); q.scale(s, s); sekil(rr(-215, -46, 430, 92, 14), renk, 8); yazi(m, 0, 4, { px: 42, renk: '#ffd86a', cizgi: 0 }); q.restore(); }
 function bayrakSirasi(y) { cizgi([-200, y, 1280, y + 40], 5); for (let i = 0; i < 16; i++) { const x = -160 + i * 92, yy = y + (i * 92 + 40) * 40 / 1480; sekil(() => { q.moveTo(x, yy); q.lineTo(x + 70, yy + 2); q.lineTo(x + 35, yy + 80 + Math.sin(T * 4 + i) * 6); q.closePath(); }, i % 2 ? '#fff' : '#e8384a', 5); } }
 
-// 1 — "Çünkü mesela kız arkadaşım hep şey diyordu bana,"
-CK.giris = (s) => {
-  park(); kam([540, 1060, 0.84], [540, 1080, 0.9], s.p);
-  ben({ x: 330, otur: 1, kolR: anlat(), kolL: KOL.yan[1], bak: [0.4, 0] });
-  kiz({ x: 760, otur: 1, ifade: 'mutlu', bak: [-1, 0], kolR: KOL.yan[0], kolL: { h: [40, -470] } });
+// SADE ANLATIM: az yazı, az ikon, sabit mekânlar (park bankı, kızın evi, köy avlusu, sokak)
+const bankKam = (p, a = [540, 1070, 0.9], b = [540, 1050, 0.95]) => kam(a, b, p);
+const ikili = (o = {}) => {   // bankta ikisi
+  ben({ x: 330, otur: 1, kolR: o.benKol ? o.benKol[0] : (ag('BEN') > 0.05 ? anlat() : KOL.yan[0]), kolL: o.benKol ? o.benKol[1] : KOL.yan[1], bak: o.benBak || [0.6, 0], ifade: o.benIfade || 'normal', ikon: o.benIkon || null, ter: o.ter || 0 });
+  kiz({ x: 760, otur: 1, ifade: o.kizIfade || 'mutlu', bak: o.kizBak || [-1, 0], kolR: o.kizKol ? o.kizKol[0] : KOL.yan[0], kolL: o.kizKol ? o.kizKol[1] : { h: [40, -470] }, ikon: o.kizIkon || null, zipla: o.zipla || 0 });
 };
+const benYakin = (o = {}) => {   // bankta anlatıcı yakın plan (kız kadraj dışında)
+  park(); kam([330, 1180, 1.5], [330, 1175, 1.58], S.p);
+  ben({ x: 330, otur: 1, kolR: KOL.yan[0], kolL: KOL.yan[1], ...o });
+};
+// 1 — "Çünkü mesela kız arkadaşım hep şey diyordu bana,"
+CK.giris = (s) => { park(); bankKam(s.p, [540, 1060, 0.86], [540, 1070, 0.9]); ikili({ benBak: [0.4, 0] }); };
 // 2 — "Ya aşkım, sizin köye gidip rakı içelim."
 CK.raki = (s) => {
-  park(); kam([560, 1020, 0.9], [600, 1000, 0.95], s.p);
+  park(); bankKam(s.p, [580, 1030, 0.92], [600, 1010, 0.95]);
   const tr = kz('rakı');
-  ben({ x: 330, otur: 1, ifade: T > tr ? 'sasir' : 'normal', bak: [1, 0], kolR: KOL.yan[0], kolL: KOL.yan[1], ikon: T > tr ? [['!', tr]] : null });
-  kiz({ x: 760, otur: 1, ifade: 'mutlu', bak: [-1, -0.3], kolR: KOL.dua[0], kolL: KOL.dua[1], basEgim: Math.sin(T * 2.5) * 0.06 });
-  dusunce(700, 560, 560, 380, 760, 830, () => {
-    const g = q.createLinearGradient(0, 360, 0, 760); g.addColorStop(0, '#ffb36a'); g.addColorStop(1, '#ffe2b0'); q.fillStyle = g; q.fillRect(380, 340, 640, 460);
-    q.fillStyle = '#9cc87a'; q.beginPath(); q.moveTo(380, 640); q.quadraticCurveTo(600, 560, 1020, 640); q.lineTo(1020, 800); q.lineTo(380, 800); q.fill();
-    q.fillStyle = '#f4ead6'; q.fillRect(820, 520, 110, 90); q.fillStyle = '#c8553a'; q.beginPath(); q.moveTo(810, 525); q.lineTo(875, 480); q.lineTo(940, 525); q.fill();
-    rakiSofra(640, 700, 0.62);
-  }, geri((T - s.c.a - 0.1) / 0.35));
+  ikili({ benBak: [1, 0], benIfade: T > tr ? 'sasir' : 'normal', benIkon: T > tr ? [['!', tr]] : null, kizKol: [KOL.dua[0], KOL.dua[1]] });
+  dusunce(720, 560, 480, 330, 770, 830, () => {
+    const g = q.createLinearGradient(0, 380, 0, 740); g.addColorStop(0, '#ffc07a'); g.addColorStop(1, '#ffe8bc'); q.fillStyle = g; q.fillRect(440, 360, 560, 420);
+    q.fillStyle = '#9cc87a'; q.beginPath(); q.moveTo(440, 640); q.quadraticCurveTo(640, 580, 1000, 640); q.lineTo(1000, 780); q.lineTo(440, 780); q.fill();
+    rakiSofra(700, 690, 0.55);
+  }, kis((T - s.c.a - 0.1) / 0.3));
 };
-// 3 — (gülme) yutkunma
-CK.sok = (s) => {
-  park(); kam([330, 1180, 1.55], [330, 1180, 1.7], s.p);
-  ben({ x: 330, otur: 1, ifade: 'korku', ter: 1, titre: 0.25, bak: [0.3, -0.2], kolR: KOL.gogus[0], kolL: KOL.yan[1] });
-  dusunce(480, 760, 190, 170, 400, 900, () => { minyon(480, 770, 1.05, 'koyBaba'); }, geri((T - s.c.a - 0.4) / 0.3));
-  sesYazi('GLUP!', 140, 900, { t0: s.c.a + 0.9, px: 64, renk: '#fff' });
-};
+// 3 — (gülme) yutkunur
+CK.sok = () => benYakin({ ifade: 'korku', ter: 1, bak: [0.4, -0.1], kolR: KOL.gogus[0] });
 // 4 — "Bizimkiler günah diye kola içmiyorlar."
 CK.kola = (s) => {
-  koyAvlu(); kam([540, 1080, 0.86], [540, 1070, 0.9], s.p);
+  koyAvlu(); kam([540, 1090, 0.88], [540, 1080, 0.9], s.p);
   masa(560, 1700); tabure(230, 1700);
-  const tg = kz('günah'), tk = kz('kola'), it = yum((T - tg - 0.1) / 0.4);
+  const tg = kz('günah'), it = yum((T - tg - 0.1) / 0.4), bx = 540 + 110 * it;
   caybardak(420, 1370, 0.9); caybardak(720, 1370, 0.9);
-  const bx = 540 + 110 * it;
-  ustte(() => { kolaSise(bx, 1372, 0.9, { rot: Math.sin(it * PI) * 0.15 }); yasak(bx, 1280, 110, geri((T - tk) / 0.3)); });
-  const bs = SB * 0.98;
-  baba({ x: 230, y: 1700, otur: 1, ifade: T > tg ? 'kizgin' : 'normal', basEgim: T > tg && T < tg + 1 ? Math.sin((T - tg) * 18) * 0.06 : 0, bak: [1, 0.4], kolR: KOL.yan[0], kolL: T > tg ? hedef(230, 1700, bs, Math.min(bx - 40, 520), 1290, 1) : KOL.yan[1] });
-  anne({ x: 880, y: 1680, ifade: T > tk ? 'supheli' : 'normal', bak: [-1, 0.4], kolR: KOL.capraz[0], kolL: KOL.capraz[1] });
+  ustte(() => kolaSise(bx, 1372, 0.9, { rot: Math.sin(it * PI) * 0.12 }));
+  baba({ x: 230, y: 1700, otur: 1, ifade: T > tg ? 'kizgin' : 'normal', bak: [1, 0.4], kolR: KOL.yan[0], kolL: T > tg && T < tg + 1.2 ? hedef(230, 1700, SB * 0.98, Math.min(bx - 40, 520), 1290, 1) : KOL.yan[1] });
+  anne({ x: 880, y: 1680, ifade: T > tg + 0.4 ? 'supheli' : 'normal', bak: [-1, 0.4], kolR: KOL.capraz[0], kolL: KOL.capraz[1] });
 };
 // 5 — "Öyle bir terslik var yani."
-CK.terslik = (s) => {
-  q.fillStyle = '#f8d4de'; q.fillRect(-1200, -800, 1740, 3600); q.fillStyle = '#d4ecd0'; q.fillRect(540, -800, 1740, 3600);
-  q.beginPath(); q.moveTo(540, -800); for (let y = -800; y < 2800; y += 120) { q.lineTo(500, y + 60); q.lineTo(580, y + 120); } q.lineTo(2300, 2800); q.lineTo(2300, -800); q.closePath(); q.fillStyle = '#d4ecd0'; q.fill(); q.lineWidth = 10; q.strokeStyle = CIZ; q.stroke();
-  zeminSerit('#e8c0cc'); q.fillStyle = '#b8d8b0'; q.fillRect(560, 1644, 1740, 1400);
-  kam([540, 1080, 0.92], [540, 1070, 0.96], s.p);
-  kiz({ x: 270, s: 0.82, ifade: 'keyif', agiz: 0, kolL: [2.6, 0.3], elL: rakiBardak, kolR: KOL.bel[0] });
-  baba({ x: 820, s: 0.82, ifade: 'kizgin', kolR: [1.1, 1.5], elR: ayranBardak, kolL: KOL.bel[1] });
-  etiket('RAKI', 270, 520, { t0: s.c.a + 0.1, zemin: '#fff' }); etiket('AYRAN', 820, 520, { t0: s.c.a + 0.25, zemin: '#fff' });
-};
+CK.terslik = (s) => { park(); bankKam(s.p); ikili({ benKol: KOL.acik, benIfade: 'mahcup' }); };
 // 6 — "Bir de ciddi bir ilişki, insan ister istemez aileleri karşılaştırmaya başlıyor..."
-CK.terazi = (s) => {
-  duz('#fbe6c4', '#f6d9ae'); zeminSerit('#e6c48e', 1700);
-  kam([540, 1080, 0.86], [540, 1060, 0.9], s.p);
-  const tk = kz('karşılaştırmaya'), u = T - tk, a = u > 0 ? Math.sin(u * 4.2) * 0.2 * Math.exp(-u * 0.25) : 0;
-  sekil(() => { q.moveTo(380, 1700); q.lineTo(700, 1700); q.lineTo(600, 1620); q.lineTo(480, 1620); q.closePath(); }, '#c8963a');
-  sekil(rr(522, 640, 36, 990, 10), '#d8a848');
-  ustte(() => {
-    q.save(); q.translate(540, 640); q.rotate(a);
-    sekil(rr(-370, -18, 740, 36, 14), '#d8a848');
-    q.restore();
-    for (const sx of [-1, 1]) {
-      const ux = 540 + sx * 340 * Math.cos(a), uy = 640 + sx * 340 * Math.sin(a), py = uy + 300;
-      cizgi([ux, uy, ux - 120, py - 10], 5); cizgi([ux, uy, ux + 120, py - 10], 5);
-      sekil(() => { q.moveTo(ux - 150, py - 10); q.lineTo(ux + 150, py - 10); q.quadraticCurveTo(ux, py + 60, ux - 150, py - 10); }, '#e8c060', 7);
-      if (sx < 0) cerceve(ux, py - 120, 230, 170, '#e0b040', () => { minyon(ux - 50, py - 120, 0.9, 'baba'); minyon(ux + 55, py - 112, 0.85, 'hanim'); }, { zemin: '#e8f0f8' });
-      else cerceve(ux, py - 120, 230, 170, '#8a5a32', () => { minyon(ux - 50, py - 112, 0.9, 'koyBaba'); minyon(ux + 55, py - 110, 0.85, 'koyAnne'); }, { zemin: '#f4ead6' });
-    }
-    sekil(el(540, 640, 30, 30), '#c8963a', 7);
-  });
-  ben({ x: 540, y: 1800, s: 0.62, kolR: anlat(), kolL: hedef(540, 1800, 0.62, 590, 1290), bak: [0, -1], ifade: T > tk ? 'supheli' : 'normal' });
-};
+CK.terazi = (s) => { park(); bankKam(s.p, [540, 1080, 0.86], [560, 1040, 0.96]); ikili({ kizIfade: 'normal', kizBak: [-1, 0] }); };
 // 7 — "Onun büyük dedesi 1940'lı yıllarda üniversiteden mezun olmuş."
 CK.dede = (s) => {
-  daire({ cerceve: 0, kediAgaci: 0 }); kam([600, 1050, 0.86], [560, 920, 1.0], s.p);
+  daire({ cerceve: 0, kediAgaci: 0 }); kam([600, 1050, 0.88], [560, 960, 0.98], s.p);
   cerceve(430, 700, 380, 470, '#c89a3a', () => { sepyaDede(430, 700); q.fillStyle = 'rgba(120,80,30,0.18)'; q.fillRect(200, 440, 460, 540); }, { zemin: '#d8bc8a' });
-  const t19 = kz('1940'), tm = kz('mezun');
-  etiket('1940', 430, 1010, { t0: t19, zemin: '#e8c060', px: 58 });
-  if (T > tm) { etiket('MEZUN', 430, 395, { t0: tm, zemin: '#2f6e48', renk: '#fff', px: 56, rot: 0.04 }); parilti(240, 470, 34, tm); parilti(630, 560, 26, tm + 0.15); parilti(260, 900, 22, tm + 0.3); }
+  sekil(rr(360, 960, 140, 54, 10), '#e8c060', 6); yazi('1940', 430, 988, { px: 40, renk: CIZ, cizgi: 0 });
   kiz({ x: 850, y: 1660, ifade: 'gurur', agiz: 0, bak: [-1, -0.5], kolR: hedef(850, 1660, SB * 0.93, 640, 860), kolL: KOL.bel[1] });
 };
 // 8 — "Biz ilk defa amcamı üniversiteye gönderdik 2005 yılında."
 CK.amca = (s) => {
-  koyAvlu({ evX: -260 }); kam([540, 1080, 0.82], [540, 1060, 0.86], s.p);
-  bayrakSirasi(330);
-  const t5 = kz('2005');
-  baba({ x: 270, s: 0.86, ifade: 'gurur', kolR: KOL.gogus[0], kolL: [2.5 + Math.sin(T * 8) * 0.25, 0.3] });
-  anne({ x: 520, y: 1650, s: 0.86, ifade: 'mutlu', gozyasi: 1, kolR: [2.6 + Math.sin(T * 9) * 0.25, 0.3], kolL: KOL.gogus[1] });
-  amca({ x: 800, s: 0.86, ifade: 'mutlu', kolR: [2.7 + Math.sin(T * 10) * 0.3, 0.2], kolL: [0.15, 0.05], elL: bavul });
-  if (T > t5) { sesYazi('2005', 540, 560, { t0: t5, px: 180, renk: '#ffd23a', rot: -0.06 }); parilti(300, 470, 30, t5); parilti(790, 620, 26, t5 + 0.12); }
+  koyAvlu({ evX: -260 }); kam([540, 1080, 0.84], [540, 1060, 0.87], s.p);
+  baba({ x: 270, s: 0.86, ifade: 'gurur', kolR: KOL.gogus[0], kolL: [2.5 + Math.sin(T * 6) * 0.2, 0.3] });
+  anne({ x: 520, y: 1650, s: 0.86, ifade: 'mutlu', gozyasi: 1, kolR: KOL.gogus[0], kolL: KOL.gogus[1] });
+  amca({ x: 800, s: 0.86, ifade: 'mutlu', kolR: [2.6 + Math.sin(T * 7) * 0.25, 0.2], kolL: [0.15, 0.05], elL: bavul });
 };
 // 9 — "Yani..." (gülme)
-CK.yani = (s) => {
-  park(); kam([330, 1180, 1.55], [330, 1170, 1.62], s.p);
-  ben({ x: 330, otur: 1, ifade: 'mahcup', ter: 0.7, bak: [0.7, 0.2], basEgim: Math.sin(T * 2) * 0.04, kolR: KOL.gogus[0], kolL: KOL.gogus[1] });
-};
+CK.yani = () => benYakin({ ifade: 'mahcup', ter: 0.6, bak: [0.7, 0.2], basEgim: Math.sin(T * 2) * 0.04, kolR: KOL.gogus[0], kolL: KOL.gogus[1] });
 // 10 — "Aramızda bir cumhuriyet fark var ya."
-CK.fark = (s) => {
-  duz('#d8e8f8', '#c8dcf0'); zeminSerit('#b8cce4');
-  kam([540, 1060, 0.92], [540, 1050, 0.95], s.p);
-  const tc = kz('cumhuriyet'), g = yum((T - tc + 0.2) / 0.6);
-  ustte(() => {
-    cizgi([150, 820, 930, 820], 18); cizgi([150, 820, 930, 820], 8, '#fff');
-    for (const x of [150, 930]) sekil(el(x, 820, 30, 30), '#ffd23a', 8);
-    yazi('1940', 150, 900, { px: 64, renk: '#fff' }); yazi('2005', 930, 900, { px: 64, renk: '#fff' });
-    kep(150, 720, 0.9);
-    q.save(); q.translate(930, 690); q.scale(0.6, 0.6); bavul(false); q.restore();
-    if (g > 0) { const x2 = lerp(170, 910, g); cizgi([170, 620, x2, 620], 12, '#e8384a'); cizgi([170, 590, 170, 650], 12, '#e8384a'); if (g > 0.98) cizgi([910, 590, 910, 650], 12, '#e8384a'); }
-  });
-  etiket('1 CUMHURİYET!', 540, 520, { t0: tc + 0.3, zemin: '#e8384a', renk: '#fff', px: 62 });
-  kiz({ x: 230, s: 0.78, ifade: 'mutlu', agiz: 0, kolR: [2.6 + Math.sin(T * 8) * 0.2, 0.3], kolL: KOL.bel[1] });
-  ben({ x: 850, s: 0.78, ifade: 'mahcup', kolR: KOL.acik[0], kolL: KOL.acik[1] });
-};
+CK.fark = (s) => { park(); bankKam(s.p, [600, 1020, 0.98], [600, 1010, 1.0]); ikili({ benIfade: 'mahcup', benKol: T > kz('cumhuriyet') ? KOL.acik : null }); };
 // 11 — "Kızın yanında böyle tekke ve zaviyeler gibi dolaşıyorum yani."
-const yuruKay = (t) => Math.max(0, Math.min(t, 30.86) - 26.30) * 150;
 CK.tekke = (s) => {
-  sokak({ kay: yuruKay(T) }); kam([540, 1060, 0.86], [540, 1060, 0.9], s.p);
-  const tt = kz('tekke'), tz = kz('zaviyeler');
-  kiz({ x: 360, yuru: T * 9, ifade: 'mutlu', agiz: 0, kolR: sallan()[0], kolL: sallan()[1], bak: [0.6, 0] });
-  ben({ x: 720, yuru: T * 9 + 1.5, ifade: 'mahcup', kolR: KOL.gogus[0], kolL: KOL.gogus[1], bak: [-0.6, 0],
-    ust: T > tt ? (om) => { const g = geri((T - tt) / 0.3); q.save(); q.translate(0, om - 470); q.scale(g, g); q.translate(0, -(om - 470)); tabela(T > tz ? 'TEKKE · ZAVİYE' : 'TEKKE')(om); q.restore(); } : null });
+  sokak({ kay: 0 }); kam([560, 1060, 0.88], [560, 1050, 0.9], s.p);
+  const tt = kz('tekke'), g = yum((T - s.c.a) / 2.2), yur = T < s.c.a + 2.2;
+  kiz({ x: lerp(200, 360, g), yuru: yur ? T * 9 : null, ifade: 'mutlu', agiz: 0, kolR: yur ? sallan()[0] : KOL.yan[0], kolL: yur ? sallan()[1] : KOL.yan[1], bak: [0.6, 0] });
+  ben({ x: lerp(560, 720, g), yuru: yur ? T * 9 + 1.5 : null, ifade: 'mahcup', kolR: KOL.gogus[0], kolL: KOL.gogus[1], bak: [-0.6, 0], ust: T > tt ? tabela('TEKKE · ZAVİYE') : null });
 };
 // 12 — "Her an kapatılabilirim yani."
 CK.kapat = (s) => {
-  sokak({ kay: yuruKay(T) }); kam([560, 1000, 0.98], [560, 990, 1.02], s.p);
+  sokak({ kay: 0 }); kam([560, 1030, 0.92], [560, 1010, 0.96], s.p);
   const tk = kz('kapatılabilirim') + 0.15;
   kiz({ x: 360, ifade: 'mutlu', agiz: 0, bak: [0.8, 0], kolR: KOL.yan[0], kolL: KOL.yan[1] });
   ben({ x: 720, ifade: T > tk ? 'korku' : 'mahcup', ter: T > tk ? 1 : 0, bak: [0, -1], kolR: KOL.gogus[0], kolL: KOL.gogus[1], ust: tabela('TEKKE · ZAVİYE') });
-  ustte(() => damga('KAPATILDI', 720, 1640 - 1104 * SB, tk, { px: 64 }));
-  POST.sars = T > tk && T < tk + 0.18 ? 0.5 : 0;
+  ustte(() => damga('KAPATILDI', 720, 1640 - 1104 * SB, tk, { px: 60 }));
 };
-// 13 — (gülme) tabelayı arkasına saklar, ıslık
-CK.saklan = (s) => {
-  sokak({ kay: yuruKay(T) }); kam([560, 990, 1.02], [560, 1000, 0.98], s.p);
-  const g = yum((T - s.c.a) / 0.5), ty = lerp(1640 - 1104 * SB, 1095, g);
-  if (g < 1) ustte(() => { tabelaDunya('TEKKE · ZAVİYE', 720, ty, SB); damga('KAPATILDI', 720, ty, -9, { px: 64 }); });
-  else { tabelaDunya('TEKKE · ZAVİYE', 870, 1060, 1.1, '#2f6e48', 0.4); q.save(); q.translate(870, 1060); q.rotate(0.4); damga('KAPATILDI', 0, 0, -9, { px: 60, rot: -0.1 }); q.restore(); }
-  ben({ x: 720, ifade: T > s.c.a + 0.6 ? 'keyif' : 'mahcup', agiz: 0, kolR: g < 1 ? hedef(720, KY, SB, 620, ty) : [0.35, -0.1], kolL: g < 1 ? hedef(720, KY, SB, 820, ty) : [0.35, -0.1], ikon: T > s.c.a + 0.7 ? [['nota', s.c.a + 0.7]] : null });
-  kiz({ x: 360, ifade: T > s.c.a + 1.1 ? 'supheli' : 'mutlu', agiz: 0, bak: [1, 0], kolR: KOL.yan[0], kolL: KOL.bel[1], ikon: T > s.c.a + 1.1 ? [['?', s.c.a + 1.1]] : null });
+// 13 — (gülme) gergin yakın plan
+CK.gergin = (s) => {
+  sokak({ kay: 0 }); kam([720, 1000, 1.25], [720, 1000, 1.3], s.p);
+  ben({ x: 720, ifade: 'mahcup', ter: 0.8, bak: [-0.7, -0.4], kolR: KOL.gogus[0], kolL: KOL.gogus[1], ust: tabela('TEKKE · ZAVİYE') });
+  ustte(() => damga('KAPATILDI', 720, 1640 - 1104 * SB, -9, { px: 60 }));
 };
 // 14 — "Ama kendisi tam bir cat person."
 CK.kedici = (s) => {
-  daire({ kediAgaci: 960 }); kam([540, 1040, 0.88], [540, 1020, 0.93], s.p);
+  daire({ kediAgaci: 960 }); kam([540, 1050, 0.88], [540, 1030, 0.92], s.p);
   kedi(960, 990, 0.55, { renk: 'turuncu', faz: 1 });
-  const tc = kz('cat');
-  kiz({ x: 520, y: 1660, ifade: 'keyif', agiz: 0, kolR: KOL.sarilma[0], kolL: KOL.sarilma[1], gogus: kucakKedi(), basEgim: Math.sin(T * 2) * 0.05, ikon: [['kalp', s.c.a + 0.3]] });
+  kiz({ x: 520, y: 1660, ifade: 'keyif', agiz: 0, kolR: KOL.sarilma[0], kolL: KOL.sarilma[1], gogus: kucakKedi(), basEgim: Math.sin(T * 2) * 0.04, ikon: [['kalp', s.c.a + 0.6]] });
   ustte(() => kedi(210, 1720, 0.6, { renk: 'siyah', faz: 2.2, bak: 1 }));
-  etiket('CAT PERSON', 540, 400, { t0: tc, zemin: '#ff8aa8', renk: '#fff', px: 66 });
-  if (T > tc) ustte(() => { q.globalAlpha = kis((T - tc) / 0.3); pati(220, 400, 34, '#ff8aa8'); pati(860, 400, 34, '#ff8aa8'); q.globalAlpha = 1; });
 };
 // 15 — "Benim annem de öyle ha, kedileri dışarıda seviyor, dışarıda besliyor."
 CK.annekedi = (s) => {
-  const td = kz('dışarıda', 1);
-  koyAvlu({ kediYasak: td }); kam([560, 1120, 0.95], [580, 1110, 1.0], s.p);
+  koyAvlu(); kam([560, 1120, 0.95], [580, 1110, 0.99], s.p);
   mama(430, 1760, 1.2);
-  const ts = kz('kedileri');
-  anne({ x: 720, y: 1660, ifade: 'mutlu', egim: -0.08, kolR: hedef(720, 1660, SB * 0.9, 500, 1580), elR: kap, kolL: KOL.bel[1], bak: [-1, 0.8], ikon: T > ts ? [['kalp', ts]] : null });
+  anne({ x: 720, y: 1660, ifade: 'mutlu', egim: -0.08, kolR: hedef(720, 1660, SB * 0.9, 500, 1580), elR: kap, kolL: KOL.bel[1], bak: [-1, 0.8] });
   ustte(() => {
     kediYiyor(290, 1780, 0.8, { renk: 'tekir', faz: 0 });
     kediYiyor(580, 1820, 0.78, { renk: 'siyah', cevir: -1, faz: 1.3 });
@@ -215,93 +150,40 @@ CK.annekedi = (s) => {
 };
 // 16 — "O da bunu duyunca şey dedi, 'Ya aşkım çok iyi. Annen tam bir cat person.'"
 CK.duyunca = (s) => {
-  park(); kam([540, 1070, 0.9], [650, 1000, 1.02], (T - 45.0) / 1.2);
+  park(); kam([540, 1070, 0.9], [640, 1010, 1.0], (T - 45.0) / 1.2);
   const tk = 43.86;
-  ben({ x: 330, otur: 1, kolR: T < tk ? anlat() : KOL.yan[0], kolL: KOL.yan[1], bak: [1, 0], ifade: T > 46.3 ? 'supheli' : 'normal' });
-  kiz({ x: 760, otur: 1, ifade: T > tk ? 'mutlu' : 'normal', bak: [-1, 0], kolR: T > tk ? KOL.dua[0] : KOL.yan[0], kolL: T > tk ? KOL.dua[1] : { h: [40, -470] }, zipla: T > tk && T < tk + 0.5 ? Math.sin((T - tk) * 2 * PI) * 30 : 0, ikon: T > tk ? [['kalp', tk]] : null });
+  ikili({ benBak: [1, 0], benKol: T < tk ? null : KOL.yan, kizIfade: T > tk ? 'mutlu' : 'normal', kizKol: T > tk ? KOL.dua : null, kizIkon: T > tk ? [['kalp', tk]] : null });
 };
 // 17 — (gülme) boş bakış
-CK.bakis = (s) => {
-  park(); kam([330, 1180, 1.6], [330, 1175, 1.68], s.p);
-  ben({ x: 330, otur: 1, ifade: 'duz', agiz: 0, bak: [0, 0], kolR: KOL.yan[0], kolL: KOL.yan[1] });
-};
+CK.bakis = () => benYakin({ ifade: 'duz', agiz: 0, bak: [0, 0] });
 // 18 — "Dedim, 'Hayır aşkım, annem Şafii.'"
 CK.safii = (s) => {
-  park(); kam([540, 1060, 0.9], [540, 1050, 0.93], s.p);
-  const ts = kz('şafii'), tg = 50.6;
-  ben({ x: 330, otur: 1, ifade: 'duz', bak: [1, 0], kolR: T > tg ? KOL.acik[0] : KOL.yan[0], kolL: T > tg ? KOL.acik[1] : KOL.yan[1] });
-  kiz({ x: 760, otur: 1, ifade: T > ts ? 'sasir' : 'mutlu', bak: [-1, 0], kolR: KOL.yan[0], kolL: { h: [40, -470] }, ikon: T > ts + 0.3 ? [['?', ts + 0.3]] : null });
-  if (T > ts) ustte(() => {
-    const g = geri((T - ts) / 0.35); q.save(); q.translate(540, 560); q.scale(g, g); q.translate(-540, -560);
-    cerceve(540, 520, 230, 250, '#3a7a4a', () => minyon(540, 540, 1.6, 'koyAnne'), { zemin: '#f4ead6' });
-    q.restore();
-  });
-  etiket('ŞAFİİ', 540, 735, { t0: ts + 0.1, zemin: '#2f7a4a', renk: '#fff', px: 62 });
+  park(); bankKam(s.p);
+  const ts = kz('şafii');
+  ikili({ benIfade: 'duz', benBak: [1, 0], benKol: T > 50.8 ? KOL.acik : KOL.yan, kizIfade: T > ts ? 'sasir' : 'mutlu', kizIkon: T > ts + 0.3 ? [['?', ts + 0.3]] : null });
 };
 // 19 — "Ya senin cat person olman bir tercih ama yani,"
-CK.tercih = (s) => {
-  duz('#fde2ea', '#f8d2de'); zeminSerit('#f0c0d0');
-  kam([540, 1060, 0.92], [540, 1050, 0.95], s.p);
-  const tt = kz('tercih');
-  kiz({ x: 760, s: 0.9, ifade: 'keyif', agiz: 0, kolR: KOL.sarilma[0], kolL: KOL.sarilma[1], gogus: kucakKedi() });
-  ustte(() => {
-    q.save(); q.translate(300, 720); q.rotate(-0.04);
-    sekil(rr(-210, -260, 420, 520, 26), '#fffaf0', 10);
-    yazi('TERCİH', 0, -185, { px: 64, renk: '#e8384a', cizgi: 0 });
-    cizgi([-160, -135, 160, -135], 6, '#f0c0d0');
-    for (const [i, m] of [[0, 'KEDİ'], [1, 'KÖPEK']]) {
-      const y = -40 + i * 150;
-      sekil(rr(-160, y - 40, 80, 80, 14), '#fff', 7);
-      yazi(m, 40, y + 2, { px: 56, renk: CIZ, cizgi: 0 });
-      if (i === 0 && T > tt) { const g = kis((T - tt) / 0.25); q.save(); q.beginPath(); q.rect(-180, y - 80, 140 * g, 140); q.clip(); cizgi([-145, y, -120, y + 26, -70, y - 46], 16, '#3aa84a'); q.restore(); }
-    }
-    q.restore();
-  });
-};
+CK.tercih = (s) => { park(); bankKam(s.p, [560, 1040, 0.94], [560, 1030, 0.97]); ikili({ benBak: [1, 0], kizIfade: 'supheli', kizKol: KOL.capraz }); };
 // 20 — "anneminki tercih değil, yönelim yani."
 CK.yonelim = (s) => {
-  duz('#dff0e0', '#cfe6d0'); zeminSerit('#b8d8b8');
-  kam([540, 1060, 0.92], [540, 1050, 0.95], s.p);
-  const ty = kz('yönelim'), u = T - s.c.a;
-  const hedefA = PI, ac = T < ty - 0.3 ? Math.sin(u * 7) * 1.4 : lerp(Math.sin((ty - 0.3 - s.c.a) * 7) * 1.4, hedefA, cik((T - ty + 0.3) / 0.4)) + (T > ty + 0.1 ? Math.sin((T - ty) * 18) * 0.08 * Math.exp(-(T - ty) * 3) : 0);
-  ustte(() => {
-    q.save(); q.translate(540, 520); q.scale(1.3, 1.3);
-    sekil(el(0, 0, 160, 160), '#fffaf0', 12); sekil(el(0, 0, 130, 130), '#f4ecd8', 5);
-    yazi('KEDİ', -235, 0, { px: 40, renk: '#e8384a', cizgi: 8, cizRenk: '#fff' }); yazi('KÖPEK', 250, 0, { px: 40, renk: '#6a6a6a', cizgi: 8, cizRenk: '#fff' });
-    q.rotate(ac);
-    sekil(() => { q.moveTo(118, 0); q.lineTo(0, -20); q.lineTo(-30, 0); q.lineTo(0, 20); q.closePath(); }, '#e8384a', 6);
-    sekil(() => { q.moveTo(-30, 0); q.lineTo(0, -20); q.lineTo(-118, 0); q.lineTo(0, 20); q.closePath(); }, '#8a8a94', 6);
-    q.restore(); sekil(el(540, 520, 18, 18), CIZ, 0);
-  });
-  etiket('YÖNELİM', 540, 800, { t0: ty, zemin: '#2f7a4a', renk: '#fff', px: 62 });
-  anne({ x: 560, y: 1680, ifade: T > ty ? 'keyif' : 'mutlu', egim: T > ty ? -0.08 * yum((T - ty) / 0.4) : 0, bak: [-1, 0.3], kolR: KOL.gogus[0], kolL: KOL.gogus[1] });
-  ustte(() => { kedi(170, 1730, 0.7, { renk: 'tekir', faz: 0.4, bak: 1 }); kedi(330, 1810, 0.6, { renk: 'beyaz', faz: 1.4, bak: 1 }); });
-  ustte(() => kopek(900, 1790, 0.62, { cevir: -1, dil: 1 }));
+  koyAvlu(); kam([560, 1110, 0.95], [560, 1100, 0.98], s.p);
+  anne({ x: 560, y: 1680, ifade: 'keyif', bak: [-1, 0.5], kolR: KOL.gogus[0], kolL: KOL.gogus[1], ikon: [['kalp', s.c.a + 0.5]] });
+  ustte(() => { kedi(250, 1760, 0.66, { renk: 'tekir', faz: 0.4, bak: 1 }); kedi(860, 1760, 0.66, { renk: 'beyaz', faz: 1.4, bak: -1 }); kedi(400, 1840, 0.55, { renk: 'turuncu', faz: 2.4, bak: 1 }); });
 };
 // 21 — "Kadın köpeğe dokununca abdesti bozuluyor yani."
 CK.abdest = (s) => {
-  koyAvlu(); kam([560, 1080, 0.88], [560, 1070, 0.9], s.p);
-  const td = kz('dokununca') + 0.1, tb = kz('bozuluyor');
+  koyAvlu(); kam([560, 1100, 0.9], [560, 1090, 0.92], s.p);
+  const td = kz('dokununca') + 0.1;
   const dx = lerp(1400, 650, yum((T - s.c.a) / (td - s.c.a)));
-  anne({ x: 420, y: 1650, ifade: T > td ? 'sasir' : 'mutlu', zipla: T > td && T < td + 0.45 ? Math.sin((T - td) / 0.45 * PI) * 70 : 0, kolR: T > td ? [2.4, 0.6] : KOL.bel[0], kolL: T > td ? [2.4, 0.6] : KOL.bel[1], bak: [1, 0.4], ikon: T > td ? [['!', td]] : null });
+  anne({ x: 420, y: 1650, ifade: T > td ? 'sasir' : 'mutlu', zipla: T > td && T < td + 0.45 ? Math.sin((T - td) / 0.45 * PI) * 60 : 0, kolR: T > td ? [2.3, 0.6] : KOL.bel[0], kolL: T > td ? [2.3, 0.6] : KOL.bel[1], bak: [1, 0.4], ikon: T > td ? [['!', td]] : null });
   ustte(() => kopek(dx, 1870, 0.82, { cevir: -1, yuru: T < td }));
-  // abdest göstergesi
-  ustte(() => {
-    const dol = T < tb ? 1 : 1 - yum((T - tb) / 0.35);
-    q.save(); q.translate(560, 500); q.scale(1.45, 1.45);
-    yazi('ABDEST', 0, -80, { px: 52, renk: '#fff' });
-    sekil(rr(-150, -40, 300, 80, 16), '#fff', 9); sekil(rr(150, -16, 18, 32, 6), CIZ, 0);
-    q.fillStyle = dol > 0.3 ? '#4ac0f0' : '#e8384a'; q.fillRect(-138, -28, 276 * dol, 56);
-    if (T > tb + 0.35) damla(0, 90 + ((T - tb) * 120) % 60, 18);
-    q.restore();
-  });
 };
 // 22 — ABONE OL
 CK.abone = (s) => {
   koyAvlu(); kam([540, 1100, 0.86], [540, 1110, 0.88], s.p);
-  ben({ x: 230, s: 0.8, ifade: 'mutlu', agiz: 0, kolR: [2.6 + Math.sin(T * 9) * 0.3, 0.3], kolL: KOL.yan[1] });
+  ben({ x: 230, s: 0.8, ifade: 'mutlu', agiz: 0, kolR: [2.5 + Math.sin(T * 6) * 0.2, 0.3], kolL: KOL.yan[1] });
   kiz({ x: 530, s: 0.8, ifade: 'keyif', agiz: 0, kolR: KOL.sarilma[0], kolL: KOL.sarilma[1], gogus: kucakKedi() });
-  anne({ x: 830, s: 0.8, ifade: 'mutlu', kolR: KOL.bel[0], kolL: [2.6 + Math.sin(T * 8 + 1) * 0.3, 0.3] });
+  anne({ x: 830, s: 0.8, ifade: 'mutlu', kolR: KOL.bel[0], kolL: KOL.bel[1] });
   ustte(() => { kedi(390, 1790, 0.42, { renk: 'tekir', faz: 0.3 }); kedi(690, 1800, 0.42, { renk: 'siyah', faz: 1.1 }); });
   POST.abone = kis((T - s.c.a - 0.1) / 0.3); POST.logo = kis((T - s.c.a) / 0.4); POST.siyah = kis((T - (s.c.b - 0.3)) / 0.3);
 };
@@ -393,13 +275,11 @@ function ciz(t) {
   kamUygula(); kisileriCiz();
   for (const f of UST) { kamUygula(); q.save(); f(); q.restore(); } UST.length = 0;
   sonIslem();
-  baslik(t);
   if (!POST.logo) imza();
   logoKart(POST.logo || 0);
   altyazi(t);
   aboneCiz(POST.abone || 0);
   // çekim geçişi: kısa beyaz parlama yerine hafif kararma
-  const u = S.u; if (u < 0.08 && c.a > 0) { q.setTransform(1, 0, 0, 1, 0, 0); q.fillStyle = `rgba(0,0,0,${0.35 * (1 - u / 0.08)})`; q.fillRect(0, 0, W, H); }
   if (POST.siyah) { q.setTransform(1, 0, 0, 1, 0, 0); q.fillStyle = `rgba(0,0,0,${POST.siyah})`; q.fillRect(0, 0, W, H); }
   return cv.toDataURL('image/jpeg', 0.92);
 }
