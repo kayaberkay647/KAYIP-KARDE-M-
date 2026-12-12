@@ -34,10 +34,7 @@ for e in EF:
     gir += ['-i', dosya]
     kes = f'atrim=0:{sinir},afade=t=out:st={sinir - 0.4}:d=0.4,' if sinir else ''
     flt.append(f'[{n}]{kes}aformat=channel_layouts=stereo,volume={db}dB,adelay={int(a * 1000)}|{int(a * 1000)},apad=whole_dur={T}[n{n}]'); n += 1
-# kapanış müziği
-M0 = 51.18
-gir += ['-i', '../DONDURMA/ses/muzik.wav']
-flt.append(f'[{n}]atrim=0:{T - M0},afade=t=in:d=0.08,afade=t=out:st={T - M0 - 0.9}:d=0.9,volume=-11dB,adelay={int(M0 * 1000)}|{int(M0 * 1000)},apad=whole_dur={T}[n{n}]'); n += 1
+# kapanış müziği yok (kullanıcı isteği)
 flt.append(''.join(f'[n{i}]' for i in range(n)) + f'amix=inputs={n}:normalize=0,atrim=0:{T}[o]')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *gir, '-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '2', '-ar', '44100', '-t', str(T), 'cikti/ses_mix.wav'], check=True)
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'cikti/ses_mix.wav', '-af', 'loudnorm=I=-12:TP=-1.2:LRA=9,aresample=44100', '-ac', '2', 'cikti/ses_son.wav'], check=True)
