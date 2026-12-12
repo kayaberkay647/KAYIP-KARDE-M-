@@ -28,13 +28,13 @@ MZ = [  # (dosya, başla, bitir, dB, giriş, çıkış)
  (f('KP', 'muzik/k2_gece'), C['kac']['a'], C['iki']['a'], -21, 0.3, 0.3),
  (f('AA', 'muzik/m8_son'), C['iki']['a'], T, -17, 0.3, 0.8),
 ]
-gir, flt, n = ['-i', 'cikti/anlatim.wav'], ['[0]volume=0dB[n0]'], 1
+gir, flt, n = ['-i', 'cikti/anlatim.wav'], ['[0]volume=2dB,acompressor=threshold=-20dB:ratio=3:attack=5:release=80:makeup=2[n0]'], 1
 for dosya, t, db in EF:
-    gir += ['-i', dosya]; flt.append(f'[{n}]volume={db}dB,adelay={int(max(0,t)*1000)}:all=1[e{n}]'); n += 1
+    gir += ['-i', dosya]; flt.append(f'[{n}]volume={db-3}dB,adelay={int(max(0,t)*1000)}:all=1[e{n}]'); n += 1
 for dosya, a, b, db, fi, fo in MZ:
     d = b - a; gir += ['-stream_loop', '-1', '-i', dosya]
-    flt.append(f'[{n}]atrim=0:{d:.3f},asetpts=N/SR/TB,afade=t=in:d={fi},afade=t=out:st={max(0,d-fo):.3f}:d={fo},volume={db}dB,adelay={int(a*1000)}:all=1[e{n}]'); n += 1
+    flt.append(f'[{n}]atrim=0:{d:.3f},asetpts=N/SR/TB,afade=t=in:d={fi},afade=t=out:st={max(0,d-fo):.3f}:d={fo},volume={db-5}dB,adelay={int(a*1000)}:all=1[e{n}]'); n += 1
 etiket = '[n0]' + ''.join(f'[e{i}]' for i in range(1, n))
-flt.append(f'{etiket}amix=inputs={n}:normalize=0:duration=first,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=44100[o]')
+flt.append(f'{etiket}amix=inputs={n}:normalize=0:duration=first,loudnorm=I=-11:TP=-1.0:LRA=9,aresample=44100[o]')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *gir, '-filter_complex', ';'.join(flt), '-map', '[o]', '-ac', '2', '-t', str(T), 'cikti/ses_mix.wav'], check=True)
 print('tamam', T)
