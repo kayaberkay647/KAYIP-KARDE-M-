@@ -1,4 +1,4 @@
-// DUA — sahneler
+// DUA — sahneler (referans: ev, tam boy)
 const CK = {};
 const SB = 0.95;
 const sk = (ad) => SB * KAR[ad].boy;
@@ -40,18 +40,56 @@ function yayinOda(o = {}) {
     const mx = cx + 300; sekil(rr(mx - 40, 1290, 80, 92, 14), o.kupa || '#e8e0d0', 6); q.beginPath(); q.arc(mx + 44, 1334, 22, -PI / 2, PI / 2); q.lineWidth = 16; q.strokeStyle = CIZ; q.stroke(); q.lineWidth = 7; q.strokeStyle = o.kupa || '#e8e0d0'; q.stroke();
   });
 }
-const YAKIN = (cx, p, y = 1150) => kam([cx, y, 1.6], [cx, y - 4, 1.64], p);
-const ORTA = (cx, p, y = 1130) => kam([cx, y, 1.2], [cx, y - 4, 1.23], p);
-KOL.masa = [{ h: [-135, -480] }, { h: [135, -480] }];
-let AX = 540;
-const adam = (o = {}) => kisi('ADAM', { s: SB, x: AX, otur: 1, agiz: ag('ADAM'), kolR: KOL.masa[0], kolL: KOL.masa[1], ...o });
-const konusuyor = () => ag('ADAM') > 0.05;
-const oda = (o = {}) => yayinOda({ duvar: '#b3bfae', rafX: 60, koltuk: '#2e2e34', koltuk2: '#3a6ab8', poster: '#d8c8a8', halka: [930, 300], ...o });
-const YAKIN_A = (p) => kam([540, 1140, 1.45], [540, 1136, 1.49], p);
-const ORTA_A = (p) => kam([540, 1100, 1.2], [540, 1096, 1.23], p);
-const ACIK = [{ h: [-165, -690] }, { h: [165, -690] }];          // avuçlar yukarı
-const ovus = () => { const d = Math.sin(T * 11) * 26; return [{ h: [-34 + d, -560] }, { h: [34 + d, -560] }]; };
-
+// soluk mutfak (referans: krem duvar, beyaz fayans, turuncu ahşap dolaplar, kırmızı çaydanlık, bej yer karosu)
+function mutfak2() {
+  q.fillStyle = '#e9dcc0'; q.fillRect(-1200, -800, 3480, 2400);
+  // fayans bandı
+  q.fillStyle = '#f2ece0'; q.fillRect(-1200, 560, 3480, 560); q.strokeStyle = 'rgba(160,140,110,0.45)'; q.lineWidth = 4;
+  for (let y = 560; y < 1120; y += 70) { q.beginPath(); q.moveTo(-1200, y); q.lineTo(2280, y); q.stroke(); for (let x = -1200 + ((y - 560) / 70 % 2) * 50; x < 2280; x += 100) { q.beginPath(); q.moveTo(x, y); q.lineTo(x, y + 70); q.stroke(); } }
+  // pencere (gündüz, soluk)
+  sekil(rr(-40, 150, 300, 400, 6), '#f4ede0');
+  q.fillStyle = '#b9cdd2'; q.fillRect(-20, 170, 260, 360); q.fillStyle = 'rgba(255,255,255,0.35)'; q.beginPath(); q.moveTo(40, 170); q.lineTo(120, 170); q.lineTo(20, 530); q.lineTo(-20, 530); q.fill();
+  cizgi([110, 170, 110, 530], 10, '#f4ede0'); cizgi([-20, 350, 240, 350], 10, '#f4ede0'); q.lineWidth = 7; q.strokeStyle = CIZ; q.strokeRect(-20, 170, 260, 360);
+  // üst dolaplar
+  for (let x = 300; x < 1500; x += 250) { sekil(rr(x, 130, 240, 410, 6), '#c48a4e'); q.strokeStyle = 'rgba(80,40,10,0.35)'; q.lineWidth = 4; q.strokeRect(x + 22, 152, 196, 366); sekil(el(x + ((x / 250) % 2 ? 210 : 30), 500, 10, 10), '#6a4220', 4); }
+  sekil(rr(280, 540, 1400, 26, 4), '#b07a42', 6);
+  // sarkıt lamba
+  cizgi([560, -800, 560, 250], 6); sekil(() => { q.moveTo(470, 330); q.lineTo(650, 330); q.lineTo(600, 250); q.lineTo(520, 250); q.closePath(); }, '#d8b25a'); q.fillStyle = 'rgba(255,240,190,0.5)'; q.beginPath(); q.ellipse(560, 334, 80, 10, 0, 0, TAU); q.fill();
+  // tezgâh + alt dolaplar
+  for (let x = -760; x < 1600; x += 250) { sekil(rr(x + 6, 1140, 238, 380, 6), '#c48a4e'); sekil(rr(x + 30, 1166, 190, 16, 8), '#9e6a36', 4); }
+  sekil(rr(-800, 1104, 2420, 40, 6), '#e4d8c2');
+  // kırmızı çaydanlık
+  q.save(); q.translate(930, 1104);
+  sekil(() => { q.moveTo(-60, 0); q.quadraticCurveTo(-74, -86, -36, -104); q.lineTo(36, -104); q.quadraticCurveTo(74, -86, 60, 0); q.closePath(); }, '#b8433a');
+  sekil(rr(-30, -122, 60, 20, 8), '#b8433a', 6); sekil(el(0, -128, 10, 8), CIZ, 0);
+  q.beginPath(); q.arc(0, -112, 46, 1.15 * PI, 1.85 * PI); q.lineWidth = 8; q.strokeStyle = CIZ; q.stroke();
+  cizgi([62, -40, 96, -78], 16); cizgi([62, -40, 96, -78], 7, '#b8433a');
+  q.fillStyle = 'rgba(255,255,255,0.25)'; q.fillRect(-46, -90, 12, 70);
+  q.restore();
+  // kavanozlar
+  for (const [x, h, c] of [[150, 96, '#d9c9a2'], [216, 76, '#cdb98e']]) { sekil(rr(x - 28, 1104 - h, 56, h, 10), c, 6); sekil(rr(x - 30, 1104 - h - 14, 60, 18, 6), '#9e6a36', 5); }
+  // yer karosu
+  q.fillStyle = '#d6bd8f'; q.fillRect(-1200, 1520, 3480, 1300); cizgi([-1200, 1520, 2300, 1520], 8);
+  q.strokeStyle = 'rgba(120,90,50,0.3)'; q.lineWidth = 4;
+  for (let y = 1600; y < 2800; y += 110) { q.beginPath(); q.moveTo(-1200, y); q.lineTo(2300, y); q.stroke(); }
+  for (let i = -16; i <= 16; i++) { q.beginPath(); q.moveTo(540 + i * 150, 1520); q.lineTo(540 + i * 260, 2800); q.stroke(); }
+}
+// beyaz, kırmızı noktalı örtülü masa (karakterlerin önüne çizilir)
+function masaOrtu(x0, x1, y = MY) {
+  ustte(() => {
+    q.fillStyle = 'rgba(60,35,15,0.25)'; q.beginPath(); q.ellipse((x0 + x1) / 2, 1636, (x1 - x0) / 2 + 30, 22, 0, 0, TAU); q.fill();
+    for (const lx of [x0 + 40, x1 - 70]) sekil(rr(lx, y + 200, 30, 1640 - y - 196, 6), '#9e6a36');
+    sekil(rr(x0 - 10, y - 22, x1 - x0 + 20, 30, 8), '#fbf8f1', 7);
+    const ortu = () => { q.moveTo(x0 - 10, y); q.lineTo(x1 + 10, y); q.lineTo(x1 + 18, y + 226); q.lineTo(x0 - 18, y + 226); q.closePath(); };
+    sekil(ortu, '#f6f1e6', 8);
+    q.save(); q.beginPath(); ortu(); q.clip(); q.fillStyle = 'rgba(120,90,60,0.08)'; for (let x = x0 + 90; x < x1; x += 180) q.fillRect(x, y, 14, 240); q.restore();
+    q.fillStyle = '#c8392f'; for (let x = x0 + 26; x < x1; x += 56) { q.beginPath(); q.arc(x, y + 60, 9, 0, TAU); q.fill(); }
+    cizgi([x0 - 14, y + 196, x1 + 14, y + 196], 4, 'rgba(200,57,47,0.55)');
+    q.fillStyle = 'rgba(0,0,0,0.06)'; q.fillRect(x0 - 12, y + 6, x1 - x0 + 24, 14);
+  });
+}
+function bardak(x, y = MY - 8, s = 1.05) { ustte(() => caybardak(x, y, s)); }
+function tabak(x, y = MY - 8) { ustte(() => { sekil(el(x, y, 74, 16), '#f4efe6', 6); q.fillStyle = '#b07a42'; for (const [dx, dy] of [[-30, -10], [-6, -14], [18, -10], [38, -6], [-16, -4], [6, -2]]) { q.beginPath(); q.ellipse(x + dx, y + dy, 13, 8, 0.3, 0, TAU); q.fill(); q.lineWidth = 3; q.strokeStyle = CIZ; q.stroke(); } }); }
 // para destesi / banknot
 function banknot(x, y, a = 0, s = 1) {
   q.save(); q.translate(x, y); q.rotate(a); q.scale(s, s);
@@ -89,72 +127,106 @@ function paraYagmuru(n = 22, on = 0) {
   }
 }
 
+let AX = 540;
+const adam = (o = {}) => kisi('ADAM', { s: SB, x: AX, agiz: ag('ADAM'), kolR: KOL.el[0], kolL: KOL.el[1], ...o });
+KOL.el = [{ h: [-34, -520] }, { h: [34, -520] }];
+const ACIK = [{ h: [-165, -690] }, { h: [165, -690] }];          // avuçlar yukarı
+const ovus = () => { const d = Math.sin(T * 11) * 26; return [{ h: [-34 + d, -560] }, { h: [34 + d, -560] }]; };
+const konusuyor = () => ag('ADAM') > 0.05;
+const ORTA = (p, x = 540) => kam([x, 1160, 1.1], [x, 1154, 1.14], p);
+const YAKIN = (p, x = 540) => kam([x, 1000, 1.75], [x, 994, 1.8], p);
+
+function kapiliDuvar(dx, acik) {   // koridor: duvar kâğıdı, lambri, kapı (açılınca ışık)
+  q.fillStyle = '#e6d6b6'; q.fillRect(-1200, -800, 3480, 2400);
+  q.fillStyle = 'rgba(150,110,60,0.10)'; for (let y = -760; y < 1200; y += 120) for (let x = -1200 + ((y / 120) % 2 ? 60 : 0); x < 2300; x += 120) { q.beginPath(); q.moveTo(x, y - 34); q.lineTo(x + 26, y); q.lineTo(x, y + 34); q.lineTo(x - 26, y); q.closePath(); q.fill(); }
+  q.fillStyle = '#b98a58'; q.fillRect(-1200, 1180, 3480, 340); cizgi([-1200, 1180, 2300, 1180], 8); sekil(rr(-1220, 1166, 3520, 28, 6), '#a0703e', 6);
+  for (let x = -1200; x < 2300; x += 160) cizgi([x, 1194, x, 1520], 4, 'rgba(90,50,20,0.3)');
+  q.fillStyle = '#a8784a'; q.fillRect(-1200, 1520, 3480, 1300); cizgi([-1200, 1520, 2300, 1520], 8);
+  q.strokeStyle = 'rgba(80,45,20,0.28)'; q.lineWidth = 4; for (let y = 1600; y < 2800; y += 90) { q.beginPath(); q.moveTo(-1200, y); q.lineTo(2300, y); q.stroke(); }
+  // kapı
+  const x0 = dx - 150, y0 = 760, w = 300, h = 760;
+  sekil(rr(x0 - 34, y0 - 34, w + 68, h + 34, 6), '#8a5a32');
+  q.fillStyle = acik > 0 ? '#fff1c4' : '#5a3a22'; q.fillRect(x0, y0, w, h);
+  if (acik > 0) {
+    q.fillStyle = `rgba(255,236,170,${0.55 * acik})`; q.beginPath(); q.moveTo(x0, y0 + h); q.lineTo(x0 + w, y0 + h); q.lineTo(x0 + w + 260 * acik, 2000); q.lineTo(x0 - 260 * acik, 2000); q.closePath(); q.fill();
+    q.save(); q.globalCompositeOperation = 'screen'; const g = q.createRadialGradient(dx, y0 + h / 2, 40, dx, y0 + h / 2, 600); g.addColorStop(0, `rgba(255,230,160,${0.6 * acik})`); g.addColorStop(1, 'rgba(255,230,160,0)'); q.fillStyle = g; q.fillRect(dx - 700, y0 - 300, 1400, 1400); q.restore();
+  }
+  const kw = w * (1 - acik * 0.82);
+  sekil(rr(x0, y0, kw, h, 4), '#9a6a3e', 7);
+  if (kw > 80) { q.lineWidth = 5; q.strokeStyle = 'rgba(60,30,10,0.4)'; q.strokeRect(x0 + kw * 0.15, y0 + 60, kw * 0.7, 260); q.strokeRect(x0 + kw * 0.15, y0 + 400, kw * 0.7, 300); sekil(el(x0 + kw - 34, y0 + 400, 14, 14), '#e8c060', 5); }
+  q.lineWidth = 7; q.strokeStyle = CIZ; q.strokeRect(x0, y0, w, h);
+}
+
 // ---------- çekimler ----------
-// 1 — "İnşallah"
-CK.insallah = (s) => { oda(); ORTA_A(s.p); adam({ bak: [0, -0.7], ifade: 'normal', kolR: ACIK[0], kolL: ACIK[1] }); POST.nur = anahtar([[0, 0.3], [2.3, 0.7]], T); };
-// 2 — "Rabbim her zaman kapısını açıyor."
-CK.kapi = (s) => { oda(); YAKIN_A(s.p); adam({ bak: [0, -0.6], ifade: 'gurur', kolR: ACIK[0], kolL: ACIK[1], basEgim: Math.sin(T * 1.5) * 0.04 }); POST.nur = 0.8; };
+// 1 — "İnşallah"  (mutfakta, avuçlar açık)
+CK.insallah = (s) => { mutfak2(); ORTA(s.p); adam({ bak: [0, -0.7], ifade: 'normal', kolR: ACIK[0], kolL: ACIK[1] }); POST.nur = anahtar([[0, 0.25], [2.3, 0.6]], T); };
+// 2 — "Rabbim her zaman kapısını açıyor."  (kapı açılır, ışık dolar)
+CK.kapi = (s) => {
+  const tk = kz('kapısını'), a = anahtar([[tk - 0.1, 0], [tk + 0.6, 1]], T);
+  kapiliDuvar(800, a); kam([590, 1140, 1.0], [590, 1130, 1.03], s.p);
+  adam({ x: 340, bak: [1, -0.2], ifade: a > 0.3 ? 'mutlu' : 'normal', kolR: KOL.el[0], kolL: a > 0.3 ? ACIK[1] : KOL.el[1] });
+};
 // 3 — "Rabbim sen bana şöyle en güzel, en çıtırından yolla."
 CK.yolla = (s) => {
-  oda(); YAKIN_A(s.p);
+  mutfak2(); ORTA(s.p);
   const tc = kz('çıtırından');
-  adam({ bak: T < tc ? [0, -0.5] : [0, 0], ifade: T < tc ? 'normal' : 'mutlu', kolL: konusuyor() ? anlat(1) : ACIK[1], kolR: T < tc ? ACIK[0] : KOL.masa[0], basEgim: Math.sin(T * 2.2) * 0.05 });
-  POST.nur = 0.5;
+  adam({ bak: T < tc ? [0, -0.5] : [0, 0], ifade: T < tc ? 'normal' : 'mutlu', kolL: konusuyor() ? anlat(1) : ACIK[1], kolR: T < tc ? ACIK[0] : KOL.el[0], basEgim: Math.sin(T * 2.2) * 0.05 });
+  POST.nur = 0.4;
 };
 // 4 — hayal kuruyor
-CK.hayal = (s) => { oda(); ORTA_A(s.p); adam({ ifade: 'keyif', bak: [0, -0.3], kolR: { h: [-40, -640] }, kolL: { h: [40, -640] }, basEgim: Math.sin(T * 1.8) * 0.08 }); };
+CK.hayal = (s) => { mutfak2(); YAKIN(s.p); adam({ ifade: 'keyif', bak: [0, -0.3], kolR: { h: [-40, -640] }, kolL: { h: [40, -640] }, basEgim: Math.sin(T * 1.8) * 0.08 }); };
 // 5 — "Beyaz tenli olsun,"  (eller ovuşturuluyor)
-CK.beyaz = (s) => { oda(); YAKIN_A(s.p); const o = ovus(); adam({ ifade: 'mutlu', kolR: o[0], kolL: o[1], basEgim: Math.sin(T * 2.6) * 0.05 }); };
+CK.beyaz = (s) => { mutfak2(); YAKIN(s.p); const o = ovus(); adam({ ifade: 'mutlu', kolR: o[0], kolL: o[1], basEgim: Math.sin(T * 2.6) * 0.05 }); };
 // 6 — "güzel kıvamlı olsun,"  (parmak öpücüğü)
 CK.kivam = (s) => {
-  oda(); YAKIN_A(s.p);
+  mutfak2(); YAKIN(s.p);
   const tk = kz('kıvamlı'), k = anahtar([[tk - 0.3, 0], [tk, 1], [tk + 0.35, 1], [tk + 0.7, 0]], T);
-  adam({ ifade: k > 0.5 ? 'keyif' : 'mutlu', kolL: { h: [lerp(135, 40, k), lerp(-480, -760, k)] }, kolR: KOL.masa[0] });
+  adam({ ifade: k > 0.5 ? 'keyif' : 'mutlu', kolL: { h: [lerp(34, 40, k), lerp(-520, -760, k)] } });
 };
 // 7 — "çıtır olsun."
-CK.citir = (s) => { oda(); ORTA_A(s.p); const o = ovus(); adam({ ifade: 'mutlu', kolR: o[0], kolL: o[1], zipla: Math.abs(Math.sin(T * 6)) * 8 }); };
+CK.citir = (s) => { mutfak2(); ORTA(s.p); const o = ovus(); adam({ ifade: 'mutlu', kolR: o[0], kolL: o[1], zipla: Math.abs(Math.sin(T * 6)) * 10 }); };
 // 8 — "Yani en baba iki tane olsa iki tane yeter."  (iki parmak)
 CK.iki = (s) => {
-  oda(); kam([540, 1130, 1.3], [540, 1140, 1.6], s.p);
+  mutfak2(); kam([540, 1150, 1.2], [540, 1040, 1.65], s.p);
   const ti = kz('iki');
-  adam({ ifade: T < ti ? 'normal' : 'gurur', kolL: T > ti - 0.2 ? { h: [210, -820] } : (konusuyor() ? anlat(0.8) : KOL.masa[1]), basEgim: Math.sin(T * 2) * 0.05 });
-  if (T > ti) ustte(() => sesYazi('2', 820, 790, { t0: ti, px: 150 }));
+  adam({ ifade: T < ti ? 'normal' : 'gurur', kolL: T > ti - 0.2 ? { h: [200, -860] } : (konusuyor() ? anlat(0.8) : KOL.el[1]), basEgim: Math.sin(T * 2) * 0.05 });
+  if (T > ti) ustte(() => sesYazi('2', 820, 620, { t0: ti, px: 150 }));
 };
 // 9 — "İki tane yeter."
 CK.yeter = (s) => {
-  oda(); YAKIN_A(s.p);
+  mutfak2(); YAKIN(s.p);
   const k = Math.max(0, Math.sin((T - s.c.a) * 7));
-  adam({ ifade: 'gurur', kolL: { h: [200, lerp(-640, -520, k)] }, basEgim: Math.sin((T - s.c.a) * 7) * 0.1 });
+  adam({ ifade: 'gurur', kolL: { h: [150, lerp(-640, -540, k)] }, basEgim: Math.sin((T - s.c.a) * 7) * 0.1 });
 };
 // 10 — "Varlığım çok olsun, param tonla olsun."  (düşünce: para)
 CK.varlik = (s) => {
-  AX = 400; oda({ cx: 400 }); kam([560, 1000, 1.2], [560, 996, 1.23], s.p);
-  adam({ bak: [0.6, -0.6], ifade: 'keyif', kolR: KOL.masa[0], kolL: { h: [40, -640] } });
+  AX = 380; mutfak2(); kam([560, 1080, 1.15], [560, 1076, 1.18], s.p);
+  adam({ bak: [0.6, -0.6], ifade: 'keyif', kolR: KOL.el[0], kolL: { h: [40, -640] } });
   const g = geri((T - s.c.a - 0.15) / 0.35);
-  ustte(() => dusunce(760, 560, 400, 290, 560, 860, () => { desteler(760, 640, 0.9); if (T > kz('tonla')) for (let i = 0; i < 3; i++) banknot(660 + i * 100, 470 + Math.sin(T * 3 + i) * 10, -0.2 + i * 0.2, 0.6); }, g));
+  ustte(() => dusunce(760, 470, 400, 290, 540, 720, () => { desteler(760, 550, 0.9); if (T > kz('tonla')) for (let i = 0; i < 3; i++) banknot(660 + i * 100, 380 + Math.sin(T * 3 + i) * 10, -0.2 + i * 0.2, 0.6); }, g));
   AX = 540;
 };
 // 11 — "Evim, arabam hazır olsun."  (düşünce: ev + araba)
 CK.ev = (s) => {
-  AX = 400; oda({ cx: 400 }); kam([560, 1000, 1.2], [560, 996, 1.23], s.p);
-  adam({ bak: [0.6, -0.6], ifade: 'mutlu', kolR: KOL.masa[0], kolL: { h: [40, -640] } });
+  AX = 380; mutfak2(); kam([560, 1080, 1.15], [560, 1076, 1.18], s.p);
+  adam({ bak: [0.6, -0.6], ifade: 'mutlu', kolR: KOL.el[0], kolL: { h: [40, -640] } });
   const ta = kz('arabam');
-  ustte(() => dusunce(760, 560, 400, 290, 560, 860, () => { ev(T > ta ? 680 : 760, 650, 0.75); if (T > ta) oto(lerp(1060, 860, cik((T - ta) / 0.4)), 660, 0.55); }, 1));
+  ustte(() => dusunce(760, 470, 400, 290, 540, 720, () => { ev(T > ta ? 680 : 760, 560, 0.75); if (T > ta) oto(lerp(1060, 860, cik((T - ta) / 0.4)), 570, 0.55); }, 1));
   AX = 540;
 };
 // 12 — "Tonla para gelsin Ya Rabbim inşallah."  (para yağıyor)
 CK.para = (s) => {
-  oda(); ORTA_A(s.p);
+  mutfak2(); ORTA(s.p);
   const tp = kz('para');
   if (T > tp) { q.globalAlpha = kis((T - tp) / 0.4); paraYagmuru(22); q.globalAlpha = 1; }
-  adam({ ifade: 'mutlu', bak: [0, -0.4], kolR: T > tp ? [2.6 + Math.sin(T * 6) * 0.1, 0.4] : ACIK[0], kolL: T > tp ? [2.6 - Math.sin(T * 6) * 0.1, 0.4] : ACIK[1], zipla: T > tp ? Math.abs(Math.sin(T * 7)) * 10 : 0 });
+  adam({ ifade: 'mutlu', bak: [0, -0.4], kolR: T > tp ? [2.6 + Math.sin(T * 6) * 0.1, 0.4] : ACIK[0], kolL: T > tp ? [2.6 - Math.sin(T * 6) * 0.1, 0.4] : ACIK[1], zipla: T > tp ? Math.abs(Math.sin(T * 7)) * 12 : 0 });
   if (T > tp) ustte(() => { q.globalAlpha = kis((T - tp) / 0.4); paraYagmuru(30, 1); q.globalAlpha = 1; });
 };
 // 13 — "Amin."  (elleri yüzüne sürer)
 CK.amin = (s) => {
-  oda(); YAKIN_A(s.p);
-  const ta = kz('Amin.'), k = anahtar([[ta - 0.2, 0], [ta + 0.3, 1], [ta + 0.9, 0.1]], T);
-  const y = k < 1 ? lerp(-640, -830, kis(k * 1.3)) : -830, yy = T > ta + 0.3 ? lerp(-830, -560, kis((T - ta - 0.3) / 0.6)) : y;
+  mutfak2(); YAKIN(s.p);
+  const ta = kz('amin'), k = anahtar([[ta - 0.2, 0], [ta + 0.3, 1], [ta + 0.9, 0.1]], T);
+  const y = k < 1 ? lerp(-690, -830, kis(k * 1.3)) : -830, yy = T > ta + 0.3 ? lerp(-830, -560, kis((T - ta - 0.3) / 0.6)) : y;
   adam({ ifade: 'keyif', kolR: { h: [lerp(-165, -60, kis(k * 2)), T < ta ? -690 : yy] }, kolL: { h: [lerp(165, 60, kis(k * 2)), T < ta ? -690 : yy] } });
 };
 // ---------- son işlem ----------

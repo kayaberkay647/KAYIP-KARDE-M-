@@ -34,7 +34,7 @@ function renkKar(a, b, t) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.sli
 
 // ---------- karakterler ----------
 const KAR = {
-  ADAM: { ten: '#e8b48e', sac: '#2a1e18', ust: '#2a2a30', manset: '#222228', alt: '#3a3a44', ayk: '#2a1a14', boy: 1.0, sakal: 0.85, biyik: 1, sacTip: 'daginik', kol: 'uzun', kisaKol: 1, kolsuz: 1, gobek: 1, kulaklik: 1, kulaklikMik: 1 },
+  ADAM: { ten: '#e8b48e', sac: '#2a1e18', ust: '#2a2a30', manset: '#222228', alt: '#4a5a78', ayk: '#2a1a14', boy: 1.0, sakal: 0.85, biyik: 1, sacTip: 'daginik', kol: 'uzun', kisaKol: 1, kolsuz: 1, gobek: 1 },
 };
 const KIRPF = { ADAM: 0.8 };
 function kirpiyor(ad) { return ((T + (KIRPF[ad] || 0)) % 3.3) < 0.11; }
