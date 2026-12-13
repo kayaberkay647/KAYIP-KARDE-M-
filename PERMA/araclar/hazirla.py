@@ -5,7 +5,7 @@ DUZ = {}
 ENUZUN = 50
 ZORLA = {4.50, 9.26, 14.40, 15.50, 21.00}   # anlam bütünlüğü için zorunlu altyazı kesmeleri
 SARI = {'perma', 'kötü', 'kararlarından', 'gölgede', 'şükür', 'geride', 'günlerim', 'berbat'}
-CEKIM = [(0.00, 'giris'), (0.98, 'perma1'), (2.40, 'perma2'), (6.80, 'neyse'), (9.22, 'golge'), (10.58, 'sukur'), (12.40, 'valla'),
+CEKIM = [(0.00, 'giris'), (0.98, 'perma1'), (2.40, 'perma2'), (4.48, 'yaptim'), (6.80, 'neyse'), (9.22, 'golge'), (10.58, 'sukur'), (12.40, 'valla'),
          (15.48, 'geride'), (16.72, 'gunler'), (19.40, 'berbat'), (22.75, 'gul')]
 KON = [(0, None, 'KIZ')]   # anlatan hep o; geçmiş sahnelerindeki KIZP'in ağzı kapalı
 SURE = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'ses/kaynak.wav'], capture_output=True, text=True).stdout)

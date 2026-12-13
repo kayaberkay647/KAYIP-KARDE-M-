@@ -34,8 +34,8 @@ function renkKar(a, b, t) { const p = (h) => [1, 3, 5].map((i) => parseInt(h.sli
 
 // ---------- karakterler ----------
 const KAR = {
-  KIZ: { ten: '#efc4a2', sac: '#2a1c18', ust: '#34343c', manset: '#2a2a30', alt: '#3a3a44', ayk: '#e8e4dc', boy: 0.9, basS: 1.03, sacTip: 'uzun', topuz: 1, kol: 'uzun', kisaKol: 1, kirpik: 1, kulaklik: 1, kulaklikMik: 1 },
-  KIZP: { ten: '#efc4a2', sac: '#4a2e20', ust: '#8a5a7a', manset: '#74496a', alt: '#4a4a5a', ayk: '#2a1a14', boy: 0.9, basS: 1.03, sacTip: 'perma', kol: 'uzun', kirpik: 1 },
+  KIZ: { ten: '#efc4a2', sac: '#2a1c18', ust: '#34343c', manset: '#2a2a30', alt: '#4a5a78', ayk: '#2a1a14', boy: 0.9, basS: 1.03, sacTip: 'uzun', topuz: 1, kol: 'uzun', kisaKol: 1, kirpik: 1 },
+  KIZP: { ten: '#efc4a2', sac: '#4a2e20', ust: '#34343c', manset: '#2a2a30', alt: '#4a5a78', ayk: '#2a1a14', boy: 0.9, basS: 1.03, sacTip: 'perma', kol: 'uzun', kisaKol: 1, kirpik: 1 },
 };
 const KIRPF = { KIZ: 0.8, KIZP: 1.9 };
 function kirpiyor(ad) { return ((T + (KIRPF[ad] || 0)) % 3.3) < 0.11; }
