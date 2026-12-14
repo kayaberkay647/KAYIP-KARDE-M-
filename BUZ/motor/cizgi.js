@@ -37,8 +37,15 @@ const KAR = {
   GENC: { ten: '#e4ac86', sac: '#1e1818', ust: '#2c2c34', manset: '#222228', alt: '#33415c', ayk: '#e8e4dc', boy: 0.98, basS: 1.02, sakal: 0.35, sacTip: 'daginik', kol: 'uzun', kisaKol: 1, gobek: 1 },
   ARK1: { ten: '#e8b894', sac: '#2a2018', ust: '#8c8e98', manset: '#767882', alt: '#3a3a44', ayk: '#2a1a14', boy: 0.96, basS: 1.02, sakal: 0.25, sacTip: 'daginik', kol: 'uzun', kisaKol: 1 },
   ARK2: { ten: '#efc4a0', sac: '#4a3226', ust: '#f0ece4', manset: '#d8d4cc', alt: '#3a4a68', ayk: '#2a1a14', boy: 0.96, basS: 1.02, sacTip: 'daginik', kol: 'uzun', kisaKol: 1, kirpik: 0 },
+  KASIF: { ten: '#e8b894', sac: '#3a2a20', ust: '#4f7aa8', manset: '#e8e0d0', alt: '#3a3a44', ayk: '#2a1a14', boy: 0.97, basS: 1.02, sakal: 0.3, sacTip: 'kurk', kurk: '#a89478', kol: 'uzun', kurkYaka: 1, gobek: 1 },
+  UZMAN: { ten: '#efc4a0', sac: '#8e8e96', ust: '#e8e4dc', manset: '#cfcac0', alt: '#3a4a68', ayk: '#2a1a14', boy: 0.96, basS: 1.02, sacTip: 'kabarik', kol: 'uzun', gozluk: 1, yaka: 1 },
+  HALK1: { ten: '#e4ac86', sac: '#2a2018', ust: '#c2873a', manset: '#a86f2a', alt: '#3a4a68', ayk: '#e8e4dc', boy: 0.98, basS: 1.02, sakal: 0.3, sacTip: 'kasket', kasket: '#6e8a64', kol: 'uzun', kisaKol: 1, biyik: 1 },
+  HALK2: { ten: '#efc4a0', sac: '#5a3a2a', ust: '#b8645a', manset: '#9a4e46', alt: '#4a4a58', ayk: '#2a1a14', boy: 0.94, basS: 1.02, sacTip: 'uzun', kol: 'uzun', kisaKol: 1, kirpik: 1, ruj: 1 },
+  IMAM: { ten: '#e4b08a', sac: '#3a2a20', ust: '#ece6d8', manset: '#d8d2c4', alt: '#ece6d8', ayk: '#4a3a2a', boy: 0.98, basS: 1.02, sakal: 0.55, sakalR: '120,120,124', sacTip: 'takke', takke: '#f6f2ea', kol: 'uzun', etek: 1, gobek: 1 },
+  CEM1: { ten: '#d89c76', sac: '#2a2018', ust: '#8a6a4a', manset: '#6e5238', alt: '#3a3a44', ayk: '#2a1a14', boy: 0.96, basS: 1.02, sakal: 0.5, sacTip: 'takke', takke: '#f6f2ea', kol: 'uzun' },
+  CEM2: { ten: '#e8b894', sac: '#2a2018', ust: '#6a7a8a', manset: '#566470', alt: '#3a3a44', ayk: '#2a1a14', boy: 0.95, basS: 1.02, sakal: 0.4, sacTip: 'dazlak', kol: 'uzun', biyik: 1 },
 };
-const KIRPF = { GENC: 0.8, ARK1: 1.9, ARK2: 0.3 };
+const KIRPF = { GENC: 0.8, ARK1: 1.9, ARK2: 0.3, KASIF: 0.5, UZMAN: 1.1, HALK1: 2.2, HALK2: 0.9, IMAM: 1.6, CEM1: 2.6, CEM2: 0.2 };
 function kirpiyor(ad) { return ((T + (KIRPF[ad] || 0)) % 3.3) < 0.11; }
 function konusanKim(t) { for (const [a, b, k] of ZAMAN.konusan) if (t >= a && t < b) return k; return null; }
 function ag(ad) { const z = ZAMAN.zarf[Math.floor(T * ZAMAN.fps)] || 0; return konusanKim(T) === ad ? z : 0; }
@@ -216,6 +223,11 @@ function basParca(p, K, R) {
     sekil(rr(-R * 1.1, -R * 0.66, R * 2.2, R * 0.36, R * 0.17), renkKar(kr, '#ffffff', 0.18), 7);
     q.strokeStyle = 'rgba(0,0,0,0.18)'; q.lineWidth = 4; for (let i = -4; i <= 4; i++) { q.beginPath(); q.moveTo(i * R * 0.22, -R * 0.62); q.lineTo(i * R * 0.22 + 6, -R * 0.34); q.stroke(); }
     q.fillStyle = 'rgba(255,255,255,0.92)'; q.beginPath(); q.ellipse(-R * 0.12, -R * 1.12, R * 0.48, R * 0.1, -0.06, 0, TAU); q.fill();
+  } else if (K.sacTip === 'takke') {
+    for (const sx of [-1, 1]) sekil(() => { q.moveTo(sx * R * 0.95, -R * 0.4); q.lineTo(sx * R * 0.97, R * 0.02); q.lineTo(sx * R * 0.84, -R * 0.06); q.lineTo(sx * R * 0.82, -R * 0.4); q.closePath(); }, K.sac, 6);
+    const tk = () => { q.moveTo(-R * 0.86, -R * 0.5); q.bezierCurveTo(-R * 0.92, -R * 1.3, R * 0.92, -R * 1.3, R * 0.86, -R * 0.5); q.quadraticCurveTo(0, -R * 0.66, -R * 0.86, -R * 0.5); q.closePath(); };
+    sekil(tk, K.takke);
+    q.save(); q.beginPath(); tk(); q.clip(); q.strokeStyle = 'rgba(0,0,0,0.13)'; q.lineWidth = 4; for (let i = -6; i <= 6; i++) { q.beginPath(); q.moveTo(i * 24, -R * 1.3); q.lineTo(i * 24 + 14, -R * 0.5); q.stroke(); } q.restore();
   } else if (K.sacTip === 'kel') {
     for (const sx of [-1, 1]) sekil(() => { q.moveTo(sx * R * 0.97, R * 0.05); q.quadraticCurveTo(sx * R * 1.06, -R * 0.55, sx * R * 0.72, -R * 0.78); q.lineTo(sx * R * 0.62, -R * 0.62); q.quadraticCurveTo(sx * R * 0.86, -R * 0.4, sx * R * 0.84, R * 0.02); q.closePath(); }, '#8a8078', 6);
     q.fillStyle = 'rgba(255,255,255,0.28)'; q.beginPath(); q.ellipse(-R * 0.3, -R * 0.72, R * 0.22, R * 0.09, -0.4, 0, TAU); q.fill();
