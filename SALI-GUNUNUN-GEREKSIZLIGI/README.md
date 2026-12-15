@@ -55,3 +55,52 @@ node kare_onizle.js /tmp/onizle 1.5 4.0 9.2      # seçili anları PNG olarak ka
 ```
 
 Orijinal video repoda tutulmuyor (`*.mp4` yok sayılıyor); 2. adım sesi oradan aldığı için videonun yolu gerekir.
+
+---
+
+# 2. sürüm — referans animasyon tarzında "hikâye" videosu
+
+**Çıktı:** `cikti/sali_gununun_gereksizligi_hikaye.mp4` (1080×1920, 30 fps, 15.1 sn, H.264 + AAC, -15 LUFS)
+
+Ses yine çocuğun kendi sesi; görüntü ise gönderilen referans animasyonun diline göre baştan çizildi:
+düz renkli, her yerde aynı kalın kahverengi konturlu karakterler (yuvarlak kafa, büyük kulaklar, beyaz yuvarlak gözler,
+nokta göz bebekleri, yuvarlak burun, pembe yanaklar, tüp kollar, yuvarlak eller), sık kesmeler, yavaş yakınlaşma,
+vuruşlarda ani zoom ve sarsıntı, çizgi roman efekt yazıları, ölçer kartları, beyaz + sarı vurgulu altyazı,
+çapraz ışık şeritleri, hafif kâğıt dokusu ve vinyet, sonda "ABONE OL" düğmesi. Müzik yok (referanstaki gibi), yalnız ses efektleri.
+
+| Zaman | Çekim | Söz / olay |
+|---|---|---|
+| 0.0–0.7 | geniş plan, balkon | esneyen çocuk, "Zzz", başlık |
+| 0.7–1.7 | araya giren: duvar takvimi | bezgin suratlı SALI yaprağı, vızıldayan sinek — "Salı günü kadar" |
+| 1.7–3.0 | orta plan | avuç yukarı, GEREKSİZLİK ÖLÇER kırmızıya — "gereksiz bir gün yok!" |
+| 3.0–4.6 | yakın plan | yumruklar korkuluğa, üç kez "YOK!" yazısı, sarsıntı, patlama |
+| 4.6–5.5 | orta plan | işaret parmağı, fikir ampulü — "Ya abi, direkt" |
+| 5.5–8.2 | araya giren: takvim blokları | PZT'den ÇAR'a takla atarak zıplar, SALI devrilir — "pazartesiden çarşambaya atlasaydık ya!" |
+| 8.2–10.2 | orta-geniş plan | iki kol havada, "?!" ve ter damlası — "Nesi bir gün ya bu? Bu ne ya bu böyle?!" |
+| 10.2–11.9 | yakın plan | sırıtma → donuk bakış, SABIR ölçeri üzgün trombonla dolar |
+| 11.9–13.1 | orta plan | başını tutar, >_< gözler, öfke damarı — "Lan oğlum..." |
+| 13.1–15.1 | orta plan | korkuluğun arkasına kayıp gider, bitkin el sallar, ABONE OL — "Uuuuuuh!" |
+
+```
+hikaye/
+  animasyon/index.html       izlemek için aç (Boşluk = oynat)
+  animasyon/js/karakter.js   referans tarzı karakter (kafa, ifadeler, ağız şekilleri, kollar, bacaklar)
+  animasyon/js/mekanlar.js   balkon, ön plandaki balkon duvarı, duvar takvimi, takvim blokları
+  animasyon/js/cizim.js      efekt yazısı, ünlem, ?!, ter, öfke damarı, ampul, ölçer kartı, abone düğmesi, doku katmanları
+  animasyon/js/cekimler.js   10 çekimlik liste: kamera, pozlar, ifadeler, efekt zamanlaması
+  animasyon/js/ana.js        kare oluşturma + altyazı
+  animasyon/veri/            ses.js (kare başına ağız açıklığı/şekli), altyazi.js
+  araclar/1_ses_hazirla.py   ses temizliği + efektler + dudak/altyazı verisi
+  araclar/2_render.js        Playwright + ffmpeg ile MP4 (4 işçi, ~45 sn)
+  ses/ses.flac               son ses (ses.wav üretilir, repoda yok)
+```
+
+```bash
+cd hikaye/araclar
+python3 1_ses_hazirla.py /yol/orijinal.mp4    # ses + dudak senkronu + altyazı verisi
+node 2_render.js 4                            # → ../../cikti/sali_gununun_gereksizligi_hikaye.mp4
+ALTYAZI=0 node 2_render.js 4                  # altyazısız sürüm
+node kare_onizle.js /tmp/onizle 2.3 6.6 14.6  # seçili anları PNG olarak kaydet
+```
+
+Yazı tipi (Baloo 2) birinci sürümün `proje/animasyon/fontlar/` klasöründen kullanılır.
