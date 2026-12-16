@@ -3,7 +3,7 @@
 // Gerekenler: Node.js, Playwright (Chromium), ffmpeg
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { spawn, execFileSync } = require('child_process');
 const KOK = path.join(__dirname, '..');
-const FPS = 30, SURE = 31.0, TOPLAM = Math.round(FPS * SURE);
+const FPS = 30, KAPANIS = 2.6, SURE = 31.0 + KAPANIS, TOPLAM = Math.round(FPS * SURE);
 const ISCI = +(process.argv[2] || 4);
 const CIKTI_KLASOR = path.join(KOK, 'cikti');
 const GECICI = path.join(KOK, '.render_gecici');
@@ -42,7 +42,7 @@ async function isci(no, a, b, ilerleme) {
   fs.writeFileSync(liste, parcalar.map(p => `file '${p}'`).join('\n'));
   console.log('\nBirleştiriliyor + ses ekleniyor…');
   execFileSync('ffmpeg', ['-loglevel', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', liste, '-i', SES,
-    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', String(SURE), '-movflags', '+faststart', CIKTI], { stdio: 'inherit' });
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'apad', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', '-t', String(SURE), '-movflags', '+faststart', CIKTI], { stdio: 'inherit' });
   for (const p of parcalar) fs.unlinkSync(p); fs.unlinkSync(liste); fs.rmdirSync(GECICI);
   console.log(`Bitti → ${CIKTI}  (${((Date.now() - t0) / 1000).toFixed(0)} sn)`);
 })();

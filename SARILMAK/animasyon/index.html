@@ -31,7 +31,7 @@
 <div id="sahne"><canvas id="c" width="1080" height="1920"></canvas></div>
 <div id="kontrol">
   <button id="oynat">▶ Oynat</button>
-  <input id="ilerleme" type="range" min="0" max="31.0" step="0.01" value="0">
+  <input id="ilerleme" type="range" min="0" max="33.6" step="0.01" value="0">
   <span id="zaman">0.0 / 31.0</span>
   <label><input id="alt" type="checkbox" checked> Altyazı</label>
 </div>
@@ -52,9 +52,9 @@
   if (q.get('altyazi') === '0') ALTYAZI_ACIK = false;
   const ses = document.getElementById('ses'), btn = document.getElementById('oynat'), bar = document.getElementById('ilerleme'), zm = document.getElementById('zaman');
   let oynuyor = false;
-  function ciz(t) { kare(t); bar.value = t; zm.textContent = t.toFixed(1) + ' / ' + SURE.toFixed(1); }
-  function dongu() { if (!oynuyor) return; const t = ses.currentTime; if (t >= SURE || ses.ended) { oynuyor = false; btn.textContent = '▶ Oynat'; } ciz(Math.min(t, SURE - 0.001)); requestAnimationFrame(dongu); }
-  btn.onclick = () => { oynuyor = !oynuyor; btn.textContent = oynuyor ? '❚❚ Durdur' : '▶ Oynat'; if (oynuyor) { if (+bar.value >= SURE - 0.05) bar.value = 0; ses.currentTime = +bar.value; ses.play().catch(() => { }); dongu(); } else ses.pause(); };
+  function ciz(t) { kare(t); bar.value = t; zm.textContent = t.toFixed(1) + ' / ' + TOPLAM_SURE.toFixed(1); }
+  function dongu() { if (!oynuyor) return; const t = ses.currentTime; if (t >= TOPLAM_SURE ) { oynuyor = false; btn.textContent = '▶ Oynat'; } ciz(Math.min(t, TOPLAM_SURE - 0.001)); requestAnimationFrame(dongu); }
+  btn.onclick = () => { oynuyor = !oynuyor; btn.textContent = oynuyor ? '❚❚ Durdur' : '▶ Oynat'; if (oynuyor) { if (+bar.value >= TOPLAM_SURE - 0.05) bar.value = 0; ses.currentTime = +bar.value; ses.play().catch(() => { }); dongu(); } else ses.pause(); };
   bar.oninput = () => { ses.currentTime = +bar.value; if (!oynuyor) ciz(+bar.value); };
   document.getElementById('alt').onchange = e => { ALTYAZI_ACIK = e.target.checked; if (!oynuyor) ciz(+bar.value); };
   document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); btn.click(); } });

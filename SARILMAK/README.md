@@ -1,6 +1,6 @@
 # SARILMAK — çizgi film (göz yormayan sürüm)
 
-31 saniyelik, 9:16 dikey (1080×1920, 30 fps) 2D çizgi film. Sokak röportajında "En son kime sarıldın?" sorusuna
+33.6 saniyelik, 9:16 dikey (1080×1920, 30 fps) 2D çizgi film; sondaki 2.6 sn "Bulmuşken kaybetme! Takip et, sen de kahkahaya boğul!" kapanış kartıdır. Sokak röportajında "En son kime sarıldın?" sorusuna
 gülerek cevap veren amcanın sesi korunarak, önceki videolardaki referans tarzında baştan çizildi: düz renkli, her
 yerde aynı kalın kahverengi konturlu karakterler, yavaş yakınlaşma, beyaz + sarı vurgulu altyazı.
 

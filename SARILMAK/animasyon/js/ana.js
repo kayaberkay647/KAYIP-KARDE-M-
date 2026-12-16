@@ -1,5 +1,6 @@
 // SARILMAK — kare çizimi: çekim seçimi, yumuşak geçiş (çapraz geçiş), ışık/vinyet, altyazı, doku
 const FPS = 30, SURE = 31.0;
+const KAPANIS = 2.6, TOPLAM_SURE = SURE + KAPANIS;   // sondaki "takip et" kartı (ses sessizlikle uzar)
 const GECIS = 0.4;               // çekimler arası çapraz geçiş süresi (sn): sert kesme yok
 let ANA, CTX, ARA, ARA_CTX, ALTYAZI_ACIK = true;
 
@@ -68,7 +69,7 @@ function cekimCiz(ctx, c, t) {
 
 function kare(t) {
   const ctx = CTX;
-  t = sinirla(t, 0, SURE - 1e-4);
+  t = sinirla(t, 0, TOPLAM_SURE - 1e-4);
   let i = CEKIMLER.findIndex(c => t >= c.a && t < c.b); if (i < 0) i = CEKIMLER.length - 1;
   const c = CEKIMLER[i], y = GECIS / 2;
   // geçiş: kesme anının ±0.2 sn'sinde iki çekim üst üste solar
@@ -80,5 +81,31 @@ function kare(t) {
   if (diger) { ctx.save(); ctx.globalAlpha = alfa; ctx.drawImage(ARA, 0, 0); ctx.restore(); }
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (ALTYAZI_ACIK) altyaziCiz(ctx, t, ALTYAZI);
+  kapanisCiz(ctx, t);
   grein(ctx);
+}
+
+// kapanış kartı: hikâye bitince ekran yumuşakça kararır, gülen yüz + "Bulmuşken kaybetme!" kartı belirir (flaş/sarsıntı yok)
+function kapanisCiz(ctx, t) {
+  const a = yumusak(aralik(t, SURE - 0.4, SURE + 0.4)); if (a <= 0) return;
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = `rgba(24,22,48,${0.62 * a})`; ctx.fillRect(0, 0, W, H);
+  const s = 0.9 + 0.1 * yumusakGeriAt(aralik(t, SURE - 0.3, SURE + 0.5));
+  ctx.globalAlpha = a; ctx.translate(540, 930); ctx.scale(s, s);
+  ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.beginPath(); ctx.roundRect(-430, -190, 880, 470, 60); ctx.fill();
+  ctx.beginPath(); ctx.roundRect(-440, -200, 880, 470, 60); boya(ctx, '#d9534f', STIL.kontur, 9);
+  ctx.beginPath(); ctx.roundRect(-424, -184, 848, 438, 48); ctx.strokeStyle = 'rgba(255,255,255,0.4)'; ctx.lineWidth = 5; ctx.stroke();
+  // gülen yüz (kartın üst kenarında, hafifçe sallanır)
+  ctx.save(); ctx.translate(0, -215); ctx.rotate(0.06 * Math.sin(t * 3));
+  ctx.beginPath(); ctx.arc(0, 0, 112, 0, Math.PI * 2); boya(ctx, STIL.sari, STIL.kontur, 9);
+  ctx.strokeStyle = STIL.kontur; ctx.lineWidth = 11; ctx.lineCap = 'round';
+  for (const sg of [-1, 1]) { ctx.beginPath(); ctx.arc(sg * 40, -18, 20, Math.PI + 0.35, -0.35); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-58, 18); ctx.quadraticCurveTo(0, 22, 58, 18); ctx.quadraticCurveTo(52, 86, 0, 88); ctx.quadraticCurveTo(-52, 86, -58, 18); ctx.closePath(); boya(ctx, '#7a2a2a', STIL.kontur, 8);
+  ctx.beginPath(); ctx.ellipse(0, 66, 28, 14, 0, 0, Math.PI * 2); ctx.fillStyle = '#e88a8a'; ctx.fill();
+  for (const sg of [-1, 1]) { ctx.save(); ctx.translate(sg * 98, -6 + 10 * ((t * 0.8) % 1)); ctx.globalAlpha *= 1 - ((t * 0.8) % 1) * 0.6; ctx.beginPath(); ctx.moveTo(0, -18); ctx.bezierCurveTo(12, -4, 16, 8, 0, 16); ctx.bezierCurveTo(-16, 8, -12, -4, 0, -18); boya(ctx, '#8fd3f4', STIL.kontur, 4); ctx.restore(); }
+  ctx.restore();
+  yaziKonturlu(ctx, 'Bulmuşken kaybetme!', 0, -10, 72, STIL.sari, 13);
+  yaziKonturlu(ctx, 'Takip et, sen de', 0, 95, 64, '#ffffff', 12);
+  yaziKonturlu(ctx, 'kahkahaya boğul!', 0, 178, 64, '#ffffff', 12);
+  ctx.restore();
 }
