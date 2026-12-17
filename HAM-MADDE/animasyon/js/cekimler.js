@@ -125,17 +125,17 @@ const CEKIMLER = [
     arayuz(ctx, t) { rozet(ctx, 540, 260, 'KIYMET BİLMEZ', '#d9534f', belir(t, 8.3), -3); },
   },
 
-  // S4 — "üretim bandı": "Ham madde ve tedarik bizden," → kadın HAM MADDE / TEDARİK kolilerini banda koyar, makineden bebek çıkar
+  // S4 — "üretim bandı": KOCA konuşur: "Ham madde ve tedarik bizden," → HAM MADDE / TEDARİK kolilerini banda o koyar, makineden bebek çıkar
   {
     a: 9.55, b: 11.4, kam: KD(560, 1200, 960, 1.04, 0.03),
     dunya(ctx, t, L, u) {
       ctx.save(); const k = this.kam(u); kamera(ctx, k);
       uretimBandi(ctx, t, 1);
       makine(ctx, 870, 1300, t, aralik(t, 10.2, 10.6));
-      const p = kadinPoz(215, 100, t, 1640); p.don = 0.3; p.goz.bak = [0.8, 0.4];
-      kolProgrami(p, t, [[9.6, 11.6, [1.2, 2.2], [1.9, 2.0], 60, 60, 'acik', 'acik']]);
-      insanCiz(ctx, KARAKTER.kadin, p, t);
-      // koliler bant üzerinde sağa ilerler
+      const c = kocaPoz(215, 102, t, 1640);
+      c.don = 0.3; c.goz = { tip: 'acik', bak: [0.8, 0.3] }; c.kas = { yuk: 0.5, kiz: 0 }; c.agiz = Object.assign(sesAgiz(t), { gulum: 0.4 });
+      kolProgrami(c, t, [[9.6, 11.6, [1.2, 2.2], [1.9, 2.0], 60, 60, 'acik', 'acik']]);
+      insanCiz(ctx, KARAKTER.koca, c, t);
       ctx.save(); ctx.beginPath(); ctx.rect(-700, 0, 1420, 2000); ctx.clip();      // koliler makineye girer
       for (const [t0, etiket, renk] of [[9.85, 'HAM MADDE', '#c08a4e'], [10.65, 'TEDARİK', '#4f8a8b']]) {
         if (t < t0) continue;
@@ -151,37 +151,34 @@ const CEKIMLER = [
     arayuz(ctx, t) {
       if (!this.k) return;
       const [x, y] = ekrana(this.k, [870, 1120]); kalpler(ctx, x, y, t, 10.95);
-      rozet(ctx, 540, 250, 'BİZDEN!', '#4f8a5b', belir(t, 11.0), -3);
+      rozet(ctx, 540, 250, 'BİZDEN!', '#2f4270', belir(t, 11.0), -3);
     },
   },
 
-  // S5 — avlu: "taşeron firmanın tavrına bak, inanılır gibi değil." → koca baretle taburede çay içer; kadın kollarını kavuşturup başını sallar
+  // S5 — avlu: KOCA konuşur: "taşeron firmanın tavrına bak, inanılır gibi değil." → kadını gösterir; baretli "TAŞERON" kadın
+  // kollarını kavuşturmuş, ağzı kapalı, şaşkın; koca başını sallayıp omuz silker
   {
     a: 11.4, b: 15.0, kam: KD(560, 1170, 1000, 0.98, 0.04),
     dunya(ctx, t, L, u) {
       ctx.save(); const k = this.kam(u); kamera(ctx, k);
       koyAvlusu(ctx, t);
-      const R = 120, ust = AVLU.zemin - 1.9 * R;
-      tabure(ctx, 800, ust, 220, AVLU.zemin + 10);
-      const c = kisi(800, 0, R, t, 1.7); c.y = ust - 3.3 * R; c.bacak = { oturma: true };
-      c.don = -0.15; c.kas = { yuk: 0.3, kiz: 0 };
-      const ic = gecis(t, 12.3, 12.6) * (1 - gecis(t, 13.0, 13.3));
-      c.elB = karN([0.8, 3.0], [0.55, 0.55], ic); c.elTipB = 'yumruk'; c.esyaB = cayBardagi; c.elA = [-0.75, 3.05];
-      c.goz = { tip: ic > 0.5 ? 'kapali' : 'mutlu', bak: [-0.4, 0] }; c.agiz = { acik: ic > 0.5 ? 0.12 : 0, sekil: 'O', gulum: ic > 0.5 ? 0 : 0.6 };
-      const sil = gecis(t, 13.9, 14.2);
-      if (sil > 0) { c.elA = karN(c.elA, [-1.85, 1.2], sil); c.elTipA = 'acik'; c.elAciA = derece(-50); c.goz = { tip: 'bezgin', bak: [-0.6, 0] }; c.agiz = { acik: 0, gulum: 0.4 }; }
+      const c = kocaPoz(800, 128, t);
+      c.goz = { tip: 'acik', bak: [-0.7, 0] }; c.kas = { yuk: 0.6, kiz: 0 }; c.agiz = Object.assign(sesAgiz(t), { gulum: 0.2 });
+      kolProgrami(c, t, [[11.45, 13.0, [-2.05, 1.25], null, -75, null, 'isaret'], [13.0, 15.3, [-1.95, 1.0], [1.95, 1.0], -45, 45, 'acik', 'acik']]);
+      if (t > 13.0) { c.don = -0.15 + 0.2 * Math.sin((t - 13.0) * 5.5) * (1 - aralik(t, 14.3, 14.8)); c.goz = { tip: 'bezgin', bak: [-0.3, 0] }; c.kas = { yuk: 0.9, kiz: 0 }; }
       insanCiz(ctx, KARAKTER.koca, c, t);
-      const [bx, by] = kafaDunya(c, 0, -0.78); baret(ctx, bx, by, R, (c.basEgim || 0));
-      const p = kadinPoz(320, 125, t);
+      const p = kadinPoz(330, 125, t);
       const kav = gecis(t, 11.5, 11.9); p.elA = karN([-1.05, 3.3], [0.62, 1.95], kav); p.elB = karN([1.05, 3.3], [-0.62, 2.1], kav);
-      p.goz.bak = [0.8, 0];
-      if (t > 13.0) { p.don = 0.15 + 0.22 * Math.sin((t - 13.0) * 5.5) * (1 - aralik(t, 14.4, 14.9)); p.goz = { tip: 'yari', bak: [0.2, 0] }; }
+      p.goz = { tip: t > 12.5 ? 'genis' : 'acik', bak: [0.8, 0] }; p.kas = { yuk: t > 12.5 ? 0.9 : 0, kiz: t > 12.5 ? 0 : 0.8 };
+      p.agiz = { acik: t > 12.5 ? 0.12 : 0, sekil: 'O', gulum: -0.4 };
       insanCiz(ctx, KARAKTER.kadin, p, t);
-      ctx.restore(); this.k = k; this.c = c;
+      const [bx, by] = kafaDunya(p, 0, -0.92); baret(ctx, bx, by, 125 * 1.08, p.basEgim || 0);
+      ctx.restore(); this.k = k; this.p = p;
     },
     arayuz(ctx, t) {
-      if (!this.c) return;
-      const [x, y] = ekrana(this.k, kafaDunya(this.c, 0, -2.0)); rozet(ctx, x, y, 'TAŞERON', '#c0644e', belir(t, 11.6), 4, 0.9);
+      if (!this.p) return;
+      const [x, y] = ekrana(this.k, kafaDunya(this.p, 0, -2.2)); rozet(ctx, x, y, 'TAŞERON', '#c0644e', belir(t, 11.6), -4, 0.9);
+      const [fx, fy] = ekrana(this.k, kafaDunya(this.p, 0, -2.0)); firtinaBulutu(ctx, fx - 170, fy + 70, 0.55, t, gecis(t, 13.0, 13.5));
     },
   },
 ];
