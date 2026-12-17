@@ -11,6 +11,12 @@ const KARAKTER = {
     sac: { tip: 'kisa', renk: '#1e1a18', isik: '#3a302a' },
     ust: { tip: 'kazak', renk: '#2c2c32', isik: '#3e3e46', bant: '#24242a' }, alt: '#d8c8a8', ayakkabi: '#4a4a52', omuz: 1.14,
   },
+  // program sunucusu (ekranda, stüdyoda): koyu takım elbise, kravat, kulaklı mikrofon
+  sunucu: {
+    kulaklik: true, deri: '#d9a37c', deriKoyu: '#c28a64', burun: '#cf9672', yanak: '#dc7e6c', kas: '#2a2420',
+    sac: { tip: 'kisa', renk: '#2a2420', isik: '#4a3e36' },
+    ust: { tip: 'takim', renk: '#2e3a52', isik: '#3e4c68', gomlek: '#f2f2ee', kravat: '#b03a4a' }, alt: '#2e3a52', ayakkabi: '#1e1e22', omuz: 1.18,
+  },
   // anne (ekranda, stüdyoda): beyaz-pembe başörtü, pembe hırka, kulaklı mikrofon
   anne: {
     kadin: true, kulaklik: true, deri: '#ebbd9a', deriKoyu: '#d6a27e', burun: '#e2aa88', yanak: '#ec8a80', kas: '#5a4030', kirisik: true,

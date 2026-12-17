@@ -48,10 +48,13 @@ function oturanC(x, oturak, R, t, faz, cocuk = 1) { const p = kisi(x, 0, R, t, f
 const korku = (p, t, bak = [0.8, 0]) => { p.goz = { tip: 'genis', bak }; p.kas = { yuk: 0.9, kiz: 0 }; p.agiz = { acik: 0.08, sekil: 'O', gulum: -0.35 }; p.basY = (p.basY || 0) - 0.03; };
 
 // ---------------------------------------------------------------- kim konuşuyor (sesin konuşmacılara ayrılmış aralıkları)
-// A = yayındaki anne (kızı Birsen'i arıyor) · B = telefondaki yanlış kişi · izleyici adam hiç konuşmaz
-const ANNE_ARALIK = [[0.3, 1.98], [3.1, 6.25], [9.78, 10.92], [13.7, 18.5], [24.05, 25.58], [28.6, 32.05]];
+// S = program sunucusu (erkek sesi) · A = yayındaki anne (kızı Birsen'i arıyor) · B = telefondaki yanlış kişi
+// izleyici adam hiç konuşmaz. Aralıklar kelime kelime perde (f0) ölçümüyle ayrıldı: sunucu ~200–275 Hz, kadınlar ~330–450 Hz.
+const SUNUCU_ARALIK = [[0.3, 1.55], [9.78, 10.92], [13.7, 18.5], [28.6, 32.05]];
+const ANNE_ARALIK = [[1.57, 1.98], [3.1, 6.25], [24.05, 25.58]];
 const ARANAN_ARALIK = [[2.15, 2.9], [6.65, 9.45], [11.04, 13.4], [18.9, 20.3], [21.1, 23.8], [25.6, 28.3]];
 const icinde = (t, L) => L.some(([a, b]) => t >= a && t <= b);
+const sunucuAgiz = t => icinde(t, SUNUCU_ARALIK) ? sesAgiz(t, 1.1) : { acik: 0, gulum: 0.15 };
 const anneAgiz = t => icinde(t, ANNE_ARALIK) ? sesAgiz(t, 1.1) : { acik: 0, gulum: -0.1 };
 const arananAgiz = t => icinde(t, ARANAN_ARALIK) ? sesAgiz(t, 1.1) : { acik: 0, gulum: -0.2 };
 
@@ -69,6 +72,12 @@ function annePoz(x, zemin, R, t) {            // stüdyoda masada, ağlamaklı
   if (icinde(t, ANNE_ARALIK)) { p.basEgim += Math.sin(t * 3.1) * 2; p.basY = 0.015 * Math.sin(t * 7); }
   return p;
 }
+function sunucuPoz(x, zemin, R, t) {          // stüdyoda masada, ciddi
+  const p = kisi(x, zemin, R, t, 2.1);
+  p.agiz = sunucuAgiz(t); p.goz = { tip: 'acik', bak: [0.5, 0] }; p.kas = { yuk: 0.3, kiz: 0.2 }; p.don = 0.2;
+  if (icinde(t, SUNUCU_ARALIK)) { p.basEgim += Math.sin(t * 2.7) * 2; p.basY = 0.012 * Math.sin(t * 6); }
+  return p;
+}
 function arananPoz(x, zemin, R, t, ofke = 0) {   // evinde, telefon kulağında
   const p = kisi(x, zemin, R, t, 1.3);
   p.agiz = arananAgiz(t); p.goz = { tip: 'acik', bak: [-0.3, 0] }; p.kas = { yuk: 0.3 * (1 - ofke), kiz: ofke };
@@ -77,14 +86,16 @@ function arananPoz(x, zemin, R, t, ofke = 0) {   // evinde, telefon kulağında
 }
 
 // ---------------------------------------------------------------- ekran içi yayın (1080×608)
-// mod: 'anne' → anne ortada · 'bolunmus' → anne solda + sağda telefon bağlantısı kutusu
-function yayin(ctx, t, mod, ayarA, ayarB, kesik = 0) {
+// mod: 'anne' → anne ortada · 'bolunmus' → sunucu + anne solda, sağda telefon bağlantısı kutusu
+// ayarA: anneye, ayarS: sunucuya, ayarB: telefondaki kadına uygulanır
+function yayin(ctx, t, mod, ayarA, ayarB, kesik = 0, ayarS) {
   studyoFon(ctx);
   const bol = mod === 'bolunmus';
-  const ax = bol ? 290 : 540;
-  const a = annePoz(ax, bol ? 780 : 830, bol ? 92 : 100, t); if (ayarA) ayarA(a, t);
+  const ax = bol ? 405 : 540;
+  if (bol) { const s = sunucuPoz(160, 790, 84, t); if (ayarS) ayarS(s, t); insanCiz(ctx, KARAKTER.sunucu, s, t); }
+  const a = annePoz(ax, bol ? 790 : 830, bol ? 84 : 100, t); if (bol) { a.don = -0.2; a.goz.bak = [-0.5, 0]; } if (ayarA) ayarA(a, t);
   insanCiz(ctx, KARAKTER.anne, a, t);
-  studyoMasa(ctx, ax - 260, ax + 260);
+  studyoMasa(ctx, bol ? 20 : ax - 260, bol ? 570 : ax + 260);
   if (bol) baglantiKutusu(ctx, 600, 70, 430, 420, c => {
     arananEv(c, t, 600, 430, 470);
     vefatFotografi(c, 950, 200, 0.45);
@@ -99,13 +110,13 @@ function yayin(ctx, t, mod, ayarA, ayarB, kesik = 0) {
 }
 
 // salon çekimi: geniş plan; ekrandaki yayın + koltukta izleyen adam
-function salonCekim(a, b, kam, mod, ayarI, ayarA, ayarB, ek, kesikF) {
+function salonCekim(a, b, kam, mod, ayarI, ayarA, ayarB, ek, kesikF, ayarS) {
   return {
     a, b, kam,
     dunya(ctx, t, L, u) {
       ctx.save(); const k = this.kam(u); kamera(ctx, k);
       salonDuvar(ctx, t);
-      televizyon(ctx, c => yayin(c, t, mod, ayarA, ayarB, kesikF ? kesikF(t) : 0));
+      televizyon(ctx, c => yayin(c, t, mod, ayarA, ayarB, kesikF ? kesikF(t) : 0, ayarS));
       salonKoltuk(ctx);
       const p = izleyiciPoz(t); if (ayarI) ayarI(p, t);
       insanCiz(ctx, KARAKTER.izleyici, p, t);
@@ -185,9 +196,10 @@ const CEKIMLER = [
     dunya(ctx, t, L, u) {
       ctx.save(); const k = this.kam(u); kamera(ctx, k);
       salonDuvar(ctx, t);
-      televizyon(ctx, c => yayin(c, t, 'bolunmus', (a, t) => {
-        kolProgrami(a, t, [[13.8, 16.0, [-1.6, 0.15], null, -8, null, 'isaret'], [16.0, 18.9, null, [2.05, 1.25], null, 75, null, 'isaret']]);
-      }, (b, t) => { b.kas = { yuk: 0.7, kiz: 0 }; b.goz = { tip: 'genis', bak: [-0.3, 0] }; }));
+      televizyon(ctx, c => yayin(c, t, 'bolunmus', (a, t) => { a.kas = { yuk: 0.9, kiz: 0 }; a.goz.bak = [0.8, 0]; a.don = 0.25; },
+        (b, t) => { b.kas = { yuk: 0.7, kiz: 0 }; b.goz = { tip: 'genis', bak: [-0.3, 0] }; }, 0, (s, t) => {
+          kolProgrami(s, t, [[13.8, 16.0, [-1.6, 0.15], null, -8, null, 'isaret'], [16.0, 18.9, null, [2.05, 1.25], null, 75, null, 'isaret']]);
+        }));
       ctx.restore(); this.k = k;
     },
     arayuz(ctx, t) { rozet(ctx, 540, 300, 'ANNENİZ VERDİ', '#3e6fb0', belir(t, 16.2), -3); },
@@ -217,10 +229,11 @@ const CEKIMLER = [
     dunya(ctx, t, L, u) {
       ctx.save(); const k = this.kam(u); kamera(ctx, k);
       salonDuvar(ctx, t);
-      televizyon(ctx, c => yayin(c, t, 'bolunmus', (a, t) => {
-        a.don = 0.35; a.goz = { tip: 'acik', bak: [0.9, 0] }; a.kas = { yuk: 0.6, kiz: 0.3 };
-        kolProgrami(a, t, [[28.6, 32.8, null, [1.95, 1.0], null, 45, null, 'acik']]);
-      }, null, gecis(t, 30.9, 31.3)));
+      televizyon(ctx, c => yayin(c, t, 'bolunmus', (a, t) => { a.kas = { yuk: 1, kiz: 0 }; a.goz.bak = [0.6, 0.2]; },
+        null, gecis(t, 30.9, 31.3), (s, t) => {
+          s.don = -0.35; s.goz = { tip: 'acik', bak: [-0.9, 0] }; s.kas = { yuk: 0.6, kiz: 0.3 };
+          kolProgrami(s, t, [[28.6, 32.8, [-1.95, 1.0], null, -45, null, 'acik']]);
+        }));
       salonKoltuk(ctx);
       const p = izleyiciPoz(t);
       if (t > 30.2) { gul(p, t, 0.8); p.goz = { tip: 'mutlu' }; p.basEgim += Math.sin(t * 2.2) * 5; }
