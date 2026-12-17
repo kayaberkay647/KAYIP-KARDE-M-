@@ -36,7 +36,8 @@ olarak çizildi; adı, tişörtündeki yazı ve logo ile videodaki filigranlar k
 
 Sahnedeki anlatıcının baş eğimi, başı kaldırıp indirmesi, baş çevirmesi, göz kırpmaları, kaş kaldırması ve gülümsemesi
 orijinal videodan (MediaPipe yüz takibi) alınır. Ağız hareketi ses zarfı + harfe göre ağız şekli (a/e/ı-i/o-u/m-b-p) ile
-yapılır; hikâye sahnelerinde ağzı, o anda sözü söyleyen karakter (anne ya da genç anlatıcı) oynatır.
+yapılır. Hikâye sahnelerinde yalnız genç anlatıcının ağzı kendi sözlerinde oynar; annenin sözleri de erkek
+anlatıcının sesiyle söylendiği için annenin ağzı kapalı kalır ve sözleri konuşma balonunda verilir.
 
 ```
 animasyon/index.html       izlemek için aç (Boşluk = oynat)

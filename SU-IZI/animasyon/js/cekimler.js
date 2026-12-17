@@ -22,9 +22,17 @@ const icinde = (t, a, b) => t >= a && t < b;
 const KS = (u, z, sy, zoom = 0.03) => ({ hx: ANL_KAFA[0], hy: ANL_KAFA[1], sx: 540, sy, z: z * (1 + zoom * yumusak(u)) });
 const KD = (hx, hy, sy, z, zoom = 0.03) => u => ({ hx, hy, sx: 540, sy, z: z * (1 + zoom * yumusak(u)) });
 
-// hikâyede ağzı oynayan (diğer zamanlarda anlatıcının sesi dış ses)
-const KONUSMA = [[12.98, 14.2, 'anne'], [14.74, 15.0, 'anlatici'], [15.32, 15.76, 'anne'], [16.14, 17.12, 'anlatici'],
-  [17.5, 18.88, 'anne'], [19.08, 23.2, 'anne']];
+// hikâyede ağzı oynayan: yalnız genç anlatıcı (kendi sözleri). Annenin sözleri de erkek anlatıcının sesiyle söylendiği için
+// annenin ağzı oynamaz; sözleri konuşma balonunda verilir (anneBalon).
+const KONUSMA = [[14.74, 15.0, 'anlatici'], [16.14, 17.12, 'anlatici']];
+function anneBalon(ctx, k, m, x, y, w, h, alfa, s1, s2, boy = 48) {
+  if (!m || alfa <= 0.01) return;
+  const [hx, hy] = ekrana(k, kafaDunya(m, 0.3, -1.1));
+  konusmaBalonu(ctx, x, y, w, h, hx, hy, alfa, c => {
+    if (s2) { yaziKonturlu(c, s1, 0, -boy * 0.6, boy, KONTUR, 0); yaziKonturlu(c, s2, 0, boy * 0.6, boy, KONTUR, 0); }
+    else yaziKonturlu(c, s1, 0, 0, boy, KONTUR, 0);
+  });
+}
 const konusuyor = (kim, t) => KONUSMA.some(([a, b, k]) => k === kim && t >= a && t < b);
 
 // ayakta duran kişi: zemin = ayak hizası
@@ -239,7 +247,7 @@ const CEKIMLER = [
       if (t > 11.5) { m.goz.tip = 'yari'; m.kas = { yuk: 0, kiz: 0.6 }; m.parilti = belir(t, 11.6, 0.3) * (1 - aralik(t, 12.2, 12.5)); }
       if (icinde(t, 12.4, 12.95)) {                   // "OĞLUM!" diye seslenir
         m.don = 0.6; m.goz.bak = [0.9, 0]; m.goz.tip = 'acik'; m.basY = 0;
-        m.agiz = { acik: 0.55, sekil: 'O', gulum: 0 }; m.elA = [-0.2, -0.55]; m.elTipA = 'acik'; m.elAciA = derece(60);
+        m.agiz = { acik: 0, gulum: 0 }; m.elB = [1.6, 0.15]; m.elTipB = 'isaret'; m.elAciB = derece(8);   // el işaretiyle çağırır (ağız kapalı)
       }
       if (t > 12.95) {                               // sorgu: eller belde, kısık göz
         elleBelde(m); m.don = 0.5; m.goz = { tip: 'yari', bak: [0.9, 0] }; m.kas = { yuk: 0.1, kiz: 0.7 }; m.basY = 0; m.agiz = { acik: 0, gulum: -0.2 };
@@ -259,6 +267,7 @@ const CEKIMLER = [
       kart(ctx, 540, 300, 440, 120, '#8fd3f4', '5 DK SONRA', null, belir(t, 11.7) * (1 - aralik(t, 12.3, 12.55)), -2);
       const k = this.kam(u), [x, y] = ekrana(k, kafaDunya(this.m, 1.4, -1.6));
       bagirmaBalonu(ctx, x + 120, y - 60, 330, 170, x, y + 30, belir(t, 12.45, 0.3) * (1 - aralik(t, 12.9, 13.1)), 'OĞLUM!');
+      anneBalon(ctx, k, this.m, 560, 420, 620, 230, belir(t, 13.0), 'Sen bu eve', 'bir kız mı getirdin?', 50);
     },
   },
   // S8 — mutfak ikili: "Hayır." — "Doğru söyle." — "Valla billa getirmedim." (ter) — "Evladım, boşuna yemin etme."
@@ -287,13 +296,15 @@ const CEKIMLER = [
       if (t > 17.5) { a.elB = anahtar(t, [[17.5, [1.8, -0.55]], [17.9, [1.0, 3.3]]]); a.agiz = { acik: 0.1, sekil: 'O', gulum: -0.2 }; }
       konus(a, 'anlatici', t, 0.4);
       insanCiz(ctx, KARAKTER.anne, m, t); insanCiz(ctx, KARAKTER.anlatici, a, t);
-      ctx.restore(); this.poz = a;
+      ctx.restore(); this.poz = a; this.m = m;
     },
     arayuz(ctx, t, L, u) {
       const k = this.kam(u), [x, y] = ekrana(k, kafaDunya(this.poz, -0.95, -0.6));
       damla(ctx, x, y + 24 * aralik(t, 16.3, 17.2), 24, '#8fd3f4', belir(t, 16.3, 0.3) * (1 - aralik(t, 17.3, 17.6)));
       const [x2, y2] = ekrana(k, kafaDunya(this.poz, 1.0, -0.8));
       damla(ctx, x2, y2 + 24 * aralik(t, 16.6, 17.5), 20, '#8fd3f4', belir(t, 16.6, 0.3) * (1 - aralik(t, 17.4, 17.7)));
+      anneBalon(ctx, k, this.m, 380, 430, 460, 170, belir(t, 15.3) * solar(t, 16.2), 'Doğru söyle!', null, 56);
+      anneBalon(ctx, k, this.m, 440, 420, 620, 230, belir(t, 17.45), 'Evladım, boşuna', 'yemin etme.', 50);
     },
   },
   // S9 — annenin yakın planı: "Benim mal oğlum…" → bilmiş gülümseme, gözlük parlar
@@ -306,11 +317,10 @@ const CEKIMLER = [
       m.elB = [1.35 + 0.12 * Math.sin(t * 5), 0.5]; m.elTipB = 'isaret'; m.elAciB = derece(15);
       m.elA = [-0.9, 2.6]; m.elTipA = 'yumruk';
       m.parilti = belir(t, 19.25, 0.3) * (1 - aralik(t, 19.8, 20.1));
-      konus(m, 'anne', t, 0.55);
       insanCiz(ctx, KARAKTER.anne, m, t);
-      ctx.restore();
+      ctx.restore(); this.m = m;
     },
-    arayuz() { },
+    arayuz(ctx, t, L, u) { anneBalon(ctx, this.kam(u), this.m, 600, 330, 600, 190, belir(t, 19.1), 'Benim mal oğlum…', null, 56); },
   },
   // S10 — ocak yakın plan: "…bu gri set üstü ocağa su izi bırakmadan silemez." → büyüteç tarar: iz yok; "OĞLUM SİLSE" ekinde izler; "SU İZİ: 0"
   {
