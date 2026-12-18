@@ -307,7 +307,7 @@ function boyunCiz(ctx, K, R) {
     if (u.kravat) { ctx.beginPath(); ctx.moveTo(-0.12 * R, 0.05 * R); ctx.lineTo(0.12 * R, 0.05 * R); ctx.lineTo(0.08 * R, 0.26 * R); ctx.lineTo(-0.08 * R, 0.26 * R); ctx.closePath(); boya(ctx, u.kravat, KONTUR, LW * 0.8); }
   } else if (u.tip === 'cubbe') {      // beyaz gömlek yakası (sakalın iki yanından görünür)
     for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sg * 0.06 * R, 0.22 * R); ctx.lineTo(sg * 0.44 * R, -0.14 * R); ctx.lineTo(sg * 0.42 * R, 0.34 * R); ctx.closePath(); boya(ctx, u.gomlek, KONTUR, LW * 0.8); }
-  } else if (u.tip === 'hirka') {       // inci kolye
+  } else if (u.tip === 'hirka' && K.kadin) {       // inci kolye (yalnız kadınlarda)
     for (let i = 0; i <= 10; i++) { const a = Math.PI * (0.15 + 0.7 * i / 10); daire(ctx, Math.cos(a) * 0.42 * R, -0.12 * R + Math.sin(a) * 0.42 * R, 0.055 * R, '#fbf7ef', LW * 0.45); }
   }
   if (K.steteskop) steteskop(ctx, R);
