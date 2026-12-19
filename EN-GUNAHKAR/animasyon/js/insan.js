@@ -5,6 +5,12 @@ const KONTUR = '#3a2a22';
 const LW = 7;
 
 const KARAKTER = {
+  // Hz. Musa: yüzü hiç görünmez (başı nurla örtülür); beyaz sarık, krem cübbe, açık kahve kuşak
+  nebi: {
+    deri: '#e8c4a4', deriKoyu: '#d4ac8c', burun: '#e0b898', yanak: '#e8a090', kas: '#6a5a4a',
+    sac: { tip: 'sarik', renk: '#fbf8ee', golge: '#e6dfcc', sac: '#6a5a4a' },
+    ust: { tip: 'cubbe', renk: '#efe6d2', isik: '#fbf5e6', gomlek: '#ffffff' }, alt: '#d8ccb2', ayakkabi: '#8a6a4a', omuz: 1.1,
+  },
   // baba: kahverengi sarık, koyu sakal, toprak rengi cübbe
   baba: {
     deri: '#d6a07c', deriKoyu: '#be8864', burun: '#cc9474', yanak: '#d8806e', kas: '#2a2220',
@@ -20,7 +26,7 @@ const KARAKTER = {
   },
 };
 // Tek ses: dış ses (anlatıcı, erkek). Baba ile oğlun sözleri de anlatıcının sesinden: ağızlar kapalı, konuşan balonla gösterilir.
-// Hz. Musa tasvir edilmez (yalnız nur); Allah'ın hitabı gökten inen ışıkla anlatılır.
+// Hz. Musa yüzü görünmeyen, nurlu bir karakterdir (başı parlak ışıkla örtülür); Allah'ın hitabı gökten inen ışıkla anlatılır.
 const yuz = (p, t, k = 0) => { const i = kareNo(t); p.basEgim = YUZ.egim[(i + k) % YUZ.egim.length] * 0.8; p.basY = YUZ.egik[(i + k) % YUZ.egik.length] * 0.6; };
 
 // kabarık "pos" saç (peruk gibi): arkada başı saran yumak, önde düzensiz perçem, birkaç kır tutam

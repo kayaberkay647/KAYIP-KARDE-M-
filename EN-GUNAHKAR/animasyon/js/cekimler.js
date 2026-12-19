@@ -68,6 +68,30 @@ const yazi = (metin, renk = '#8a5a2a', boy = 46) => c => yaziKonturlu(c, metin, 
 const ikili = (sol, sag) => c => { c.save(); c.translate(-48, 0); sol(c); c.restore(); c.save(); c.translate(52, 0); sag(c); c.restore(); };
 const soruIsareti = c => sfxYazi(c, '?', 0, 6, 70, 0, 1, '#d8606a');
 const MUSA_NUR = [550, 736];
+// Hz. Musa: yüzü görünmez — başı opak nurla örtülür, bedeni yumuşak ışık içinde; yuruHiz > 0 ise yürür
+function nurluKisi(ctx, x, zemin, R, t, alfa = 1, yuruHiz = 0) {
+  if (alfa <= 0.01) return;
+  const p = kisi(x, zemin, R, t, 0.7);
+  p.agiz = { acik: 0, gulum: 0.3 }; p.elA = [-0.95, 3.25]; p.elB = [0.95, 3.25];
+  if (yuruHiz) yuru(p, t, yuruHiz, 0.8);
+  const [hx, hy] = kafaMerkezi(p), nf = 1 + 0.04 * Math.sin(t * 1.1);
+  ctx.save(); ctx.globalAlpha = alfa;
+  const h = ctx.createRadialGradient(x, p.y + 1.6 * R, 0, x, p.y + 1.6 * R, 4.6 * R);
+  h.addColorStop(0, 'rgba(255,246,214,0.55)'); h.addColorStop(1, 'rgba(255,240,200,0)');
+  ctx.fillStyle = h; ctx.beginPath(); ctx.arc(x, p.y + 1.6 * R, 4.6 * R, 0, Math.PI * 2); ctx.fill();
+  insanCiz(ctx, KARAKTER.nebi, p, t);
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  const b = ctx.createRadialGradient(x, p.y + 2.2 * R, 0, x, p.y + 2.2 * R, 3.0 * R);
+  b.addColorStop(0, 'rgba(255,236,190,0.28)'); b.addColorStop(1, 'rgba(255,236,190,0)');
+  ctx.fillStyle = b; ctx.beginPath(); ctx.arc(x, p.y + 2.2 * R, 3.0 * R, 0, Math.PI * 2); ctx.fill(); ctx.restore();
+  const r = 2.5 * R * nf, g = ctx.createRadialGradient(hx, hy - 0.1 * R, 0, hx, hy - 0.1 * R, r);
+  g.addColorStop(0, 'rgba(255,255,252,1)'); g.addColorStop(0.62, 'rgba(255,250,228,1)'); g.addColorStop(0.8, 'rgba(255,238,180,0.55)'); g.addColorStop(1, 'rgba(255,230,160,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(hx, hy - 0.1 * R, r, 0, Math.PI * 2); ctx.fill();
+  zerreler(ctx, x, p.y + 5.9 * R, 1.6 * R, 6.5 * R, t, 0.7);
+  ctx.restore();
+  return p;
+}
+const MUSA_BAS = [MUSA_NUR[0] + 40, MUSA_NUR[1] - 300];
 // baba ve oğul (vaha, ayakta): babanın eli oğlunun omzunda
 function babaOgulAyakta(ctx, t, bx = 330, opts = {}) {
   const o = kisi(bx + 200, VH.zemin, 86, t, 1.2, 0.62);
@@ -93,26 +117,26 @@ function babaOgulOturan(ctx, t, ayar) {
 
 const CEKIMLER = [
   // S1 — Tur dağı (şafak): zirvede nur; "En günahkâr kimdir?"
-  cekim(0, 3.25, KD(540, 1000, 960, 1.0, 0.04), function (ctx, t) {
+  cekim(0, 3.25, KD(540, 780, 960, 1.0, 0.04), function (ctx, t) {
     turDagi(ctx, t, 0.7, 0.35 * gecis(t, 1.0, 2.5));
-    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.95);
+    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.4); nurluKisi(ctx, MUSA_NUR[0], MUSA_NUR[1], 50, t);
   }, function (ctx, t) {
-    kart(ctx, 540, 320, 560, 150, '#8a6a4a', 'MUSA', 'aleyhisselam', belir(t, 0.3), 0);
-    balon(ctx, this.k, [MUSA_NUR[0] + 60, MUSA_NUR[1] - 200], 200, -40, belir(t, 2.0), yazi('EN GÜNAHKÂR?', '#8a5a2a', 46), 400, 150);
+    kart(ctx, 540, 260, 560, 150, '#8a6a4a', 'MUSA', 'aleyhisselam', belir(t, 0.3), 0);
+    balon(ctx, this.k, MUSA_BAS, 230, -60, belir(t, 2.0), yazi('EN GÜNAHKÂR?', '#8a5a2a', 46), 400, 150);
   }),
   // S2 — çöl: gökten vahaya ışık; ışıklı yol belirir, nur yola koyulur: "Oraya git…"
   cekim(3.25, 8.25, KD(540, 1250, 960, 1.0, 0.03), function (ctx, t) {
     colYol(ctx, t, gecis(t, 4.6, 7.4));
     huzme(ctx, 900, -300, 900, 1070, 40, 110, 0.7 * gecis(t, 3.5, 4.8));
     const u = 0.42 * gecis(t, 5.6, 8.25), [x, y] = colYolNokta(u);
-    nurSutun(ctx, x, y, kar(380, 200, u / 0.5), t, 0.95);
+    nurluKisi(ctx, x, y, kar(380, 200, u / 0.5) / 6.2, t, 1, u > 0.001 && t < 8.2 ? 1.1 : 0);
   }, function (ctx, t) {
     rozet(ctx, 540, 330, 'ORAYA GİT', '#c9a046', belir(t, 5.3), -3, 1);
   }),
   // S3 — vaha: bir baba ve oğlu; uzakta nur; babanın üstünde günah bulutu
   cekim(8.25, 11.55, KD(560, 1150, 960, 1.0, 0.04), function (ctx, t) {
     vaha(ctx, t);
-    nurSutun(ctx, 960, VH.zemin - 20, 420, t, 0.85);
+    nurSutun(ctx, 960, VH.zemin - 20, 420, t, 0.35); nurluKisi(ctx, 960, VH.zemin - 20, 68, t);
     const { b } = babaOgulAyakta(ctx, t, 300);
     gunahBulutu(ctx, b.x, b.y - 3.3 * b.R, 0.9, t, gecis(t, 10.3, 11.0));
     this.bp = b;
@@ -120,53 +144,53 @@ const CEKIMLER = [
     rozet(ctx, 540, 330, 'EN GÜNAHKÂR', '#6a6a78', belir(t, 10.4), 0, 1);
   }),
   // S4 — Tur dağı: nur yeniden sorar: "Ya Rabbi, peki dünyanın en günahsız insanı kimdir?"
-  cekim(11.55, 18.0, KD(540, 960, 960, 1.0, 0.05), function (ctx, t) {
+  cekim(11.55, 18.0, KD(540, 760, 960, 1.0, 0.05), function (ctx, t) {
     turDagi(ctx, t, 0.85, 0.4 + 0.2 * Math.sin(t * 0.6));
-    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.95);
+    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.4); nurluKisi(ctx, MUSA_NUR[0], MUSA_NUR[1], 50, t);
   }, function (ctx, t) {
-    balon(ctx, this.k, [MUSA_NUR[0] + 60, MUSA_NUR[1] - 200], 200, -40, belir(t, 15.6), yazi('EN GÜNAHSIZ?', '#a8803a', 46), 400, 150);
-    balon(ctx, this.k, [MUSA_NUR[0] - 60, MUSA_NUR[1] - 200], -170, -60, belir(t, 13.0) * (1 - gecis(t, 15.2, 15.5)), soruIsareti, 150, 130);
+    balon(ctx, this.k, MUSA_BAS, 200, -40, belir(t, 15.6), yazi('EN GÜNAHSIZ?', '#a8803a', 46), 400, 150);
+    balon(ctx, this.k, [MUSA_NUR[0] - 40, MUSA_NUR[1] - 300], -170, -60, belir(t, 13.0) * (1 - gecis(t, 15.2, 15.5)), soruIsareti, 150, 130);
   }),
   // S5 — çöl: nur aynı yoldan yeniden gider: "Allah onu tekrar aynı yere gönderir."
   cekim(18.0, 20.4, KD(540, 1250, 960, 1.0, 0.03), function (ctx, t) {
     colYol(ctx, t, 1);
     huzme(ctx, 900, -300, 900, 1070, 40, 110, 0.7);
     const u = kar(0.35, 0.8, gecis(t, 18.0, 20.4)), [x, y] = colYolNokta(u);
-    nurSutun(ctx, x, y, kar(380, 160, u), t, 0.95);
+    nurluKisi(ctx, x, y, kar(380, 160, u) / 6.2, t, 1, 1.1);
   }),
   // S6 — vaha: aynı baba ve oğul; bu kez babanın etrafında ışık: "Musa aleyhisselam aynı adamı tekrar görünce…"
   cekim(20.4, 23.25, KD(560, 1150, 960, 1.0, 0.04), function (ctx, t) {
     vaha(ctx, t);
-    nurSutun(ctx, 960, VH.zemin - 20, 420, t, 0.85);
+    nurSutun(ctx, 960, VH.zemin - 20, 420, t, 0.35); nurluKisi(ctx, 960, VH.zemin - 20, 68, t);
     const isik = gecis(t, 21.3, 22.2);
     if (isik > 0.01) { const g = ctx.createRadialGradient(330, 1150, 40, 330, 1150, 420); g.addColorStop(0, `rgba(255,248,220,${0.55 * isik})`); g.addColorStop(1, 'rgba(255,248,220,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(330, 1150, 420, 0, Math.PI * 2); ctx.fill(); }
     babaOgulAyakta(ctx, t, 300);
   }, function (ctx, t) {
     rozet(ctx, 540, 330, 'EN GÜNAHSIZ', '#c9a046', belir(t, 21.5), 0, 1);
-    balon(ctx, this.k, [960, VH.zemin - 400], -40, -190, belir(t, 22.6), yazi('?!', '#d8606a', 64), 160, 130);
+    balon(ctx, this.k, [960, VH.zemin - 470], -40, -190, belir(t, 22.6), yazi('?!', '#d8606a', 64), 160, 130);
   }),
   // S7 — Tur dağı: "Ya Rabbi, bunlar aynı adamdır. Bunun hikmeti nedir?"
-  cekim(23.25, 27.3, KD(540, 960, 960, 1.0, 0.04), function (ctx, t) {
+  cekim(23.25, 27.3, KD(540, 760, 960, 1.0, 0.04), function (ctx, t) {
     turDagi(ctx, t, 0.9, 0.4);
-    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.95);
+    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.4); nurluKisi(ctx, MUSA_NUR[0], MUSA_NUR[1], 50, t);
   }, function (ctx, t) {
     const a = belir(t, 23.8), b = belir(t, 24.6), e = belir(t, 24.3);
     rozet(ctx, 270, 330, 'EN GÜNAHKÂR', '#6a6a78', a, -3, 0.72);
     rozet(ctx, 810, 330, 'EN GÜNAHSIZ', '#c9a046', b, 3, 0.72);
     if (e > 0.01) sfxYazi(ctx, '=', 540, 336, 90, 0, e, '#ffffff');
-    balon(ctx, this.k, [MUSA_NUR[0] + 60, MUSA_NUR[1] - 200], 200, -40, belir(t, 26.0), yazi('HİKMETİ?', '#8a5a2a', 48), 320, 150);
+    balon(ctx, this.k, MUSA_BAS, 200, -40, belir(t, 26.0), yazi('HİKMETİ?', '#8a5a2a', 48), 320, 150);
   }),
   // S8 — Tur dağı: gökten güçlü ışık: "Cenab-ı Hak buyurdu ki: Peki, ey Musa…"
-  cekim(27.3, 30.15, KD(540, 960, 960, 1.0, 0.05), function (ctx, t) {
+  cekim(27.3, 30.15, KD(540, 760, 960, 1.0, 0.05), function (ctx, t) {
     turDagi(ctx, t, 1.0, 0.5 + 0.45 * gecis(t, 27.4, 28.8));
-    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.95);
+    nurSutun(ctx, MUSA_NUR[0], MUSA_NUR[1], 300, t, 0.4); nurluKisi(ctx, MUSA_NUR[0], MUSA_NUR[1], 50, t);
     zerreler(ctx, 550, 700, 200, 800, t, gecis(t, 28.0, 29.0), 16, 0.12);
   }),
   // S9 — vaha: nur ayrılır; baba oğluna bir söz söyler; günah bulutu ışığa döner: "…o söz hürmetine bütün günahlarını affettim."
   cekim(30.15, 36.5, KD(560, 1150, 960, 1.0, 0.04), function (ctx, t) {
     vaha(ctx, t, 0.75);
     const git = gecis(t, 30.3, 32.0);
-    nurSutun(ctx, kar(960, 1300, git), VH.zemin - 20, 420, t, 0.85 * (1 - git));
+    nurluKisi(ctx, kar(960, 1300, git), VH.zemin - 20, 68, t, 1 - git, git > 0.01 && git < 0.99 ? 1.1 : 0);
     const { b } = babaOgulAyakta(ctx, t, 300, { ayar: (b, o, t) => { b.basEgim = (b.basEgim || 0) + 6 * gecis(t, 32.0, 32.6); b.goz = { tip: 'acik', bak: [0.6, 0.5] }; } });
     gunahBulutu(ctx, b.x, b.y - 3.3 * b.R, 0.9, t, 1 - gecis(t, 35.8, 36.4), gecis(t, 34.7, 36.0));
     if (t > 35.0) zerreler(ctx, b.x, b.y - 2.0 * b.R, 140, 500, t, gecis(t, 35.0, 35.6), 12, 0.2);
