@@ -36,6 +36,42 @@ const KARAKTER = {
     sac: { tip: 'kisa', renk: '#3a2c24', isik: '#54443a' }, sakal: { tip: 'tam', renk: '#3a2c24', isik: '#54443a', gri: '#6a5a50' },
     ust: { tip: 'hirkaE', renk: '#3e5a7a', isik: '#506c8c', gomlek: '#f2ece0' }, alt: '#3a3a44', ayakkabi: '#2a2226', omuz: 1.18,
   },
+  // iki yaşındaki oğul (anı)
+  yavru: {
+    cocuk: 0.46, deri: '#f4cdb0', deriKoyu: '#e0b294', burun: '#eab89a', yanak: '#f49a92', kas: '#6a4a30',
+    sac: { tip: 'kisa', renk: '#7a5a3a', isik: '#94744e' }, ust: { tip: 'kazak', renk: '#9ac4e4', isik: '#acd4f0', bant: '#86b0d2' }, alt: '#86b0d2', ayakkabi: '#c0504a', omuz: 1.0,
+  },
+  // sahâbe (genel, isimsiz): sarık/takke, sakal, cübbe
+  sahabe1: {
+    deri: '#d6a07c', deriKoyu: '#be8864', burun: '#cc9474', yanak: '#d8806e', kas: '#2a2220',
+    sakal: { tip: 'tam', renk: '#2a2220', isik: '#463c36', gri: '#2a201a' }, biyik: '#2a2220',
+    sac: { tip: 'sarik', renk: '#f8f6f1', golge: '#dcd7cd', sac: '#efece5' },
+    ust: { tip: 'cubbe', renk: '#e8dcc0', isik: '#f2e8d0', gomlek: '#ffffff' }, alt: '#e8dcc0', ayakkabi: '#6a4a30', omuz: 1.1,
+  },
+  sahabe2: {
+    deri: '#cf9a74', deriKoyu: '#b8825c', burun: '#c88e6c', yanak: '#d8806c', kas: '#5a4a40', kirisik: true,
+    sakal: { tip: 'uzun', renk: '#d8d4cc', golge: '#bcb6ac' }, biyik: '#d8d4cc',
+    sac: { tip: 'sarik', renk: '#f8f6f1', golge: '#dcd7cd', sac: '#efece5' },
+    ust: { tip: 'cubbe', renk: '#7a5a3e', isik: '#8c6c4e', gomlek: '#f4f2ec' }, alt: '#7a5a3e', ayakkabi: '#3a2a20', omuz: 1.1,
+  },
+  sahabe3: {
+    deri: '#e2ad88', deriKoyu: '#cc9470', burun: '#d99f7e', yanak: '#e48a78', kas: '#3a2a22',
+    sakal: { tip: 'tam', renk: '#5a3a28', isik: '#6e4e3a', gri: '#4a2e20' }, biyik: '#5a3a28',
+    sac: { tip: 'takke', renk: '#5a3a28', takke: '#f7f5ef', golge: '#dcd8cf', boy: 1.0 },
+    ust: { tip: 'cubbe', renk: '#4e6e5a', isik: '#5e806a', gomlek: '#f4f2ec' }, alt: '#4e6e5a', ayakkabi: '#3a2a20', omuz: 1.06,
+  },
+  sahabe4: {
+    deri: '#dba57f', deriKoyu: '#c48c66', burun: '#d29874', yanak: '#de8070', kas: '#2a2220',
+    sakal: { tip: 'tam', renk: '#2e2622', isik: '#46392f', gri: '#2a201a' }, biyik: '#2e2622',
+    sac: { tip: 'takke', renk: '#2e2622', takke: '#e8e0cc', golge: '#cfc6b0', boy: 1.0 },
+    ust: { tip: 'cubbe', renk: '#3e4a6a', isik: '#4e5c7e', gomlek: '#f4f2ec' }, alt: '#3e4a6a', ayakkabi: '#3a2a20', omuz: 1.08,
+  },
+  // mahşerde susuz yaşlı adam
+  yasli: {
+    deri: '#d8a684', deriKoyu: '#c08e6c', burun: '#cc9878', yanak: '#d88672', kas: '#d8d2ca', kirisik: true,
+    sac: { tip: 'kelYan', renk: '#d8d2ca' }, biyik: '#d8d2ca', biyikBuyuk: true,
+    ust: { tip: 'kazak', renk: '#8a7a6a', isik: '#9c8c7c', bant: '#7a6a5a' }, alt: '#5a5a62', ayakkabi: '#2a2226', omuz: 1.12,
+  },
 };
 
 // kabarık "pos" saç (peruk gibi): arkada başı saran yumak, önde düzensiz perçem, birkaç kır tutam

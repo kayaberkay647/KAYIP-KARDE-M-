@@ -1,4 +1,4 @@
-// MERHAMET — mekânlar: çocuk odası, ibrik ve leğen, cami avlusu, akşam Medine, mescid, gece penceresi, şafak, mahşer, havz.
+// MERHAMET — mekânlar: çocuk odası, ibrik ve leğen, ılık oda, cami avlusu, Medine odası ve beşik, mescid, gece penceresi, şafak, mahşer, havz.
 // Renkler düz ve sakin (göz yormasın).
 // Dünya ölçüsü: 1080 genişlik.
 
@@ -141,33 +141,75 @@ function kucukAyakkabi(ctx, x, y, s, renk) {
   for (const dx of [-36, 36]) { ctx.beginPath(); ctx.moveTo(dx - 26, 0); ctx.lineTo(dx - 26, -36); ctx.quadraticCurveTo(dx, -52, dx + 20, -36); ctx.quadraticCurveTo(dx + 36, -18, dx + 34, 0); ctx.closePath(); boya(ctx, renk, KONTUR, 4); }
   ctx.restore();
 }
-// ---------------------------------------------------------------- ibrik ve leğen, katlı beyaz bez (sade, ılık zemin)
-function ibrikSahne(ctx, t, akis) {
+// ---------------------------------------------------------------- ibrik ve leğen, katlı beyaz bez (babanın elinde ibrik)
+const IBR = { zemin: 1300, lx: 400 };
+function ibrikZemin(ctx, t, akis) {
   ctx.fillStyle = '#d8c8b0'; ctx.fillRect(-700, -700, W + 1400, 3400);
   const g = ctx.createRadialGradient(540, 900, 40, 540, 900, 700); g.addColorStop(0, 'rgba(255,246,224,0.6)'); g.addColorStop(1, 'rgba(255,246,224,0)'); ctx.fillStyle = g; ctx.fillRect(-700, -700, W + 1400, 3400);
-  ctx.fillStyle = '#b8a084'; ctx.fillRect(-700, 1300, W + 1400, 1400);
-  ctx.beginPath(); ctx.moveTo(-700, 1300); ctx.lineTo(W + 700, 1300); boya(ctx, null, KONTUR, 6);
-  // katlı beyaz bezler
-  for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.roundRect(640, 1240 - k * 46, 300, 50, 16); boya(ctx, '#fbf8f0', KONTUR, 5); }
-  // leğen
-  ctx.beginPath(); ctx.ellipse(360, 1180, 190, 50, 0, 0, Math.PI * 2); boya(ctx, '#c8ccd2', KONTUR, 6);
-  ctx.beginPath(); ctx.ellipse(360, 1180, 160, 36, 0, 0, Math.PI * 2); boya(ctx, '#a8d4e6', KONTUR, 4);
-  ctx.beginPath(); ctx.moveTo(170, 1180); ctx.quadraticCurveTo(200, 1300, 360, 1300); ctx.quadraticCurveTo(520, 1300, 550, 1180); boya(ctx, '#c8ccd2', KONTUR, 6);
-  // su halkaları
-  if (akis > 0.01) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k / 2) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - u) * akis})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(330, 1180, 20 + u * 100, 6 + u * 24, 0, 0, Math.PI * 2); ctx.stroke(); }
-  // ibrik (eğik)
-  ctx.save(); ctx.translate(250, 760); ctx.rotate(-0.5 * akis);
+  ctx.fillStyle = '#b8a084'; ctx.fillRect(-700, IBR.zemin, W + 1400, 1400);
+  ctx.beginPath(); ctx.moveTo(-700, IBR.zemin); ctx.lineTo(W + 700, IBR.zemin); boya(ctx, null, KONTUR, 6);
+  for (let k = 0; k < 3; k++) { ctx.beginPath(); ctx.roundRect(-40, 1240 - k * 46, 230, 50, 16); boya(ctx, '#fbf8f0', KONTUR, 5); }
+  const x = IBR.lx;
+  ctx.beginPath(); ctx.ellipse(x, 1180, 190, 50, 0, 0, Math.PI * 2); boya(ctx, '#c8ccd2', KONTUR, 6);
+  ctx.beginPath(); ctx.ellipse(x, 1180, 160, 36, 0, 0, Math.PI * 2); boya(ctx, '#a8d4e6', KONTUR, 4);
+  ctx.beginPath(); ctx.moveTo(x - 190, 1180); ctx.quadraticCurveTo(x - 160, 1300, x, 1300); ctx.quadraticCurveTo(x + 160, 1300, x + 190, 1180); boya(ctx, '#c8ccd2', KONTUR, 6);
+  if (akis > 0.01) for (let k = 0; k < 2; k++) { const u = (t * 0.7 + k / 2) % 1; ctx.strokeStyle = `rgba(255,255,255,${0.7 * (1 - u) * akis})`; ctx.lineWidth = 4; ctx.beginPath(); ctx.ellipse(x - 20, 1180, 20 + u * 100, 6 + u * 24, 0, 0, Math.PI * 2); ctx.stroke(); }
+}
+// ibrik: (ix, iy) merkez; ağzı solda, kulpu sağda; akis 0..1 eğim. Kulpun ve ağzın dünya konumunu döndürür.
+function ibrikCiz(ctx, ix, iy, akis, t) {
+  const a = 0.6 * akis, ca = Math.cos(a), sa = Math.sin(a);
+  const don = (x, y) => [ix - (x * ca - y * sa), iy + (x * sa + y * ca)];
+  ctx.save(); ctx.translate(ix, iy); ctx.scale(-1, 1); ctx.rotate(a);
   ctx.beginPath(); ctx.moveTo(-60, -120); ctx.lineTo(60, -120); ctx.quadraticCurveTo(70, -60, 110, -20); ctx.quadraticCurveTo(130, 80, 60, 120); ctx.lineTo(-60, 120); ctx.quadraticCurveTo(-130, 80, -110, -20); ctx.quadraticCurveTo(-70, -60, -60, -120); ctx.closePath(); boya(ctx, '#c08a4a', KONTUR, 6);
   ctx.beginPath(); ctx.moveTo(90, 20); ctx.quadraticCurveTo(170, 0, 210, -60); ctx.lineTo(220, -48); ctx.quadraticCurveTo(190, 30, 100, 60); ctx.closePath(); boya(ctx, '#c08a4a', KONTUR, 5);
   ctx.beginPath(); ctx.moveTo(-100, -40); ctx.quadraticCurveTo(-190, 0, -100, 80); boya(ctx, null, '#a0703a', 14);
   ctx.beginPath(); ctx.ellipse(0, -124, 66, 16, 0, 0, Math.PI * 2); boya(ctx, '#d8a060', KONTUR, 5);
   ctx.restore();
-  if (akis > 0.01) {          // su akışı
-    const ux = 250 + Math.cos(-0.5 * akis) * 215 - Math.sin(-0.5 * akis) * -54, uy = 760 + Math.sin(-0.5 * akis) * 215 + Math.cos(-0.5 * akis) * -54;
-    ctx.strokeStyle = `rgba(150,205,235,${0.9 * akis})`; ctx.lineWidth = 16; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(ux, uy); ctx.quadraticCurveTo(ux + 30, uy + 80, 330 + Math.sin(t * 3) * 3, 1170); ctx.stroke();
-    ctx.strokeStyle = `rgba(255,255,255,${0.6 * akis})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ux - 3, uy + 10); ctx.quadraticCurveTo(ux + 24, uy + 90, 326, 1165); ctx.stroke();
-  }
+  return { kulp: don(-150, 20), uc: don(215, -54) };
+}
+function suAkisi(ctx, uc, akis, t) {
+  if (akis <= 0.01) return;
+  const [ux, uy] = uc;
+  ctx.strokeStyle = `rgba(150,205,235,${0.9 * akis})`; ctx.lineWidth = 16; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(ux, uy); ctx.quadraticCurveTo(ux - 20, uy + 120, IBR.lx - 20 + Math.sin(t * 3) * 3, 1170); ctx.stroke();
+  ctx.strokeStyle = `rgba(255,255,255,${0.6 * akis})`; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(ux + 3, uy + 10); ctx.quadraticCurveTo(ux - 16, uy + 120, IBR.lx - 24, 1165); ctx.stroke();
+}
+// ---------------------------------------------------------------- ılık oda (babanın kucağı): soldan pencere ışığı
+function ilikOda(ctx, t) {
+  ctx.fillStyle = '#d8c4a8'; ctx.fillRect(-700, -700, W + 1400, 3400);
+  ctx.fillStyle = '#ccb69a'; for (let x = -660; x < W + 700; x += 120) ctx.fillRect(x, -700, 40, 2200);
+  const g = ctx.createLinearGradient(-300, 0, 900, 0); g.addColorStop(0, 'rgba(255,246,220,0.55)'); g.addColorStop(1, 'rgba(255,246,220,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-300, 300); ctx.lineTo(200, 300); ctx.lineTo(900, 1600); ctx.lineTo(-300, 1600); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#b89a78'; ctx.fillRect(-700, 1500, W + 1400, 1400);
+  ctx.beginPath(); ctx.moveTo(-700, 1500); ctx.lineTo(W + 700, 1500); boya(ctx, null, KONTUR, 6);
+}
+// ---------------------------------------------------------------- Medine'de kerpiç oda: beşikte bebek; solda yumuşak nur (Efendimiz tasvir edilmez)
+function medineOda(ctx, t) {
+  ctx.fillStyle = '#c8a87e'; ctx.fillRect(-700, -700, W + 1400, 3400);
+  ctx.fillStyle = 'rgba(255,240,210,0.12)'; for (const [x, y, w, h] of [[160, 300, 200, 120], [820, 560, 240, 130], [300, 1000, 220, 110]]) { ctx.beginPath(); ctx.ellipse(x, y, w, h, 0.2, 0, Math.PI * 2); ctx.fill(); }
+  // pencere: akşam göğü, hurma
+  ctx.save(); ctx.beginPath(); ctx.roundRect(700, 420, 260, 320, [130, 130, 0, 0]); ctx.clip();
+  const gg = ctx.createLinearGradient(0, 420, 0, 740); gg.addColorStop(0, '#6a6aa0'); gg.addColorStop(1, '#f2b88a'); ctx.fillStyle = gg; ctx.fillRect(700, 420, 260, 320);
+  hurma(ctx, 860, 800, 0.55, '#4a5a4a', '#5a4a40');
+  ctx.restore();
+  ctx.beginPath(); ctx.roundRect(700, 420, 260, 320, [130, 130, 0, 0]); boya(ctx, null, KONTUR, 7);
+  ctx.fillStyle = '#b08a60'; ctx.fillRect(-700, 1420, W + 1400, 1400);
+  ctx.beginPath(); ctx.moveTo(-700, 1420); ctx.lineTo(W + 700, 1420); boya(ctx, null, KONTUR, 6);
+  ctx.beginPath(); ctx.moveTo(120, 1450); ctx.lineTo(1000, 1450); ctx.lineTo(1120, 1800); ctx.lineTo(0, 1800); ctx.closePath(); boya(ctx, '#c8a868', KONTUR, 5);
+  ctx.strokeStyle = rgba(KONTUR, 0.2); ctx.lineWidth = 4; for (let y = 1490; y < 1800; y += 40) { ctx.beginPath(); ctx.moveTo(100 - (y - 1450) * 0.3, y); ctx.lineTo(1020 + (y - 1450) * 0.3, y); ctx.stroke(); }
+  // nur (solda)
+  for (let k = 0; k < 6; k++) { const a = -0.5 + k * 0.2; ctx.fillStyle = 'rgba(255,248,226,0.18)'; ctx.beginPath(); ctx.moveTo(40, 900); ctx.lineTo(40 + Math.cos(a - 0.05) * 900, 900 + Math.sin(a - 0.05) * 900); ctx.lineTo(40 + Math.cos(a + 0.05) * 900, 900 + Math.sin(a + 0.05) * 900); ctx.closePath(); ctx.fill(); }
+  const n = ctx.createRadialGradient(40, 900, 30, 40, 900, 620); n.addColorStop(0, 'rgba(255,252,240,1)'); n.addColorStop(0.35, 'rgba(255,246,220,0.8)'); n.addColorStop(1, 'rgba(255,244,214,0)');
+  ctx.fillStyle = n; ctx.beginPath(); ctx.arc(40, 900, 620, 0, Math.PI * 2); ctx.fill();
+}
+function besik(ctx, x, y, s, t) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(Math.sin(t * 0.7) * 0.015); ctx.scale(s, s);
+  ctx.beginPath(); ctx.moveTo(-260, 0); ctx.quadraticCurveTo(0, 60, 260, 0); boya(ctx, null, '#7a5236', 16);
+  for (const dx of [-170, 170]) { ctx.beginPath(); ctx.rect(dx - 14, -190, 28, 200); boya(ctx, '#8a5a34', KONTUR, 5); }
+  ctx.beginPath(); ctx.rect(-220, -200, 440, 150); boya(ctx, '#a06a40', KONTUR, 6);
+  ctx.strokeStyle = rgba(KONTUR, 0.35); ctx.lineWidth = 5; for (let k = -3; k <= 3; k++) { ctx.beginPath(); ctx.moveTo(k * 55, -195); ctx.lineTo(k * 55, -55); ctx.stroke(); }
+  ctx.beginPath(); ctx.rect(-240, -220, 480, 26); boya(ctx, '#8a5a34', KONTUR, 5);
+  ctx.restore();
 }
 // ---------------------------------------------------------------- cami avlusu: musalla taşı, yeşil örtülü küçük tabut; cemaat arkadan
 function musalla(ctx, t) {

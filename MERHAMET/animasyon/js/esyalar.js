@@ -122,3 +122,30 @@ function kokuDalgasi(ctx, x, y, t, alfa = 1) {
   }
   ctx.restore();
 }
+// uyuyan, sarılı küçük (yatay): baş solda, gövde sağda; gözler kapalı
+function uyuyanBebek(ctx, x, y, s, renk = '#f4ecdc', aci = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(aci); ctx.scale(s, s);
+  ctx.beginPath(); ctx.ellipse(60, 10, 120, 62, 0, 0, Math.PI * 2); boya(ctx, renk, KONTUR, 5);
+  ctx.strokeStyle = rgba(KONTUR, 0.2); ctx.lineWidth = 5; for (const dx of [40, 100]) { ctx.beginPath(); ctx.moveTo(dx, -46); ctx.quadraticCurveTo(dx + 16, 10, dx, 66); ctx.stroke(); }
+  ctx.beginPath(); ctx.arc(-50, 0, 66, 0, Math.PI * 2); boya(ctx, renk, KONTUR, 5);
+  daire(ctx, -50, 4, 50, '#f4cdb0', 4);
+  ctx.beginPath(); ctx.moveTo(-80, -40); ctx.quadraticCurveTo(-50, -62, -20, -40); ctx.quadraticCurveTo(-50, -50, -80, -40); boya(ctx, '#7a5a3a', KONTUR, 3);
+  ctx.strokeStyle = KONTUR; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  for (const dx of [-68, -32]) { ctx.beginPath(); ctx.arc(dx, 0, 8, 0.2, Math.PI - 0.2); ctx.stroke(); }
+  ctx.fillStyle = rgba('#f08c88', 0.5); for (const dx of [-80, -20]) { ctx.beginPath(); ctx.ellipse(dx, 18, 9, 6, 0, 0, Math.PI * 2); ctx.fill(); }
+  ctx.beginPath(); ctx.arc(-50, 26, 6, 0.3, Math.PI - 0.3); ctx.stroke();
+  ctx.restore();
+}
+// babanın kucağındaki beyaza sarılı oğul (gövde önünde, kollardan önce)
+const kucakBebek = (ctx, Rb) => { uyuyanBebek(ctx, 0.15 * Rb, 1.7 * Rb, 0.95 * Rb / 100, '#fbfaf4', -0.12); };
+let _solukTuval = null;
+function solukCiz(ctx, alfa, fn) {
+  if (alfa <= 0.01) return;
+  if (alfa >= 0.99) { fn(ctx); return; }
+  const c = ctx.canvas;
+  if (!_solukTuval || _solukTuval.width !== c.width || _solukTuval.height !== c.height) { _solukTuval = document.createElement('canvas'); _solukTuval.width = c.width; _solukTuval.height = c.height; }
+  const o = _solukTuval.getContext('2d');
+  o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, c.width, c.height); o.setTransform(ctx.getTransform());
+  fn(o);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= alfa; ctx.drawImage(_solukTuval, 0, 0); ctx.restore();
+}
