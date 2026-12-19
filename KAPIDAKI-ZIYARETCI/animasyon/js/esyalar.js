@@ -136,3 +136,26 @@ function sembolPanel(ctx, x, y, w, h, olcek, icerik) {
   icerik(ctx);
   ctx.restore();
 }
+// yarı saydam insan: önce ayrı tuvale çizilir, sonra tek parça soldurulur (üst üste binen parçalar görünmez)
+let _solukTuval = null;
+function solukCiz(ctx, alfa, fn) {
+  if (alfa <= 0.01) return;
+  if (alfa >= 0.99) { fn(ctx); return; }
+  const c = ctx.canvas;
+  if (!_solukTuval || _solukTuval.width !== c.width || _solukTuval.height !== c.height) { _solukTuval = document.createElement('canvas'); _solukTuval.width = c.width; _solukTuval.height = c.height; }
+  const o = _solukTuval.getContext('2d');
+  o.setTransform(1, 0, 0, 1, 0, 0); o.clearRect(0, 0, c.width, c.height); o.setTransform(ctx.getTransform());
+  fn(o);
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha *= alfa; ctx.drawImage(_solukTuval, 0, 0); ctx.restore();
+}
+// yüz peçesi: başörtünün içindeki yüz ovalini tümüyle örten, ışıyan beyaz peçe + yumuşak nur hâlesi
+const pece = p => (ctx, Rb) => {
+  const R = p.R;
+  ctx.save(); ctx.translate((p.basX || 0) * R + (p.don || 0) * 0.08 * R, -(1.0 * R + 0.3 * Rb) + (p.basY || 0) * R); ctx.rotate(derece(p.basEgim || 0));
+  const g = ctx.createRadialGradient(0, 0, 0.8 * R, 0, 0, 2.1 * R); g.addColorStop(0, 'rgba(255,244,214,0.38)'); g.addColorStop(1, 'rgba(255,244,214,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 2.1 * R, 0, Math.PI * 2); ctx.fill();
+  const v = ctx.createRadialGradient(0, 0.05 * R, 0.1 * R, 0, 0.05 * R, 0.95 * R); v.addColorStop(0, '#fffdf6'); v.addColorStop(0.75, '#fbf4e2'); v.addColorStop(1, '#efe2c4');
+  ctx.beginPath(); ctx.ellipse(0, 0.08 * R, 0.8 * R, 0.92 * R, 0, 0, Math.PI * 2); ctx.fillStyle = v; ctx.fill();
+  ctx.strokeStyle = rgba(KONTUR, 0.5); ctx.lineWidth = LW * 0.45; ctx.stroke();
+  ctx.restore();
+};

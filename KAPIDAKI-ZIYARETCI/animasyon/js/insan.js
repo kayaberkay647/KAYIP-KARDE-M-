@@ -5,11 +5,56 @@ const KONTUR = '#3a2a22';
 const LW = 7;
 
 const KARAKTER = {
-  // bu videoda insan çizilmez (yalnız semboller); şablon için boş olmayan bir kayıt
-  bos: {
-    deri: '#e0ac88', deriKoyu: '#c8946e', burun: '#d6a080', yanak: '#de8a76', kas: '#4a3a30',
-    sac: { tip: 'kisa', renk: '#4a3a30', isik: '#5a4a40' },
-    ust: { tip: 'kazak', renk: '#8a7a64', isik: '#9c8c76' }, alt: '#4a4a52', ayakkabi: '#2a2226',
+  // Hz. Fâtıma: koyu yeşil-gri uzun giysi, büyük başörtü; yüzü beyaz peçe ve nur hâlesiyle örtülü (Siyer-i Nebî minyatür geleneği)
+  fatima: {
+    kadin: true, deri: '#e8b894', deriKoyu: '#d29e7a', burun: '#dea886', yanak: '#ea8c80', kas: '#3a2a20',
+    sac: { tip: 'basortu', renk: '#2e3a34', koyu: '#222c28' },
+    ust: { tip: 'cubbe', renk: '#3e4a44', isik: '#4e5a54', gomlek: '#36423c' }, etek: '#34403a', corap: '#d6b99c', ayakkabi: '#2a2226', omuz: 1.02,
+  },
+  // üç sembol panelindeki insanlar
+  dost1: {
+    deri: '#e0ac88', deriKoyu: '#c8946e', burun: '#d6a080', yanak: '#de8a76', kas: '#3a2a22',
+    sac: { tip: 'kisa', renk: '#3a2a22', isik: '#54443a' }, sakal: { tip: 'tam', renk: '#3a2a22', isik: '#54443a', gri: '#6a5a50' },
+    ust: { tip: 'hirkaE', renk: '#5a7a9a', isik: '#6c8cac', gomlek: '#f2ece0' }, alt: '#3a3a44', ayakkabi: '#2a2226', omuz: 1.14,
+  },
+  dost2: {
+    deri: '#d6a07c', deriKoyu: '#be8864', burun: '#cc9474', yanak: '#d8806e', kas: '#2a2220',
+    sac: { tip: 'kisa', renk: '#2a2220', isik: '#463c36' }, biyik: '#2a2220',
+    ust: { tip: 'kazak', renk: '#8a6a4a', isik: '#9c7c5c', bant: '#7a5a3a' }, alt: '#3a3a44', ayakkabi: '#2a2226', omuz: 1.14,
+  },
+  baba: {
+    deri: '#e8b48e', deriKoyu: '#d29a74', burun: '#dea482', yanak: '#ea8c78', kas: '#2e2420',
+    sac: { tip: 'kisa', renk: '#4a3a30', isik: '#5e4e44' }, biyik: '#4a3a30',
+    ust: { tip: 'hirkaE', renk: '#6a7a5a', isik: '#7c8c6c', gomlek: '#f2ece0' }, alt: '#3a3a44', ayakkabi: '#2a2226', omuz: 1.16,
+  },
+  cocuk: {
+    cocuk: 0.62, deri: '#efc2a0', deriKoyu: '#d9a884', burun: '#e6b090', yanak: '#f08a8a', kas: '#4a3020',
+    sac: { tip: 'kisa', renk: '#5a3a24', isik: '#70503a' }, ust: { tip: 'kazak', renk: '#e0a040', isik: '#ecb456', bant: '#c88a30' }, alt: '#4a5a7a', ayakkabi: '#3a2a20', omuz: 1.0,
+  },
+  esE: {
+    deri: '#dba57f', deriKoyu: '#c48c66', burun: '#d29874', yanak: '#de8070', kas: '#2a2220',
+    sac: { tip: 'kisa', renk: '#2a2220', isik: '#463c36' }, sakal: { tip: 'tam', renk: '#2a2220', isik: '#463c36', gri: '#2a201a' },
+    ust: { tip: 'hirkaE', renk: '#4a4a5a', isik: '#5c5c6c', gomlek: '#f2ece0' }, alt: '#3a3a44', ayakkabi: '#2a2226', omuz: 1.16,
+  },
+  esK: {
+    kadin: true, deri: '#efc2a0', deriKoyu: '#d9a884', burun: '#e6b090', yanak: '#f08a8a', kas: '#4a3428',
+    sac: { tip: 'basortu', renk: '#a85a6a', koyu: '#8a4656' },
+    ust: { tip: 'hirka', renk: '#7a6a8a', isik: '#8c7c9c', bluz: '#f2ead8' }, etek: '#5a4a6a', corap: '#d6b99c', ayakkabi: '#2a2226', omuz: 1.02,
+  },
+  // bugünün ümmeti (şafakta Medine'ye bakan aile)
+  uBaba: {
+    deri: '#e0ac88', deriKoyu: '#c8946e', burun: '#d6a080', yanak: '#de8a76', kas: '#2e2420',
+    sac: { tip: 'takke', renk: '#2e2420', takke: '#f7f5ef', golge: '#dcd8cf', boy: 1.0 }, sakal: { tip: 'tam', renk: '#2e2420', isik: '#463a32', gri: '#2a201a' }, biyik: '#2e2420',
+    ust: { tip: 'hirkaE', renk: '#3e5a7a', isik: '#506c8c', gomlek: '#f2ece0' }, alt: '#3a3a44', ayakkabi: '#2a2226', omuz: 1.16,
+  },
+  uAnne: {
+    kadin: true, deri: '#efc2a0', deriKoyu: '#d9a884', burun: '#e6b090', yanak: '#f08a8a', kas: '#4a3428',
+    sac: { tip: 'basortu', renk: '#eadcb0', koyu: '#cfbd8a' },
+    ust: { tip: 'hirka', renk: '#6a8a6a', isik: '#7e9e7e', bluz: '#f2ead8' }, etek: '#5a6a5a', corap: '#d6b99c', ayakkabi: '#2a2226', omuz: 1.02,
+  },
+  uCocuk: {
+    cocuk: 0.62, deri: '#efc2a0', deriKoyu: '#d9a884', burun: '#e6b090', yanak: '#f08a8a', kas: '#4a3020',
+    sac: { tip: 'takke', renk: '#4a3020', takke: '#f7f5ef', golge: '#dcd8cf', boy: 1.0 }, ust: { tip: 'kazak', renk: '#5a8ac0', isik: '#6c9cd2', bant: '#4a78ac' }, alt: '#4a4a5a', ayakkabi: '#3a2a20', omuz: 1.0,
   },
 };
 
