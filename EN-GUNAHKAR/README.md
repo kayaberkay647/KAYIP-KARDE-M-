@@ -1,6 +1,6 @@
 # EN GÜNAHKÂR
 
-Hz. Musa'ya en günahkâr ve en günahsız insan olarak aynı adam gösterilir; hikmeti, adamın oğluna söylediği söz: kumdan çok deniz damlası, ondan çok babanın günahı, hepsinden çok Allah'ın rahmeti. Hz. Musa tasvir edilmez (nur).
+Hz. Musa'ya en günahkâr ve en günahsız insan olarak aynı adam gösterilir; hikmeti, adamın oğluna söylediği söz: kumdan çok deniz damlası, ondan çok babanın günahı, hepsinden çok Allah'ın rahmeti. Hz. Musa yüzü görünmeyen nurlu bir karakterdir.
 
 - Süre: 59.33 sn, orijinal ses korunur (yaklaşık −15 LUFS).
 - Hz. Musa yüzü hiç görünmeyen, başı parlak nurla örtülü beyaz giysili bir karakter olarak gösterilir (Tur dağında, çöl yolunda ve vahada). Konuşmalar dış sestir; baba ve oğlun sözleri balonla verilir.
