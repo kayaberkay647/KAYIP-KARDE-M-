@@ -32,8 +32,8 @@ Bir hocanın anlattığı kısa hikâye, eski İstanbul havasında sakin bir çi
 | 35.2 | kapanış: Boğaz kıyısında iki dost, takip levhası | göğe yükselen balon perdesi |
 
 ## Çıktı
-- `cikti/cocuk_ve_balon_takip.mp4`: 41.2 sn, sonunda TAKİP ET kapanışı (1080×1920, 30 fps)
-- `cikti/cocuk_ve_balon.mp4`: 35.2 sn, kapanışsız ilk sürüm
+- `cikti/cocuk_ve_balon.mp4`: 35.2 sn, kapanışsız ilk sürüm (1080×1920, 30 fps)
+- Kaynak kod 41.2 sn'lik TAKİP ET kapanışını da içerir (`cikti/cocuk_ve_balon_takip.mp4` olarak üretilir); yayımlanan kapanışlı sürüm `COCUK-VE-BALON-GUNUMUZ` klasöründedir.
 
 ## Yeniden üretmek
 ```
