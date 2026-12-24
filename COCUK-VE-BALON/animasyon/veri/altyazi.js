@@ -112,7 +112,7 @@ const ALTYAZI = [
  },
  {
   "a": 33.56,
-  "b": 35.6,
+  "b": 35.42,
   "m": "“getiren de yabancı değil.”"
  }
 ];

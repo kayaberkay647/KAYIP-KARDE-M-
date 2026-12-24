@@ -3,10 +3,11 @@
 Bir hocanın anlattığı kısa hikâye, eski İstanbul havasında sakin bir çizgi film olarak: parkta çemberiyle oynayan çocuğa bir amca durup dururken kırmızı bir balon verir. Çocuğun gözleri ışıldar: "Amca, sen Allah dostu musun?" Balonu yalnız Allah'tan istemiştir; "seninle gönderdiğine göre sen Allah dostu olmalısın."
 
 - **Anlatıcı görünmez.** Yalnız anlattıkları canlandırıldı; kaynak videodaki kişi, kullanıcı adı ve logo kullanılmadı. Karakterler özgündür.
-- **Renk dili:** dünya eskitilmiş sepya tonlarda başlar; tek canlı renk kırmızı balondur. Balon çocuğun eline geçince renkler uyanır, finalde yeniden eski bir resme döner (`cekimler.js` → `TON`).
+- **Renk dili:** dünya eskitilmiş sepya tonlarda başlar; tek canlı renk kırmızı balondur. Balon çocuğun eline geçince renkler uyanır, final sahilinde de renkler canlı kalır (`cekimler.js` → `TON`).
 - **Mekânlar:** Boğaz'dan eski İstanbul, çınarlı ve çeşmeli park, gece ahşap ev odası (dua), yıldızlı gökyüzünden şafağa, Boğaz kıyısı, gün batımı yolu. Camiler genel silüettir, belirli bir yapı değildir.
 - **Ağız:** çocuğun ve amcanın ağzı yalnız kendi sözlerinde oynar.
-- **Süre:** 35.2 sn, orijinal ses korunur (yaklaşık −15 LUFS). Altyazı fontu Alegreya (OFL). Videoda takip/abone yazısı yok.
+- **Süre:** 35.2 sn anlatım (orijinal ses korunur) + 6 sn kapanış. Altyazı fontu Alegreya (OFL).
+- **Kapanış:** sahilde el ele iki dost, "İçindeki çocuğu kaybetme" ve TAKİP ET levhası (`kapanis.js`). Bu bölümdeki su, rüzgâr ve çan sesleri bilgisayarda üretilmiştir.
 
 ## Çekimler ve geçişler
 | sn | sahne | gelen geçiş |
@@ -28,9 +29,11 @@ Bir hocanın anlattığı kısa hikâye, eski İstanbul havasında sakin bir çi
 | 27.2 | ulu çınarın altında | ışıkta geçiş |
 | 29.1 | Boğaz kıyısında koşu | savrulan yapraklar |
 | 32.65 | el ele gün batımına | güneş ışığı |
+| 35.2 | kapanış: Boğaz kıyısında iki dost, takip levhası | göğe yükselen balon perdesi |
 
 ## Çıktı
-`cikti/cocuk_ve_balon.mp4` (1080×1920, 30 fps)
+- `cikti/cocuk_ve_balon_takip.mp4`: 41.2 sn, sonunda TAKİP ET kapanışı (1080×1920, 30 fps)
+- `cikti/cocuk_ve_balon.mp4`: 35.2 sn, kapanışsız ilk sürüm
 
 ## Yeniden üretmek
 ```

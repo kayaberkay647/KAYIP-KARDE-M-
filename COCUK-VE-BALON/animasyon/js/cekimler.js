@@ -59,14 +59,14 @@ function dokulariHazirla() {
   KAGIT = document.createElement('canvas'); KAGIT.width = 1080; KAGIT.height = 1920; const k = KAGIT.getContext('2d'); k.fillStyle = '#e9d7b0'; k.fillRect(0, 0, 1080, 1920); k.globalCompositeOperation = 'overlay'; k.globalAlpha = 0.8; k.drawImage(c, 0, 0, 1080, 1920); k.globalAlpha = 1; k.globalCompositeOperation = 'multiply';
   const v = k.createRadialGradient(540, 900, 500, 540, 960, 1200); v.addColorStop(0, 'rgba(190,140,80,0)'); v.addColorStop(1, 'rgba(150,100,54,0.6)'); k.fillStyle = v; k.fillRect(0, 0, 1080, 1920);
 }
-const TON = [[0, 0.62], [3, 0.58], [8.35, 0.55], [9.9, 0.07], [32.6, 0.07], [34.2, 0.12], [35.2, 0.42]];
+const TON = [[0, 0.62], [3, 0.58], [8.35, 0.55], [9.9, 0.07], [32.6, 0.07], [35.2, 0.10]];
 function tonDegeri(t) { for (let i = 1; i < TON.length; i++) if (t < TON[i][0]) return kar(TON[i - 1][1], TON[i][1], yumusak(aralik(t, TON[i - 1][0], TON[i][0]))); return TON[TON.length - 1][1]; }
 function tonla(ctx, s) { if (s <= 0.01) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = `rgba(178,138,88,${s})`; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = `rgba(120,84,50,${s * 0.35})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
 function sonKat(ctx, t) {                 // bütün karenin üstünde: kâğıt dokusu, vinyet, açılış/kapanış suluboyası
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.26; ctx.drawImage(DOKU.grein, 0, 0, W, H); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   const v = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.76); v.addColorStop(0, 'rgba(46,26,14,0)'); v.addColorStop(1, 'rgba(46,26,14,0.46)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
   if (t < 1.7) kagitta(ctx, kar(0.62, 1.02, yumusak(aralik(t, 0, 1.7))));
-  if (t > 34.1) kagitta(ctx, kar(1.02, 0.66, yumusak(aralik(t, 34.1, 35.3))));
+  kapanisYazi(ctx, t);
   if (t < 2.75) baslik(ctx, t);
 }
 function baslik(ctx, t) {
@@ -219,6 +219,7 @@ const CEKIMLER = [
     const R1 = 80 * s, R2 = 70 * s, ax = 622, cx = 410; const y1 = z - 5.86 * R1, y2 = z - 5.86 * R2 * CC;
     golge(ctx, ax, z + 6, 150 * s, 0.4); golge(ctx, cx, z + 6, 110 * s, 0.4); let e; isikli(ctx, g => { arkaKisi(g, AM, { x: ax, zemin: z, R: R1, faz: f, har: 0.8, basEgim: -5, elA: [(mx - ax) / R1, (my - y1) / R1], elB: [1.12, 2.7] }, t); e = arkaKisi(g, CO, { x: cx, zemin: z, R: R2, faz: f * 1.25, har: 0.9, basEgim: 7, elB: [(mx - cx) / (R2 * CC), (my - y2) / (R2 * CC)], elA: [-1.35, 0.85] }, t); }, { sol: false, isik: '#ffcf80', a: 0.14, golge: '#5a3426', b: 0.3 }); this.el = e.elA; this.s = s;
   }, { gec: { tip: 'isik', s: 1.0, p: [420, 900] }, ust(ctx, t) { const e = this.el, s = this.s; balonCiz(ctx, e[0] - 30 + 10 * Math.sin(t * 1.3), e[1] - 340 * s + 8 * Math.sin(t * 1.7), 80 * s, t, -0.05 + 0.05 * Math.sin(t * 1.3), e, { hale: 0.35 }); }, on(ctx, t) { havadaToz(ctx, t, 44, 1); yaprakDus(ctx, t, 8, { boy: 14 }); } }),
+  kapanisCekimi(),
 ];
 // duadan göğe yükselen altın ışık tanecikleri
 function duaIsigi(ctx, t, x, y, t0) {

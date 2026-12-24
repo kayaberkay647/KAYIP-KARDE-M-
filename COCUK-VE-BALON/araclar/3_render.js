@@ -3,13 +3,13 @@
 // Gerekenler: Node.js, Playwright (Chromium), ffmpeg
 const { chromium } = require('playwright'); const path = require('path'); const fs = require('fs'); const { spawn, execFileSync } = require('child_process');
 const KOK = path.join(__dirname, '..');
-const FPS = 30, KAPANIS = 0, SURE = 35.2 + KAPANIS, TOPLAM = Math.round(FPS * SURE);
+const FPS = 30, KAPANIS = 6, SURE = 35.2 + KAPANIS, TOPLAM = Math.round(FPS * SURE);
 const ISCI = +(process.argv[2] || 4);
 const CIKTI_KLASOR = path.join(KOK, 'cikti');
 const GECICI = path.join(KOK, '.render_gecici');
 const SES = path.join(KOK, 'ses', 'ses.wav');
 const BALONSUZ = process.env.ALTYAZI === '0';
-const CIKTI = path.join(CIKTI_KLASOR, BALONSUZ ? 'cocuk_ve_balon_altyazisiz.mp4' : 'cocuk_ve_balon.mp4');
+const CIKTI = path.join(CIKTI_KLASOR, BALONSUZ ? 'cocuk_ve_balon_altyazisiz.mp4' : 'cocuk_ve_balon_takip.mp4');
 fs.mkdirSync(GECICI, { recursive: true }); fs.mkdirSync(CIKTI_KLASOR, { recursive: true });
 
 async function isci(no, a, b, ilerleme) {
