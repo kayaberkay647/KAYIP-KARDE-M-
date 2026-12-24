@@ -91,11 +91,11 @@ function dokulariHazirla() {
 }
 function tonDegeri() { return 0.35; }
 function tonla(ctx, s) { if (s <= 0.01) return; ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalCompositeOperation = 'color'; ctx.fillStyle = `rgba(178,138,88,${s})`; ctx.fillRect(0, 0, W, H); ctx.globalCompositeOperation = 'soft-light'; ctx.fillStyle = `rgba(120,84,50,${s * 0.35})`; ctx.fillRect(0, 0, W, H); ctx.restore(); }
-function sonKat(ctx, t) {                 // bütün karenin üstünde: kâğıt dokusu, vinyet, açılış/kapanış suluboyası
+function sonKat(ctx, t) {                 // bütün karenin üstünde: kâğıt dokusu, vinyet, açılış suluboyası, kapanış yazısı
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.globalAlpha = 0.26; ctx.drawImage(DOKU.grein, 0, 0, W, H); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   const v = ctx.createRadialGradient(W / 2, H * 0.45, H * 0.3, W / 2, H * 0.5, H * 0.76); v.addColorStop(0, 'rgba(46,26,14,0)'); v.addColorStop(1, 'rgba(46,26,14,0.46)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H); ctx.restore();
   if (t < 1.4) kagitta(ctx, kar(0.62, 1.02, yumusak(aralik(t, 0, 1.4))));
-  if (t > 29.35) kagitta(ctx, kar(1.02, 0.5, yumusak(aralik(t, 29.35, 30.5))));
+  kapanisYazi(ctx, t, 31.55);
   if (t < 2) baslik(ctx, t);
 }
 function baslik(ctx, t) {
@@ -213,9 +213,17 @@ const CEKIMLER = [
     isikli(ctx, g => { golge(g, 540, 1352, 120, 0.5); const o = { x: 540, zemin: 1346, R: 60, faz: 0, har: 0, basEgim: -3 + Math.sin(t * 0.7), elA: [-1.1, 2.6], elB: [1.1, 2.6] }; arkaKisi(g, FR, o, t); hukumdarPelerin(g, { x: 540, y: 1346 - 5.86 * 60, R: 60 }, t * 0.5); nemesSirt(g, 540, 1346 - 7.16 * 60, 60, o.basEgim); }, { sol: true, a: 0.1, b: 0.4, isik: '#cfdcf2', golge: '#0f1c3a' });
   }, { ton: 0.12, gec: { tip: 'isik', s: 1.5, p: [950, 700], o: 0.4 }, on: (ctx, t) => { ctx.save(); ctx.globalCompositeOperation = 'screen'; hale(ctx, 540, -60, 1100, '#fff0c4', 0.34 * gc(t, 25.8, 28.0)); ctx.restore(); } }),
   // "Buyurun" dedi. İnsan ol.
-  plan(28.34, 30.5, KM(560, 960, 1.0, 960, { zoom: 0.05 }), (ctx, t) => {
+  plan(28.34, 30.95, KM(560, 960, 1.0, 960, { zoom: 0.05 }), (ctx, t) => {
     atolyeBulanik(ctx, t, 8, 700, 930, 1.35); const k = gc(t, 28.5, 29.2), m = gc(t, 29.2, 29.7);
     isikli(ctx, g => { const c = bust(800 - 10 * k, 890, 132, t, 1.2, 0.84); yuz(c, m > 0.5 ? 'mutlu' : 'acik', [-0.8, -0.3], 0.6, 0, 0.35 + 0.6 * m); c.don = -0.26; c.basEgim = -4 * m; el(c, [-1.0, 2.4], [0.2, 1.35], 0, -62); c.elTipA = 'yumruk'; nefes(c, t); const p = bust(296, 700, 156, t, 0.6); yuz(p, m > 0.5 ? 'mutlu' : 'acik', [0.7, 0.4], 0.35, -0.1, 0.45 + 0.4 * m); p.don = 0.3; p.basEgim = 5 * k; p.egim = 2 * k; p.elTipA = 'acik'; el(p, [-1.0, 2.35], [1.35, 2.3], 0, 0); insanCiz(g, CI, c, t); const h = elYeri(c, [-0.98, 0.32], 0.84), hx = (h[0] - p.x) / p.R, hy = (h[1] - p.y) / p.R; el(p, [-1.0, 2.35], [kar(1.35, hx, k), kar(2.3, hy, k)], 0, k > 0.05 ? 96 * k : 0); nefes(p, t); insanCiz(g, US, p, t); }, Object.assign({}, ISAG, { a: 0.34 }));
   }, { gec: { tip: 'daire', s: 1.5, p: [540, 170], r0: 90, o: 0.55 }, on: (ctx, t) => { huzme(ctx, t, 0.9, 1000); havadaToz(ctx, t, 34, 0.7, '#ffe6b0'); } }),
+  // kapanış: "Gönlünün ferahlamasını istiyorsan TAKİP ET" — usta ile çırak göl kıyısında gün doğumunu seyreder
+  plan(30.95, 35.5, KM(540, 990, 1.0, 960, { zoom: 0.035, dy: -22 }), (ctx, t) => {
+    ferah(ctx, t, c => { const r = rastgele(3); for (let i = 0; i < 9; i++) { const v = (t - 31.2 - i * 0.2) / 3.6, x0 = 690 + r() * 150, y0 = 1440 + r() * 90, y1 = 620 + r() * 430, s = 0.36 + r() * 0.26, e = Math.pow(Math.max(0, v), 0.9); if (v <= 0 || v > 1.2) continue; c.save(); c.globalAlpha = Math.min(1, v * 9); guvercin(c, x0 + (560 + r() * 120) * e * (0.55 + 0.45 * e), y0 + (y1 - y0) * e + 12 * Math.sin(t * 1.7 + i), s * (1 - 0.3 * e), t, i * 1.3, 1); c.restore(); } isikli(c, g => {
+      const e = Math.sin(t * 1.5), k = gc(t, 31.4, 32.3), C = { x: 566, zemin: 1668, R: 60 }, U = { x: 414, zemin: 1672, R: 68 }; golge(g, 490, 1674, 230, 0.42);
+      arkaKisi(g, CI, { x: C.x, zemin: C.zemin, R: C.R, har: 0, egim: 0.8 * e, basEgim: -3 * k + e, elA: [-1.1, 2.6], elB: [kar(1.1, 1.75, k), kar(2.6, -0.55 + 0.1 * e, k)], elAcik: 1 }, t);
+      arkaKisi(g, US, { x: U.x, zemin: U.zemin, R: U.R, har: 0, egim: 0.5 * e, basEgim: 5 + 0.8 * e, elA: [-1.1, 2.7], elB: [1.78, 1.40] }, t);
+    }, { sol: false, a: 0.34, b: 0.14, isik: '#ffe9b4', golge: '#3a5a5a' }); });
+  }, { ton: 0.10, gec: { tip: 'iceri', s: 1.25, o: 0.45, p: [900, 640], g: 1.5 }, on: (ctx, t) => { ferahDallar(ctx, t); tacYaprakDus(ctx, t, 26, { ruzgar: 40, boy: 13 }); havadaToz(ctx, t, 22, 0.5, '#fff6d6'); } }),
 ];
 

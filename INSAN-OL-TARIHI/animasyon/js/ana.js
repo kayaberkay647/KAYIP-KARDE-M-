@@ -1,6 +1,6 @@
 // İNSAN OL — kare çizimi: çekimler, tarihî ton, sinema geçişleri (perde, mürekkep, gökyüzü, sütun, ışık halkası, odak), altyazı
 const FPS = 30, SURE = 30.5;
-const KAPANIS = 0, TOPLAM_SURE = SURE + KAPANIS;   // kapanış kartı yok
+const KAPANIS = 5, TOPLAM_SURE = SURE + KAPANIS;   // sözler bitince: ferah sabah + kapanış yazısı
 let ANA, CTX, TA, TAC, TB, TBC, MK, MKC, KN, KNC, ALTYAZI_ACIK = true;
 
 const tuval = (w = W, h = H) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
