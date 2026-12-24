@@ -171,7 +171,7 @@ const CEKIMLER = [
     isikliNur(ctx, g => { if (d < 0.5) fatYuru(g, x, 1412, 72, -1, t, 72); else fatYan(g, 560, 1412, 72, -1, t, { egim: 3, basEgim: 5 + 3 * k, elOn: [1.05 + 0.75 * k, 1.75 - 0.5 * k], elArka: [0.95, 1.9] }); }, GCE);
   }, { gece: 1, ton: 0.12, gec: { tip: 'iceri', s: 1.0, p: [540, 1060], g: 0.6 }, on: (ctx, t) => havadaToz(ctx, t, 30, 0.7, '#ffe2a0') }),
   // "Efendimiz yatakta. Diyor ki: Kızım, o gelen ziyaretçi değil."
-  plan(19.86, 24.1, KM(300, 960, 1.52, 960, { zoom: 0.10, dx: -30 }), (ctx, t) => {
+  plan(19.86, 24.1, KM(304, 960, 1.52, 960, { zoom: 0.08, dx: 34 }), (ctx, t) => {
     hucre(ctx, t, { n: 0.86 + 0.32 * gc(t, 21.3, 22.4) - 0.1 * gc(t, 23.2, 24.1) }); isikliNur(ctx, g => fatArka(g, 508, 1420, 72, t, { basEgim: -5 + 1.2 * Math.sin(t) }), GCE);
   }, { gece: 1, ton: 0.12, gec: { tip: 'sis', s: 1.0 }, on: (ctx, t) => havadaToz(ctx, t, 44, 0.9, '#ffe8b0') }),
   // "O gelen dostu dosttan ayıran,"
