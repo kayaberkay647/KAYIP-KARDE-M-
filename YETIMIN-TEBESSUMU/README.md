@@ -13,23 +13,23 @@ Yağmur sonrası çamurlu bir yolda kibirli bir zengin yürür, önünde yetim b
 | sn | sahne | gelen geçiş |
 |---|---|---|
 | 0.0 | çamurlu sokak, burnu havada yürüyen zengin | açılış |
-| 5.6 | önünde yürüyen küçük çocuk, çamurdaki izler | odak |
+| 5.6 | önünde yürüyen küçük çocuk, çamurdaki izler | sis |
 | 8.5 | yetimin yüzü; arkasından el ele bir baba oğul geçer | sis |
 | 12.0 | gece odası, babanın asılı hırkası ve boş ayakkabıları | mürekkep |
 | 15.3 | başını okşayan ihtiyar, çocuğun gözünde babası olur | ışık |
 | 20.6 | kendisi baba olmuş, çocuğunun başını okşar | sis |
 | 22.9 | elini göğsüne koyan çocuk, bir damla yaş | mürekkep |
 | 25.5 | yol: önde yetim, arkada zengin | sis |
-| 29.1 | zenginin kibirli yürüyüşü | odak |
+| 29.1 | zenginin kibirli yürüyüşü | sis |
 | 33.2 | ayağı kayar, çamura düşer | sis |
-| 36.1 | çamura gömülen el | odak |
+| 36.1 | çamura gömülen el | sis |
 | 39.2 | "Bu elimi nasıl silsem?" | sis |
-| 43.8 | çocuğa kayan bakış | odak |
-| 46.0 | elini çocuğun başına siler | odak |
+| 43.8 | çocuğa kayan bakış | sis |
+| 46.0 | elini çocuğun başına siler | sis |
 | 51.0 | çocuk okşandığını sanır, gülümser | sis |
 | 53.8 | gönlünden geçen baba eli | ışık |
 | 56.3 | nurun içinde kara lekeler ışığa dönüşür | sis |
-| 60.1 | aydınlanan el | odak |
+| 60.1 | aydınlanan el | sis |
 | 62.2 | su birikintilerinin üstünden sevinçle koşan çocuk | sis |
 | 65.1 | yıldızlı gece, ağlayan yetim, titreyen gök | mürekkep |
 | 69.5 | kapanış: gerçek bir okşayış, takip levhası | ışık |

@@ -158,7 +158,7 @@ const CEKIMLER = [
   plan(5.62, 8.52, (u, t) => kamYol(t, [[5.3, 900, 1040, 1.10], [7.2, 1150, 1170, 1.34], [8.9, 1240, 1330, 1.62]]), (ctx, t) => {
     kasaba(ctx, t); isikli(ctx, g => { agaYan(g, AX(t) - 30, 1452, 92, t, { v: 70, har: 0.6, egim: -4, basEgim: -13, bak: [0.4, -0.5], elOn: [0.86, 2.35], elArka: [-0.62, 2.35] }); yuruyen(g, YT, CX(t), 1478, 82, t, { v: 58, har: 0.62, egim: 5, basEgim: 6, bak: [0.4, 0.5], elOn: [0.72, 1.9], elArka: [0.62, 2.0] }); }, BUL);
     ctx.save(); for (let i = 1; i < 13; i++) { const X = CX(t) - 30 - i * 36 - ((t * 58) % 36); ctx.fillStyle = 'rgba(44,28,17,0.5)'; ctx.beginPath(); ctx.ellipse(X, 1482 + (i % 2) * 14, 15, 5.5, 0, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(226,196,150,0.4)'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.ellipse(X, 1484 + (i % 2) * 14, 16, 6, 0, 0.2, 2.9); ctx.stroke(); } ctx.restore(); const f = (t * 58 / (82 * 1.05) / Math.PI) % 1; sicrama(ctx, CX(t) + 18, 1486, f * 0.9, 9, 0.3);
-  }, { ton: 0.1, on: TOZ }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.1, on: TOZ }),
   // "Çocuk da meğerse yetim. Yetim çocuk."
   plan(8.52, 11.98, KM(540, 905, 1.0, 960, { zoom: 0.09 }), (ctx, t) => {
     kasBul(ctx, t, 0, 9, 1700, 1000, 1.2); const x = 1010 - 118 * (t - 8.5); bulanikFigur(ctx, g => { yuruyen(g, BB, x, 1300, 74, t, { yon: -1, v: 118, har: 0.55, elArka: [1.0, 2.3], basEgim: 7, mutlu: 1 }); yuruyen(g, OG, x - 118, 1304, 66, t, { yon: -1, v: 118, har: 0.6, f: 1, elOn: [-1.0, 0.7], basEgim: -8, mutlu: 1 }); }, 3.4, 0.08);
@@ -194,7 +194,7 @@ const CEKIMLER = [
   plan(29.08, 33.18, (u, t) => kamYol(t, [[28.7, 500, 1000, 1.0], [30.4, 540, 960, 1.05], [33.5, 620, 900, 1.22]]), (ctx, t) => {
     derBul(ctx, t, 0, 9); const b = Math.abs(Math.sin(t * 3.1)) * 9; isikli(ctx, g => { const p = bust(650, 660 - b, 140, t, 0.3); yuz(p, 'yari', [-0.5, 0.75], 0.75, 0.15, -0.35); p.don = -0.2 + 0.25 * Math.sin(t * 0.9); p.basEgim = -5 + 1.5 * Math.sin(t * 3.1); p.basY = -0.05; const k = gc(t, 30.6, 31.3); el(p, [-1.16, 2.7], [kar(1.2, 0.46, k), kar(2.7, 1.1 + 0.03 * Math.sin(t * 3), k)], 6, kar(-6, -44, k)); agaCiz(g, p, t); }, BUL);
     isikli(ctx, g => { const bc = Math.abs(Math.sin(t * 4.2)) * 8, p = bust(300, 1150 - bc, 104, t, 1.4, YT.cocuk); yuz(p, 'acik', [0.1, 0.7], 0.8, 0, -0.1); p.basEgim = 4 + 1.6 * Math.sin(t * 4.2); el(p, [-0.98, 2.7 - 0.2 * Math.sin(t * 4.2)], [0.98, 2.7 + 0.2 * Math.sin(t * 4.2)], 6, -6); insanCiz(g, YT, p, t); }, BUL);
-  }, { ton: 0.1, on: TOZ }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.1, on: TOZ }),
   // "Nasıl oluyorsa adamın ayağı kayıveriyor çamurda."
   plan(33.18, 36.12, (u, t) => kamYol(t, [[32.9, 880, 1040, 0.98], [34.6, 960, 1070, 1.04], [36.4, 1010, 1100, 1.14]]), (ctx, t) => {
     kasaba(ctx, t); const s = gc(t, 34.62, 34.92), d = gc(t, 34.98, 35.42), xa = 720 + 70 * Math.min(t, 34.7) - 70 * 33.2 + 60 * s; isikli(ctx, g => { yuruyen(g, YT, 1170 + 66 * (t - 33.2), 1480, 82, t, { v: 66, har: 0.6, egim: 5, basEgim: 6, bak: [0.4, 0.4], elOn: [0.72, 1.9], elArka: [0.62, 2.0] });
@@ -211,7 +211,7 @@ const CEKIMLER = [
       g.fillStyle = 'rgba(40,24,14,0.5)'; g.beginPath(); g.ellipse(X, Y + 196, 350, 100, 0, 0, 7); g.fill(); const kol = [[X + 6, Y - 90], [X + 90, Y - 520], [X + 250, Y - 1060]]; tup(g, [[X + 36, Y - 250], kol[1], kol[2]], 330, AG.ust.renk); g.fillStyle = '#e9d9ba'; g.strokeStyle = KONTUR; g.lineWidth = 7; g.save(); g.translate(X + 22, Y - 160); g.rotate(0.14); g.beginPath(); for (let i = 0; i <= 20; i++) { const a = i / 20 * 6.283, q = 1 + 0.07 * Math.sin(a * 9); i ? g.lineTo(Math.cos(a) * 206 * q, Math.sin(a) * 84 * q) : g.moveTo(206, 0); } g.closePath(); g.fill(); g.stroke(); g.restore(); elCiz(g, AG, 600, [X, Y + 40], 1, 'acik', t, derece(186)); g.restore(); }, BUL);
     // parmakların arasından taşan çamur
     ctx.save(); const r = rastgele(8); for (let i = 0; i < 30; i++) { const a = i / 30 * 6.283, q = 1 + 0.12 * Math.sin(i * 2.3), x = X + Math.cos(a) * 250 * q, y = Y + 262 + Math.sin(a) * 70 * q, s = 34 + 26 * r(); ctx.globalAlpha = 0.95 * k; ctx.fillStyle = ['#6b482e', '#5a3c26', '#7b573a'][i % 3]; ctx.beginPath(); ctx.ellipse(x, y, s * 1.35, s * 0.74, 0.2 * Math.sin(i), 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(244,216,170,0.34)'; ctx.beginPath(); ctx.ellipse(x - s * 0.3, y - s * 0.26, s * 0.6, s * 0.16, 0, 0, 7); ctx.fill(); } for (let i = 0; i < 9; i++) { ctx.globalAlpha = k; camurLeke(ctx, X - 150 + i * 38, Y + 96 + 46 * Math.sin(i * 1.9), 24 + 14 * r(), t, 1, 0, i + 3); } ctx.restore(); sicrama(ctx, X, Y + 120, (t - 36.15) / 0.9, 30, 1.7);
-  }, { ton: 0.1, on: TOZ }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.1, on: TOZ }),
   // "Eli çamurlu oluyor. Sağa sola bakıyor: 'Bu elimi nasıl silsem?'"
   plan(39.22, 43.80, (u, t) => kamYol(t, [[38.9, 560, 900, 1.06], [41.2, 540, 900, 1.0], [44.1, 540, 890, 1.1]]), (ctx, t) => {
     kasBul(ctx, t, 0, 10, 1240, 960, 1.25); isikli(ctx, g => { const y = t < 41.3 ? 1 : 0, b = Math.sin((t - 41.4) * 3.4), s = gc(t, 41.3, 41.7) * (1 - gc(t, 42.5, 42.8)), p = bust(480, 780, 160, t, 0.3); yuz(p, 'acik', [kar(0.8, b, s), kar(0.35, 0.05, s)], 0.3 + 0.5 * s, 0.55 * (1 - s) + 0.1, -0.5); if (t > 42.5) { p.goz.bak = [0.8, 0.35]; } p.agiz = soz(t, [[42.70, 43.62]], p.agiz); p.don = kar(0.3, 0.55 * b, s); p.basEgim = kar(4, 3 * b, s); const w = 0.05 * Math.sin(t * 9) * (t < 41 ? 1 : 0.3); el(p, [-1.16, 2.75], [1.95 + w, 0.42], 6, 16); nefes(p, t); agaCiz(g, p, t); const [ex, ey] = elYeri(p, p.elB); camurLeke(g, ex, ey + 4, 44, t, 1, 1, 2); camurLeke(g, ex - 22, ey - 52, 15, t, 1, 0, 5); camurLeke(g, ex + 20, ey - 58, 13, t, 1, 0, 6); }, BUL);
@@ -220,13 +220,13 @@ const CEKIMLER = [
   plan(43.80, 46.02, KM(520, 900, 1.06, 960, { zoom: 0.10, dx: 26, dy: 20 }), (ctx, t) => {
     kasBul(ctx, t, 0, 10, 1240, 960, 1.25); isikli(ctx, g => { const k = gc(t, 44.0, 44.8), p = bust(410, 760, 168, t, 0.3); yuz(p, 'yari', [0.85, 0.7], 0.2, 0.5, kar(-0.2, 0.55, k)); p.don = 0.5; p.basEgim = 6; el(p, [-1.16, 2.75], [kar(1.95, 1.9, k), kar(0.42, 0.5, k)], 6, kar(14, 22, k)); nefes(p, t); agaCiz(g, p, t); const [ex, ey] = elYeri(p, p.elB); camurLeke(g, ex, ey + 4, 46, t, 1, 1, 2); }, BUL);
     isikli(ctx, g => bulanikFigur(g, c => arkaKisi(c, YT, { x: 900, zemin: 1960, R: 128, faz: t * 4.2, har: 0.5, basEgim: 3 }, t), 5, 0.1), BUL);
-  }, { ton: 0.1, on: TOZ }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.1, on: TOZ }),
   // "Niyet kötü. Çocuğun başına siliyor. Önündeki çocuğun başına, sırf elini silmek için."
   plan(46.02, 50.98, (u, t) => kamYol(t, [[45.7, 540, 940, 1.0], [48.0, 540, 960, 1.06], [51.3, 560, 1000, 1.24]]), (ctx, t) => {
     derBul(ctx, t, 0, 9); const k = gc(t, 46.55, 47.25), sl = t > 47.2 ? Math.sin((t - 47.2) * 5.4) : 0, cy = 1070, Rc = 124, hx = 690 + 40 * sl, hy = cy - 1.06 * Rc + 8 * Math.abs(sl), kir = gc(t, 47.3, 49.6); let P;
     isikli(ctx, g => { const p = bust(350, 700, 138, t, 0.3); yuz(p, t > 48.2 ? 'yari' : 'acik', [0.55, 0.85], 0.4, 0.4, 0.3 * k); p.don = 0.35; p.basEgim = 8; p.egim = 2; el(p, [-1.16, 2.75], [1.95, 0.42], 6, 20); const h = hedef(p, 1, hx, hy); p.elB = [kar(1.95, h[0], k), kar(0.42, h[1], k)]; p.elAciB = derece(kar(20, 118, k)); nefes(p, t, 0.6); P = p; agaCiz(g, p, t); }, BUL);
     isikli(ctx, g => { const c = bust(715, cy, Rc, t, 1.4, YT.cocuk); yuz(c, 'acik', [-0.1 + 0.3 * sl, kar(0.3, -0.75, gc(t, 47.2, 47.7))], 0.95, 0, 0.05); c.basEgim = 2.6 * sl * k; el(c, [-0.98, 2.7], [0.98, 2.7], 6, -6); nefes(c, t); insanCiz(g, YT, c, t); camurSac(g, 715, cy, Rc, kir); const [ex, ey] = elYeri(P, P.elB); if (k > 0.5) elCiz(g, AG, P.R, [ex, ey], 1, 'acik', t, P.elAciB + derece(P.egim)); camurLeke(g, ex, ey - 4, 38 * (1 - 0.45 * kir), t, 1, k < 0.5, 2); }, BUL);
-  }, { ton: 0.1, on: TOZ }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.1, on: TOZ }),
   // "Fakat çocuk okşandığını zannediyor."
   plan(50.98, 53.78, KM(540, 900, 1.02, 960, { zoom: 0.10, dy: -14 }), (ctx, t) => {
     const k = gc(t, 51.6, 53.0); derBul(ctx, t, 0, 12, 540, 1000, 1.5); gorun(ctx, 0.8 * k, c => derBul(c, t, 1, 12, 540, 1000, 1.5)); ctx.save(); ctx.globalCompositeOperation = 'screen'; hale(ctx, 540, 820, 640, '#ffdf9c', 0.55 * k); ctx.restore();
@@ -245,7 +245,7 @@ const CEKIMLER = [
   // "Bir yetimi sevindirdi çünkü."
   plan(60.10, 62.22, KM(545, 900, 1.02, 960, { zoom: 0.08 }), (ctx, t) => {
     derBul(ctx, t, 1, 11); isikli(ctx, g => { const p = bust(440, 790, 166, t, 0.3), k = gc(t, 60.3, 61.2); yuz(p, 'acik', [0.7, 0.5], 1, 0, kar(-0.1, 0.35, k)); p.don = 0.35; p.basEgim = 6; el(p, [-1.16, 2.75], [1.95, 0.62], 6, 16); nefes(p, t, 1.3); agaCiz(g, p, t); const [ex, ey] = elYeri(p, p.elB); camurLeke(g, ex, ey, 44 * (1 - 0.7 * k), t, 1 - k, 0, 2); g.save(); g.globalCompositeOperation = 'screen'; hale(g, ex, ey - 10, 190, '#ffe2a0', 0.85 * k); g.restore(); isiltilar(g, ex, ey + 40, 210, 330, t, k, 16, 13); gozYasi(g, AG, p, -1, aralik(t, 61.0, 62.2)); }, GUN);
-  }, { ton: 0.08, on: TOZ }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.08, on: TOZ }),
   // "Niyeti de kötü olsa, bir yetim sevinmiş oldu."
   plan(62.22, 65.08, (u, t) => kamYol(t, [[61.9, 820, 1040, 1.06], [65.4, 1180, 1050, 1.16]]), (ctx, t) => {
     kasaba(ctx, t, 1); const x = 640 + 190 * (t - 62.2), h = 40 * Math.abs(Math.sin(t * 5.2)); isikli(ctx, g => { golge(g, x, 1484, 100, 0.34); yanKisi(g, YT, { x, zemin: 1480 - h * 0.6, R: 92, yon: 1, faz: t * 5.2, har: 1, kos: 0.62, basEgim: -9, mutlu: 1, gul: 1, elOn: [1.5, 0.1 + 0.3 * Math.sin(t * 5.2)], elArka: [-1.4, 0.2 - 0.3 * Math.sin(t * 5.2)] }, t); }, GUN);

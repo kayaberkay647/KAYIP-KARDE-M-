@@ -60,7 +60,7 @@ function sonKat(ctx, t) {                 // bütün karenin üstünde: kâğıt
 // açılış başlığı: BASLIK = { satir: [[metin, boy], ...], y, son, acik }
 function baslik(ctx, t) {
   const B = BASLIK, a = 1 - yumusak(aralik(t, B.son - 0.62, B.son - 0.02)); if (a <= 0) return; ctx.save(); ctx.globalAlpha = a; ctx.translate(540, B.y - 14 * yumusak(aralik(t, 0, B.son))); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round'; let y = 0;
-  for (const [m, boy] of B.satir) { ctx.font = `800 ${boy}px ${YAZI_TIPI}`; ctx.strokeStyle = B.acik ? 'rgba(38,24,34,0.72)' : 'rgba(250,234,196,0.88)'; ctx.lineWidth = boy * 0.11; ctx.strokeText(m, 0, y); ctx.fillStyle = B.acik ? '#fbeec8' : '#55301c'; ctx.fillText(m, 0, y); y += boy * 0.94; }
+  for (const [m, boy] of B.satir) { ctx.font = `800 ${boy}px ${YAZI_TIPI}`; ctx.strokeStyle = B.acik ? 'rgba(38,24,34,0.72)' : 'rgba(250,234,196,0.88)'; ctx.lineWidth = boy * 0.11; ctx.strokeText(m, 0, y); ctx.fillStyle = B.acik ? '#fbeec8' : '#55301c'; ctx.fillText(m, 0, y); y += boy * (B.ara || 0.94); }
   const c = B.acik ? '#e9c878' : '#7a4a2a'; y -= B.satir[B.satir.length - 1][1] * 0.24; ctx.strokeStyle = c; ctx.lineWidth = 4; ctx.lineCap = 'round'; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 50, y); ctx.lineTo(s * 250, y); ctx.stroke(); ctx.beginPath(); ctx.arc(s * 266, y, 7, 0, 7); ctx.fillStyle = c; ctx.fill(); } yildiz8(ctx, 0, y, 24, '#c9963c', B.acik ? '#fbeec8' : '#7a4a2a'); ctx.restore();
 }
 // ---------------------------------------------------------------- KAPANIŞ: içten bir davet + TAKİP ET levhası
@@ -167,14 +167,14 @@ const CEKIMLER = [
     colBul(ctx, t, 0, 12, 620, 930, 1.35); const k = gc(t, 10.55, 11.05), h = gc(t, 10.8, 11.35);
     isikli(ctx, g => { const p = bust(500, 800, 158, t, 0.6); yuz(p, k > 0.4 ? 'genis' : 'acik', [0.85 * k, kar(0.8, -0.05, k)], kar(0.4, 0.95, k), 0.25 * h, -0.1 * h); p.don = 0.42 * k; p.basEgim = 3 * k; el(p, [kar(-0.30, -1.14, h), kar(1.86, 2.9, h)], [kar(0.34, 1.16, h), kar(1.7, 2.88, h)], kar(42, 6, h), kar(-46, -6, h)); nefes(p, t); insanCiz(g, NM, p, t); }, AKS);
     gorun(ctx, 1, c => bulanikFigur(c, g => yuruyen(g, MC, 930 + 150 * (t - 10.14), 1980, 178, t, { v: 150, har: 0.7, egim: 5, basEgim: -8 }), 7, 0.24));
-  }, { ton: 0.08, on: KUM }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.08, on: KUM }),
   // "'Ne yapıyorsun?' diyor. 'Ya, namaz kılan adamın önünden geçilir mi?' diyor."
   plan(11.50, 14.52, (u, t) => kamYol(t, [[11.3, 500, 910, 1.0], [14.8, 560, 920, 1.06]]), (ctx, t) => {
     colBul(ctx, t, 0, 12, 540, 940, 1.2); const d = gc(t, 11.7, 12.4), w = Math.sin(t * 4.2) * (t < 13.8 ? 1 : 0);
     isikli(ctx, g => {
       const q = bust(824, 850, 128, t, 2.1); yuz(q, 'acik', [kar(0.6, -0.8, d), 0.05], 0.8 * d + 0.2, 0, 0); q.don = kar(0.5, -0.4, d); q.basEgim = kar(4, -2, d); el(q, [-1.12, 2.92], [1.12, 2.92], 6, -6); nefes(q, t); insanCiz(g, MC, q, t);
       const p = bust(318, 800, 150, t, 0.6); yuz(p, 'acik', [0.8, 0.05], 0.35, 0.62, -0.25); p.agiz = soz(t, SN, p.agiz); p.don = 0.42; p.basEgim = 2 + 1.6 * w * 0.5; p.egim = 2.5; const e = gc(t, 11.5, 12.0) * (1 - gc(t, 13.9, 14.5)); el(p, [-1.14, 2.9], [kar(1.16, 1.95, e), kar(2.88, 1.62 + 0.07 * w, e)], 6, kar(-6, 64, e)); nefes(p, t); insanCiz(g, NM, p, t); }, AKS);
-  }, { ton: 0.08, on: KUM }),
+  }, { gec: { tip: 'sis', s: 0.6 }, ton: 0.08, on: KUM }),
   // "'Leylâ'nın aşkı benim gözümü kör etti, seni görmedim.'"
   plan(14.52, 18.18, KM(545, 900, 1.0, 960, { zoom: 0.09, dy: -12 }), (ctx, t) => {
     const n = gc(t, 15.6, 18.0); colBul(ctx, t, n, 14, 420, 900, 1.3); leylaIsik(ctx, 872, 1130, 0.92, t, 0.92 * gc(t, 15.1, 15.9) * (1 - 0.75 * gc(t, 17.2, 18.0)), 1);
