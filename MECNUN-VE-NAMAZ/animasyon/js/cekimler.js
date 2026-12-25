@@ -185,7 +185,7 @@ const CEKIMLER = [
     colKat(ctx, 'colGenis', colGenis, 1); samanyolu(ctx, t, 1); const a = gc(t, 18.9, 20.3); ctx.save(); ctx.globalCompositeOperation = 'screen'; hale(ctx, 560, 60, 760, '#cfd8ff', 0.30 * a); hale(ctx, 560, 20, 420, '#fff3d4', 0.55 * a); ctx.restore(); nurDus(ctx, 560, 1240, 210, 0.55 * a, t);
     isikli(ctx, g => { const xm = 660, xn = 470, k = gc(t, 18.5, 19.3), u = gc(t, 19.0, 19.9); arkaKisi(g, NM, { x: xn, zemin: SIRT(xn) + 14, R: 58, faz: 0, har: 0, egim: 0, basEgim: kar(6, -1, u), elA: [-0.98, 2.95], elB: [0.98, 2.95] }, t); golge(g, xm, SIRT(xm) + 16, 100, 0.4); arkaKisi(g, MC, { x: xm, zemin: SIRT(xm) + 14, R: 56, faz: 0, har: 0, egim: 0, basEgim: kar(-5, 0, u), elA: [-0.98, 2.95], elB: [kar(0.98, 2.05, k), kar(2.95, -1.5, k)], elAcik: true }, t); }, GCE);
     colOt(ctx, 180, 1520, 1.4, t, 1);
-  }, { gece: 1, ton: 0.1, gec: { tip: 'goge', s: 1.0 }, on: YLD }),
+  }, { gece: 1, ton: 0.1, gec: { tip: 'sis', s: 1.0 }, on: YLD }),
   // "'sen de beni görmezdin, namazına devam ederdin' diyor."
   plan(21.36, 24.86, (u, t) => kamYol(t, [[21.0, 540, 1040, 1.12], [25.2, 540, 985, 1.36]]), (ctx, t) => {
     namazYeri(ctx, t, 1); const a = gc(t, 21.5, 22.8); nurDus(ctx, 540, 1360, 200, 0.95 * a, t); ctx.save(); ctx.globalCompositeOperation = 'screen'; hale(ctx, 540, 1080, 420, '#ffe9b4', 0.5 * a); ctx.restore();

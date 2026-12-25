@@ -17,7 +17,7 @@ Mecnun, Leylâ'sının peşinde çölde yürürken namaz kılan bir adamın ön�
 | 10.1 | adam namazını bozar | odak |
 | 11.5 | "Namaz kılan adamın önünden geçilir mi?" | odak |
 | 14.5 | "Leylâ'nın aşkı benim gözümü kör etti"; akşam geceye döner | sis |
-| 18.2 | samanyolunun altında iki kişi, göğü gösteren el | göğe yükselme |
+| 18.2 | samanyolunun altında iki kişi, göğü gösteren el | sis |
 | 21.4 | nurun içinde namaz; Mecnun silinip giden bir gölge | ışık |
 | 24.9 | adam başını eğer, gözü yaşarır | sis |
 | 26.6 | kapanış: yıldızlı çölde namaz, takip levhası | sis |
