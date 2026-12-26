@@ -135,7 +135,7 @@ const GECISLER = {
 
 // geçit hesabı: açıklığın A'daki yeri → büyüyen kamera
 function gecitKur(g, A, t) {
-  const k = gimbal(A.kam(sinirla((t - A.a) / (A.b - A.a), -0.5, 1.5), t), t), [px, py] = ekrana(k, g.pd), w = g.w * k.z, h = g.h * k.z, Zm = Math.max(W / w, H / h), u = g.u, e = u < 0.5 ? 0.5 * Math.pow(2 * u, 1.9) : 1 - 0.5 * Math.pow(2 * (1 - u), 1.9), Z = Math.pow(Zm, e), m = yumusak(aralik(e, 0, 0.9)), cx = kar(px, 540, m), cy = kar(py, 960, m), sP = Math.max(w * Z / W, h * Z / H);
+  const k = gimbal(A.kam(sinirla((t - A.a) / (A.b - A.a), -0.5, 1.5), t), t), [px, py] = ekrana(k, g.pd), w = g.w * k.z, h = g.h * k.z, Zm = Math.max(W / w, H / h), u = g.u, e = u < 0.5 ? 0.5 * Math.pow(2 * u, 1.9) : 1 - 0.5 * Math.pow(2 * (1 - u), 1.9), Z = Math.pow(Zm, e), m = yumusak(aralik(e, 0, 0.9)), cx = kar(px, 540, m), cy = kar(py, 960, m), sP = Math.max(Math.min(w * Z / W, 1), Math.min(h * Z / H, 1));
   g.G = { cx, cy, w: w * Z, h: h * Z, Z, sB: sP * (1 + 0.16 * (1 - e)) }; g.ekA = c => { c.translate(cx, cy); c.scale(Z, Z); c.translate(-px, -py); };
 }
 const renkAl = c => typeof c.renk === 'object' ? c.renk : RENK[c.renk || 'gun'];
