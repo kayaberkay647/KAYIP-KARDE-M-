@@ -77,13 +77,13 @@ const ALTYAZI = [
  },
  {
   "a": 30.92,
-  "b": 32.5,
-  "m": "Allah’ın sizi [affetmesi],"
+  "b": 33.06,
+  "m": "Allah’ın sizi [affetmesi], Allah’ın"
  },
  {
-  "a": 32.52,
+  "a": 33.08,
   "b": 35.6,
-  "m": "Allah’ın [rahmet okyanusundan] bir damla eksiltmez."
+  "m": "[rahmet okyanusundan] bir damla eksiltmez."
  },
  {
   "a": 35.72,

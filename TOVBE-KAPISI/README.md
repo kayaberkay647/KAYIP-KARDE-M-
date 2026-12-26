@@ -21,8 +21,8 @@
 | 8.3 | 4. "insanları hak yoldan saptıracağım"  (dosdoğru yoldan ayrılan karanlık yol) | sis |
 | 11.3 | 5. "ve onları günahlara düşüreceğim." | içeri süzülme |
 | 12.9 | 6. "Allah da şeytanın yeminine karşı yemin etti:"  (bulutlar yarılır, ışık iner; karaltı küçülür) | ışık |
-| 16.1 | 7. "Ben de büyüklüğüme ve kudretime" | gökyüzü |
-| 18.8 | 8. "ve her şeyden yüce olan, yüksek olan makamıma yemin ederim ki," | gökyüzü |
+| 16.1 | 7. "Ben de büyüklüğüme ve kudretime" | ışık |
+| 18.8 | 8. "ve her şeyden yüce olan, yüksek olan makamıma yemin ederim ki," | ışık |
 | 22.7 | 9. "onlar benden tövbe ettiği sürece onları affedeceğim." | ışık |
 | 26.3 | 10. "Kardeşlerim, günahınız okyanuslar kadar çok da olsa, büyük de olsa," | sis |
 | 30.9 | 11. "Allah'ın sizi affetmesi, Allah'ın rahmet okyanusundan bir damla eksiltmez." | ışık |
@@ -37,13 +37,13 @@
 | 62.0 | 20. "Yine rivayette geçiyor:" | sis |
 | 63.3 | 21. "Bir kul günah işlediğinde," | içeri süzülme |
 | 65.6 | 22. "daha sonra Cenab-ı Hakk'a “Beni affet” dediğinde" | sis |
-| 68.2 | 23. "Cenab-ı Hak şöyle dermiş: “Kulum günah işledi." | gökyüzü |
+| 68.2 | 23. "Cenab-ı Hak şöyle dermiş: “Kulum günah işledi." | ışık |
 | 71.2 | 24. "Onu hesaba çekecek bir Rabbi olduğunu" | sis |
 | 73.6 | 25. "bildiği halde günah işledi." | sis |
 | 75.3 | 26. "Fakat af dilediğinde affedecek bir Rabbi olduğunu da biliyor." | ışık |
 | 79.0 | 27. "Kul bunun üzerine tekrar günah işledi." | sis |
 | 80.8 | 28. "“Tekrar beni affet” dedi." | sis |
-| 82.0 | 29. "Yine Cenab-ı Hak aynı şeyi söylüyor." | gökyüzü |
+| 82.0 | 29. "Yine Cenab-ı Hak aynı şeyi söylüyor." | ışık |
 | 83.9 | 30. "O kul tekrar gitti, günah işledi. Yine af diledi." | sis |
 | 86.3 | 31. "Cenab-ı Hak yine affediyor ve diyor ki:" | ışık |
 | 88.5 | 32. "“Kulum günah işledi. Onu hesaba çeken"  (üç defa lekelenen kalp) | sis |
