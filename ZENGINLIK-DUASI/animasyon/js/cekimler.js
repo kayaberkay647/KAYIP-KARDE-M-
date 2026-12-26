@@ -196,7 +196,7 @@ const CEKIMLER = [
     isikli(ctx, g => { kisiZ(g, ZG, 540, 1500, 108, t, 0.4, p => { yuz(p, 'acik', [0, kar(-0.05, 0.6, k)], kar(0.4, 0.95, k), 0, kar(0.85, -0.45, k)); p.basEgim = kar(2 * Math.sin(t * 1.4), 6, k); el(p, [kar(-1.85, -1.12, k), kar(1.7, 2.92, k)], [kar(1.85, 1.12, k), kar(1.7, 2.92, k)], kar(-46, 6, k), kar(46, -6, k)); }); }, SICAK);
     gorun(ctx, 1 - k, c => altinYigini(c, 800, 1560, 130, 84, 90, 21, t, 16)); if (k > 0 && k < 1) { const r = rastgele(6), s = Math.sin(Math.PI * k); for (let i = 0; i < 60; i++) { const x = -100 + r() * 1280, y = 1500 - r() * 620 - 260 * k * r(); hale(ctx, x + 20 * Math.sin(t * 2 + i), y, 10 + 12 * r(), '#ffe39a', s); } }
     yasMadalyon(ctx, 850, 700, 1.05, Math.round(kar(18, 38, yumusak(aralik(t, 17.0, 18.7)))), gc(t, 16.6, 17.0), t);
-  }, { ton: 0.16, gec: { tip: 'altin', s: 0.9 }, on: TOZ }),
+  }, { ton: 0.16, gec: { tip: 'isik', s: 1.0, p: [540, 800], o: 0.35 }, on: TOZ }),
   // "Ama 38 yaşına kadar beklerse, zenginliği verelim, ömür boyu kalsın demiş."
   plan(21.06, 25.9, (u, t) => kamYol(t, [[20.6, 500, 1180, 1.24], [23.4, 540, 1040, 1.06], [26.4, 540, 980, 1.0]]), (ctx, t) => {
     const u = yumusak(aralik(t, 21.3, 24.4)), k = gc(t, 22.6, 23.4); yamac(ctx, t, c => { sabirAgaci(c, 650, 1520, u, t); isikli(c, g => { gorun(g, 1 - k, h => kisiZ(h, GC, 330, 1650, 92, t, 0.4, p => { yuz(p, 'acik', [0.6, 0.3], 0.4, 0, 0.6); p.don = 0.16; p.basEgim = 4; el(p, [-1.12, 2.92], [1.75, 1.7], 6, 24); })); gorun(g, k, h => kisiZ(h, ZG, 330, 1650, 92, t, 0.4, p => { yuz(p, t > 24.6 ? 'mutlu' : 'acik', [0.5, -0.5 * (1 - gc(t, 24.4, 24.8))], 0.6, 0, 0.9); p.don = 0.12; p.basEgim = -3; el(p, [-1.12, 2.92], [0.24, 1.74], 6, -62); })); }, GUN); }); if (u < 0.35) { const r = rastgele(3); for (let i = 0; i < 9; i++) { const v = (t * 1.1 + r()) % 1; damlaCiz(ctx, 330 + 1.75 * 92 + 30 + 80 * v, 1270 + 190 * v * v, 8, { hale: 0 }); } }
@@ -218,7 +218,7 @@ const CEKIMLER = [
   // "Zenginliği veriyorlar,"
   plan(34.5, 35.95, KM(540, 980, 1.02, 960, { zoom: 0.06 }), (ctx, t) => {
     hazine(ctx, t); isikYay(ctx, 540, 500, 900, 0.35); isikli(ctx, g => { kisiZ(g, ZG, 540, 1500, 112, t, 0.4, p => { yuz(p, 'mutlu', [0, -0.3], 0.8, 0, 1); p.basEgim = 3 * Math.sin(t * 3); el(p, [-1.7, 0.9], [1.7, 0.9], -30, 30); }); }, SICAK); altinYigini(ctx, 810, 1560, 130, 84, 90, 21, t, 16); altinYigini(ctx, 250, 1580, 110, 64, 60, 9, t, 16); altinYag(ctx, t, 1, 40, 1040, 1560);
-  }, { ton: 0.14, gec: { tip: 'altin', s: 0.8 }, on: TOZ }),
+  }, { ton: 0.14, gec: { tip: 'altin', s: 1.1, p: [930, 420], o: 0.6 }, on: TOZ }),
   // "ama 38 yaşına geldiğinde de geri alacaklar."
   plan(35.95, 38.45, (u, t) => kamYol(t, [[35.5, 540, 960, 1.0], [38.9, 540, 980, 1.1]]), (ctx, t) => {
     bulanikSahne(ctx, 'hazB', g => hazineSabit(g), 12, 540, 900, 1.15, t, '#ffd48a', 14); ctx.save(); ctx.lineJoin = 'round'; ctx.fillStyle = '#6d4128'; ctx.strokeStyle = KONTUR; ctx.lineWidth = 7; ctx.beginPath(); ctx.rect(-340, 1380, 1760, 900); ctx.fill(); ctx.stroke(); ctx.fillStyle = '#8a5636'; ctx.fillRect(-340, 1380, 1760, 46); ctx.restore(); altinYigini(ctx, 230, 1420, 170, 110, 120, 31, t, 18); altinYigini(ctx, 870, 1420, 170, 96, 110, 14, t, 18); isikYay(ctx, 540, 1060, 460, 0.5); kumSaati(ctx, 540, 1430, 2.1, 0.25 + 0.5 * yumusak(aralik(t, 35.6, 38.6)), t); yasMadalyon(ctx, 540, 520, 1.2, 38, gc(t, 36.0, 36.5), t);

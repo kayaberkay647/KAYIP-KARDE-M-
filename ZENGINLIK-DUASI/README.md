@@ -17,7 +17,7 @@ Fakir bir genç Allah'tan zenginlik ister. 38 yaşında geri alınacak olan zeng
 | 7.0 | "bana zenginlik ver. En azından ben fukara ölmeyeyim demiş." | sis |
 | 10.2 | "Rabbü'l-Âlemîn meleği göndermiş. 'Git söyle o gence' demiş, 'ne istiyorsa verin.'" | sis |
 | 15.0 | "Ama şu an 18 yaşında," | sis |
-| 16.7 | "şimdi verirsek 38 yaşına geldiğinde bütün zenginliğini geri alırız elinden." | altın ışık |
+| 16.7 | "şimdi verirsek 38 yaşına geldiğinde bütün zenginliğini geri alırız elinden." | ışık |
 | 21.1 | "Ama 38 yaşına kadar beklerse, zenginliği verelim, ömür boyu kalsın demiş." | ışık |
 | 25.9 | "Melek gence gidiyor ve pazarlık yapmaya çalışıyor." | sis |
 | 28.8 | "Genç diyor ki '38 yaşıma kadar yaşayacağımın garantisi var mı?' diyor." | sis |
