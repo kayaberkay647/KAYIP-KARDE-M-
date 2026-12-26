@@ -1,6 +1,6 @@
 // MERHAMET — kare çizimi: çekimler, renk dünyası, sinema geçişleri (damla ve su halkası, beyaz örtü, çiçek yaprakları, ışık, mürekkep, gökyüzüne çıkış, yakınlaşma), altyazı
 const FPS = 30, SURE = 96.8;
-const KAPANIS = 0, TOPLAM_SURE = SURE + KAPANIS;   // kapanış kartı yok
+const KAPANIS = 6.2, TOPLAM_SURE = SURE + KAPANIS;   // sözler bitince: aile havzın başında + TAKİP ET
 let ANA, CTX, TA, TAC, TB, TBC, MK, MKC, KN, KNC, ALTYAZI_ACIK = true;
 
 const tuval = (w = W, h = H) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };

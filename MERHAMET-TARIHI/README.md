@@ -9,7 +9,7 @@ Bir hocanın anlattığı evlat acısı ve müjde, eski zaman havasında sakin b
 - **Renk dili:** dünya eskitilmiş sepyadır; suyun, gözyaşının ve yavruların rengi canlıdır. Aynı turkuaz, yıkama suyundan gözyaşına, havza ve uzatılan tasa kadar hikâyeyi bağlar.
 - **Koku izi:** babanın "kokladım" dediği anda doğan altın iz, "kokusundan tanırız" sözünde ve kavuşmada geri gelir.
 - **Ağız:** soran sahâbî, "su, su" diyen adam, "Oğlum, yavrum… babanım" diyen adam ve çocuk yalnız kendi sözlerinde konuşur. "Ben senin annenim" kadının sözüdür, erkek sesiyle aktarıldığı için balonda gösterilir.
-- **Süre:** 96.8 sn, orijinal ses korunur. Altyazı fontu Alegreya (OFL). Videoda takip/abone yazısı yok.
+- **Süre:** 96.8 sn + 6.2 sn kapanış = 103.0 sn, orijinal ses korunur. Altyazı fontu Alegreya (OFL). Sonda, videoya özel bir **TAKİP ET** kapanışı var: "Yüreğine su serpen sözlerle kal".
 
 ## Çekimler ve geçişler
 | sn | sahne | gelen geçiş |
@@ -49,10 +49,11 @@ Bir hocanın anlattığı evlat acısı ve müjde, eski zaman havasında sakin b
 | 85.88 | kalabalığın ortasında ışıkta ikisi | geriye çekilme |
 | 87.6 | sarılış | içeri süzülme |
 | 89.55 | avluda anne baba, konan güvercin | savrulan çiçek yaprakları |
-| 93.1 | havzın başında el ele aile, kâğıda dönüş | ışık |
+| 93.1 | havzın başında el ele aile; güvercinler çekilir, TAKİP ET kapanışı belirir | ışık |
 
 ## Çıktı
-`cikti/merhamet_tarihi.mp4` (1080×1920, 30 fps)
+- `cikti/merhamet_takip_et.mp4` (1080×1920, 30 fps): TAKİP ET kapanışlı yeni hâli
+- `cikti/merhamet_tarihi.mp4`: önceki, kapanışsız hâli
 
 ## Yeniden üretmek
 ```
