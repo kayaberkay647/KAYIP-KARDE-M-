@@ -29,7 +29,7 @@ Tapılan bir ağacı kesmek için yola çıkan oduncu, yoluna çıkan şeytanı 
 | 27.6 | 12. bir yıl odun kesmek: dört mevsim, artan odun yığını | savrulan yapraklar |
 | 30.2 | 13. "Bu adam günde bir altın diyor": altınlar birer birer dizilir | altın ışık şeridi |
 | 31.7 | 14. "Tamam": el sıkışırlar; güneş arkalarında batar | geriye çekilme |
-| 33.5 | 15. eşikte altınlar: günler geceler döner, yığın büyür | altın ışık |
+| 33.5 | 15. eşikte altınlar: geceler ağır ağır gündüze döner, yığın büyür | altın ışık |
 | 37.3 | 16. altın kesilir: eşikte kalan son altın kuru yaprağa döner, rüzgâr alır götürür | toz fırtınası |
 | 38.5 | 17. evin önünde bekler: "Herhalde birikmiş halde getirecek" | sis |
 | 41.5 | 18. gece hâlâ bekler: "Şeytan da olsa sözünü tutar" | ışık halkası |

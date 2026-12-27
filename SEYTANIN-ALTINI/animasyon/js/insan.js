@@ -37,6 +37,14 @@ function yuzYol(ctx, K, R) {
 }
 function gozCiz(ctx, K, R, x, y, tip, bak, s, kapak = 0) {
   const c = !!K.cocuk, a = (c ? 0.225 : 0.205) * R, h0 = (c ? 0.165 : 0.125) * R * (tip === 'genis' ? 1.22 : 1), CZ = '#33201f';
+  if (K.tekGoz === s) {            // kapalı, hafif çukur göz: sakin bir kapak çizgisi ve yumuşak gölge
+    ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; yumusakLeke(ctx, 0, -0.02 * R, a * 1.5, h0 * 2.1, koyuRenk(K.deriKoyu, 0.16), 0.62); yumusakLeke(ctx, 0.01 * R, 0.0, a * 1.0, h0 * 1.1, koyuRenk(K.deriKoyu, 0.34), 0.42); yumusakLeke(ctx, 0, 0.15 * R, a * 0.9, h0 * 0.6, acikRenk(K.deri, 0.3), 0.4);
+    ctx.strokeStyle = '#4a302c'; ctx.lineWidth = 0.034 * R; ctx.beginPath(); ctx.moveTo(-a * 0.88, 0.0); ctx.quadraticCurveTo(0, 0.085 * R, a * 0.88, -0.005 * R); ctx.stroke(); ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.34), 0.55); ctx.lineWidth = 0.02 * R; ctx.beginPath(); ctx.moveTo(-a * 0.8, -0.075 * R); ctx.quadraticCurveTo(0, -0.03 * R, a * 0.84, -0.085 * R); ctx.moveTo(-a * 0.6, 0.12 * R); ctx.quadraticCurveTo(0, 0.16 * R, a * 0.62, 0.11 * R); ctx.stroke(); ctx.restore(); return;
+  }
+  if (K.bandaj === s) {            // gazlı bez
+    ctx.save(); ctx.translate(x, y); ctx.rotate(s * 0.06); ctx.lineCap = 'round'; ctx.strokeStyle = '#f3ead8'; ctx.lineWidth = 0.085 * R; for (const q of [-1, 1]) { ctx.beginPath(); ctx.moveTo(-a * 1.75, q * 0.15 * R); ctx.lineTo(a * 1.75, -q * 0.15 * R); ctx.stroke(); } yumusakLeke(ctx, 0.02 * R, 0.05 * R, a * 1.5, h0 * 2.6, K.deriKoyu, 0.5);
+    const bg = ctx.createLinearGradient(-a, -h0 * 2, a, h0 * 2); bg.addColorStop(0, '#ffffff'); bg.addColorStop(1, '#e6e0d8'); ctx.fillStyle = bg; ctx.beginPath(); ctx.roundRect(-a * 1.12, -0.23 * R, a * 2.24, 0.46 * R, 0.1 * R); ctx.fill(); ctx.strokeStyle = 'rgba(120,100,100,0.5)'; ctx.lineWidth = 0.02 * R; ctx.stroke(); ctx.strokeStyle = 'rgba(150,140,140,0.32)'; ctx.lineWidth = 0.012 * R; for (let i = -2; i <= 2; i++) { ctx.beginPath(); ctx.moveTo(i * 0.09 * R, -0.18 * R); ctx.lineTo(i * 0.09 * R, 0.18 * R); ctx.moveTo(-a, i * 0.08 * R); ctx.lineTo(a, i * 0.08 * R); ctx.stroke(); } ctx.restore(); return;
+  }
   ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (tip === 'mutlu' || tip === 'kapali' || tip === 'sikik') {
     const m = tip === 'mutlu', yy = m ? 0.05 * R : -0.01 * R, q = m ? -0.17 * R : 0.14 * R, ql = tip === 'sikik' ? 0.03 * R : q;
