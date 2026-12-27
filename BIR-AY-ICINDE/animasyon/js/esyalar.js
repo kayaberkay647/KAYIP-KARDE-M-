@@ -290,6 +290,8 @@ function kediYuru(g, x, z, s, t, o = {}) { const C = KEDI[o.renk || 'sari'], L =
   g.save(); g.translate(122 + 6 * eg, -172 + zp * 1.4 + 2 * Math.sin(w * 2) * h + 100 * eg); g.scale(Y * B * 0.92, B * 0.92); kediBas(g, C, t, L / B, Object.assign({}, o, { bak: o.bak || [0.5 * Y, 0], egim: (o.egim || 0) + 10 * eg * Y })); g.restore(); g.restore(); }
 // rüzgârda savrulan yapraklar
 function guzYel(ctx, t, n, a = 0.9, R = ['#c98f3e', '#dcae58', '#b0702f']) { const r = rastgele(41); for (let i = 0; i < n; i++) { const h = 150 + 160 * r(), x = ((r() * 1500 + t * h) % 1500) - 200, y = 300 + r() * 1300 + 50 * Math.sin(t * 1.3 + i), b = 7 + 9 * r(), q = r() * 6; ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y); ctx.rotate(q + t * (1 + r())); ctx.scale(1, 0.35 + 0.65 * Math.abs(Math.sin(t * 1.8 + q))); ctx.fillStyle = R[i % 3]; ctx.beginPath(); ctx.moveTo(-b, 0); ctx.quadraticCurveTo(0, -b * 0.8, b, 0); ctx.quadraticCurveTo(0, b * 0.8, -b, 0); ctx.fill(); ctx.restore(); } }
+// düş balonu: içi bulutla kırpılır
+const dusH = (g, x, y, rx, ry, cx, cy, a, ciz) => dusBalon(g, x, y, rx, ry, cx, cy, a, c => { c.save(); c.beginPath(); c.ellipse(0, 0, rx * 1.03, ry * 1.03, 0, 0, 7); c.clip(); ciz(c); c.restore(); });
 function yuzNokta(K, p, lx, ly) { const c = K.cocuk || 1, a = derece(p.egim || 0), b = derece(p.basEgim || 0), hh = basOran(K), X0 = lx * hh * p.R + (p.don || 0) * 0.08 * p.R, Y0 = (ly * hh + (1 - hh) * 0.94) * p.R, x = X0 * Math.cos(b) - Y0 * Math.sin(b) + (p.basX || 0) * p.R, y = X0 * Math.sin(b) + Y0 * Math.cos(b) - 1.3 * p.R * c, X = x * Math.cos(a) - y * Math.sin(a), Y = x * Math.sin(a) + y * Math.cos(a); return [p.x + X, p.y + Y]; }
 function taylasan() {}
 // üstte sakin gün sayacı: yalnız gün geçerken görünür
