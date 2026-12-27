@@ -34,12 +34,17 @@ function gokUzat(ctx, gece, t, hx = 540) {
   const C = '#8fc3e6', c = onbellek('gok_uzat', 1720, 2900, g => { g.fillStyle = C; g.fillRect(0, 0, 1720, 2420); const q = g.createLinearGradient(0, 2418, 0, 2880); q.addColorStop(0, C); q.addColorStop(1, 'rgba(125,162,180,0)'); g.fillStyle = q; g.fillRect(0, 2418, 1720, 470); const r = rastgele(23); for (let i = 0; i < 26; i++) bulut(g, 60 + r() * 1600, 60 + i * 92 + r() * 40, 0.7 + r() * 0.9, 0.62 + 0.3 * r(), 3 + i, '#fff4dc', '#a9b8ba'); });
   ctx.drawImage(c, -320, -2620);
 }
+let IS1 = null, IS2;
+function isima(ctx) {                 // filmsi ışıma: görüntünün bulanık eşi yumuşak ışıkla üstüne biner, kenarlar hafif koyulur
+  if (!IS1) { [IS1] = tuval(180, 320); [IS2] = tuval(180, 320); } const a = IS1.getContext('2d'), b = IS2.getContext('2d'); a.drawImage(ctx.canvas, 0, 0, 180, 320); b.filter = 'blur(5px)'; b.drawImage(IS1, 0, 0); b.filter = 'none';
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.imageSmoothingQuality = 'high'; ctx.globalCompositeOperation = 'soft-light'; ctx.globalAlpha = 0.42; ctx.drawImage(IS2, 0, 0, W, H); ctx.globalCompositeOperation = 'multiply'; ctx.globalAlpha = 1; const g = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.3, W / 2, H * 0.5, H * 0.66); g.addColorStop(0, 'rgba(70,40,60,0)'); g.addColorStop(1, 'rgba(70,40,60,0.34)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
+}
 function cekimCiz(ctx, c, t, dy = 0) {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over'; ctx.filter = 'none';
   ctx.fillStyle = '#f0dcd0'; ctx.fillRect(0, 0, W, H);
   const L = t - c.a, u = sinirla(L / (c.b - c.a), -0.5, 1.5), k = c.kam(u, t); if (dy) k.sy += dy;
   ctx.save(); kamera(ctx, k); c.k = k; c.ciz(ctx, t, u); if (dy) gokUzat(ctx, c.gece, t, k.hx); ctx.restore();
-  tonla(ctx, c.ton === undefined ? tonDegeri(t) : c.ton);
+  isima(ctx); tonla(ctx, c.ton === undefined ? tonDegeri(t) : c.ton);
   if (c.ust) { ctx.save(); kamera(ctx, k); c.ust(ctx, t, u); ctx.restore(); }
   if (c.on) { ctx.save(); if (dy) ctx.translate(0, dy); c.on(ctx, t, u); ctx.restore(); }
 }

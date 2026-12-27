@@ -1,8 +1,8 @@
 // EVLADIN BABADAKİ 3 HAKKI — karakterler (referans tarzı: düz renk, her yerde aynı kalın kahverengi kontur)
 // Tüm ölçüler R (kafa yarıçapı) cinsinden; (x, y) = boyun dibi (yaka ortası).
 // Çocuk: kafa R, gövde/kol/bacak R·cocuk (daha büyük kafa, kısa beden).
-const KONTUR = "#4b3142";
-const LW = 3.6;
+const KONTUR = "#50363a";
+const LW = 2.9;
 
 const KARAKTER = {
   // baba: kısa koyu saçlı, bıyıklı, zümrüt hırkalı
@@ -60,6 +60,100 @@ const KARAKTER = {
   },
 };
 
+// ---------------------------------------------------------------- gerçekçi görünüm: oran, ışık-gölge, doğal göz, burun, dudak ve saç
+const basOran = K => K.cocuk ? 0.88 : 0.8;                       // baş küçülür, çene yerinde kalır
+const basKucult = (ctx, K, R) => { const h = basOran(K); ctx.translate(0, R * (1 - h) * 0.94); ctx.scale(h, h); };
+const acikRenk = (h, u) => hexKar(h, '#fff6e4', u), koyuRenk = (h, u) => hexKar(h, '#2a1626', u);
+const kumasG = (ctx, renk, a, b) => { if (typeof renk !== 'string' || renk[0] !== '#' || renk.length !== 7) return renk; const g = ctx.createLinearGradient(a, 0, b, 0); g.addColorStop(0, acikRenk(renk, 0.16)); g.addColorStop(0.36, renk); g.addColorStop(0.72, koyuRenk(renk, 0.1)); g.addColorStop(1, koyuRenk(renk, 0.3)); return g; };
+const yumusakLeke = (ctx, x, y, rx, ry, renk, a) => { ctx.save(); ctx.translate(x, y); ctx.scale(1, ry / rx); const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, rgba(renk, a)); g.addColorStop(0.55, rgba(renk, a * 0.5)); g.addColorStop(1, rgba(renk, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, rx, 0, 7); ctx.fill(); ctx.restore(); };
+function tup(ctx, noktalar, kalinlik, renk, kontur = true) {
+  const yol = (dx, dy) => { ctx.beginPath(); ctx.moveTo(noktalar[0][0] + dx, noktalar[0][1] + dy); for (const n of noktalar.slice(1)) ctx.lineTo(n[0] + dx, n[1] + dy); };
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; yol(0, 0);
+  if (kontur) { ctx.strokeStyle = KONTUR; ctx.lineWidth = kalinlik + LW * 1.7; ctx.stroke(); }
+  ctx.strokeStyle = renk; ctx.lineWidth = kalinlik; ctx.stroke(); if (kalinlik < 12) return; const d = kalinlik;
+  for (let i = 0; i < 7; i++) { const v = i / 6; yol(kar(0.17, 0.4, v) * d, kar(0.05, 0.12, v) * d); ctx.strokeStyle = 'rgba(38,16,46,0.052)'; ctx.lineWidth = kar(0.62, 0.15, v) * d; ctx.stroke(); } for (let i = 0; i < 5; i++) { const v = i / 4; yol(kar(-0.1, -0.24, v) * d, kar(-0.02, -0.07, v) * d); ctx.strokeStyle = 'rgba(255,246,224,0.05)'; ctx.lineWidth = kar(0.66, 0.2, v) * d; ctx.stroke(); }
+}
+// yüzün dış hattı: şakak, elmacık, çene
+function yuzYol(ctx, K, R) {
+  const c = K.cocuk ? 1 : 0, k = K.kadin ? 1 : 0, j = 0.8 + 0.1 * c - 0.05 * k, cy = 1.05 - 0.03 * c, cw = 0.4 + 0.06 * c - 0.05 * k;
+  ctx.beginPath(); ctx.moveTo(-0.93 * R, -0.2 * R); ctx.bezierCurveTo(-0.98 * R, -0.86 * R, -0.54 * R, -1.05 * R, 0, -1.05 * R); ctx.bezierCurveTo(0.54 * R, -1.05 * R, 0.98 * R, -0.86 * R, 0.93 * R, -0.2 * R);
+  ctx.bezierCurveTo(0.95 * R, 0.24 * R, j * R, 0.6 * R, cw * R, 0.92 * R); ctx.quadraticCurveTo(0.2 * R, cy * R, 0, cy * R); ctx.quadraticCurveTo(-0.2 * R, cy * R, -cw * R, 0.92 * R); ctx.bezierCurveTo(-j * R, 0.6 * R, -0.95 * R, 0.24 * R, -0.93 * R, -0.2 * R); ctx.closePath();
+}
+function gozCiz(ctx, K, R, x, y, tip, bak, s, kapak = 0) {
+  const c = !!K.cocuk, a = (c ? 0.225 : 0.205) * R, h0 = (c ? 0.165 : 0.125) * R * (tip === 'genis' ? 1.22 : 1), CZ = '#33201f';
+  ctx.save(); ctx.translate(x, y); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  if (tip === 'mutlu' || tip === 'kapali' || tip === 'sikik') {
+    const m = tip === 'mutlu', yy = m ? 0.05 * R : -0.01 * R, q = m ? -0.17 * R : 0.14 * R, ql = tip === 'sikik' ? 0.03 * R : q;
+    yumusakLeke(ctx, 0, m ? -0.03 * R : 0, a * 1.2, h0 * 1.3, K.deriKoyu, 0.34); ctx.strokeStyle = CZ; ctx.lineWidth = 0.044 * R; ctx.beginPath(); ctx.moveTo(-a, yy); ctx.quadraticCurveTo(0, yy + ql, a, yy); ctx.stroke();
+    ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.3), 0.5); ctx.lineWidth = 0.022 * R; ctx.beginPath(); if (m) { ctx.moveTo(-a * 0.7, yy + 0.07 * R); ctx.quadraticCurveTo(0, yy + 0.02 * R, a * 0.7, yy + 0.07 * R); } else { ctx.moveTo(-a * 0.9, yy - 0.09 * R); ctx.quadraticCurveTo(0, yy - 0.11 * R, a * 0.9, yy - 0.08 * R); } ctx.stroke();
+    ctx.strokeStyle = CZ; ctx.lineWidth = 0.02 * R; for (const u of K.kadin || c ? [0.45, 0.68, 0.88] : [0.8]) { const X = s * a * (2 * u - 1), Y = yy + 2 * u * (1 - u) * ql; ctx.beginPath(); ctx.moveTo(X, Y); ctx.lineTo(X + s * 0.035 * R, Y + (m ? -0.035 : 0.045) * R); ctx.stroke(); }
+    ctx.restore(); return;
+  }
+  const kap = tip === 'yari' ? (c ? 0.2 : 0.3) : tip === 'bezgin' ? 0.46 : Math.min(1, kapak), U = h0 / 0.75 * kar(1, -0.62, kap), L = h0 / 0.75 * 0.86, yi = 0.02 * R, yd = -0.018 * R, xi = -s * a, xd = s * a;
+  const goz = () => { ctx.beginPath(); ctx.moveTo(xi, yi); ctx.bezierCurveTo(xi * 0.5, yi - U * 1.04, xd * 0.42, yd - U, xd, yd); ctx.bezierCurveTo(xd * 0.5, yd + L, xi * 0.5, yi + L, xi, yi); ctx.closePath(); };
+  yumusakLeke(ctx, 0, -0.03 * R, a * 1.35, h0 * 1.9, K.deriKoyu, 0.4); goz(); const bg = ctx.createLinearGradient(0, -h0, 0, h0); bg.addColorStop(0, '#d9d2d4'); bg.addColorStop(0.45, '#fbf8f4'); bg.addColorStop(1, '#f4ece8'); ctx.fillStyle = bg; ctx.fill(); ctx.save(); goz(); ctx.clip();
+  const ir = (c ? 0.132 : 0.112) * R, ix = bak[0] * a * 0.42, iy = Math.max(-1, Math.min(1, bak[1])) * h0 * 0.52 + (kap > 0.3 ? h0 * 0.22 : 0), ig = ctx.createRadialGradient(ix, iy + ir * 0.3, ir * 0.1, ix, iy, ir); ig.addColorStop(0, acikRenk(K.iris || '#5a3c20', 0.34)); ig.addColorStop(0.62, K.iris || '#5a3c20'); ig.addColorStop(1, koyuRenk(K.iris || '#5a3c20', 0.62));
+  ctx.fillStyle = ig; ctx.beginPath(); ctx.arc(ix, iy, ir, 0, 7); ctx.fill(); ctx.fillStyle = '#140c10'; ctx.beginPath(); ctx.arc(ix, iy, ir * 0.46, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.95)'; ctx.beginPath(); ctx.arc(ix - ir * 0.36, iy - ir * 0.4, ir * 0.25, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,255,255,0.4)'; ctx.beginPath(); ctx.arc(ix + ir * 0.36, iy + ir * 0.42, ir * 0.16, 0, 7); ctx.fill();
+  ctx.strokeStyle = 'rgba(40,20,34,0.30)'; ctx.lineWidth = 0.075 * R; ctx.beginPath(); ctx.moveTo(xi, yi); ctx.bezierCurveTo(xi * 0.5, yi - U * 1.04, xd * 0.42, yd - U, xd, yd); ctx.stroke(); ctx.fillStyle = rgba('#d98a80', 0.6); ctx.beginPath(); ctx.arc(xi * 0.94, yi, 0.022 * R, 0, 7); ctx.fill(); ctx.restore();
+  ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.35), 0.55); ctx.lineWidth = 0.02 * R; ctx.beginPath(); ctx.moveTo(xi * 0.8, yi + L * 0.36); ctx.bezierCurveTo(xi * 0.45, yi + L * 0.98, xd * 0.5, yd + L * 1.02, xd, yd); ctx.stroke();
+  ctx.strokeStyle = CZ; ctx.lineWidth = (K.kadin ? 0.045 : 0.038) * R; ctx.beginPath(); ctx.moveTo(xi, yi); ctx.bezierCurveTo(xi * 0.5, yi - U * 1.04, xd * 0.42, yd - U, xd * 1.03, yd); ctx.stroke();
+  if (K.kadin || c) { ctx.lineWidth = 0.017 * R; for (const u of [0.76, 0.88, 1]) { const v = 1 - u, X = v * v * v * xi + 3 * v * v * u * xi * 0.5 + 3 * v * u * u * xd * 0.42 + u * u * u * xd, Y = v * v * v * yi + 3 * v * v * u * (yi - U * 1.04) + 3 * v * u * u * (yd - U) + u * u * u * yd; ctx.beginPath(); ctx.moveTo(X, Y); ctx.quadraticCurveTo(X + s * 0.035 * R, Y - 0.012 * R, X + s * 0.05 * R, Y - (K.kadin ? 0.042 : 0.03) * R); ctx.stroke(); } }
+  ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.3), 0.5); ctx.lineWidth = 0.022 * R; ctx.beginPath(); ctx.moveTo(xi * 0.86, yi - 0.05 * R - Math.max(0, U) * 0.4); ctx.bezierCurveTo(xi * 0.4, yi - h0 * 1.62, xd * 0.4, yd - h0 * 1.62, xd * 0.98, yd - 0.055 * R); ctx.stroke();
+  ctx.restore();
+}
+function burunCiz(ctx, K, R) {
+  const c = K.cocuk ? 0.8 : K.kadin ? 0.86 : 1, D = koyuRenk(K.deriKoyu, 0.18); ctx.save(); ctx.translate(0, 0.02 * R); ctx.lineCap = 'round'; yumusakLeke(ctx, 0.11 * c * R, 0.2 * R, 0.09 * R, 0.26 * R, K.deriKoyu, 0.5); yumusakLeke(ctx, 0.015 * R, 0.33 * R, 0.17 * c * R, 0.13 * c * R, K.burun, 0.95); yumusakLeke(ctx, 0.02 * R, 0.43 * R, 0.17 * c * R, 0.06 * R, K.deriKoyu, 0.75); yumusakLeke(ctx, -0.03 * R, 0.14 * R, 0.05 * R, 0.24 * R, acikRenk(K.deri, 0.7), 0.42); yumusakLeke(ctx, -0.035 * R, 0.31 * R, 0.06 * R, 0.05 * R, '#ffffff', 0.45);
+  ctx.strokeStyle = rgba(D, 0.85); ctx.lineWidth = 0.026 * R; for (const s of [-1, 1]) { ctx.beginPath(); ctx.moveTo(s * 0.135 * c * R, 0.3 * R); ctx.quadraticCurveTo(s * 0.185 * c * R, 0.38 * R, s * 0.115 * c * R, 0.415 * R); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(-0.06 * c * R, 0.425 * R); ctx.quadraticCurveTo(0, 0.45 * R, 0.06 * c * R, 0.425 * R); ctx.stroke(); ctx.fillStyle = rgba('#4a2424', 0.62); for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 0.068 * c * R, 0.412 * R, 0.03 * c * R, 0.015 * R, -s * 0.3, 0, 7); ctx.fill(); } ctx.restore();
+}
+function agizCiz(ctx, K, R, a) {
+  const S = { A: [0.34, 1.0, 0, 0.6], E: [0.37, 0.72, 0, 0.9], I: [0.39, 0.5, 0, 1], O: [0.25, 0.9, 1, 0.3], U: [0.2, 0.7, 1, 0], M: [0.32, 0.1, 0, 0], '-': [0.34, 1, 0.2, 0.5] };
+  const [gen0, yuk, yuv, dis] = S[a.sekil] || S['-'], gu = a.gulum || 0, sm = a.smirk || 0, c = K.cocuk ? 0.86 : 1, w = gen0 * R * (1 + (a.genis || 0)) * (K.kadin ? 0.95 : 1.04) * c * (1 + 0.24 * Math.max(0, gu)), h = sinirla(a.acik) * 0.3 * R * yuk;
+  const du = K.ruj || hexKar(K.deriKoyu, K.kadin ? '#cc5c62' : K.cocuk ? '#d8706c' : '#b4605a', K.kadin ? 0.62 : 0.46), da = K.ruj || hexKar(du, K.deri, 0.24), KC = '#5a2a2c', uc = -gu * 0.075 * R, us = uc - sm * 0.07 * R; ctx.save(); ctx.translate((a.kay || 0) * R, 0.655 * R); ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  yumusakLeke(ctx, 0, 0.135 * R + h * 0.6, w * 0.6, 0.05 * R, K.deriKoyu, 0.55);
+  if (h < 0.035 * R) {
+    const oy = (0.012 + gu * 0.07) * R, D = K.cocuk ? 0.8 : 1; ctx.beginPath(); ctx.moveTo(-w / 2, uc); ctx.bezierCurveTo(-w * 0.28, uc * 0.5 - 0.046 * R * D, -w * 0.12, oy - 0.085 * R * D, 0, oy - 0.056 * R * D); ctx.bezierCurveTo(w * 0.12, oy - 0.085 * R * D, w * 0.28, us * 0.5 - 0.046 * R * D, w / 2, us); ctx.quadraticCurveTo(0, oy * 2 - uc * 0.2 + 0.01 * R, -w / 2, uc); ctx.closePath(); ctx.fillStyle = du; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-w * 0.42, uc * 0.72); ctx.quadraticCurveTo(0, oy * 2 + 0.005 * R, w * 0.42, us * 0.72); ctx.quadraticCurveTo(w * 0.2, oy + 0.112 * R * D, 0, oy + 0.108 * R * D); ctx.quadraticCurveTo(-w * 0.2, oy + 0.112 * R * D, -w * 0.42, uc * 0.72); ctx.closePath(); ctx.fillStyle = da; ctx.fill(); yumusakLeke(ctx, -w * 0.06, oy + 0.055 * R, w * 0.2, 0.024 * R, '#ffffff', 0.34);
+    ctx.strokeStyle = KC; ctx.lineWidth = 0.03 * R; ctx.beginPath(); ctx.moveTo(-w / 2, uc); if (a.duz) ctx.lineTo(w / 2, uc); else ctx.quadraticCurveTo(0, oy * 2 - uc * 0.2 + 0.006 * R, w / 2, us); ctx.stroke(); if (gu > 0.55) { ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.2), 0.55 * Math.min(1, (gu - 0.55) * 3)); ctx.lineWidth = 0.022 * R; for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * (w / 2 - 0.01 * R), uc - 0.005 * R, 0.07 * R, s > 0 ? -0.9 : Math.PI - 0.5, s > 0 ? 0.5 : Math.PI + 0.9); ctx.stroke(); } } ctx.restore(); return;
+  }
+  const ust = h * 0.32, alt = h * 0.72 + gu * 0.05 * R, yol = (e = 0) => { const us2 = 0.55 + 0.6 * yuv; ctx.beginPath(); for (let i = 0; i <= 36; i++) { const th = i / 36 * Math.PI * 2, c2 = Math.cos(th), s = Math.sin(th), x = (w / 2 + e * 0.7) * Math.sign(c2) * Math.pow(Math.abs(c2), us2), y = (s < 0 ? s * (ust + e * (1 + 0.18 * Math.cos(th * 2 + Math.PI))) : s * (alt + e * 1.25)) - gu * 0.07 * R * c2 * c2; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.closePath(); };
+  yol(0.048 * R * c); const lg = ctx.createLinearGradient(0, -ust - 0.05 * R, 0, alt + 0.07 * R); lg.addColorStop(0, du); lg.addColorStop(0.5, du); lg.addColorStop(1, da); ctx.fillStyle = lg; ctx.fill(); yol(); ctx.fillStyle = '#4a161e'; ctx.fill(); ctx.save(); yol(); ctx.clip(); ctx.fillStyle = '#c4585e'; ctx.beginPath(); ctx.ellipse(0, alt * 1.0, w * 0.34, Math.max(alt * 0.5, 0.05 * R), 0, 0, 7); ctx.fill(); if (dis > 0.05) { ctx.fillStyle = '#f6f0ea'; ctx.beginPath(); ctx.roundRect(-w * 0.38, -ust - R, w * 0.76, R + 0.075 * R * dis, 0.03 * R); ctx.fill(); ctx.strokeStyle = 'rgba(90,50,50,0.16)'; ctx.lineWidth = 0.012 * R; for (const q of [-0.2, -0.07, 0.07, 0.2]) { ctx.beginPath(); ctx.moveTo(q * w, -ust - 0.05 * R); ctx.lineTo(q * w, 0.075 * R * dis - ust); ctx.stroke(); } } yumusakLeke(ctx, 0, -ust, w * 0.6, 0.06 * R, '#2a0a12', 0.4); ctx.restore(); yol(); ctx.strokeStyle = rgba(KC, 0.75); ctx.lineWidth = 0.02 * R; ctx.stroke(); ctx.restore();
+}
+function kasCiz(ctx, K, R, s, kas) {
+  const tek = s > 0 ? (kas.tekSag || 0) : 0, y = -0.265 * R - ((kas.yuk || 0) + tek) * 0.085 * R, ic = (kas.kiz || 0) * 0.1 * R - (kas.yuk || 0) * 0.05 * R - 0.025 * R, k = (K.kadin ? 0.034 : K.cocuk ? 0.036 : 0.052) * R, X = q => s * q * R, dis = y + 0.045 * R - ic * 0.25, tepe = y - 0.055 * R - tek * 0.05 * R;
+  const yol = () => { ctx.beginPath(); ctx.moveTo(X(0.15), y + ic - k * 0.6); ctx.quadraticCurveTo(X(0.4), tepe - k, X(0.6), dis); ctx.quadraticCurveTo(X(0.4), tepe + k * 1.1, X(0.16), y + ic + k); ctx.closePath(); }; yol(); ctx.fillStyle = rgba(K.kas, 0.78); ctx.fill(); ctx.save(); yol(); ctx.clip(); ctx.strokeStyle = rgba(koyuRenk(K.kas, 0.4), 0.5); ctx.lineWidth = 0.014 * R; ctx.lineCap = 'round'; for (let i = 0; i < 9; i++) { const u = i / 8, x = X(0.15 + 0.43 * u), yy = kar(kar(y + ic, tepe, u), kar(tepe, dis, u), u); ctx.beginPath(); ctx.moveTo(x - s * 0.02 * R, yy + k); ctx.lineTo(x + s * 0.05 * R, yy - k * 1.1); ctx.stroke(); } ctx.restore();
+}
+// saç telleri: verilen hat içinde ayrımdan yanlara akan açık/koyu tutamlar
+function sacTel(ctx, hat, s, R, ayr = 0.3, n = 30, tepe = -1.28) {
+  ctx.save(); hat(); ctx.clip(); const g = ctx.createRadialGradient(-0.42 * R, -0.9 * R, 0.05 * R, -0.1 * R, -0.4 * R, 1.35 * R); g.addColorStop(0, rgba(s.isik || acikRenk(s.renk, 0.3), 0.75)); g.addColorStop(0.45, rgba(s.renk, 0)); g.addColorStop(1, rgba(koyuRenk(s.renk, 0.6), 0.6)); ctx.fillStyle = g; ctx.fillRect(-1.6 * R, -1.8 * R, 3.2 * R, 3.4 * R); const r = rastgele(17); ctx.lineCap = 'round';
+  for (let i = 0; i < n; i++) { const u = i / (n - 1), y = u < 0.4 ? -1 : 1, q = u < 0.4 ? 1 - u / 0.4 : (u - 0.4) / 0.6, x0 = ayr + y * 0.05 * r(), x2 = ayr + y * (0.12 + (y < 0 ? 1.28 + ayr * 0.4 : 1.0 - ayr) * (0.12 + 0.95 * q)), y2 = -0.42 + 0.62 * q * q + (r() - 0.5) * 0.1, cx = kar(x0, x2, 0.72), cy = tepe + 0.08 + 0.32 * q; ctx.strokeStyle = i % 3 ? rgba(koyuRenk(s.renk, 0.42), 0.34) : rgba(s.isik || acikRenk(s.renk, 0.35), 0.5); ctx.lineWidth = (0.018 + 0.03 * r()) * R; ctx.beginPath(); ctx.moveTo(x0 * R, tepe * R); ctx.quadraticCurveTo(cx * R, cy * R, x2 * R, y2 * R); ctx.stroke(); } ctx.restore();
+}
+function kisaSac(ctx, K, R) {
+  const s = K.sac, hat = () => { ctx.beginPath(); ctx.moveTo(-0.95 * R, 0.16 * R); ctx.bezierCurveTo(-1.1 * R, -0.62 * R, -0.82 * R, -1.26 * R, -0.08 * R, -1.29 * R); ctx.bezierCurveTo(0.7 * R, -1.34 * R, 1.12 * R, -0.7 * R, 0.95 * R, 0.16 * R); ctx.lineTo(0.85 * R, 0.1 * R); ctx.quadraticCurveTo(0.88 * R, -0.3 * R, 0.7 * R, -0.48 * R); ctx.quadraticCurveTo(0.5 * R, -0.62 * R, 0.3 * R, -0.66 * R); ctx.quadraticCurveTo(-0.06 * R, -0.5 * R, -0.42 * R, -0.52 * R); ctx.quadraticCurveTo(-0.66 * R, -0.48 * R, -0.76 * R, -0.34 * R); ctx.quadraticCurveTo(-0.87 * R, -0.16 * R, -0.85 * R, 0.1 * R); ctx.closePath(); };
+  hat(); boya(ctx, s.renk, KONTUR, LW); sacTel(ctx, hat, s, R, 0.32);
+}
+function daginSac(ctx, K, R) {
+  const s = K.sac, hat = () => { const Q = (a, b, c, d) => ctx.quadraticCurveTo(a * R, b * R, c * R, d * R); ctx.beginPath(); ctx.moveTo(-0.95 * R, 0.16 * R); Q(-1.1, -0.26, -1.04, -0.6); Q(-1.1, -0.7, -1.16, -0.78); Q(-0.98, -0.88, -0.84, -1.02); Q(-0.8, -1.14, -0.74, -1.22); Q(-0.56, -1.18, -0.4, -1.2); Q(-0.24, -1.32, -0.02, -1.38); Q(0.02, -1.3, 0.16, -1.26); Q(0.34, -1.34, 0.56, -1.32); Q(0.56, -1.22, 0.7, -1.1); Q(0.9, -1.04, 1.04, -0.9); Q(0.98, -0.76, 1.03, -0.56); Q(1.1, -0.26, 0.95, 0.16);
+    ctx.lineTo(0.85 * R, 0.08 * R); Q(0.89, -0.26, 0.76, -0.48); Q(0.66, -0.42, 0.52, -0.4); Q(0.52, -0.5, 0.42, -0.6); Q(0.26, -0.46, 0.05, -0.42); Q(0.08, -0.52, 0.0, -0.62); Q(-0.2, -0.46, -0.46, -0.42); Q(-0.44, -0.5, -0.52, -0.6); Q(-0.84, -0.4, -0.85, 0.08); ctx.closePath(); };
+  hat(); boya(ctx, s.renk, KONTUR, LW); sacTel(ctx, hat, s, R, 0.18, 34, -1.3);
+}
+function basortuKumas(ctx, s, R, y0, y1) { const g = ctx.createLinearGradient(-1.2 * R, y0 * R, 1.2 * R, y1 * R); g.addColorStop(0, acikRenk(s.renk, 0.4)); g.addColorStop(0.42, s.renk); g.addColorStop(1, hexKar(s.renk, koyuRenk(s.koyu, 0.2), 0.72)); return g; }
+function basortuArka(ctx, K, R) {
+  const s = K.sac; ctx.beginPath(); ctx.moveTo(-1.1 * R, -0.1 * R); ctx.bezierCurveTo(-1.2 * R, -1.38 * R, 1.2 * R, -1.38 * R, 1.1 * R, -0.1 * R); ctx.quadraticCurveTo(1.2 * R, 0.9 * R, 1.5 * R, 1.75 * R); ctx.lineTo(-1.5 * R, 1.75 * R); ctx.quadraticCurveTo(-1.2 * R, 0.9 * R, -1.1 * R, -0.1 * R); ctx.closePath(); boya(ctx, hexKar(s.renk, s.koyu, 0.45), KONTUR, LW);
+}
+function basortuOn(ctx, K, R) {
+  const s = K.sac, dis = () => { ctx.moveTo(-1.08 * R, 0.1 * R); ctx.bezierCurveTo(-1.16 * R, -0.86 * R, -0.68 * R, -1.3 * R, 0, -1.3 * R); ctx.bezierCurveTo(0.68 * R, -1.3 * R, 1.16 * R, -0.86 * R, 1.08 * R, 0.1 * R); ctx.bezierCurveTo(1.06 * R, 0.62 * R, 0.66 * R, 1.16 * R, 0, 1.2 * R); ctx.bezierCurveTo(-0.66 * R, 1.16 * R, -1.06 * R, 0.62 * R, -1.08 * R, 0.1 * R); }, ic = () => { ctx.moveTo(0, -0.74 * R); ctx.bezierCurveTo(-0.52 * R, -0.74 * R, -0.82 * R, -0.42 * R, -0.82 * R, 0.0); ctx.bezierCurveTo(-0.82 * R, 0.44 * R, -0.56 * R, 0.96 * R, 0, 1.0 * R); ctx.bezierCurveTo(0.56 * R, 0.96 * R, 0.82 * R, 0.44 * R, 0.82 * R, 0.0); ctx.bezierCurveTo(0.82 * R, -0.42 * R, 0.52 * R, -0.74 * R, 0, -0.74 * R); };
+  ctx.save(); ctx.beginPath(); ic(); ctx.closePath(); ctx.clip(); ctx.strokeStyle = 'rgba(60,26,40,0.16)'; for (const w of [0.3, 0.18, 0.09]) { ctx.lineWidth = w * R; ctx.beginPath(); ic(); ctx.stroke(); } ctx.restore();
+  const halka = () => { ctx.beginPath(); dis(); ctx.closePath(); ic(); ctx.closePath(); }; halka(); ctx.fillStyle = basortuKumas(ctx, s, R, -1.2, 1.0); ctx.fill('evenodd'); ctx.save(); halka(); ctx.clip('evenodd'); ctx.lineCap = 'round';
+  for (const [a, w, r, al] of [[-1, 0.07, 0.94, 0.34], [-1, 0.045, 1.05, 0.26], [1, 0.08, 0.93, 0.42], [1, 0.06, 1.04, 0.34], [1, 0.04, 1.13, 0.24]]) { ctx.strokeStyle = rgba(koyuRenk(s.koyu, 0.24), al); ctx.lineWidth = w * R; ctx.beginPath(); ctx.moveTo(a * 0.1 * R, -r * 1.02 * R); ctx.bezierCurveTo(a * 0.74 * r * R, -r * 0.98 * R, a * 0.98 * r * R, -0.3 * R, a * 0.9 * r * R, 0.28 * R); ctx.quadraticCurveTo(a * 0.76 * r * R, 0.84 * R, a * 0.1 * R, 1.1 * R); ctx.stroke(); } ctx.strokeStyle = 'rgba(255,255,255,0.42)'; ctx.lineWidth = 0.08 * R; ctx.beginPath(); ctx.moveTo(-0.92 * R, -0.36 * R); ctx.quadraticCurveTo(-0.78 * R, -0.94 * R, -0.22 * R, -1.08 * R); ctx.stroke(); ctx.restore();
+  ctx.strokeStyle = KONTUR; ctx.lineWidth = LW * 0.62; ctx.beginPath(); dis(); ctx.closePath(); ctx.stroke(); ctx.beginPath(); ic(); ctx.closePath(); ctx.stroke();
+}
+function sakalTam(ctx, K, R, don) {
+  const sk = K.sakal, renk = sk.renk; ctx.save(); yuzYol(ctx, K, R * 1.03); ctx.clip(); const hat = () => { ctx.beginPath(); ctx.moveTo(-1.0 * R, -0.06 * R); ctx.quadraticCurveTo(-0.84 * R, 0.4 * R, -0.46 * R, 0.5 * R); ctx.quadraticCurveTo(-0.2 * R, 0.44 * R, 0, 0.5 * R); ctx.quadraticCurveTo(0.2 * R, 0.44 * R, 0.46 * R, 0.5 * R); ctx.quadraticCurveTo(0.84 * R, 0.4 * R, 1.0 * R, -0.06 * R); ctx.lineTo(1.2 * R, 1.3 * R); ctx.lineTo(-1.2 * R, 1.3 * R); ctx.closePath(); };
+  hat(); const g = ctx.createLinearGradient(-0.8 * R, 0, 0.9 * R, 0.6 * R); g.addColorStop(0, acikRenk(renk, 0.12)); g.addColorStop(0.5, renk); g.addColorStop(1, koyuRenk(renk, 0.4)); ctx.globalAlpha *= 0.93; ctx.fillStyle = g; ctx.fill(); hat(); ctx.clip(); const r = rastgele(9); ctx.lineCap = 'round'; for (let i = 0; i < 46; i++) { const x = (r() * 2 - 1) * 0.92, y = 0.05 + r() * 1.0; ctx.strokeStyle = i % 3 ? rgba(koyuRenk(renk, 0.5), 0.4) : rgba(acikRenk(renk, 0.34), 0.42); ctx.lineWidth = 0.018 * R; ctx.beginPath(); ctx.moveTo(x * R, y * R); ctx.lineTo((x * 0.95 + 0.01) * R, (y + 0.11) * R); ctx.stroke(); } ctx.restore(); yumusakLeke(ctx, don, 0.68 * R, 0.27 * R, 0.13 * R, K.deri, 0.95); yumusakLeke(ctx, don, 0.68 * R, 0.24 * R, 0.11 * R, K.deri, 0.9);
+}
+// ayakkabı: burnu ışıklı, tabanı koyu
+function ayakkabiG(ctx, x, y, rx, ry, renk) { const g = ctx.createLinearGradient(x - rx * 0.5, y - ry, x + rx * 0.5, y + ry); g.addColorStop(0, acikRenk(renk, 0.3)); g.addColorStop(0.45, renk); g.addColorStop(1, koyuRenk(renk, 0.5)); ctx.beginPath(); ctx.moveTo(x - rx, y + ry * 0.5); ctx.bezierCurveTo(x - rx * 1.05, y - ry * 0.5, x - rx * 0.6, y - ry * 1.1, x, y - ry * 1.1); ctx.bezierCurveTo(x + rx * 0.6, y - ry * 1.1, x + rx * 1.05, y - ry * 0.5, x + rx, y + ry * 0.5); ctx.quadraticCurveTo(x, y + ry * 1.15, x - rx, y + ry * 0.5); ctx.closePath(); boya(ctx, g, KONTUR, LW); ctx.strokeStyle = 'rgba(30,14,20,0.55)'; ctx.lineWidth = ry * 0.26; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x - rx * 0.92, y + ry * 0.55); ctx.quadraticCurveTo(x, y + ry * 1.08, x + rx * 0.92, y + ry * 0.55); ctx.stroke(); yumusakLeke(ctx, x - rx * 0.2, y - ry * 0.35, rx * 0.42, ry * 0.34, '#ffffff', 0.3); }
+
 // kabarık "pos" saç (peruk gibi): arkada başı saran yumak, önde düzensiz perçem, birkaç kır tutam
 function posArka(ctx, K, R) {
   daireKumesi(ctx, [[-0.95 * R, -0.15 * R, 0.5 * R], [0.95 * R, -0.15 * R, 0.5 * R], [-0.6 * R, -0.78 * R, 0.56 * R], [0.6 * R, -0.78 * R, 0.56 * R],
@@ -96,12 +190,6 @@ function boneCiz(ctx, K, R) {
   ctx.strokeStyle = '#3f8f8a'; ctx.lineWidth = 0.09 * R; ctx.beginPath(); ctx.moveTo(-0.58 * R, -0.95 * R); ctx.quadraticCurveTo(0, -1.06 * R, 0.58 * R, -0.95 * R); ctx.stroke();
 }
 
-function tup(ctx, noktalar, kalinlik, renk, kontur = true) {
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  ctx.beginPath(); ctx.moveTo(...noktalar[0]); for (const n of noktalar.slice(1)) ctx.lineTo(...n);
-  if (kontur) { ctx.strokeStyle = KONTUR; ctx.lineWidth = kalinlik + LW * 2; ctx.stroke(); }
-  ctx.strokeStyle = renk; ctx.lineWidth = kalinlik; ctx.stroke();
-}
 function daire(ctx, x, y, r, dolgu, lw = LW) { ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); boya(ctx, dolgu, KONTUR, lw); }
 
 // birleşik daire kümesi: dış hatta kontur, içte tek renk (kıvırcık saç, bulut)
@@ -149,7 +237,7 @@ function elCiz(ctx, K, R, el, yon, tip, t, aci = 0) {
     for (let k = 0; k < 3; k++) cizgi.push([0.2, -0.35 + k * 0.33, 0.8, -0.35 + k * 0.33]);
   } else {                                    // yumruk: üstte dört boğum, önde başparmak
     elp(0, 0, 0.86, 0.78);
-    for (const k of [-0.5, -0.17, 0.17, 0.5]) elp(k, -0.62 + Math.abs(k) * 0.16, 0.2, 0.17);
+    for (const k of [-0.5, -0.17, 0.17, 0.5]) kap(k, -0.3, k * 0.98, -0.6 + Math.abs(k) * 0.2, 0.36); for (const k of [-0.335, 0, 0.335]) cizgi.push([k * 1.02, -0.72 + Math.abs(k) * 0.2, k * 0.92, -0.16]);
     on.push([1, s * 0.66 * r, 0.24 * r, -s * 0.08 * r, -0.14 * r, 0.32 * r]);
   }
   const yol = (q, ek) => {
@@ -158,9 +246,9 @@ function elCiz(ctx, K, R, el, yon, tip, t, aci = 0) {
     else { ctx.ellipse(q[1], q[2], q[3] + ek, q[4] + ek, 0, 0, Math.PI * 2); ctx.fill(); }
   };
   ctx.strokeStyle = ctx.fillStyle = KONTUR; for (const q of P) yol(q, lw);
-  ctx.strokeStyle = ctx.fillStyle = K.deri; for (const q of P) yol(q, 0);
-  for (const q of on) { ctx.strokeStyle = KONTUR; yol(q, lw * 0.8); ctx.strokeStyle = K.deri; yol(q, 0); }
-  ctx.strokeStyle = rgba(KONTUR, 0.55); ctx.lineWidth = lw * 0.6;
+  const eg = ctx.createRadialGradient(-0.35 * r, -0.5 * r, 0.1 * r, 0, 0, 2.0 * r); eg.addColorStop(0, acikRenk(K.deri, 0.2)); eg.addColorStop(0.5, K.deri); eg.addColorStop(1, K.deriKoyu); ctx.strokeStyle = ctx.fillStyle = eg; for (const q of P) yol(q, 0);
+  for (const q of on) { ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.42), 0.85); yol(q, lw * 0.42); ctx.strokeStyle = hexKar(K.deri, K.deriKoyu, 0.12); yol(q, 0); }
+  ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.4), 0.7); ctx.lineWidth = lw * 0.5;
   for (const [x1, y1, x2, y2] of cizgi) { ctx.beginPath(); ctx.moveTo(x1 * r, y1 * r); ctx.lineTo(x2 * r, y2 * r); ctx.stroke(); }
   ctx.restore();
 }
@@ -168,7 +256,7 @@ function elCiz(ctx, K, R, el, yon, tip, t, aci = 0) {
 function kolCiz(ctx, K, R, yon, hedef, tip, t, aci, esya, dir) {
   if (!hedef) return;
   const om = K.omuz || 1;
-  const omuz = [yon * 0.98 * om * R, 0.32 * R];
+  const omuz = [yon * 0.92 * om * R, 0.46 * R];
   const { dirsek, el } = dir ? { dirsek: [dir[0] * R, dir[1] * R], el: [hedef[0] * R, hedef[1] * R] } : dirsekHesap(omuz, [hedef[0] * R, hedef[1] * R], 1.25 * R, 1.15 * R, yon);
   const kal = (K.kadin ? 0.46 : 0.52) * R;
   const vx = el[0] - dirsek[0], vy = el[1] - dirsek[1], vl = Math.hypot(vx, vy) || 1;
@@ -176,7 +264,7 @@ function kolCiz(ctx, K, R, yon, hedef, tip, t, aci, esya, dir) {
     tup(ctx, [dirsek, el], kal * 0.86, K.deri);
     tup(ctx, [omuz, [kar(omuz[0], dirsek[0], 0.72), kar(omuz[1], dirsek[1], 0.72)]], kal * 1.12, K.ust.renk);
   } else {
-    tup(ctx, [omuz, dirsek, el], kal, K.ust.renk);
+    tup(ctx, [omuz, dirsek, el], kal, K.ust.renk); { const oc = typeof K.ust.renk === 'string' && K.ust.renk.length === 7 && !(K.modern && K.sac.tip === 'basortu') ? (yon < 0 ? acikRenk(K.ust.renk, 0.08) : koyuRenk(K.ust.renk, 0.13)) : null; if (oc) for (const [e, f, r2] of [[0.2, -0.02, 0.32], [0.12, 0.02, 0.27]]) { const X = omuz[0] - yon * e * R, Y = omuz[1] + f * R, og = ctx.createRadialGradient(X, Y, 0, X, Y, r2 * R); og.addColorStop(0, oc); og.addColorStop(0.62, rgba(oc, 0.92)); og.addColorStop(1, rgba(oc, 0)); ctx.fillStyle = og; ctx.beginPath(); ctx.arc(X, Y, r2 * R, 0, 7); ctx.fill(); } }
     ctx.lineCap = 'butt'; ctx.strokeStyle = K.ust.bant || K.ust.isik; ctx.lineWidth = kal;
     ctx.beginPath(); ctx.moveTo(el[0] - vx / vl * 0.34 * R, el[1] - vy / vl * 0.34 * R); ctx.lineTo(el[0] - vx / vl * 0.2 * R, el[1] - vy / vl * 0.2 * R); ctx.stroke();
   }
@@ -209,7 +297,7 @@ function bacakCiz(ctx, K, R, bacak) {
     for (const s of [-1, 1]) {
       const kalca = [s * 0.5 * R, 3.2 * R], diz = [s * 0.6 * R, 3.72 * R], ayak = [s * (0.64 + (bacak.ayakAcik || 0)) * R, 4.95 * R];
       tup(ctx, [diz, ayak], 0.5 * R, K.alt || K.corap);
-      ctx.beginPath(); ctx.ellipse(ayak[0] + s * 0.04 * R, ayak[1] + 0.1 * R, 0.36 * R, 0.24 * R, 0, 0, Math.PI * 2); boya(ctx, K.ayakkabi, KONTUR, LW);
+      ayakkabiG(ctx, ayak[0] + s * 0.04 * R, ayak[1] + 0.1 * R, 0.36 * R, 0.25 * R, K.ayakkabi);
       tup(ctx, [kalca, diz], 0.74 * R, renk);
       ctx.beginPath(); ctx.ellipse(diz[0], diz[1] - 0.02 * R, 0.37 * R, 0.3 * R, 0, 0, Math.PI * 2); boya(ctx, renk, KONTUR, LW);
       ctx.fillStyle = 'rgba(255,255,255,0.16)'; ctx.beginPath(); ctx.ellipse(diz[0] - s * 0.04 * R, diz[1] - 0.1 * R, 0.22 * R, 0.13 * R, 0, 0, Math.PI * 2); ctx.fill();
@@ -222,11 +310,11 @@ function bacakCiz(ctx, K, R, bacak) {
     const kalca = [s * 0.45 * R, (etek ? 4.2 : 3.15) * R], f = [ayak[0] * R, ayak[1] * R];
     const diz = [kar(kalca[0], f[0], 0.5) + s * 0.12 * R * (bacak.bukum || 0), kar(kalca[1], f[1], 0.5)];
     tup(ctx, [kalca, diz, f], (etek ? 0.36 : 0.6) * R, etek ? K.corap : K.alt);
-    ctx.beginPath(); ctx.ellipse(f[0] + s * 0.1 * R, f[1] + 0.12 * R, 0.4 * R, 0.21 * R, 0, 0, Math.PI * 2); boya(ctx, K.ayakkabi, KONTUR, LW);
+    ayakkabiG(ctx, f[0] + s * 0.08 * R, f[1] + 0.1 * R, 0.38 * R, 0.23 * R, K.ayakkabi);
   }
   if (etek) {
     ctx.beginPath(); ctx.moveTo(-1.08 * R, 3.1 * R); ctx.lineTo(1.08 * R, 3.1 * R); const eB = K.uzun ? 5.36 : 4.75; ctx.lineTo(1.3 * R, eB * R);
-    ctx.quadraticCurveTo(0, (eB + 0.15) * R, -1.3 * R, eB * R); ctx.closePath(); boya(ctx, K.etek, KONTUR, LW);
+    ctx.quadraticCurveTo(0, (eB + 0.15) * R, -1.3 * R, eB * R); ctx.closePath(); boya(ctx, kumasG(ctx, K.etek, -1.4 * R, 1.4 * R), KONTUR, LW);
     ctx.strokeStyle = rgba('#000000', 0.15); ctx.lineWidth = 0.05 * R;
     for (const x of [-0.6, 0, 0.6]) { ctx.beginPath(); ctx.moveTo(x * R, 3.5 * R); ctx.lineTo(x * 1.18 * R, eB * R); ctx.stroke(); }
   }
@@ -234,11 +322,9 @@ function bacakCiz(ctx, K, R, bacak) {
 
 function govdeCiz(ctx, K, R) {
   const o = K.omuz || 1, u = K.ust;
-  const g = [[-0.45, -0.04], [-1.0 * o, 0.08], [-1.22 * o, 0.5], [-1.14 * o, 2.2], [-1.1 * o, 3.45], [1.1 * o, 3.45], [1.14 * o, 2.2], [1.22 * o, 0.5], [1.0 * o, 0.08], [0.45, -0.04]].map(([x, y]) => [x * R, y * R]);
-  ctx.beginPath(); egriYol(ctx, g, true, 0.55); boya(ctx, u.renk, KONTUR, LW);
-  ctx.save(); ctx.beginPath(); egriYol(ctx, g, true, 0.55); ctx.clip();
-  ctx.fillStyle = u.isik; ctx.beginPath(); ctx.ellipse(-0.95 * o * R, 0.35 * R, 0.42 * R, 0.24 * R, -0.5, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = 'rgba(0,0,0,0.15)'; ctx.fillRect(0.55 * R, -0.2 * R, R, 4 * R);
+  const g = [[-0.45, -0.04], [-1.0 * o, 0.08], [-1.22 * o, 0.5], [-1.04 * o, 2.1], [-1.1 * o, 3.45], [1.1 * o, 3.45], [1.04 * o, 2.1], [1.22 * o, 0.5], [1.0 * o, 0.08], [0.45, -0.04]].map(([x, y]) => [x * R, y * R]);
+  ctx.beginPath(); egriYol(ctx, g, true, 0.55); boya(ctx, kumasG(ctx, u.renk, -1.3 * o * R, 1.35 * o * R), KONTUR, LW);
+  ctx.save(); ctx.beginPath(); egriYol(ctx, g, true, 0.55); ctx.clip(); yumusakLeke(ctx, -0.72 * o * R, 0.5 * R, 0.7 * R, 0.62 * R, acikRenk(u.isik, 0.3), 0.5);
   if (u.tip === 'kazak') {
     ctx.fillStyle = u.bant; ctx.fillRect(-1.5 * R, 3.18 * R, 3 * R, 0.3 * R);
     ctx.strokeStyle = rgba('#000000', 0.12); ctx.lineWidth = 0.03 * R;
@@ -311,6 +397,7 @@ function govdeCiz(ctx, K, R) {
   }
   if (u.tip === 'cepken') cepkenCiz(ctx, K, R);
   if (u.tip === 'kaftan') kaftanCiz(ctx, K, R);
+  { yumusakLeke(ctx, 0.06 * R, 0.02 * R, 1.0 * R, 0.5 * R, '#2a1030', 0.4); ctx.lineCap = 'round'; for (const [x0, y0, cx, cy, x1, y1, w, a] of [[-1.0, 1.05, -0.72, 1.5, -0.62, 2.2, 0.09, 0.1], [1.0, 1.0, 0.74, 1.5, 0.66, 2.3, 0.1, 0.14], [-0.92, 2.5, -0.5, 2.74, -0.1, 2.72, 0.07, 0.09], [0.94, 2.4, 0.5, 2.72, 0.16, 2.74, 0.08, 0.12], [-0.86, 2.95, -0.4, 3.12, 0.0, 3.06, 0.06, 0.08], [0.9, 2.9, 0.5, 3.1, 0.2, 3.1, 0.07, 0.1]]) { for (const [e, q, ww] of [[0, a, w], [0, a, w * 0.5], [-0.07, -a * 0.8, w * 0.6]]) { ctx.strokeStyle = q > 0 ? `rgba(34,14,40,${q})` : `rgba(255,250,236,${-q})`; ctx.lineWidth = ww * R; ctx.beginPath(); ctx.moveTo((x0 + e) * o * R, y0 * R); ctx.quadraticCurveTo((cx + e) * o * R, cy * R, (x1 + e) * o * R, y1 * R); ctx.stroke(); } } }
   ctx.restore();
 }
 
@@ -323,7 +410,7 @@ function boyunCiz(ctx, K, R) {
     boya(ctx, u.bant, KONTUR, LW);
     ctx.fillStyle = rgba('#000000', 0.1); ctx.beginPath(); ctx.ellipse(0, -0.18 * R, 0.62 * R, 0.3 * R, 0, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.beginPath(); ctx.rect(-bw * R, -0.55 * R, 2 * bw * R, 0.6 * R); boya(ctx, K.deriKoyu, KONTUR, LW);
+  ctx.beginPath(); ctx.rect(-bw * R, -0.55 * R, 2 * bw * R, 0.6 * R); { const bg = ctx.createLinearGradient(0, -0.5 * R, 0, 0.1 * R); bg.addColorStop(0, koyuRenk(K.deriKoyu, 0.22)); bg.addColorStop(1, hexKar(K.deriKoyu, K.deri, 0.5)); boya(ctx, bg, KONTUR, LW); }
   if (u.tip === 'kapson') {
     for (const sg of [-1, 1]) {          // kapüşon ağzının kenarları: boynu saran, önde kesişen iki bant
       ctx.beginPath(); ctx.moveTo(sg * 0.62 * R, -0.12 * R); ctx.quadraticCurveTo(sg * 0.42 * R, 0.42 * R, -sg * 0.12 * R, 0.62 * R);
@@ -463,21 +550,6 @@ function topuzOn(ctx, K, R) {
   for (const sg of [-1, 1]) { ctx.beginPath(); ctx.moveTo(sg * 0.2 * R, -1.02 * R); ctx.quadraticCurveTo(sg * 0.7 * R, -0.85 * R, sg * 0.82 * R, -0.25 * R); ctx.stroke(); }
 }
 
-function kisaSac(ctx, K, R) {
-  const s = K.sac;
-  ctx.beginPath();
-  ctx.moveTo(-1.0 * R, 0.05 * R);
-  ctx.bezierCurveTo(-1.08 * R, -0.85 * R, -0.55 * R, -1.22 * R, 0.05 * R, -1.2 * R);
-  ctx.bezierCurveTo(0.7 * R, -1.18 * R, 1.08 * R, -0.8 * R, 1.0 * R, 0.05 * R);
-  ctx.lineTo(0.9 * R, 0.0); ctx.quadraticCurveTo(0.88 * R, -0.42 * R, 0.55 * R, -0.5 * R);
-  ctx.quadraticCurveTo(0.0, -0.62 * R, -0.35 * R, -0.42 * R);           // yana taranmış perçem
-  ctx.quadraticCurveTo(-0.62 * R, -0.3 * R, -0.9 * R, 0.0); ctx.closePath();
-  boya(ctx, s.renk, KONTUR, LW);
-  ctx.strokeStyle = s.isik; ctx.lineCap = 'round'; ctx.lineWidth = 0.08 * R;
-  ctx.beginPath(); ctx.arc(-0.1 * R, -0.25 * R, 0.78 * R, derece(-155), derece(-112)); ctx.stroke();
-  ctx.strokeStyle = KONTUR; ctx.lineWidth = LW * 0.7; ctx.beginPath(); ctx.moveTo(0.35 * R, -1.15 * R); ctx.quadraticCurveTo(0.2 * R, -0.85 * R, 0.25 * R, -0.58 * R); ctx.stroke();
-}
-
 // iş şapkası (kasket): yanlarda kısa saç, önde siper
 function sapkaCiz(ctx, K, R) {
   const s = K.sac;
@@ -529,60 +601,7 @@ function takkeCiz(ctx, K, R) {
 }
 
 // başörtüsü: arkada omuzlara dökülen örtü, önde yüzü çevreleyen bant + küçük desen
-function basortuArka(ctx, K, R) {
-  const s = K.sac;
-  ctx.beginPath(); ctx.moveTo(-1.2 * R, -0.1 * R); ctx.bezierCurveTo(-1.3 * R, -1.45 * R, 1.3 * R, -1.45 * R, 1.2 * R, -0.1 * R);
-  ctx.quadraticCurveTo(1.3 * R, 0.9 * R, 1.62 * R, 1.75 * R); ctx.lineTo(-1.62 * R, 1.75 * R); ctx.quadraticCurveTo(-1.3 * R, 0.9 * R, -1.2 * R, -0.1 * R); ctx.closePath();
-  boya(ctx, s.renk, KONTUR, LW);
-}
-function basortuOn(ctx, K, R) {
-  const s = K.sac;
-  ctx.beginPath(); ctx.ellipse(0, -0.1 * R, 1.16 * R, 1.24 * R, 0, 0, Math.PI * 2); ctx.ellipse(0, 0.07 * R, 0.86 * R, 0.97 * R, 0, 0, Math.PI * 2, true);
-  ctx.fillStyle = s.renk; ctx.fill('evenodd');
-  ctx.strokeStyle = KONTUR; ctx.lineWidth = LW; ctx.beginPath(); ctx.ellipse(0, 0.07 * R, 0.86 * R, 0.97 * R, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.beginPath(); ctx.ellipse(0, -0.1 * R, 1.16 * R, 1.24 * R, 0, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = rgba('#ffffff', 0.45);
-  for (let i = 0; i < 12; i++) { const a = Math.PI * (1.08 + i * 0.075); ctx.beginPath(); ctx.arc(Math.cos(a) * 1.01 * R, -0.04 * R + Math.sin(a) * 1.1 * R, 0.045 * R, 0, Math.PI * 2); ctx.fill(); }
-  ctx.strokeStyle = s.koyu; ctx.lineWidth = 0.05 * R; ctx.lineCap = 'round';
-  ctx.beginPath(); ctx.arc(0, 0.05 * R, 0.98 * R, Math.PI * 1.25, Math.PI * 1.75); ctx.stroke();
-}
-
 // ---------------------------------------------------------------- yüz
-function gozCiz(ctx, K, R, x, y, tip, bak, s, kapak = 0) {
-  const r = 0.21 * R;
-  ctx.save(); ctx.translate(x, y);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = KONTUR; ctx.lineWidth = 0.07 * R;
-  if (K.makyaj) {          // far: gözün üstünde yumuşak gölge
-    ctx.fillStyle = rgba(K.makyaj, 0.42); ctx.beginPath(); ctx.ellipse(s * 0.02 * R, -0.11 * R, r * 1.2, r * 0.74, s * 0.12, 0, Math.PI * 2); ctx.fill();
-  }
-  if (tip === 'mutlu') { ctx.beginPath(); ctx.arc(0, 0.06 * R, r * 0.8, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke(); ctx.restore(); return; }
-  if (tip === 'kapali') { ctx.beginPath(); ctx.arc(0, -0.05 * R, r * 0.75, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke(); ctx.restore(); return; }
-  if (tip === 'sikik') { ctx.beginPath(); ctx.moveTo(-s * r * 0.8, -r * 0.6); ctx.lineTo(s * r * 0.55, 0); ctx.lineTo(-s * r * 0.8, r * 0.6); ctx.stroke(); ctx.restore(); return; }
-  const rr = tip === 'genis' ? r * 1.13 : r;
-  daire(ctx, 0, 0, rr, '#ffffff', 0.055 * R);
-  const pr = tip === 'genis' ? 0.065 * R : 0.08 * R;
-  const kap = tip === 'yari' ? 0.5 : tip === 'bezgin' ? 0.62 : kapak;      // 0 açık … 1 kapalı
-  const by = kap > 0.3 ? Math.max(bak[1], kap * 0.7) : bak[1];
-  ctx.fillStyle = KONTUR; ctx.beginPath(); ctx.arc(bak[0] * rr * 0.45, by * rr * 0.45, pr, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(bak[0] * rr * 0.45 - pr * 0.35, by * rr * 0.45 - pr * 0.35, pr * 0.3, 0, Math.PI * 2); ctx.fill();
-  if (kap > 0.02) {
-    const ky = -rr + kap * 2 * rr;
-    ctx.save(); ctx.beginPath(); ctx.arc(0, 0, rr, 0, Math.PI * 2); ctx.clip();
-    ctx.fillStyle = K.deri; ctx.fillRect(-rr - 2, -rr - 2, rr * 2 + 4, ky + rr + 2); ctx.restore();
-    ctx.beginPath(); ctx.moveTo(-rr * Math.sqrt(Math.max(0, 1 - (ky / rr) ** 2)), ky); ctx.lineTo(rr * Math.sqrt(Math.max(0, 1 - (ky / rr) ** 2)), ky); ctx.lineWidth = 0.055 * R; ctx.stroke();
-    daire(ctx, 0, 0, rr, null, 0.055 * R);
-  }
-  if (K.makyaj) {          // eyeliner + kanat
-    ctx.lineWidth = 0.075 * R; ctx.beginPath(); ctx.arc(0, 0, rr, Math.PI * 1.08, Math.PI * 1.92); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(s * rr * 0.92, -rr * 0.38); ctx.lineTo(s * rr * 1.32, -rr * 0.62); ctx.stroke();
-  }
-  if (K.kadin) {           // kirpikler
-    ctx.lineWidth = 0.045 * R;
-    for (let k = 0; k < (K.makyaj ? 3 : 2); k++) { const a = derece(s > 0 ? -30 + k * 22 : -150 - k * 22); ctx.beginPath(); ctx.moveTo(Math.cos(a) * rr, Math.sin(a) * rr); ctx.lineTo(Math.cos(a) * rr * 1.38, Math.sin(a) * rr * 1.38 - 0.02 * R); ctx.stroke(); }
-  }
-  ctx.restore();
-}
-
 function gozlukCiz(ctx, K, R, parilti) {
   const g = K.gozluk; if (!g) return;
   const w = g.w * R, h = g.h * R, kal = g.kal * R;
@@ -612,51 +631,6 @@ function gozlukCiz(ctx, K, R, parilti) {
   }
 }
 
-function agizCiz(ctx, K, R, a) {
-  const S = { A: [0.30, 1.0, 0, 0.6], E: [0.32, 0.75, 0, 0.9], I: [0.34, 0.5, 0, 1], O: [0.2, 0.9, 1, 0.3], U: [0.15, 0.7, 1, 0], M: [0.26, 0.1, 0, 0], '-': [0.28, 1, 0.2, 0.5] };
-  const [gen0, yuk, yuv, dis] = S[a.sekil] || S['-'];
-  const gulum = a.gulum || 0, ruj = K.ruj;
-  const w = gen0 * R * (1 + (a.genis || 0)) * (K.kadin ? 0.92 : 1), h = sinirla(a.acik) * 0.34 * R * yuk;
-  ctx.save(); ctx.translate((a.kay || 0) * R, 0.64 * R);
-  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (h < 0.04 * R) {
-    if (ruj) {               // kapalı dudaklar
-      const ww = Math.max(w, 0.3 * R), uc = -gulum * 0.08 * R + (a.smirk || 0) * 0.05 * R;
-      ctx.beginPath(); ctx.moveTo(-ww / 2, -gulum * 0.08 * R);
-      ctx.quadraticCurveTo(-ww * 0.25, -0.09 * R, 0, -0.04 * R); ctx.quadraticCurveTo(ww * 0.25, -0.09 * R, ww / 2, uc - (a.smirk || 0) * 0.08 * R);
-      ctx.quadraticCurveTo(0, (0.12 + gulum * 0.05) * R, -ww / 2, -gulum * 0.08 * R); ctx.closePath();
-      boya(ctx, ruj, KONTUR, LW * 0.8);
-      ctx.beginPath(); ctx.moveTo(-ww / 2, -gulum * 0.08 * R); ctx.quadraticCurveTo(0, (0.02 + gulum * 0.06) * R, ww / 2, uc - (a.smirk || 0) * 0.08 * R); boya(ctx, null, KONTUR, LW * 0.6);
-      ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(ww * 0.12, 0.05 * R, ww * 0.12, 0.022 * R, 0, 0, Math.PI * 2); ctx.fill();
-    } else {
-      ctx.beginPath();
-      if (a.duz) { ctx.moveTo(-w * 0.45, 0); ctx.lineTo(w * 0.45, 0); }
-      else { ctx.moveTo(-w / 2, -gulum * 0.1 * R); ctx.quadraticCurveTo(0, (0.05 + gulum * 0.16) * R, w / 2, -gulum * 0.1 * R - (a.smirk || 0) * 0.1 * R); }
-      boya(ctx, null, KONTUR, 0.07 * R);
-    }
-    ctx.restore(); return;
-  }
-  const ust = h * 0.3, alt = h * 0.7 + gulum * 0.05 * R;
-  const yol = () => {
-    const us = 0.55 + 0.6 * yuv; ctx.beginPath();
-    for (let i = 0; i <= 36; i++) {
-      const th = i / 36 * Math.PI * 2, c = Math.cos(th), s = Math.sin(th);
-      const x = w / 2 * Math.sign(c) * Math.pow(Math.abs(c), us);
-      const y = (s < 0 ? s * ust : s * alt) - gulum * 0.08 * R * c * c;
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.closePath();
-  };
-  yol(); boya(ctx, '#7a2a30', null, 0);
-  ctx.save(); yol(); ctx.clip();
-  ctx.fillStyle = '#e3707a'; ctx.beginPath(); ctx.ellipse(0, alt * 0.95, w * 0.34, Math.max(alt * 0.5, 0.05 * R), 0, 0, Math.PI * 2); ctx.fill();
-  if (dis > 0.05) { ctx.fillStyle = '#fff'; ctx.fillRect(-w, -ust - R, w * 2, R + 0.06 * R * dis); }
-  ctx.restore();
-  if (ruj) { yol(); ctx.strokeStyle = KONTUR; ctx.lineWidth = 0.08 * R + LW * 1.2; ctx.stroke(); ctx.strokeStyle = ruj; ctx.lineWidth = 0.08 * R; ctx.stroke(); }
-  else { yol(); boya(ctx, null, KONTUR, LW); }
-  ctx.restore();
-}
-
 function biyikCiz(ctx, K, R, a) {
   const renk = K.biyik || K.sakal.renk, ac = sinirla(a.acik || 0) * 0.06 * R;
   ctx.save(); ctx.translate(0, 0.53 * R - ac * 0.3);
@@ -674,26 +648,16 @@ function biyikCiz(ctx, K, R, a) {
   ctx.restore();
 }
 
-function kasCiz(ctx, K, R, s, kas) {
-  const tek = s > 0 ? (kas.tekSag || 0) : 0;
-  const y = -0.31 * R - ((kas.yuk || 0) + tek) * 0.1 * R;
-  const ic = (kas.kiz || 0) * 0.11 * R - (kas.yuk || 0) * 0.06 * R;
-  ctx.lineCap = 'round'; const kal = (K.kadin ? 0.085 : K.kasKontur ? 0.13 : 0.11) * R;
-  ctx.beginPath(); ctx.moveTo(s * 0.17 * R, y + ic); ctx.quadraticCurveTo(s * 0.36 * R, y - 0.06 * R - tek * 0.05 * R, s * 0.55 * R, y + 0.0 * R - ic * 0.25);
-  if (K.kasKontur) { ctx.strokeStyle = KONTUR; ctx.lineWidth = kal + LW * 0.8; ctx.stroke(); }
-  ctx.strokeStyle = K.kas; ctx.lineWidth = kal; ctx.stroke();
-}
-
 function kafaCiz(ctx, K, R, p, t) {
   const tip = K.sac.tip;
   const kulakVar = tip !== 'kivircik' && tip !== 'basortu';
   if (kulakVar) for (const s of [-1, 1]) {
-    daire(ctx, s * 0.97 * R, 0.1 * R, 0.24 * R, K.deri);
-    ctx.beginPath(); ctx.arc(s * 0.99 * R, 0.1 * R, 0.11 * R, s < 0 ? -1.2 : Math.PI - 1.9, s < 0 ? 1.9 : Math.PI + 1.2); boya(ctx, null, KONTUR, LW * 0.7);
+    ctx.beginPath(); ctx.ellipse(s * 0.95 * R, 0.1 * R, 0.13 * R, 0.24 * R, s * 0.16, 0, 7); boya(ctx, s < 0 ? K.deri : hexKar(K.deri, K.deriKoyu, 0.6), KONTUR, LW); ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.25), 0.7); ctx.lineWidth = 0.028 * R; ctx.beginPath(); ctx.ellipse(s * 0.96 * R, 0.09 * R, 0.065 * R, 0.14 * R, s * 0.16, s < 0 ? 1.2 : -1.9, s < 0 ? 5.0 : 1.9); ctx.stroke();
     if (tip === 'topuz') daire(ctx, s * 0.98 * R, 0.36 * R, 0.07 * R, '#fbf7ef', LW * 0.5);
   }
-  ctx.beginPath(); ctx.ellipse(0, 0, 0.98 * R, 1.03 * R, 0, 0, Math.PI * 2); boya(ctx, K.deri, KONTUR, LW);
-  if (K.sakal && K.sakal.tip === 'tam') {        // dolgun sakal: çene ve yanaklar, dudak çevresi açık
+  yuzYol(ctx, K, R); const yg = ctx.createRadialGradient(-0.3 * R, -0.3 * R, 0.1 * R, -0.05 * R, 0, 1.28 * R); yg.addColorStop(0, acikRenk(K.deri, 0.26)); yg.addColorStop(0.5, K.deri); yg.addColorStop(0.86, hexKar(K.deri, K.deriKoyu, 0.7)); yg.addColorStop(1, K.deriKoyu); boya(ctx, yg, KONTUR, LW);
+  ctx.save(); yuzYol(ctx, K, R); ctx.clip(); yumusakLeke(ctx, 0, -0.66 * R, 1.0 * R, 0.34 * R, koyuRenk(K.deriKoyu, 0.2), 0.42); yumusakLeke(ctx, 0.72 * R, 0.36 * R, 0.42 * R, 0.62 * R, K.deriKoyu, 0.5); yumusakLeke(ctx, 0, 1.1 * R, 0.62 * R, 0.2 * R, K.deriKoyu, 0.6); yumusakLeke(ctx, -0.02 * R, 0.86 * R, 0.16 * R, 0.09 * R, acikRenk(K.deri, 0.5), 0.45); yumusakLeke(ctx, -0.46 * R, 0.3 * R, 0.24 * R, 0.16 * R, acikRenk(K.deri, 0.6), 0.4); ctx.restore();
+  if (K.sakal && K.sakal.tip === 'tam') { sakalTam(ctx, K, R, (p.don || 0) * 0.08 * R); } else if (false) {        // dolgun sakal: çene ve yanaklar, dudak çevresi açık
     const sk = K.sakal;
     ctx.beginPath(); ctx.moveTo(-0.62 * R, 0.82 * R); ctx.quadraticCurveTo(0, 1.32 * R, 0.62 * R, 0.82 * R); ctx.closePath(); boya(ctx, sk.renk, KONTUR, LW);
     ctx.save(); ctx.beginPath(); ctx.ellipse(0, 0, 0.98 * R - LW / 2, 1.03 * R - LW / 2, 0, 0, Math.PI * 2);
@@ -727,10 +691,9 @@ function kafaCiz(ctx, K, R, p, t) {
     ctx.fillStyle = K.deri; ctx.beginPath(); ctx.ellipse(0, 0.25 * R, 0.62 * R, 0.32 * R, 0, 0, Math.PI * 2); ctx.fill();
     ctx.restore();
   }
-  ctx.fillStyle = rgba(K.yanak, p.kizar ? 0.85 : 0.5);
-  for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 0.6 * R, 0.42 * R, 0.15 * R, 0.1 * R, 0, 0, Math.PI * 2); ctx.fill(); }
-  if (K.kirisik) {
-    ctx.strokeStyle = rgba(KONTUR, 0.55); ctx.lineWidth = 0.035 * R; ctx.lineCap = 'round';
+  for (const s of [-1, 1]) yumusakLeke(ctx, s * 0.54 * R, 0.38 * R, 0.3 * R, 0.2 * R, K.yanak, p.kizar ? 0.8 : K.cocuk || K.kadin ? 0.5 : 0.3);
+  if (K.kirisik || K.yasli) {
+    ctx.strokeStyle = rgba(koyuRenk(K.deriKoyu, 0.3), 0.5); ctx.lineWidth = 0.022 * R; ctx.lineCap = 'round'; for (const s of [-1, 1]) { for (const q of [-0.07, 0, 0.07]) { ctx.beginPath(); ctx.moveTo(s * 0.64 * R, (0.02 + q * 0.6) * R); ctx.lineTo(s * 0.76 * R, (0.0 + q * 1.4) * R); ctx.stroke(); } ctx.beginPath(); ctx.moveTo(s * 0.2 * R, 0.4 * R); ctx.quadraticCurveTo(s * 0.36 * R, 0.5 * R, s * 0.34 * R, 0.66 * R); ctx.stroke(); }
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 0.4 * R, 0.2 * R, 0.17 * R, 0.25 * Math.PI, 0.75 * Math.PI); ctx.stroke(); }   // göz altı
     for (const s of [-1, 1]) { ctx.beginPath(); ctx.arc(s * 0.34 * R, 0.5 * R, 0.16 * R, s < 0 ? 2.2 : 0.2, s < 0 ? 2.9 : 0.9); ctx.stroke(); }
     for (const yy of [-0.5, -0.42]) { ctx.beginPath(); ctx.moveTo(-0.3 * R, yy * R); ctx.quadraticCurveTo(0, (yy - 0.04) * R, 0.3 * R, yy * R); ctx.stroke(); }
@@ -743,7 +706,7 @@ function kafaCiz(ctx, K, R, p, t) {
   gozCiz(ctx, K, R, 0.38 * R, 0.04 * R, g.kirpSag ? 'mutlu' : kirp ? 'kapali' : gt, bak, 1, g.kapak || 0);
   const kas = p.kas || {};
   kasCiz(ctx, K, R, -1, kas); kasCiz(ctx, K, R, 1, kas);
-  daire(ctx, 0, 0.36 * R, (K.kadin ? 0.1 : 0.12) * R, K.burun);
+  burunCiz(ctx, K, R);
   if (!p.agizGizli) agizCiz(ctx, K, R, p.agiz || { acik: 0 });
   if (K.biyik || (K.sakal && K.sakal.tip)) biyikCiz(ctx, K, R, p.agiz || {});
   gozlukCiz(ctx, K, R, p.parilti || 0);
@@ -787,7 +750,7 @@ function kafaCiz(ctx, K, R, p, t) {
 function insanCiz(ctx, K, p, t) {
   const R = p.R, Rb = R * (K.cocuk || 1);
   ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(derece(p.egim || 0));
-  const kafaT = () => { ctx.translate((p.basX || 0) * R, -(1.0 * R + 0.3 * Rb) + (p.basY || 0) * R); ctx.rotate(derece(p.basEgim || 0)); };
+  const kafaT = () => { ctx.translate((p.basX || 0) * R, -(1.0 * R + 0.3 * Rb) + (p.basY || 0) * R); ctx.rotate(derece(p.basEgim || 0)); basKucult(ctx, K, R); };
   ctx.save(); kafaT();
   if (K.sac.tip === 'kivircik') kivircikArka(ctx, K, R, t);
   if (K.sac.tip === 'atkuyrugu') atkuyruguArka(ctx, K, R, t);
@@ -808,6 +771,7 @@ function insanCiz(ctx, K, p, t) {
   if (p.onKol) p.onKol(ctx, Rb);
   kolCiz(ctx, K, Rb, -1, p.elA, p.elTipA || 'yumruk', t, p.elAciA, p.esyaA, p.dirA);
   kolCiz(ctx, K, Rb, 1, p.elB, p.elTipB || 'yumruk', t, p.elAciB, p.esyaB, p.dirB);
+  if (K.modern && K.sac.tip === 'basortu' && (p.elA || p.elB)) { ctx.save(); ctx.beginPath(); for (const q of [-1, 1]) { ctx.moveTo(q * 0.62 * Rb + 0.36 * Rb, 0.34 * Rb); ctx.arc(q * 0.62 * Rb, 0.34 * Rb, 0.36 * Rb, 0, 7); } ctx.clip(); kafaT(); basortuGogus(ctx, K, R); ctx.restore(); }
   ctx.restore();
 }
 function kafaMerkezi(p) {
@@ -937,11 +901,6 @@ function uzunArka(ctx, K, R, t) {
   const s = K.sac, h = 0.03 * Math.sin(t * 1.9); ctx.beginPath(); ctx.moveTo(-0.9 * R, -0.7 * R); ctx.bezierCurveTo(-1.4 * R, -0.1 * R, -1.16 * R, 0.6 * R, -1.34 * R, 1.1 * R); ctx.bezierCurveTo(-1.4 * R, 1.5 * R, (-1.1 + h) * R, 1.76 * R, -0.72 * R, 1.62 * R); ctx.lineTo(0.72 * R, 1.62 * R); ctx.bezierCurveTo((1.1 + h) * R, 1.76 * R, 1.4 * R, 1.5 * R, 1.34 * R, 1.1 * R); ctx.bezierCurveTo(1.16 * R, 0.6 * R, 1.4 * R, -0.1 * R, 0.9 * R, -0.7 * R); ctx.closePath(); boya(ctx, s.renk, KONTUR, LW); ctx.strokeStyle = s.isik; ctx.lineWidth = 0.06 * R; ctx.lineCap = 'round'; for (const q of [-1, 1]) { ctx.beginPath(); ctx.moveTo(q * 1.12 * R, 0.5 * R); ctx.quadraticCurveTo(q * 1.04 * R, 0.96 * R, q * 1.14 * R, 1.34 * R); ctx.stroke(); }
 }
 // dağınık saç: tepede ve alında tutamlar
-function daginSac(ctx, K, R) {
-  const s = K.sac, Q = (a, b, c, d) => ctx.quadraticCurveTo(a * R, b * R, c * R, d * R); ctx.beginPath(); ctx.moveTo(-1.0 * R, 0.12 * R); Q(-1.14, -0.3, -1.06, -0.62); Q(-1.2, -0.7, -1.24, -0.84); Q(-1.02, -0.88, -0.86, -1.02); Q(-0.88, -1.2, -0.8, -1.32); Q(-0.6, -1.22, -0.42, -1.22); Q(-0.3, -1.42, -0.06, -1.48); Q(-0.08, -1.34, 0.1, -1.27); Q(0.3, -1.42, 0.6, -1.4); Q(0.52, -1.26, 0.68, -1.12); Q(0.92, -1.12, 1.1, -0.98); Q(1.0, -0.84, 1.04, -0.62); Q(1.14, -0.3, 1.0, 0.12);
-  ctx.lineTo(0.9 * R, 0.02 * R); Q(0.94, -0.3, 0.8, -0.5); Q(0.72, -0.42, 0.56, -0.38); Q(0.56, -0.5, 0.44, -0.62); Q(0.28, -0.44, 0.04, -0.38); Q(0.08, -0.52, -0.02, -0.62); Q(-0.22, -0.44, -0.5, -0.38); Q(-0.46, -0.5, -0.54, -0.6); Q(-0.88, -0.4, -0.9, 0.02); ctx.closePath(); boya(ctx, s.renk, KONTUR, LW);
-  ctx.strokeStyle = s.isik; ctx.lineCap = 'round'; ctx.lineWidth = 0.075 * R; ctx.beginPath(); ctx.arc(-0.06 * R, -0.24 * R, 0.82 * R, derece(-152), derece(-116)); ctx.stroke(); ctx.beginPath(); ctx.arc(0.1 * R, -0.3 * R, 0.76 * R, derece(-72), derece(-44)); ctx.stroke();
-}
 // ikiye ayrılmış, perçemli küçük kız saçı (ön kat)
 function ikiliOn(ctx, K, R) {
   const s = K.sac; ctx.beginPath(); ctx.moveTo(-1.02 * R, 0.2 * R); ctx.bezierCurveTo(-1.14 * R, -0.84 * R, -0.58 * R, -1.18 * R, 0, -1.18 * R); ctx.bezierCurveTo(0.58 * R, -1.18 * R, 1.14 * R, -0.84 * R, 1.02 * R, 0.2 * R); ctx.lineTo(0.9 * R, 0.1 * R); ctx.quadraticCurveTo(0.92 * R, -0.24 * R, 0.76 * R, -0.42 * R); ctx.quadraticCurveTo(0.62 * R, -0.3 * R, 0.42 * R, -0.34 * R); ctx.quadraticCurveTo(0.24 * R, -0.28 * R, 0.06 * R, -0.36 * R); ctx.quadraticCurveTo(-0.14 * R, -0.28 * R, -0.36 * R, -0.36 * R); ctx.quadraticCurveTo(-0.56 * R, -0.3 * R, -0.76 * R, -0.42 * R); ctx.quadraticCurveTo(-0.92 * R, -0.24 * R, -0.9 * R, 0.1 * R); ctx.closePath(); boya(ctx, s.renk, KONTUR, LW);
@@ -952,16 +911,16 @@ function yakaCiz(ctx, K, R) { for (const q of [-1, 1]) { ctx.beginPath(); ctx.mo
 function basortuGogus(ctx, K, R) { const s = K.sac; ctx.beginPath(); ctx.moveTo(-0.96 * R, 0.4 * R); ctx.bezierCurveTo(-1.16 * R, 1.0 * R, -1.3 * R, 1.5 * R, -1.24 * R, 1.86 * R); ctx.quadraticCurveTo(-0.3 * R, 2.5 * R, 0.1 * R, 2.52 * R); ctx.quadraticCurveTo(0.6 * R, 2.4 * R, 1.24 * R, 1.86 * R); ctx.bezierCurveTo(1.3 * R, 1.5 * R, 1.16 * R, 1.0 * R, 0.96 * R, 0.4 * R); ctx.closePath(); boya(ctx, s.renk, KONTUR, LW); ctx.strokeStyle = s.koyu; ctx.lineWidth = 0.05 * R; ctx.lineCap = 'round'; for (const [a, b, c, e, f, g] of [[-0.86, 0.9, -0.5, 1.5, 0.5, 1.86], [-0.6, 1.1, -0.2, 1.5, 0.7, 1.5], [0.86, 0.8, 0.7, 1.2, 0.2, 1.3]]) { ctx.beginPath(); ctx.moveTo(a * R, b * R); ctx.quadraticCurveTo(c * R, e * R, f * R, g * R); ctx.stroke(); } }
 function tokaCiz(ctx, K, R) { const b = K.sac.tip === 'basortu', x = b ? 0.94 * R : 0.7 * R, y = b ? -0.62 * R : -0.66 * R; gulYaprak(ctx, x, y, 0.36 * R, -0.5, 0); gulYaprak(ctx, x, y, 0.36 * R, 2.4, 1); gulCiz(ctx, x, y, 0.27 * R, 3); }
 // yere çömelmiş, eteği yayılmış oturuş
-function comelikCiz(ctx, K, R) { for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 0.62 * R, 4.02 * R, 0.44 * R, 0.24 * R, 0, 0, 7); boya(ctx, K.ayakkabi, KONTUR, LW); } ctx.beginPath(); ctx.moveTo(-1.02 * R, 2.4 * R); ctx.bezierCurveTo(-1.5 * R, 2.9 * R, -1.84 * R, 3.4 * R, -1.76 * R, 3.86 * R); ctx.quadraticCurveTo(0, 4.14 * R, 1.76 * R, 3.86 * R); ctx.bezierCurveTo(1.84 * R, 3.4 * R, 1.5 * R, 2.9 * R, 1.02 * R, 2.4 * R); ctx.quadraticCurveTo(0, 2.66 * R, -1.02 * R, 2.4 * R); ctx.closePath(); boya(ctx, K.etek, KONTUR, LW); ctx.strokeStyle = 'rgba(90,30,50,0.2)'; ctx.lineWidth = 0.07 * R; ctx.lineCap = 'round'; for (const q of [-0.8, -0.3, 0.3, 0.8]) { ctx.beginPath(); ctx.moveTo(q * R, 2.7 * R); ctx.quadraticCurveTo(q * 1.3 * R, 3.2 * R, q * 1.5 * R, 3.82 * R); ctx.stroke(); } }
+function comelikCiz(ctx, K, R) { for (const s of [-1, 1]) { ctx.beginPath(); ctx.ellipse(s * 0.62 * R, 4.02 * R, 0.44 * R, 0.24 * R, 0, 0, 7); boya(ctx, K.ayakkabi, KONTUR, LW); } ctx.beginPath(); ctx.moveTo(-1.02 * R, 2.4 * R); ctx.bezierCurveTo(-1.5 * R, 2.9 * R, -1.84 * R, 3.4 * R, -1.76 * R, 3.86 * R); ctx.quadraticCurveTo(0, 4.14 * R, 1.76 * R, 3.86 * R); ctx.bezierCurveTo(1.84 * R, 3.4 * R, 1.5 * R, 2.9 * R, 1.02 * R, 2.4 * R); ctx.quadraticCurveTo(0, 2.66 * R, -1.02 * R, 2.4 * R); ctx.closePath(); boya(ctx, kumasG(ctx, K.etek, -1.4 * R, 1.4 * R), KONTUR, LW); ctx.strokeStyle = 'rgba(90,30,50,0.2)'; ctx.lineWidth = 0.07 * R; ctx.lineCap = 'round'; for (const q of [-0.8, -0.3, 0.3, 0.8]) { ctx.beginPath(); ctx.moveTo(q * R, 2.7 * R); ctx.quadraticCurveTo(q * 1.3 * R, 3.2 * R, q * 1.5 * R, 3.82 * R); ctx.stroke(); } }
 
 // etekle koltukta oturuş: dizlerden aşağı dökülen etek, altta ayaklar
 function oturEtek(ctx, K, R, bacak) {
   const c = K.etek || K.ust.renk; for (const q of [-1, 1]) { ctx.beginPath(); ctx.ellipse(q * 0.52 * R, 5.06 * R, 0.4 * R, 0.24 * R, 0, 0, 7); boya(ctx, K.ayakkabi, KONTUR, LW); }
-  ctx.beginPath(); ctx.moveTo(-1.04 * R, 2.9 * R); ctx.bezierCurveTo(-1.3 * R, 3.3 * R, -1.34 * R, 3.7 * R, -1.22 * R, 4.1 * R); ctx.quadraticCurveTo(-1.26 * R, 4.6 * R, -1.18 * R, 4.94 * R); ctx.quadraticCurveTo(0, 5.14 * R, 1.18 * R, 4.94 * R); ctx.quadraticCurveTo(1.26 * R, 4.6 * R, 1.22 * R, 4.1 * R); ctx.bezierCurveTo(1.34 * R, 3.7 * R, 1.3 * R, 3.3 * R, 1.04 * R, 2.9 * R); ctx.closePath(); boya(ctx, c, KONTUR, LW);
-  ctx.fillStyle = 'rgba(255,255,255,0.16)'; for (const q of [-1, 1]) { ctx.beginPath(); ctx.ellipse(q * 0.56 * R, 3.62 * R, 0.44 * R, 0.17 * R, 0, 0, 7); ctx.fill(); } ctx.strokeStyle = 'rgba(40,20,50,0.24)'; ctx.lineWidth = 0.06 * R; for (const q of [-0.72, -0.24, 0.24, 0.72]) { ctx.beginPath(); ctx.moveTo(q * R, 3.86 * R); ctx.quadraticCurveTo(q * 1.1 * R, 4.4 * R, q * 1.16 * R, 4.96 * R); ctx.stroke(); }
+  ctx.beginPath(); ctx.moveTo(-1.04 * R, 2.9 * R); ctx.bezierCurveTo(-1.3 * R, 3.3 * R, -1.34 * R, 3.7 * R, -1.22 * R, 4.1 * R); ctx.quadraticCurveTo(-1.26 * R, 4.6 * R, -1.18 * R, 4.94 * R); ctx.quadraticCurveTo(0, 5.14 * R, 1.18 * R, 4.94 * R); ctx.quadraticCurveTo(1.26 * R, 4.6 * R, 1.22 * R, 4.1 * R); ctx.bezierCurveTo(1.34 * R, 3.7 * R, 1.3 * R, 3.3 * R, 1.04 * R, 2.9 * R); ctx.closePath(); boya(ctx, kumasG(ctx, c, -1.4 * R, 1.4 * R), KONTUR, LW);
+  ctx.fillStyle = 'rgba(255,255,255,0.1)'; for (const q of [-1, 1]) { ctx.beginPath(); ctx.ellipse(q * 0.56 * R, 3.62 * R, 0.44 * R, 0.17 * R, 0, 0, 7); ctx.fill(); } ctx.strokeStyle = 'rgba(40,20,50,0.24)'; ctx.lineWidth = 0.06 * R; for (const q of [-0.72, -0.24, 0.24, 0.72]) { ctx.beginPath(); ctx.moveTo(q * R, 3.86 * R); ctx.quadraticCurveTo(q * 1.1 * R, 4.4 * R, q * 1.16 * R, 4.96 * R); ctx.stroke(); }
 }
 // etekle diz çökmüş oturuş
 function dizEtek(ctx, K, R) {
-  ctx.beginPath(); ctx.moveTo(-1.04 * R, 2.9 * R); ctx.bezierCurveTo(-1.44 * R, 3.4 * R, -1.8 * R, 3.86 * R, -1.7 * R, 4.14 * R); ctx.quadraticCurveTo(0, 4.42 * R, 1.7 * R, 4.14 * R); ctx.bezierCurveTo(1.8 * R, 3.86 * R, 1.44 * R, 3.4 * R, 1.04 * R, 2.9 * R); ctx.closePath(); boya(ctx, K.etek, KONTUR, LW);
+  ctx.beginPath(); ctx.moveTo(-1.04 * R, 2.9 * R); ctx.bezierCurveTo(-1.44 * R, 3.4 * R, -1.8 * R, 3.86 * R, -1.7 * R, 4.14 * R); ctx.quadraticCurveTo(0, 4.42 * R, 1.7 * R, 4.14 * R); ctx.bezierCurveTo(1.8 * R, 3.86 * R, 1.44 * R, 3.4 * R, 1.04 * R, 2.9 * R); ctx.closePath(); boya(ctx, kumasG(ctx, K.etek, -1.4 * R, 1.4 * R), KONTUR, LW);
   for (const q of [-1, 1]) { ctx.fillStyle = 'rgba(255,255,255,0.15)'; ctx.beginPath(); ctx.ellipse(q * 0.9 * R, 3.66 * R, 0.4 * R, 0.17 * R, q * 0.25, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(40,20,50,0.26)'; ctx.lineWidth = 0.06 * R; ctx.beginPath(); ctx.moveTo(q * 0.36 * R, 3.3 * R); ctx.quadraticCurveTo(q * 0.6 * R, 3.8 * R, q * 0.76 * R, 4.24 * R); ctx.stroke(); }
 }

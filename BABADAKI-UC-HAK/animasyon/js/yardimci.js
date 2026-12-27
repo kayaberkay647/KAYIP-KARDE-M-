@@ -40,7 +40,7 @@ function duzYol(ctx, p, kapali = true) { ctx.moveTo(p[0][0], p[0][1]); for (let 
 
 function boya(ctx, dolgu, cizgi, kalinlik) {
   if (dolgu) { ctx.fillStyle = dolgu; ctx.fill(); }
-  if (cizgi && kalinlik > 0) { ctx.strokeStyle = cizgi; ctx.lineWidth = kalinlik; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
+  if (cizgi && kalinlik > 0) { ctx.strokeStyle = cizgi; ctx.lineWidth = kalinlik * 0.68; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.stroke(); }
 }
 
 // değişken kalınlıklı yol (kol yeni, parmak): çokgen olarak döner

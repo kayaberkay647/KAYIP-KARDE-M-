@@ -9,6 +9,7 @@ Annenin eşsiz hakkı, çocuğun babası üzerindeki üç hakkı (düzgün isim,
 - **Anne hakkı:** terazide ağır basan anne kefesiyle anlatılır.
 - **Peygamber Efendimiz** çizilmemiştir; yalnız yeşil kubbe ve nur görünür. Rahledeki sayfalar yazısızdır.
 - **Geçişler:** kısa, düz ve yumuşak erime.
+- **Görünüm:** kullanıcı isteğiyle daha gerçekçi: doğal baş-gövde oranı, iris ve göz kapaklı gözler, yumuşak burun ve dudak, saç telleri, kumaş kıvrımları, hacim veren ışık-gölge.
 - **Mekânlar:** günümüz evi, mutfak, park yolu, mahalle, cami, yıldızlı tepe.
 - **Süre:** 111.5 sn anlatım (orijinal ses) + 6.4 sn TAKİP ET kapanışı. Altyazı fontu Nunito (OFL).
 
