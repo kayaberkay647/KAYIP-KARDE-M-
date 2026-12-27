@@ -209,7 +209,7 @@ const CEKIMLER = [
   }, { gec: { tip: 'sis', s: 0.6 }, on: HAVA_G }),
   // 7. "Durdum, durdum, durdum…"  (gözleri dolar)
   plan(16.02, 17.86, (u, t) => kamYol(t, [[15.6, 540, 960, 1.0], [18.3, 540, 930, 1.14]]), (ctx, t) => {
-    mutB(ctx, t, 9, 540, 1000, 1.25); isikli(ctx, g => { const p = dur(540, 2010, 262, t, 0.7, Kco.cocuk), b = gc(t, 16.3, 17.6); yuz(p, 'acik', [0.1 * Math.sin(t * 0.7), 0.75], 0.9, -1.1, -0.35 - 0.25 * b); p.basEgim = 1.4 * Math.sin(t * 1.1); p.elA = [-0.6, 2.7]; p.elB = [0.6, 2.7]; nefes(p, t, 1.8); insanCiz(g, Kco, p, t); gozYasi(g, Kco, p, -1, aralik(t, 16.9, 18.0) * 1.1); gozYasi(g, Kco, p, 1, aralik(t, 17.3, 18.5) * 1.1); }, GUN); kararti(ctx, 0.12);
+    mutB(ctx, t, 9, 540, 1000, 1.25); isikli(ctx, g => { const p = dur(540, 2010, 262, t, 0.7, Kco.cocuk), b = gc(t, 16.3, 17.6); yuz(p, 'yari', [0.1 * Math.sin(t * 0.7), 0.75], 0.55, -1.1, -0.35 - 0.25 * b); p.basEgim = 1.4 * Math.sin(t * 1.1); p.elA = [-0.6, 2.7]; p.elB = [0.6, 2.7]; nefes(p, t, 1.8); insanCiz(g, Kco, p, t); gozYasi(g, Kco, p, -1, aralik(t, 16.9, 18.0) * 1.1); gozYasi(g, Kco, p, 1, aralik(t, 17.3, 18.5) * 1.1); }, GUN); kararti(ctx, 0.12);
   }, { gec: { tip: 'sis', s: 0.6 }, on: TOZ }),
   // 8. "En son patladım, odaya gittim, ağladım."  (odada tek başına, yüzü ellerinde)
   plan(17.86, 19.76, (u, t) => kamYol(t, [[17.4, 540, 1080, 1.02], [20.2, 540, 1180, 1.2]]), (ctx, t) => {
@@ -221,7 +221,7 @@ const CEKIMLER = [
   }, { gec: { tip: 'sis', s: 0.6 }, on: TOZ }),
   // 10. "Dedim: demek ki benim annem ölmüş."  (yine sahil; arkadaşı omzuna elini koyar)
   plan(21.3, 23.36, (u, t) => kamYol(t, [[20.8, 540, 1050, 1.14], [23.8, 540, 1060, 1.24]]), (ctx, t) => {
-    sahilM(ctx, t, 0); const k = gc(t, 21.9, 22.7); ucDost(ctx, t, p => { yuz(p, 'acik', [0, 0.6], 0.8, -0.9, -0.2); kon(p, t, S_G, -0.25); p.basEgim = 2 * Math.sin(t * 0.9); p.elA = [-0.6, 1.95]; p.elB = [0.6, 1.95]; G1 = p; }, p => { yuz(p, 'acik', [0.8, 0.2], 0.6, -0.9, -0.2); p.basEgim = 7; p.elB = ara([0.5, 2.1], hedef(p, 1, 424, 1172), k); }, p => { yuz(p, 'acik', [-0.8, 0.3], 0.6, -0.9, -0.2); p.basEgim = -6; }); isikli(ctx, g => { if (k > 0.8) elCiz(g, Kd1, 98, [428, 1172], 1, 'acik', t, derece(-150)); gozYasi(g, Kge, G1, 1, aralik(t, 22.0, 23.3) * 1.1); }, AKS);
+    sahilM(ctx, t, 0); const k = gc(t, 21.9, 22.7); ucDost(ctx, t, p => { yuz(p, 'acik', [0, 0.6], 0.8, -0.9, -0.2); kon(p, t, S_G, -0.25); p.basEgim = 2 * Math.sin(t * 0.9); p.elA = [-0.6, 1.95]; p.elB = [0.6, 1.95]; G1 = p; }, p => { yuz(p, 'acik', [0.8, 0.2], 0.6, -0.9, -0.2); p.basEgim = 7; p.elB = ara([0.5, 2.1], hedef(p, 1, 424, 1262), k); }, p => { yuz(p, 'acik', [-0.8, 0.3], 0.6, -0.9, -0.2); p.basEgim = -6; }); isikli(ctx, g => { if (k > 0.8) elCiz(g, Kd1, 98, [430, 1262], 1, 'acik', t, derece(-160)); gozYasi(g, Kge, G1, 1, aralik(t, 22.0, 23.3) * 1.1); }, AKS);
   }, { gec: { tip: 'sis', s: 0.6 }, on: TOZ }),
   // 11. "Şurada bir canımız yansın, ağlama ihtiyacı hissedelim,"  (parkta düşüp dizi sıyrılan çocuk)
   plan(23.36, 26.62, (u, t) => kamYol(t, [[22.9, 540, 1000, 1.04], [27.0, 470, 1110, 1.22]]), (ctx, t) => {
