@@ -13,7 +13,7 @@ KOK = Path(__file__).resolve().parent.parent
 FPS, SURE = 30, 51.6           # kaynak 58.9 sn; konuşma 51.4 saniyede biter, kapanış yazıları kullanılmadı
 KAPANIS, HAVA, LEVHA = 6.2, "bahce", 53.3     # kapanış süresi, sahnenin sesi, TAKİP ET levhasının belirdiği an
 SONMUZIK = None
-SFX = [(0.2, 'derin', 0.22), (3.9, 'cik', 0.16), (6.1, 'ruzgar', 2.2, 0.14), (14.0, 'ruzgar', 2.8, 0.12), (17.75, 'cik', 0.16), (18.2, 'vuus', 0.16), (20.1, 'vuus', 0.18), (24.9, 'cik', 0.14), (25.5, 'cik', 0.14), (26.1, 'cik', 0.14), (26.7, 'cik', 0.14), (28.7, 'billur', 0.24), (34.4, 'cik', 0.18), (35.7, 'derin', 0.2), (37.6, 'billur', 0.24), (43.2, 'yuksel', 0.2), (45.7, 'cik', 0.16), (47.7, 'derin', 0.2), (50.0, 'billur', 0.22), (52.3, 'yuksel', 0.3), (53.3, 'billur', 0.3)]      # [saniye, ses, güç]
+SFX = [(0.2, 'derin', 0.22), (3.9, 'cik', 0.16), (6.1, 'ruzgar', 2.2, 0.14), (14.0, 'ruzgar', 2.8, 0.12), (17.75, 'cik', 0.16), (18.2, 'vuus', 0.16), (20.1, 'vuus', 0.18), (24.9, 'cik', 0.14), (25.5, 'cik', 0.14), (26.1, 'cik', 0.14), (26.7, 'cik', 0.14), (28.7, 'billur', 0.24), (34.4, 'cik', 0.18), (35.7, 'derin', 0.2), (37.6, 'billur', 0.24), (43.2, 'yuksel', 0.2), (45.7, 'cik', 0.16), (47.7, 'derin', 0.2), (50.0, 'billur', 0.22)]      # [saniye, ses, güç]
 N = int(round(SURE * FPS))
 T = np.arange(N) / FPS
 
