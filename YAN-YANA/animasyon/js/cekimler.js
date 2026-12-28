@@ -267,7 +267,7 @@ const CEKIMLER = [
   }, { renk: 'gun', gec: SS }),
   // 12. en pahalı özel hastanelerde
   plan(31.86, 33.8, (u, t) => kamYol(t, [[31.4, 540, 1000, 1.0], [34.4, 540, 1010, 1.07]]), (ctx, t, u, k) => {
-    klinikY(ctx, t, k); isikli(ctx, g => { kisiG(g, GAR, 160, 1700, 100, t, 1.2, p => { yuz(p, 'yari', [0.5, 0.4], 0.7, 0, 0.8); p.basEgim = 13; p.egim = 6; p.elB = [0.4, 1.7]; }); kisiG(g, HEM, 910, 1700, 100, t, 2.3, p => { yuz(p, 'yari', [-0.5, 0.4], 0.7, 0, 0.8); p.basEgim = -13; p.egim = -6; p.elA = [-0.4, 1.7]; }); yuruS(g, ZEN, 520, kar(1930, 1780, yumusak(aralik(t, 31.4, 34))), 132, t, 0.3, {}); }, NURI); isikTane(ctx, t, 520, 900, 12, 700, 300, 0.7, '#fff2c8'); yakinToz(ctx, t, k, '#fff0d0', 0.36, 14);
+    klinikY(ctx, t, k); isikli(ctx, g => { kisiG(g, GAR, 160, 1700, 100, t, 1.2, p => { yuz(p, 'yari', [0.5, 0.4], 0.7, 0, 0.8); p.basEgim = 13; p.egim = 6; p.elB = [0.4, 1.7]; }); kisiG(g, HEM, 910, 1700, 100, t, 2.3, p => { yuz(p, 'yari', [-0.5, 0.4], 0.7, 0, 0.8); p.basEgim = -13; p.egim = -6; p.elA = [-0.4, 1.7]; }); { const h = yumusak(aralik(t, 31.4, 34)); yuruS(g, ZEN, 520, kar(1930, 1700, h), kar(138, 112, h), t, 0.3, {}); } }, NURI); isikTane(ctx, t, 520, 900, 12, 700, 300, 0.7, '#fff2c8'); yakinToz(ctx, t, k, '#fff0d0', 0.36, 14);
   }, { renk: 'gun', gec: SS }),
   // 13. bir dakika gecikse feveran
   plan(33.8, 36.58, (u, t) => kamYol(t, [[33.4, 540, 1040, 1.0], [37.2, 540, 1010, 1.09]]), (ctx, t, u, k) => {
@@ -291,7 +291,7 @@ const CEKIMLER = [
   }, { renk: 'altin', gec: SS }),
   // 18. mezarda bile yan yana gelemeyecek
   plan(47.5, 51.6, (u, t) => kamYol(t, [[47.1, 540, 1040, 1.1], [52.2, 540, 1080, 1.0]]), (ctx, t, u, k) => {
-    kabristanB(ctx, t, k, { v: 'gece' }); const n = gc(t, 49.8, 50.6); isikSutun(ctx, 375, 1620, 1300, 0.5 * n, t); isikSutun(ctx, 770, 1620, 1300, 0.5 * n, t); isikli(ctx, g => { mezarSadeY(g, 375, 1610, 0.86); mezarLuksY(g, 770, 1600, 0.8); citY(g, 590, 1500, 1665, 0.74); ark4(g, ESF, 105, 1820, 90, t, 0.4, { basEgim: 8 }); ark4(g, CCE, 262, 1850, 92, t, 1.4, { basEgim: 6 }); ark4(g, GAR, 985, 1850, 88, t, 2.4, { basEgim: -7 }); }, NURI); isikTane(ctx, t, 540, 1500, 22, 1000, 440, 0.4 + 0.6 * n, '#fff2c8'); yakinToz(ctx, t, k, '#dfe6ff', 0.34, 14);
+    kabristanB(ctx, t, k, { v: 'gece' }); const n = gc(t, 49.8, 50.6); isikSutun(ctx, 390, 1620, 1300, 0.5 * n, t); isikSutun(ctx, 770, 1620, 1300, 0.5 * n, t); isikli(ctx, g => { mezarSadeY(g, 390, 1610, 0.9); mezarLuksY(g, 770, 1600, 0.8); citY(g, 590, 1500, 1665, 0.74); ark4(g, ESF, 70, 1820, 88, t, 0.4, { basEgim: 8 }); ark4(g, CCE, 198, 1860, 84, t, 1.4, { basEgim: 6 }); ark4(g, GAR, 985, 1850, 88, t, 2.4, { basEgim: -7 }); }, NURI); isikTane(ctx, t, 540, 1500, 22, 1000, 440, 0.4 + 0.6 * n, '#fff2c8'); yakinToz(ctx, t, k, '#dfe6ff', 0.34, 14);
   }, { renk: 'gece', gec: SS }),
   // kapanış: aynı sofrada
   plan(51.6, 57.8, (u, t) => kamYol(t, [[51.1, 540, 1080, 1.0], [57.8, 540, 1075, 1.04]]), (ctx, t, u, k) => {
