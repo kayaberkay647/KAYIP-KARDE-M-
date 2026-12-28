@@ -17,28 +17,28 @@
 | sn | sahne | gelen geçiş |
 |---|---|---|
 | 0.0 | 1. gece, göl kıyısı: bir zikir var ki… | açılış |
-| 1.3 | 2. yüz senenin başı: çocukken, baharda | sis |
-| 2.6 | 3. ömrün ortası: sonbaharda aynı yerde | kibar süzülüş |
-| 3.8 | 4. ömrün sonu: karlı dal altında ihtiyar | kibar süzülüş |
-| 5.0 | 5. terazi: yüz senenin taneleri ve tek bir nur | ışık |
-| 8.8 | 6. nedir bu zikir? dede ve torun yıldızlara bakar | sis |
-| 13.0 | 7. kıymetinin sırrı içinde: istiridye açılır | kibar süzülüş |
-| 15.5 | 8. tevhid: bütün damlalarda aynı tek güneş | ışık |
-| 19.7 | 9. Üstad hazretleri mektubunu yazar (arkadan) | sis |
-| 23.8 | 10. "Lâ ilâhe illallâhu vahdehû lâ şerîke leh": tek güneş doğar | ışık |
-| 26.6 | 11. "lehü'l-mülkü ve lehü'l-hamdü": bütün mülk | sis |
-| 27.9 | 12. "yuhyî ve yümît": dal tomurcuklanır, yaprak düşer | kibar süzülüş |
-| 29.9 | 13. "ve hüve alâ külli şey'in kadîr": yıldızlar altında el açan kişi | sis |
-| 32.0 | 14. dilinden hiç ayırmasa: yolda, yürürken de zikirde | kibar süzülüş |
-| 36.3 | 15. ruhundaki yangın rahmetle söner, yamaç yeşerir | sis |
-| 41.5 | 16. ruhumuzda sürekli endişeler var | sis |
-| 43.4 | 17. huzursuzluklar var: fırtınada küçük bir kayık | kibar süzülüş |
-| 44.9 | 18. yangınlar var | kibar süzülüş |
-| 46.8 | 19. zikir yeniden: fırtına durulur | ışık |
-| 49.4 | 20. endişe bulutları dağılıp ışık olur | sis |
-| 51.3 | 21. ailesiyle çiçekli tepede dua | sis |
-| 53.8 | 22. "ve ileyhi'l-masîr": yol ışığa çıkar | kibar süzülüş |
-| 55.8 | 23. kapanış: göl kıyısında aile; TAKİP ET | ışık |
+| 1.3 | 2. yüz senenin başı: çocukken, baharda | yumuşak erime |
+| 2.6 | 3. ömrün ortası: sonbaharda aynı yerde | yumuşak erime |
+| 3.8 | 4. ömrün sonu: karlı dal altında ihtiyar | yumuşak erime |
+| 5.0 | 5. terazi: yüz senenin taneleri ve tek bir nur | yumuşak erime |
+| 8.8 | 6. nedir bu zikir? dede ve torun yıldızlara bakar | yumuşak erime |
+| 13.0 | 7. kıymetinin sırrı içinde: istiridye açılır | yumuşak erime |
+| 15.5 | 8. tevhid: bütün damlalarda aynı tek güneş | yumuşak erime |
+| 19.7 | 9. Üstad hazretleri mektubunu yazar (arkadan) | yumuşak erime |
+| 23.8 | 10. "Lâ ilâhe illallâhu vahdehû lâ şerîke leh": tek güneş doğar | yumuşak erime |
+| 26.6 | 11. "lehü'l-mülkü ve lehü'l-hamdü": bütün mülk | yumuşak erime |
+| 27.9 | 12. "yuhyî ve yümît": dal tomurcuklanır, yaprak düşer | yumuşak erime |
+| 29.9 | 13. "ve hüve alâ külli şey'in kadîr": yıldızlar altında el açan kişi | yumuşak erime |
+| 32.0 | 14. dilinden hiç ayırmasa: yolda, yürürken de zikirde | yumuşak erime |
+| 36.3 | 15. ruhundaki yangın rahmetle söner, yamaç yeşerir | yumuşak erime |
+| 41.5 | 16. ruhumuzda sürekli endişeler var | yumuşak erime |
+| 43.4 | 17. huzursuzluklar var: fırtınada küçük bir kayık | yumuşak erime |
+| 44.9 | 18. yangınlar var | yumuşak erime |
+| 46.8 | 19. zikir yeniden: fırtına durulur | yumuşak erime |
+| 49.4 | 20. endişe bulutları dağılıp ışık olur | yumuşak erime |
+| 51.3 | 21. ailesiyle çiçekli tepede dua | yumuşak erime |
+| 53.8 | 22. "ve ileyhi'l-masîr": yol ışığa çıkar | yumuşak erime |
+| 55.8 | 23. kapanış: göl kıyısında aile; TAKİP ET | yumuşak erime |
 
 ## Çıktı
 - `cikti/yangini_sonduren_zikir.mp4`: 62.0 sn (1080×1920, 30 fps)

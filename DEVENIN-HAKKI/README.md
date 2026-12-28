@@ -15,25 +15,25 @@
 | sn | sahne | gelen geçiş |
 |---|---|---|
 | 0.0 | 1. ölüm döşeğindeki deve, başında sahibi | açılış |
-| 1.8 | 2. otur masaya, hesaplaşacağız | sis |
-| 3.6 | 3. sahibi itiraz eder: olur mu, ben yıllardır sana baktım | sis |
-| 7.1 | 4. yedirdim, içirdim, yatırdım: genç deve yemlikte | sis |
-| 8.6 | 5. neyin helalleşmesi? | sis |
-| 10.9 | 6. günde 20 kilometre yürüyebilirken | sis |
-| 13.4 | 7. her gün 40 kilometre yürüttün: akşam çökmüş, deve yorgun | sis |
-| 15.5 | 8. bütün haklarım helaldir — başka? | sis |
-| 18.2 | 9. şu kadar arpa, bu kadar su; yarısı verildi | sis |
-| 24.0 | 10. o hakkım da sana helal olsun — başka? | sis |
-| 26.4 | 11. yüz kilo taşıyabilirken | sis |
-| 27.7 | 12. iki yüz kilo yükledin | sis |
-| 29.1 | 13. bütün haklarım sana helaldir | sis |
-| 30.9 | 14. nedir hakkın? | sis |
-| 31.9 | 15. ben yolu bilmeme rağmen | sis |
-| 33.2 | 16. ipimi uyuz bir eşeğin yularına bağladın | sis |
-| 36.3 | 17. o hakkımı helal etmeyeceğim | sis |
-| 38.4 | 18. yolu bilen deve: seherde kervana önden yol gösterir | sis |
-| 40.2 | 19. yol bilmeyen eşeğin yularına bağlanmaz: yol ayrımında şaşkın eşek, ipi çözülmüş deve kendi yoluna | sis |
-| 43.2 | 20. kapanış: sahibi ve devesi aynı yolda; TAKİP ET | sis |
+| 1.8 | 2. otur masaya, hesaplaşacağız | yumuşak erime |
+| 3.6 | 3. sahibi itiraz eder: olur mu, ben yıllardır sana baktım | yumuşak erime |
+| 7.1 | 4. yedirdim, içirdim, yatırdım: genç deve yemlikte | yumuşak erime |
+| 8.6 | 5. neyin helalleşmesi? | yumuşak erime |
+| 10.9 | 6. günde 20 kilometre yürüyebilirken | yumuşak erime |
+| 13.4 | 7. her gün 40 kilometre yürüttün: akşam çökmüş, deve yorgun | yumuşak erime |
+| 15.5 | 8. bütün haklarım helaldir — başka? | yumuşak erime |
+| 18.2 | 9. şu kadar arpa, bu kadar su; yarısı verildi | yumuşak erime |
+| 24.0 | 10. o hakkım da sana helal olsun — başka? | yumuşak erime |
+| 26.4 | 11. yüz kilo taşıyabilirken | yumuşak erime |
+| 27.7 | 12. iki yüz kilo yükledin | yumuşak erime |
+| 29.1 | 13. bütün haklarım sana helaldir | yumuşak erime |
+| 30.9 | 14. nedir hakkın? | yumuşak erime |
+| 31.9 | 15. ben yolu bilmeme rağmen | yumuşak erime |
+| 33.2 | 16. ipimi uyuz bir eşeğin yularına bağladın | yumuşak erime |
+| 36.3 | 17. o hakkımı helal etmeyeceğim | yumuşak erime |
+| 38.4 | 18. yolu bilen deve: seherde kervana önden yol gösterir | yumuşak erime |
+| 40.2 | 19. yol bilmeyen eşeğin yularına bağlanmaz: yol ayrımında şaşkın eşek, ipi çözülmüş deve kendi yoluna | yumuşak erime |
+| 43.2 | 20. kapanış: sahibi ve devesi aynı yolda; TAKİP ET | yumuşak erime |
 
 ## Çıktı
 - `cikti/devenin_hakki.mp4`: 49.4 sn (1080×1920, 30 fps)

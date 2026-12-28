@@ -15,27 +15,27 @@
 | sn | sahne | gelen geçiş |
 |---|---|---|
 | 0.0 | 1. bereketli bahçe | açılış |
-| 2.4 | 2. işinde bereket: dükkân dolu, müşteriler memnun | kibar süzülüş |
-| 5.0 | 3. evinde, çoluk çocuğunda huzur | sis |
-| 7.8 | 4. her şeyi anlatmasın: caddede megafonla anlatan, omzuna dokunan bilge | kibar süzülüş |
-| 10.6 | 5. sır tutmasını bilsin: ışık sandığa konur, kapağı iner | sis |
-| 12.1 | 6. işin başı: temel atılır, duvar yükselir | kibar süzülüş |
-| 15.8 | 7. bitirmeden göstermez: bez örtülü, meraklı komşular | sis |
-| 19.4 | 8. bir ay sonrasını bugünden söyleme | kibar süzülüş |
-| 21.9 | 9. haset: gülümseyen yüzlerin ardında kısılan gözler | sis |
-| 24.0 | 10. nazar: bakışlar dükkâna yönelir | kibar süzülüş |
-| 25.8 | 11. işin gücün alt üst olur | sis |
-| 29.6 | 12. Resulullah Efendimiz buyuruyor: yeşil kubbe, nur (tasvir yok) | ışık |
-| 34.4 | 13. sakla, gizli tut: gece sessizce çalışır | sis |
-| 36.3 | 14. bitir, ondan sonra anlat: örtü kalkar, alkış | ışık |
-| 37.7 | 15. yoksa iş anında bela gelir: yarım dükkânın üstünde kara bulut | sis |
-| 40.5 | 16. sürekli reklam: telefon elinde, dükkân balonda | kibar süzülüş |
-| 43.2 | 17. bir yerde çalışmaya başlarsın | sis |
-| 45.2 | 18. işçilerinde sıkıntı | kibar süzülüş |
-| 46.8 | 19. yaptıklarında sıkıntı: duvar iner | sis |
-| 48.4 | 20. planında, projende hep sıkıntı: kâğıt rüzgârda | kibar süzülüş |
-| 50.9 | 21. neden? anlattığın için: megafonu yere bırakır | sis |
-| 53.0 | 22. kapanış: biten dükkânın önünde aile; TAKİP ET | ışık |
+| 2.4 | 2. işinde bereket: dükkân dolu, müşteriler memnun | yumuşak erime |
+| 5.0 | 3. evinde, çoluk çocuğunda huzur | yumuşak erime |
+| 7.8 | 4. her şeyi anlatmasın: caddede megafonla anlatan, omzuna dokunan bilge | yumuşak erime |
+| 10.6 | 5. sır tutmasını bilsin: ışık sandığa konur, kapağı iner | yumuşak erime |
+| 12.1 | 6. işin başı: temel atılır, duvar yükselir | yumuşak erime |
+| 15.8 | 7. bitirmeden göstermez: bez örtülü, meraklı komşular | yumuşak erime |
+| 19.4 | 8. bir ay sonrasını bugünden söyleme | yumuşak erime |
+| 21.9 | 9. haset: gülümseyen yüzlerin ardında kısılan gözler | yumuşak erime |
+| 24.0 | 10. nazar: bakışlar dükkâna yönelir | yumuşak erime |
+| 25.8 | 11. işin gücün alt üst olur | yumuşak erime |
+| 29.6 | 12. Resulullah Efendimiz buyuruyor: yeşil kubbe, nur (tasvir yok) | yumuşak erime |
+| 34.4 | 13. sakla, gizli tut: gece sessizce çalışır | yumuşak erime |
+| 36.3 | 14. bitir, ondan sonra anlat: örtü kalkar, alkış | yumuşak erime |
+| 37.7 | 15. yoksa iş anında bela gelir: yarım dükkânın üstünde kara bulut | yumuşak erime |
+| 40.5 | 16. sürekli reklam: telefon elinde, dükkân balonda | yumuşak erime |
+| 43.2 | 17. bir yerde çalışmaya başlarsın | yumuşak erime |
+| 45.2 | 18. işçilerinde sıkıntı | yumuşak erime |
+| 46.8 | 19. yaptıklarında sıkıntı: duvar iner | yumuşak erime |
+| 48.4 | 20. planında, projende hep sıkıntı: kâğıt rüzgârda | yumuşak erime |
+| 50.9 | 21. neden? anlattığın için: megafonu yere bırakır | yumuşak erime |
+| 53.0 | 22. kapanış: biten dükkânın önünde aile; TAKİP ET | yumuşak erime |
 
 ## Çıktı
 - `cikti/isini_anlatma.mp4`: 59.2 sn (1080×1920, 30 fps)
