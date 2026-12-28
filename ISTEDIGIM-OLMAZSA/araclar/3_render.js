@@ -33,10 +33,11 @@ async function isci(no, a, b, ilerleme) {
 
 (async () => {
   if (!fs.existsSync(SES)) { console.error('Ses dosyası yok: önce 2_veri_hazirla.py çalıştır.'); process.exit(1); }
-  const t0 = Date.now(), ilerleme = new Array(ISCI).fill(0);
-  const sinir = [...Array(ISCI + 1)].map((_, i) => Math.round(i * TOPLAM / ISCI));
+  const t0 = Date.now(), ilerleme = new Array(ISCI * 4).fill(0);
+  const PARCA = Math.min(TOPLAM, ISCI * 4), sinir = [...Array(PARCA + 1)].map((_, i) => Math.round(i * TOPLAM / PARCA));
   const zaman = setInterval(() => { const n = ilerleme.reduce((x, y) => x + y, 0); process.stdout.write(`\r${n}/${TOPLAM} kare  ${(n / TOPLAM * 100).toFixed(0)}%   `); }, 3000);
-  const parcalar = await Promise.all([...Array(ISCI)].map((_, i) => isci(i, sinir[i], sinir[i + 1], ilerleme)));
+  const parcalar = []; let sira = 0; // boşalan işçi sıradaki parçayı alır: ağır bir sahne bütün videoyu bekletmez
+  await Promise.all([...Array(ISCI)].map(async () => { while (sira < PARCA) { const i = sira++; parcalar[i] = await isci(i, sinir[i], sinir[i + 1], ilerleme); } }));
   clearInterval(zaman);
   const liste = path.join(GECICI, 'liste.txt');
   fs.writeFileSync(liste, parcalar.map(p => `file '${p}'`).join('\n'));

@@ -256,7 +256,7 @@ const CEKIMLER = [
   }, { renk: 'altin', gec: { tip: 'suzul', s: 0.7 } }),
   // 15. o delilik insanı karanlığa sürükler
   plan(28.14, 30.74, (u, t) => kamYol(t, [[27.7, 500, 1110, 1.04], [31.2, 640, 1090, 1.18]]), (ctx, t, u, k) => {
-    tepeDs(ctx, t, k, { v: 'gece', agac: 0 }); const q = gc(t, 28.3, 30.9), a = gc(t, 28.0, 28.9); girdapY(ctx, 860, 1110, 330 + 60 * q, t, a); const X = kar(250, 430, q); isikli(ctx, g => kisiG(g, ADM, X, 1700, 122, t, 0.4, p => { p.don = 0.6; yuz(p, 'genis', [0.8, 0], 1, -0.9, -0.7); p.egim = kar(-4, 11, q); p.basEgim = -9; p.elB = hedef(p, 1, X + 170, 1230); p.elA = [-1.5, 1.0 + 0.1 * Math.sin(t * 5)]; p.elTipA = 'acik'; p.elTipB = 'acik'; }), IGG); dumanIp(ctx, [860, 1120], [X + 150, 1235], t, a); dumanIp(ctx, [850, 1180], [X + 40, 1420], t + 2, a * 0.9); guzYel(ctx, t, 14, 0.7); yakinToz(ctx, t, k, '#b8a0e0', 0.34, 16);
+    tepeDs(ctx, t, k, { v: 'gece', agac: 0 }); const q = gc(t, 28.3, 30.9), a = gc(t, 28.0, 28.9); girdapY(ctx, 860, 1110, 330 + 60 * q, t, a); const X = kar(250, 430, q); isikli(ctx, g => kisiG(g, ADM, X, 1700, 122, t, 0.4, p => { p.don = 0.6; yuz(p, 'genis', [0.8, 0], 1, -0.9, -0.7); p.egim = kar(-4, 11, q); p.basEgim = -9; p.elB = [0.95, 0.72 - 0.1 * q + 0.03 * Math.sin(t * 4)]; p.elA = [-1.5, 1.0 + 0.1 * Math.sin(t * 5)]; p.elTipA = 'acik'; p.elTipB = 'acik'; }), IGG); dumanIp(ctx, [860, 1120], [X + 150, 1235], t, a); dumanIp(ctx, [850, 1180], [X + 40, 1420], t + 2, a * 0.9); guzYel(ctx, t, 14, 0.7); yakinToz(ctx, t, k, '#b8a0e0', 0.34, 16);
   }, { renk: 'gece', gec: { tip: 'sis', s: 0.9 } }),
   // 16. kazanmak yetmez: birinci kürsüde bile yüzü asık
   plan(30.74, 31.96, (u, t) => kamYol(t, [[30.3, 540, 1120, 1.0], [32.4, 540, 1080, 1.08]]), (ctx, t, u, k) => {
