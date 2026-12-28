@@ -162,7 +162,11 @@ def S9(im,t):
     yaz(im,'HARİTADA GÖRDÜĞÜN',540,170,58,alfa=ara(t,34.2,34.6)*(1-ara(t,35.8,36.0)));yaz(im,'GERÇEK BOYUTLAR',540,170,64,AF,alfa=ara(t,36.45,36.8))
 SAHNE=[(T0,S1),(5.28,S2),(8.22,S3),(11.1,S4),(15.8,S5),(19.95,S6),(25.1,S7),(29.3,S8),(33.08,S9)]
 def kare(n):
-    t=T0+n/30;im=np.zeros((H,W,3),np.uint8);[f for a,f in SAHNE if t>=a-1e-6][-1](im,t);altyazi(im,t,38.1);g,s=yazi_g('Görüntü: NASA · Natural Earth',28,600,4);bas(im,g,s,212,1790,alfa=.8);return im
+    t=T0+n/30;im=np.zeros((H,W,3),np.uint8);b,f=[x for x in SAHNE if t>=x[0]-1e-6][-1];f(im,t)
+    z=1+(.004*(t-25.1) if f is S7 else .012*max(0,t-23.3) if f is S6 else 0)      # duran görüntüde yavaş yaklaşma
+    if z>1.0005:im=cv2.warpAffine(im,np.float32([[z,0,540*(1-z)],[0,z,760*(1-z)]]),(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REPLICATE)
+    if any(b-.05<=q[0]-.04<=t+1e-6 for q in ALT):altyazi(im,t,38.1)               # önceki sahnenin yazısı yeni sahneye taşmasın
+    g,s=yazi_g('Görüntü: NASA · Natural Earth',28,600,4);bas(im,g,s,212,1790,alfa=.8);return im
 if __name__=='__main__':
     if sys.argv[1]=='k':
         T=list(map(float,sys.argv[2].split(',')));o=np.zeros((960,540*len(T),3),np.uint8)
