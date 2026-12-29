@@ -225,8 +225,8 @@ const CEKIMLER = [
     colDY(ctx, t, k, { v: 'safak', hurma: 1 }); const q = aralik(t, 23.4, 26.2); isikli(ctx, g => { kuyuM(g, 540, 1560, 1.25); yuruS(g, SHA_, 320, kar(1860, 1760, q), kar(118, 104, q), t, 0, {}); yuruS(g, SHB_, 780, kar(1870, 1765, q), kar(118, 104, q), t, 1, {}); }, NURI); yakinToz(ctx, t, k, '#fff0d0', 0.38, 14);
   }, { renk: 'altin', gec: SS }),
   // kuyunun dibinde tarak ve saçlar
-  plan(25.64, 29.97, (u, t) => kamYol(t, [[25.2, 540, 1010, 1.0], [27.2, 540, 980, 1.12], [30.5, 540, 975, 1.6]]), (ctx, t, u, k) => {
-    kuyuIcF(ctx, t, gc(t, 26.0, 27.2)); isikli(ctx, g => { g.save(); g.globalAlpha *= 0.35 + 0.65 * gc(t, 26.4, 27.6); tarakF(g, 540, 940 + 6 * Math.sin(t * 1.8), 0.95, -0.25 + 0.05 * Math.sin(t * 1.2), 1, t); g.restore(); }, IGG); isikTane(ctx, t, 540, 1100, 12, 500, 260, gc(t, 26.6, 27.6), '#fff0c0');
+  plan(25.64, 29.97, (u, t) => kamYol(t, [[25.2, 540, 1010, 1.0], [27.2, 540, 985, 1.1], [30.5, 540, 975, 1.28]]), (ctx, t, u, k) => {
+    kuyuIcF(ctx, t, gc(t, 26.0, 27.2)); isikli(ctx, g => { g.save(); g.globalAlpha *= 0.35 + 0.65 * gc(t, 26.4, 27.6); tarakF(g, 540, 940 + 6 * Math.sin(t * 1.8), kar(0.92, 1.2, yumusak(aralik(t, 26.4, 30))), -0.25 + 0.05 * Math.sin(t * 1.2), 1, t); g.restore(); }, IGG); isikTane(ctx, t, 540, 1100, 12, 500, 260, gc(t, 26.6, 27.6), '#fff0c0');
   }, { renk: 'gece', gec: SS }),
   // Felak ve Nas iniyor
   plan(29.97, 34.27, (u, t) => kamYol(t, [[29.5, 540, 1100, 1.05], [34.9, 540, 1060, 1.0]]), (ctx, t, u, k) => {
@@ -250,11 +250,11 @@ const CEKIMLER = [
   }, { renk: 'gece', gec: SS }),
   // büyüden, cinnî musallattan muhafaza
   plan(50.3, 54.0, (u, t) => kamYol(t, [[49.9, 540, 1080, 1.0], [54.6, 540, 1070, 1.07]]), (ctx, t, u, k) => {
-    colDY(ctx, t, k, { v: 'gece', hurma: 1 }); const q = gc(t, 52.4, 53.4); for (let i = 0; i < 9; i++) { const a = i * 0.698 + t * 0.55, r = 1 + 0.9 * q; golgeI(ctx, 540 + 440 * r * Math.cos(a), 1180 + 400 * r * Math.sin(a), 66 + 8 * (i % 3), t, i, gc(t, 50.0, 50.8) * (1 - 0.9 * q)); } nurKubbe(ctx, 540, 1800, 330, 760, 0.7 + 0.3 * q, t); isikli(ctx, g => { seccade(g, 540, 1650, 1850, 220, 300); arkaOtur(g, SHB_, 540, 1790, 124, t, {}); }, IGG); isikTane(ctx, t, 540, 1650, 22, 800, 260, 0.5 + 0.5 * q, '#fff0c0'); yakinToz(ctx, t, k, '#dfe6ff', 0.38, 14);
+    colDY(ctx, t, k, { v: 'gece', hurma: 1 }); const q = gc(t, 52.4, 53.4); for (let i = 0; i < 9; i++) { const a = i * 0.698 + t * 0.55, r = 1 + 0.9 * q; golgeI(ctx, 540 + 440 * r * Math.cos(a), 1180 + 400 * r * Math.sin(a), 66 + 8 * (i % 3), t, i, gc(t, 50.0, 50.8) * (1 - 0.9 * q)); } nurKubbe(ctx, 540, 1850, 380, 1000, 0.7 + 0.3 * q, t); isikli(ctx, g => { seccade(g, 540, 1650, 1850, 220, 300); arkaOtur(g, SHB_, 540, 1790, 124, t, {}); }, IGG); isikTane(ctx, t, 540, 1650, 22, 800, 260, 0.5 + 0.5 * q, '#fff0c0'); yakinToz(ctx, t, k, '#dfe6ff', 0.38, 14);
   }, { renk: 'gece', gec: SS }),
   // Felak ve Nas'ı okumak: bugün de aynı sünnet
   plan(54.0, 57.75, (u, t) => kamYol(t, [[53.6, 540, 1080, 1.0], [58.3, 540, 1050, 1.06]]), (ctx, t, u, k) => {
-    tepeDs(ctx, t, k, { v: 'gece', agac: 0 }); isikSutun(ctx, 540, 1750, 1700, 0.5, t); isikli(ctx, g => { duaI(g, BAB, 540, 1800, 124, t, 0.3, { goz: 'kapali', gul: 0.8 }); for (const [K, x, f] of [[OGL, 225, 0.6], [KIZ, 855, 1.6]]) cocG(g, K, x, 1850, 132, t, f, p => { yuz(p, (t + f) % 3 < 1.9 ? 'kapali' : 'mutlu', [0, 0], 0.5, 0, 0.9); p.elA = [-0.88, 0.52]; p.elB = [0.88, 0.52]; p.elTipA = p.elTipB = 'acik'; p.elAciA = derece(-24); p.elAciB = derece(24); }); }, IGG); nurKubbe(ctx, 540, 1840, 500, 1060, 0.8 * gc(t, 54.6, 55.8), t); isikTane(ctx, t, 540, 1600, 24, 1000, 440, 0.9, '#fff0c0'); yakinToz(ctx, t, k, '#dfe6ff', 0.38, 14);
+    tepeDs(ctx, t, k, { v: 'gece', agac: 0 }); isikSutun(ctx, 540, 1750, 1700, 0.5, t); isikli(ctx, g => { duaI(g, BAB, 540, 1800, 124, t, 0.3, { goz: 'kapali', gul: 0.8 }); for (const [K, x, f] of [[OGL, 225, 0.6], [KIZ, 855, 1.6]]) cocG(g, K, x, 1850, 132, t, f, p => { yuz(p, (t + f) % 3 < 1.9 ? 'kapali' : 'mutlu', [0, 0], 0.5, 0, 0.9); p.elA = [-0.88, 0.52]; p.elB = [0.88, 0.52]; p.elTipA = p.elTipB = 'acik'; p.elAciA = derece(-24); p.elAciB = derece(24); }); }, IGG); nurKubbe(ctx, 540, 1880, 560, 1290, 0.5 * gc(t, 54.6, 55.8), t); isikTane(ctx, t, 540, 1600, 24, 1000, 440, 0.9, '#fff0c0'); yakinToz(ctx, t, k, '#dfe6ff', 0.38, 14);
   }, { renk: 'gece', gec: SS }),
   // kapanış
   plan(57.75, 63.8, (u, t) => kamYol(t, [[57.3, 540, 1080, 1.0], [63.9, 540, 1075, 1.04]]), (ctx, t, u, k) => kapanisAile(ctx, t, k, [BAB, ANN, NIN, OGL, KIZ]), { renk: 'altin', gec: { tip: 'sis', s: 0.7 } }),
