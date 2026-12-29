@@ -22,10 +22,14 @@ Bir genç 'Maddi imkânım müsait değil, evlenemiyorum' der. Zilzal, Kâfirûn
 | 4.6 | 3. varlığım müsait değil: boş ev önü | yumuşak erime |
 | 6.2 | 4. maddi imkânım: boş kese | yumuşak erime |
 | 8.0 | 5. Zilzal: yer sarsılır | yumuşak erime |
+| 11.1 | 6. “Biliyorum yâ Resûlallah”: birinci kandil yanar | yumuşak erime |
 | 13.3 | 7. Kâfirûn: iki ayrı yol | yumuşak erime |
+| 15.9 | 8. “Biliyorum yâ Resûlallah”: ikinci kandil yanar | yumuşak erime |
 | 17.2 | 9. Nasr: insanlar bölük bölük | yumuşak erime |
 | 19.5 | 10. İzâ câe nasrullâhi ve'l-feth | yumuşak erime |
+| 23.8 | 11. “Biliyorum yâ Resûlallah”: üçüncü kandil yanar | yumuşak erime |
 | 25.6 | 12. İhlâs: gecede tek ışık | yumuşak erime |
+| 29.7 | 13. “Biliyorum yâ Resûlallah”: dördüncü kandil yanar | yumuşak erime |
 | 31.5 | 14. o hâlde evlen | yumuşak erime |
 | 33.9 | 15. bilgi altyapısı: dört temel taşı; inanç altyapısı: duvarlar ve ışık | yumuşak erime |
 | 39.5 | 16. programına, düzenine sahipsin; evlen | yumuşak erime |
