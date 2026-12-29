@@ -18,7 +18,7 @@ const KARAKTER = {
   // yaşlı eş
   nine: {kadin: true, modern: true, uzun: true, yasli: true, kas: '#c9bdb2', kasKontur: true, iris: '#5b6a34', sac: {tip: 'basortu', renk: '#f0e4cc', koyu: '#c9b48e'}, ust: {tip: 'hirka', renk: '#a8708a', isik: '#cc9cb2', bant: '#88546e', bluz: '#f7eee0'}, etek: '#6a5a78', alt: '#6a5a78', altKoyu: '#54465f', corap: '#d9c7b4', ayakkabi: '#5a4038', deri: '#e8bd9a', deriKoyu: '#c99774', burun: '#d8a682', yanak: '#dc8c76'},
   // yaşlı koca
-  dede: {modern: true, deri: '#e6b08a', deriKoyu: '#c98c66', burun: '#d99e78', yanak: '#de8068', kas: '#3a2c2a', biyik: '#3f2f2c', iris: '#4a3422', sac: {tip: 'kisa', renk: '#3f302e', isik: '#6c5650'}, ust: {tip: 'hirkaE', renk: '#4f8f86', isik: '#7cb4a8', bant: '#3c746c', gomlek: '#fbf2e0'}, alt: '#565b78', altKoyu: '#454a64', corap: '#565b78', ayakkabi: '#4a3834', omuz: 1.14},
+  dede: {modern: true, deri: '#e6b08a', deriKoyu: '#c98c66', burun: '#d99e78', yanak: '#de8068', kas: '#aaa4ae', biyik: '#c2bcc6', iris: '#4a3422', sac: {tip: 'kisa', renk: '#c9c4cc', isik: '#efecf2'}, ust: {tip: 'hirkaE', renk: '#4f8f86', isik: '#7cb4a8', bant: '#3c746c', gomlek: '#fbf2e0'}, alt: '#565b78', altKoyu: '#454a64', corap: '#565b78', ayakkabi: '#4a3834', omuz: 1.14},
   // oğul
   ogl: {modern: true, cocuk: 0.52, deri: '#f5cfae', deriKoyu: '#dba886', burun: '#ebb998', yanak: '#f39886', kas: '#4a3024', iris: '#4a3a22', sac: {tip: 'kisa', renk: '#52382a', isik: '#80604c'}, ust: {tip: 'kazak', renk: '#6cae84', isik: '#98cca8', bant: '#4e8c66'}, alt: '#5c6480', altKoyu: '#4a516a', corap: '#fffaf3', ayakkabi: '#d8703e', omuz: 0.94},
   // kız
